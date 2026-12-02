@@ -3,7 +3,9 @@ module
 public import Lemmata.AverageCaseSTAB.Statement
 public import Lemmata.AverageCaseSTAB.Proof.Extras
 public import Lemmata.AverageCaseSTAB.Proof.InducedCopies
+public import Lemmata.AverageCaseSTAB.Proof.Dense
 public import Lemmata.AverageCaseSTAB.Proof.RandomLower
+public import Lemmata.AverageCaseSTAB.Proof.Sparse
 public import Lemmata.AverageCaseSTAB.Proof.Upper
 
 public section
@@ -47,6 +49,16 @@ theorem vertices_lower_bound : VerticesLowerBound := fun G => Proof.card_le_fcIn
 theorem random_graph_lower_bound : RandomGraphLowerBound := fun t ℓ p hℓ hp0 hp1 hn g hg => by
   rw [hg]
   exact Proof.gadget_random t ℓ p hℓ hp0 hp1 hn
+
+/-- Main Theorem 4.4 (i): `p` with `n p⁴ → ∞`. -/
+theorem random_graph_dense : RandomGraphDense := fun c hc0 hc η hη =>
+  Proof.random_dense c hc0 hc η hη
+
+/-- Main Theorem 4.4 (ii): small `p`, with the probability `1 - O(1 / (n p³)²)`. -/
+theorem random_graph_middle : RandomGraphMiddle := Proof.random_middle
+
+/-- Main Theorem 4.4 (iii): `p` up to `c n ^ (-1/3)`, with the probability `1 - O(δ⁸)`. -/
+theorem random_graph_sparse : RandomGraphSparse := fun c hc => Proof.random_sparse c hc
 
 /-- The first moment bound for the stability number of the random graph. -/
 theorem stability_tail : StabilityTail := fun p r => by

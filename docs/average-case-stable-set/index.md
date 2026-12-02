@@ -15,9 +15,10 @@ their combination, and the upper bound. Lemma 4.1 bounds the average degree of t
 subgraphs of a subdivided clique, Lemma 4.2 bounds the formulation complexity of the stable set
 problem of every graph that contains a subdivided clique as an induced subgraph, and Lemma 4.3
 bounds the probability that $G(n, p)$ has no induced copy of a given sparse graph. Together
-they give a lower bound for $G(n, p)$ for every choice of the subdivision. Theorem 4.6 is the
-upper bound. The choice of the subdivision for the three ranges of $p$ in Main Theorem 4.4 is
-not formalized yet. The entry builds on
+they give a lower bound for $G(n, p)$ for every choice of the subdivision, and Main Theorem 4.4
+chooses the subdivision for three ranges of $p$. Theorem 4.6 is the upper bound. The
+asymptotic statements of the paper are given with explicit quantifiers. Corollary 4.5 and the
+uniform model are not formalized yet. The entry builds on
 [Extended formulations: the core](../extended-formulations-core/index.md). Numbers refer to
 the arXiv version.
 :::
@@ -50,6 +51,19 @@ $\frac{1}{k!} \bigl(\frac{v^2}{n - v}\bigr)^k$, and the printed bound is false i
 $v = 4$, $k = 2$ and $n = 100$ the left side is about $0.0070$ and the printed bound is about
 $0.0009$. The main computation of the proof uses the bound with $v^2$, so the lemma is not
 affected.
+
+**Proof of Main Theorem 4.4.** Three steps are not correct as printed; the theorem is not
+affected. First, the opening display bounds the probability of
+$\operatorname{fc}(\mathrm{STAB}(G(n, p))) \ge 2^{t \log(3/2)}$ from below by the probability
+that $G(n, p)$ contains $K_t^\sim$; Lemma 4.2 gives $(3/2)^t - 2$ and not $(3/2)^t$. Second, its
+last line replaces $(1 - p)^{-v}$ by $(1 + o(1))\, e^{p v}$ "if $v = o(n)$". This needs
+$p^2 v \to 0$: for $p = 1/2$ the first is $2^v$ and the second $e^{v/2}$. In parts (ii) and
+(iii) indeed $p^2 v \to 0$, in part (i) not always. Third, the number of vertices of the gadget
+is given as $t + 3 \binom{t}{2}$ for $\ell = 0$ and as $t + (2 \ell + 3) \binom{t}{2}$ in
+general; it is $t + (2 \ell + 2) \binom{t}{2}$, as at the beginning of Section 4. The formal
+proof takes $t$ larger by three, uses $(1 - p)^{-1} \le e^{p (1 + 2 p)}$ for $p \le 1/2$, and in
+part (i) treats the values of $p$ that are bounded away from zero by the bound of the
+formulation complexity by the number of vertices.
 :::
 
 The paper studies how many inequalities a linear program needs for random instances of the
@@ -60,9 +74,9 @@ objective functions are those of the induced subgraphs of $G$. The lower bounds 
 non-uniform model for the random graph $G(n, p)$ have two parts: a subdivision of a clique
 $K_t$ occurs in $G(n, p)$ as an induced subgraph with high probability, and a graph with such
 an induced subgraph has formulation complexity at least $(3/2)^t - 2$. This entry contains both
-parts and their combination for an arbitrary subdivision; choosing the subdivision for the
-ranges of $p$ of the paper is the next step. The upper bound of the paper comes from the number
-of stable sets of $G(n, p)$.
+parts, their combination for an arbitrary subdivision, and the choice of the subdivision for
+the three ranges of $p$ of the paper. The upper bound of the paper comes from the number of
+stable sets of $G(n, p)$.
 
 ## The stable set problem of a graph
 
@@ -323,9 +337,75 @@ $$
 ```
 
 The formulation complexity is a natural number or infinite, so it is below a real number
-exactly if it is below the ceiling of this number, and the event is stated in this form. Main
+exactly if it is below the ceiling of this number, and the events are stated in this form. Main
 Theorem 4.4 chooses $t$ and $\ell$ in terms of $n$ and $p$ for three ranges of $p$ and
-estimates $g$; this is not formalized yet.
+estimates $g$.
+
+```{prf:theorem} Large $p$
+:label: thm-average-case-stable-set-random-dense
+:enumerator: 4.4 (i)
+
+Let $0 < c < \sqrt{2}$. For every $\eta > 0$ there is $M_0$ such that for all $n$ and all
+$p \in (0, 1]$ with $n p^4 \ge M_0$,
+
+$$
+\mathbb{P}\Bigl[ \operatorname{fc}(\mathrm{STAB}(G(n, p))) <
+\bigl(\tfrac{3}{2}\bigr)^{c \sqrt{\ln(n p^4)/p}} \Bigr] \le \eta .
+$$
+```
+
+```{prf:theorem} Small $p$
+:label: thm-average-case-stable-set-random-middle
+:enumerator: 4.4 (ii)
+
+There are constants $C$ and $p_0 > 0$ such that for all $n \ge 1$ and all $0 < p \le p_0$,
+
+$$
+\mathbb{P}\Bigl[ \operatorname{fc}(\mathrm{STAB}(G(n, p))) <
+\bigl(\tfrac{3}{2}\bigr)^{1/\sqrt{p \ln(1/p)}} \Bigr] \le \frac{C}{(n p^3)^2} .
+$$
+```
+
+```{prf:theorem} Very small $p$
+:label: thm-average-case-stable-set-random-sparse
+:enumerator: 4.4 (iii)
+
+For every $c > 0$ there are $C$ and $n_0$ such that for all $n \ge n_0$, all $p > 0$ with
+$p \le c / \sqrt[3]{n}$ and all $0 < \delta < 1$,
+
+$$
+\mathbb{P}\Bigl[ \operatorname{fc}(\mathrm{STAB}(G(n, p))) <
+\bigl(\tfrac{3}{2}\bigr)^{\delta \sqrt{\sqrt{p n}/\ln(1/p)}} \Bigr] \le C\, \delta^8 .
+$$
+```
+
+In all three parts the gadget has $t = \lceil x \rceil + 3$ for the exponent $x$ of the
+theorem; then $(3/2)^t - 2 \ge (3/2)^x$. The probability of failure is at most $g^2 e^{g}/2$,
+which is at most $2 g^2$ if $g \le 1$; so it is at most $2 g^2$ always.
+
+In part (i) the gadget has $\ell = 0$ and therefore $t^2$ vertices. Let $L = \ln(n p^4)$ and
+$c < c_1 < \sqrt{2}$. For large $L$ we have $t \le c_1 \sqrt{L/p}$, and with
+$p^{-3/2} \le p^{-2}$, with $(1 - p)^{-1} \le e^{p (1 + 2 p)}$ for $p \le 1/2$ and with
+$n = e^{L}/p^4$,
+
+$$
+g \le \frac{t^4\, p^{-2}\, e^{t^2 p (1 + 2 p)/2}}{n}
+\le c_1^4 L^2 e^{(c_1^2 (1 + 2 p) - 2) L/2} .
+$$
+
+For $p \le \varepsilon_0$ with $c_1^2 (1 + 2 \varepsilon_0) < 2$ this tends to zero as
+$L \to \infty$, uniformly in $p$. For $p > \varepsilon_0$ the exponent of the theorem is at most
+$c \sqrt{\ln n / \varepsilon_0}$, so the bound is below $n$ for large $n$, and the formulation
+complexity is at least $n$.
+
+In parts (ii) and (iii) the gadget has $\ell = 2 \lceil \ln(1/p)/2 \rceil$. Then
+$p^{-d/2} \le \sqrt{e}/p \le 2/p$, and for $p \le 1/4$ and $x \ge 1$ the gadget has at most
+$w = 100 \ln(1/p)\, x^2$ vertices and $g \le w^2\, (2/p)\, e^{p w}/n$. In part (ii),
+$x^2 = 1/(p \ln(1/p))$, so $w = 100/p$ and $g \le 2 \cdot 10^4 e^{100}/(n p^3)$. In part (iii),
+$x^2 = \delta^2 \sqrt{p n}/\ln(1/p)$, so $w = 100\, \delta^2 \sqrt{p n}$,
+$p w \le 100\, c^{3/2}$ and $g \le 2 \cdot 10^4 e^{100 c^{3/2}} \delta^4$; and if $x < 1$,
+then the bound of the theorem is below $3/2$, while the formulation complexity is at least
+$n \ge 2$. The constants that come out of these estimates are far from optimal.
 
 ## The upper bound
 
@@ -408,16 +488,29 @@ of all graphs with $t$ vertices as induced subgraphs, and it is proved by distri
 and not as in the paper. Theorem 4.6 is stated with explicit constants, for every natural
 number $r \ge 4 \ln n / p$ in place of the asymptotic notation, and for all $p$, without the
 hypothesis $p \le 1/2$.
+
+Main Theorem 4.4 is stated with explicit quantifiers in place of the asymptotic notation, and
+the events are failures, with a bound on their probability. Part (i) says that the probability
+of failure tends to zero as $n p^4 \to \infty$, uniformly in $p$. Here the constant $c$
+multiplies the square root, as in the proof of the paper, and the range is $c < \sqrt{2}$: it
+contains the range $c < 2/\sqrt{3}$ of the paper, and also the statement (11) as printed, with
+$c$ under the square root, since $\sqrt{c} < \sqrt{2}$. The larger range comes from the number
+of vertices of the gadget, see the errata. Part (ii) holds for all $p$ below an absolute
+constant, with the probability of failure at most $C/(n p^3)^2$, which is $O(1/c^6)$ for
+$p \ge c/\sqrt[3]{n}$. In part (iii) the condition $p \le c/\sqrt[3]{n}$ is written as
+$p^3 n \le c^3$, the constant depends on $c$ only, and the condition $p > 1/n$ of the paper is
+not needed. The paper chooses $\ell$ so as to minimize the bound up to lower order terms; here
+$\ell = 2 \lceil \ln(1/p)/2 \rceil$, which changes the constants only.
 :::
 
 ## Coverage
 
-This entry covers Lemma 4.1 for the complete graph, Lemma 4.2, equation (10) for the complete
-graph, Lemma 4.3, the first display of the proof of Main Theorem 4.4, and Theorem 4.6. The
-framework of Section 2 (Definitions 2.1, 2.3 and 2.6, Lemma 2.5, Theorem 2.7 and Theorem 2.12)
-is in the core. Not covered so far are the uniform model (Main Theorem 3.1, Lemma 3.2 and
-Corollary 3.3, which rest on Theorem 2.13) and the three ranges of $p$ of Main Theorem 4.4 with
-Corollary 4.5.
+This entry covers Section 4 of the paper except Corollary 4.5: Lemma 4.1 for the complete
+graph, Lemma 4.2, equation (10) for the complete graph, Lemma 4.3, Main Theorem 4.4 and
+Theorem 4.6. The framework of Section 2 (Definitions 2.1, 2.3 and 2.6, Lemma 2.5, Theorem 2.7
+and Theorem 2.12) is in the core. Not covered so far are the uniform model (Main Theorem 3.1,
+Lemma 3.2 and Corollary 3.3, which rest on Theorem 2.13) and Corollary 4.5, the special values
+of $p$.
 
 ## The formal statements at a glance
 
