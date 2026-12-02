@@ -3,6 +3,8 @@ module
 public import Lemmata.AverageCaseSTAB.Statement
 public import Lemmata.AverageCaseSTAB.Proof.Extras
 public import Lemmata.AverageCaseSTAB.Proof.InducedCopies
+public import Lemmata.AverageCaseSTAB.Proof.RandomLower
+public import Lemmata.AverageCaseSTAB.Proof.Upper
 
 public section
 
@@ -34,6 +36,32 @@ theorem second_moment_lambert : SecondMomentLambert := fun H d p hH hp0 hp1 hvn 
 
 /-- The constant `c₀` of Lemma 4.3 is well defined and below `5/4`. -/
 theorem lambert_constant : LambertConstant := Proof.lambert_constant
+
+/-- Lemma 4.1: the average degree of the induced subgraphs of the gadget. -/
+theorem gadget_average_degree : GadgetAverageDegree := Proof.gadget_avgDegree
+
+/-- The formulation complexity is at least the number of vertices. -/
+theorem vertices_lower_bound : VerticesLowerBound := fun G => Proof.card_le_fcIndependentSet G
+
+/-- Lemmas 4.1, 4.2 and 4.3 together: the first display of the proof of Main Theorem 4.4. -/
+theorem random_graph_lower_bound : RandomGraphLowerBound := fun t ℓ p hℓ hp0 hp1 hn g hg => by
+  rw [hg]
+  exact Proof.gadget_random t ℓ p hℓ hp0 hp1 hn
+
+/-- The first moment bound for the stability number of the random graph. -/
+theorem stability_tail : StabilityTail := fun p r => by
+  classical
+  exact Proof.stability_tail p r
+
+/-- A graph without large stable sets has few stable sets. -/
+theorem few_stable_sets_stability : FewStableSetsStability := fun G r h =>
+  Proof.fcIndependentSet_le_pow G r h
+
+/-- Theorem 4.6 for every `r`, with the bound `(n e ^ (-p r / 2)) ^ (r + 1)`. -/
+theorem upper_bound_exp : UpperBoundExp := fun p r => Proof.upper_bound_exp p r
+
+/-- Theorem 4.6: the upper bound for the random graph. -/
+theorem upper_bound : UpperBound := fun p r hr => Proof.upper_bound p r hr
 -- DOCS_END_MAIN
 
 end Lemmata.AverageCaseSTAB

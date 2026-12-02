@@ -2,6 +2,7 @@ module
 
 public import Lemmata.AverageCaseSTAB.Defs
 public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Probability.Combinatorics.BinomialRandomGraph.Defs
 
@@ -77,5 +78,66 @@ def SecondMomentLambert : Prop :=
 def LambertConstant : Prop :=
   (∃! w : ℝ, 0 < w ∧ w * Real.exp w = 1 / Real.sqrt 2) ∧
     ∀ w : ℝ, 0 < w → w * Real.exp w = 1 / Real.sqrt 2 → Real.exp (2 * w) / 2 < 5 / 4
+
+/-- **The average degree of the gadget.** Every induced subgraph of the gadget of `K_t` has
+average degree at most `2 + 1 / (ℓ + 1)`. -/
+def GadgetAverageDegree : Prop :=
+  ∀ t ℓ : ℕ, AvgDegreeLE (gadget t ℓ) (2 + 1 / ((ℓ : ℝ) + 1))
+
+/-- **The number of vertices is a lower bound.** The formulation complexity of the stable set
+problem of a finite graph is at least its number of vertices. -/
+def VerticesLowerBound : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
+    (Fintype.card V : ℕ∞) ≤ fcIndependentSet G 1
+
+/-- **The lower bound for the random graph, for a given gadget.** Let `ℓ` be even, `0 < p < 1`
+and `n ≥ 1`, and let `g` be the ratio of the second moment lemma for the gadget of `K_t`, with
+its `t + (ℓ + 1) t (t - 1)` vertices and the average degree `2 + 1 / (ℓ + 1)`. The probability
+that the formulation complexity of the stable set problem of the binomial random graph on `n`
+vertices is below `(3/2) ^ t - 2` is at most `g² e ^ g / 2`. -/
+def RandomGraphLowerBound : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (t ℓ : ℕ) (p : unitInterval), Even ℓ →
+    0 < (p : ℝ) → (p : ℝ) < 1 → 0 < Fintype.card V →
+      ∀ g : ℝ, g = existenceRatio (Fintype.card V) (t + (ℓ + 1) * (t * (t - 1)))
+          (2 + 1 / ((ℓ : ℝ) + 1)) p →
+        (SimpleGraph.binomialRandom V p).real
+            {G | fcIndependentSet G 1 < (⌈(3 / 2 : ℝ) ^ t - 2⌉₊ : ℕ∞)} ≤
+          g ^ 2 * Real.exp g / 2
+
+/-- **The stability number of the random graph.** The binomial random graph on `n` vertices has
+a stable set with at least `r` vertices with probability at most
+`(n e ^ (-p (r - 1) / 2)) ^ r`. -/
+def StabilityTail : Prop :=
+  ∀ {V : Type u} [Fintype V] (p : unitInterval) (r : ℕ),
+    (SimpleGraph.binomialRandom V p).real
+        {G | ∃ I : Finset V, IsIndependentSet G I ∧ r ≤ I.card} ≤
+      ((Fintype.card V : ℝ) * Real.exp (-((p : ℝ) * ((r : ℝ) - 1) / 2))) ^ r
+
+/-- **Few stable sets, by the stability number.** If no stable set of a graph on `n` vertices
+has more than `r` vertices, then the formulation complexity of its stable set problem is at
+most `(n + 1) ^ r`. -/
+def FewStableSetsStability : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (r : ℕ),
+    (∀ I : Finset V, IsIndependentSet G I → I.card ≤ r) →
+      fcIndependentSet G 1 ≤ (((Fintype.card V + 1) ^ r : ℕ) : ℕ∞)
+
+/-- **The upper bound for the random graph, with the exponential.** The formulation complexity
+of the stable set problem of the binomial random graph on `n` vertices exceeds `(n + 1) ^ r`
+with probability at most `(n e ^ (-p r / 2)) ^ (r + 1)`. -/
+def UpperBoundExp : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (p : unitInterval) (r : ℕ),
+    (SimpleGraph.binomialRandom V p).real
+        {G | (((Fintype.card V + 1) ^ r : ℕ) : ℕ∞) < fcIndependentSet G 1} ≤
+      ((Fintype.card V : ℝ) * Real.exp (-((p : ℝ) * r / 2))) ^ (r + 1)
+
+/-- **The upper bound for the random graph.** For a natural number `r ≥ 4 ln n / p`, the
+formulation complexity of the stable set problem of the binomial random graph on `n` vertices
+exceeds `(n + 1) ^ r` with probability at most `n ^ (-(r + 1))`. -/
+def UpperBound : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (p : unitInterval) (r : ℕ),
+    4 * Real.log (Fintype.card V) ≤ (p : ℝ) * r →
+      (SimpleGraph.binomialRandom V p).real
+          {G | (((Fintype.card V + 1) ^ r : ℕ) : ℕ∞) < fcIndependentSet G 1} ≤
+        1 / (Fintype.card V : ℝ) ^ (r + 1)
 
 end Lemmata.AverageCaseSTAB

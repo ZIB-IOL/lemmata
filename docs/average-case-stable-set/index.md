@@ -10,18 +10,28 @@ numbering:
 :::{note}
 This entry formalizes results of the paper *Average case polyhedral complexity of the maximum
 stable set problem* by Gábor Braun, Samuel Fiorini and Sebastian Pokutta [@braun2016average]:
-so far the two lemmas behind the lower bounds in the non-uniform model. Lemma 4.2 bounds the
-formulation complexity of the stable set problem of every graph that contains a subdivided
-clique as an induced subgraph, and Lemma 4.3 bounds the probability that the random graph
-$G(n, p)$ has no induced copy of a given sparse graph. The entry also contains the stability
-number of the subdivision and the upper bound by the number of stable sets that is used in
-Theorem 4.6. The lower and upper bounds for $G(n, p)$ themselves are not formalized yet. The
-entry builds on [Extended formulations: the core](../extended-formulations-core/index.md).
-Numbers refer to the arXiv version.
+the lemmas behind the lower bounds for the random graph $G(n, p)$ in the non-uniform model,
+their combination, and the upper bound. Lemma 4.1 bounds the average degree of the induced
+subgraphs of a subdivided clique, Lemma 4.2 bounds the formulation complexity of the stable set
+problem of every graph that contains a subdivided clique as an induced subgraph, and Lemma 4.3
+bounds the probability that $G(n, p)$ has no induced copy of a given sparse graph. Together
+they give a lower bound for $G(n, p)$ for every choice of the subdivision. Theorem 4.6 is the
+upper bound. The choice of the subdivision for the three ranges of $p$ in Main Theorem 4.4 is
+not formalized yet. The entry builds on
+[Extended formulations: the core](../extended-formulations-core/index.md). Numbers refer to
+the arXiv version.
 :::
 
 :::{admonition} Errata
 :class: warning
+
+**Proof of Lemma 4.1.** The proof takes an induced subgraph of maximum average degree, notes
+that its average degree is at least $3/2$, and concludes that it has no vertex of degree at most
+one, because deleting such a vertex would increase the average degree. Deleting a vertex of
+degree one increases the average degree only if it is larger than $2$: for $T = K_2$ the
+induced subgraph of maximum average degree is the whole path, with two vertices of degree one.
+The argument is correct when the maximum is larger than $2$, and otherwise the bound of the
+lemma holds trivially, so the lemma is not affected. The formal proof is a different one.
 
 **Proof of Lemma 4.2.** The stable set $S(b)$ is described as alternating along the two halves
 of every path $P_{ij}$, "with one exception: if both $i, j \in b$ then we drop either $u_{ij}$
@@ -50,8 +60,9 @@ objective functions are those of the induced subgraphs of $G$. The lower bounds 
 non-uniform model for the random graph $G(n, p)$ have two parts: a subdivision of a clique
 $K_t$ occurs in $G(n, p)$ as an induced subgraph with high probability, and a graph with such
 an induced subgraph has formulation complexity at least $(3/2)^t - 2$. This entry contains both
-parts as separate statements; putting them together for the ranges of $p$ of the paper is the
-next step.
+parts and their combination for an arbitrary subdivision; choosing the subdivision for the
+ranges of $p$ of the paper is the next step. The upper bound of the paper comes from the number
+of stable sets of $G(n, p)$.
 
 ## The stable set problem of a graph
 
@@ -75,6 +86,21 @@ its stable sets.
 The slack matrix has one column for every stable set. In the proof of Theorem 4.6 this is the
 step from a bound on the stability number of $G(n, p)$ to an upper bound on the formulation
 complexity.
+
+```{prf:proposition} The number of vertices is a lower bound
+:label: prop-average-case-stable-set-vertices-lower-bound
+:nonumber:
+
+The formulation complexity of the stable set problem of a graph with $n$ vertices is at least
+$n$.
+```
+
+On the rows of the one-element sets $\{i\}$, the column of the empty stable set minus the
+column of the stable set $\{j\}$ is the $j$-th unit vector, and the shift of an LP
+factorization cancels in the difference. So an LP factorization with $r$ terms factors the
+identity matrix of size $n$ through $\mathbb{R}^r$, and $n \le r$. The paper uses this bound in
+the proof of Main Theorem 4.4, to dispose of the cases in which the subdivision would be
+small.
 
 ## The gadget
 
@@ -121,6 +147,24 @@ $\ell + 1$ inner vertices, and at most $\ell$ if it contains both $i$ and $j$: t
 inner vertices form $\ell + 1$ adjacent pairs, and without the neighbours of $i$ and $j$ the
 remaining $2 \ell$ form $\ell$ adjacent pairs. So a stable set with $x$ vertices of $K_t$ has
 at most $x + (\ell + 1) \binom{t}{2} - \binom{x}{2} \le 1 + (\ell + 1) \binom{t}{2}$ vertices.
+
+```{prf:lemma} The average degree of the gadget
+:label: lem-average-case-stable-set-gadget-average-degree
+:enumerator: 4.1
+
+Every induced subgraph of $K_t^\sim$ has average degree at most $2 + 1/(\ell + 1)$.
+```
+
+Let every edge distribute the weight $2 \ell + 2$ to its two ends: on a path
+$i = x_0, x_1, \dots, x_{2 \ell + 3} = j$ the edge between $x_m$ and $x_{m+1}$ gives $m$ to
+$x_m$ and $2 \ell + 2 - m$ to $x_{m+1}$. The vertices $i$ and $j$ receive nothing, and an inner
+vertex $x_m$ receives $(2 \ell + 3 - m) + m = 2 \ell + 3$ from its two edges. For a set $S$ of
+vertices, the edges inside $S$ distribute $(2 \ell + 2)\, |E(S)|$ to vertices of $S$, each of
+which receives at most $2 \ell + 3$. So $(2 \ell + 2)\, |E(S)| \le (2 \ell + 3)\, |S|$, which
+is the claim; the definition of the average degree of the induced subgraphs is given
+[below](#def-average-case-stable-set-avg-degree). The subdivision $T^\sim$ of a graph $T$ with
+$t$ vertices is an induced subgraph of $K_t^\sim$, so the bound holds for all its induced
+subgraphs as well.
 
 ## The lower bound
 
@@ -261,6 +305,83 @@ and $\sum_{j \ge 2} g^j / j! \le g^2 e^{g} / 2$.
 For the lemma, the ratio with the denominator $n - v$ is the larger one. If it is at most
 $2 w$, then $e^{g} \le e^{2 w}$; otherwise $c_0 g^2 > c_0 (2 w)^2 = 2 (w e^{w})^2 = 1$.
 
+## Lower bounds for the random graph
+
+Lemmas 4.1, 4.2 and 4.3 together give the first display of the proof of Main Theorem 4.4.
+
+```{prf:proposition} The lower bound for a given gadget
+:label: prop-average-case-stable-set-random-lower-bound
+:nonumber:
+
+Let $\ell$ be even, $0 < p < 1$ and $n \ge 1$, and let
+$g = g\bigl(n,\; t + (\ell + 1)\, t (t - 1),\; 2 + \tfrac{1}{\ell + 1},\; p\bigr)$. Then
+
+$$
+\mathbb{P}\Bigl[ \operatorname{fc}(\mathrm{STAB}(G(n, p))) < \bigl(\tfrac{3}{2}\bigr)^{t} - 2
+\Bigr] \le \frac{g^2 e^{g}}{2} .
+$$
+```
+
+The formulation complexity is a natural number or infinite, so it is below a real number
+exactly if it is below the ceiling of this number, and the event is stated in this form. Main
+Theorem 4.4 chooses $t$ and $\ell$ in terms of $n$ and $p$ for three ranges of $p$ and
+estimates $g$; this is not formalized yet.
+
+## The upper bound
+
+```{prf:proposition} The stability number of the random graph
+:label: prop-average-case-stable-set-stability-tail
+:nonumber:
+
+For every natural number $r$ and every $p \in [0, 1]$,
+
+$$
+\mathbb{P}\bigl[ \alpha(G(n, p)) \ge r \bigr] \le \bigl( n\, e^{-p (r - 1)/2} \bigr)^{r} .
+$$
+```
+
+A set of $r$ vertices is stable with probability
+$(1 - p)^{\binom{r}{2}} \le e^{-p r (r - 1)/2}$, and there are $\binom{n}{r} \le n^r$ such sets.
+
+```{prf:proposition} Few stable sets, by the stability number
+:label: prop-average-case-stable-set-few-stable-sets-stability
+:nonumber:
+
+If a graph $G$ with $n$ vertices has no stable set with more than $r$ vertices, then
+$\operatorname{fc}(\mathrm{STAB}(G)) \le (n + 1)^r$.
+```
+
+There are $\sum_{i \le r} \binom{n}{i} \le (n + 1)^r$ sets with at most $r$ vertices.
+
+```{prf:proposition} The upper bound, with the exponential
+:label: prop-average-case-stable-set-upper-bound-exp
+:nonumber:
+
+For every natural number $r$ and every $p \in [0, 1]$,
+
+$$
+\mathbb{P}\bigl[ \operatorname{fc}(\mathrm{STAB}(G(n, p))) > (n + 1)^r \bigr]
+\le \bigl( n\, e^{-p r/2} \bigr)^{r + 1} .
+$$
+```
+
+```{prf:theorem} The upper bound for the random graph
+:label: thm-average-case-stable-set-upper-bound
+:enumerator: 4.6
+
+For every natural number $r \ge 4 \ln n / p$,
+
+$$
+\mathbb{P}\bigl[ \operatorname{fc}(\mathrm{STAB}(G(n, p))) > (n + 1)^r \bigr]
+\le n^{-(r + 1)} .
+$$
+```
+
+If the formulation complexity exceeds $(n + 1)^r$, then there is a stable set with $r + 1$
+vertices, and $n\, e^{-p r/2} \le 1/n$ for $p r \ge 4 \ln n$. For
+$r = \lceil 4 \ln n / p \rceil$ the bound $(n + 1)^r$ is $2^{O(\ln^2 n / p)}$ and the
+probability is at most $n^{-4 \ln n / p}$, which is the statement of the paper.
+
 :::{note}
 **Differences from the paper.** The stable set problem is the independent set problem of the
 core for the factor one; its instances are sets of vertices, which stand for the induced
@@ -281,17 +402,22 @@ sums over the subsets of the common part instead of counting the copies with a c
 given size, which gives the denominator $n$ in place of $n - v$. The constant $c_0$ is given by
 the equation $w e^{w} = 1/\sqrt{2}$ and not through the Lambert function, which is not in
 Mathlib.
+
+Lemma 4.1 is stated for the subdivision of the complete graph, which contains the subdivisions
+of all graphs with $t$ vertices as induced subgraphs, and it is proved by distributing weights
+and not as in the paper. Theorem 4.6 is stated with explicit constants, for every natural
+number $r \ge 4 \ln n / p$ in place of the asymptotic notation, and for all $p$, without the
+hypothesis $p \le 1/2$.
 :::
 
 ## Coverage
 
-This entry covers Lemma 4.2, equation (10) for the complete graph, Lemma 4.3, and the step from
-the number of stable sets to the formulation complexity in the proof of Theorem 4.6. The
+This entry covers Lemma 4.1 for the complete graph, Lemma 4.2, equation (10) for the complete
+graph, Lemma 4.3, the first display of the proof of Main Theorem 4.4, and Theorem 4.6. The
 framework of Section 2 (Definitions 2.1, 2.3 and 2.6, Lemma 2.5, Theorem 2.7 and Theorem 2.12)
 is in the core. Not covered so far are the uniform model (Main Theorem 3.1, Lemma 3.2 and
-Corollary 3.3, which rest on Theorem 2.13), the average degree of the gadgets (Lemma 4.1), the
-lower bounds for $G(n, p)$ (Main Theorem 4.4 and Corollary 4.5) and the probabilistic part of
-Theorem 4.6.
+Corollary 3.3, which rest on Theorem 2.13) and the three ranges of $p$ of Main Theorem 4.4 with
+Corollary 4.5.
 
 ## The formal statements at a glance
 
