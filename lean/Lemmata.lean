@@ -45,6 +45,7 @@ public import Lemmata.AverageCaseSTAB.Defs
 public import Lemmata.AverageCaseSTAB.Main
 public import Lemmata.AverageCaseSTAB.Proof.AverageDegree
 public import Lemmata.AverageCaseSTAB.Proof.Bounds
+public import Lemmata.AverageCaseSTAB.Proof.Corollary
 public import Lemmata.AverageCaseSTAB.Proof.Counting
 public import Lemmata.AverageCaseSTAB.Proof.Dense
 public import Lemmata.AverageCaseSTAB.Proof.Embedding
@@ -56,11 +57,13 @@ public import Lemmata.AverageCaseSTAB.Proof.Independent
 public import Lemmata.AverageCaseSTAB.Proof.InducedCopies
 public import Lemmata.AverageCaseSTAB.Proof.LongPaths
 public import Lemmata.AverageCaseSTAB.Proof.LowerBound
+public import Lemmata.AverageCaseSTAB.Proof.Polylog
 public import Lemmata.AverageCaseSTAB.Proof.RandomGraph
 public import Lemmata.AverageCaseSTAB.Proof.RandomLower
 public import Lemmata.AverageCaseSTAB.Proof.Rank
 public import Lemmata.AverageCaseSTAB.Proof.SecondMoment
 public import Lemmata.AverageCaseSTAB.Proof.Sparse
+public import Lemmata.AverageCaseSTAB.Proof.Special
 public import Lemmata.AverageCaseSTAB.Proof.Stable
 public import Lemmata.AverageCaseSTAB.Proof.TrivialBound
 public import Lemmata.AverageCaseSTAB.Proof.Upper

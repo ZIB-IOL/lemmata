@@ -16,9 +16,9 @@ subgraphs of a subdivided clique, Lemma 4.2 bounds the formulation complexity of
 problem of every graph that contains a subdivided clique as an induced subgraph, and Lemma 4.3
 bounds the probability that $G(n, p)$ has no induced copy of a given sparse graph. Together
 they give a lower bound for $G(n, p)$ for every choice of the subdivision, and Main Theorem 4.4
-chooses the subdivision for three ranges of $p$. Theorem 4.6 is the upper bound. The
-asymptotic statements of the paper are given with explicit quantifiers. Corollary 4.5 and the
-uniform model are not formalized yet. The entry builds on
+chooses the subdivision for three ranges of $p$, with Corollary 4.5 for special values of $p$.
+Theorem 4.6 is the upper bound. The asymptotic statements of the paper are given with explicit
+quantifiers. The uniform model is not formalized yet. The entry builds on
 [Extended formulations: the core](../extended-formulations-core/index.md). Numbers refer to
 the arXiv version.
 :::
@@ -64,6 +64,18 @@ general; it is $t + (2 \ell + 2) \binom{t}{2}$, as at the beginning of Section 4
 proof takes $t$ larger by three, uses $(1 - p)^{-1} \le e^{p (1 + 2 p)}$ for $p \le 1/2$, and in
 part (i) treats the values of $p$ that are bounded away from zero by the bound of the
 formulation complexity by the number of vertices.
+
+**Proof of Corollary 4.5.** For (16) the proof takes $p = n^{-1 + \varepsilon}$ and
+$\delta = \sqrt{\varepsilon}\, \ln^{-1} n$ in (13). The statement has $p = n^{-\varepsilon}$, and
+its exponent $n^{(1 - \varepsilon)/4} / \ln n$ comes from (13) for
+$\delta = \sqrt{\varepsilon / \ln n}$; with the printed $\delta$ the exponent would be
+$n^{(1 - \varepsilon)/4} / \ln^{3/2} n$. For (18) the proof shows that the exponent in (11) exceeds
+$\delta^{-1/2} \ln n$, which gives the bound
+$(3/2)^{\delta^{-1/2} \ln n} = n^{\delta^{-1/2} \ln(3/2)}$, with the natural logarithm. The printed
+bound $n^{\delta^{-1/2} \log(3/2)}$, with the binary logarithm as in $2^{t \log(3/2)} = (3/2)^t$,
+is larger and does not follow from the argument: it would need $c \ge 1/\ln 2 \approx 1.44$ in
+part (i) of the main theorem. The formal statement has $n^{c \ln(3/2)/\sqrt{\delta}}$ for every
+$c < \sqrt{2}$.
 :::
 
 The paper studies how many inequalities a linear program needs for random instances of the
@@ -407,6 +419,78 @@ $p w \le 100\, c^{3/2}$ and $g \le 2 \cdot 10^4 e^{100 c^{3/2}} \delta^4$; and i
 then the bound of the theorem is below $3/2$, while the formulation complexity is at least
 $n \ge 2$. The constants that come out of these estimates are far from optimal.
 
+## Special edge probabilities
+
+Corollary 4.5 lists five special cases of the main theorem, the displays (14) to (18) of the
+paper. In each of the following statements, "with probability tending to zero" means: for every
+$\eta > 0$ there is $n_0$ such that the probability is at most $\eta$ for all $n \ge n_0$.
+
+```{prf:corollary} $p = n^{-\varepsilon}$ with $\varepsilon < 1/4$
+:label: cor-average-case-stable-set-special-dense
+:enumerator: 4.5 (14)
+
+Let $\varepsilon < 1/4$ and $p = n^{-\varepsilon}$. Then
+$\operatorname{fc}(\mathrm{STAB}(G(n, p))) < (3/2)^{x}$ for
+$x = \sqrt{(1 - 4 \varepsilon)\, n^{\varepsilon} \ln n}$ with probability tending to zero.
+```
+
+```{prf:corollary} $p = n^{-\varepsilon}$ with $\varepsilon < 1/3$
+:label: cor-average-case-stable-set-special-middle
+:enumerator: 4.5 (15)
+
+Let $0 < \varepsilon < 1/3$ and $p = n^{-\varepsilon}$. Then
+$\operatorname{fc}(\mathrm{STAB}(G(n, p))) < (3/2)^{x}$ for
+$x = n^{\varepsilon/2} / \sqrt{\varepsilon \ln n}$ with probability tending to zero.
+```
+
+```{prf:corollary} $p = n^{-\varepsilon}$ with $\varepsilon \ge 1/3$
+:label: cor-average-case-stable-set-special-sparse
+:enumerator: 4.5 (16)
+
+Let $\varepsilon \ge 1/3$ and $p = n^{-\varepsilon}$. Then
+$\operatorname{fc}(\mathrm{STAB}(G(n, p))) < (3/2)^{x}$ for
+$x = n^{(1 - \varepsilon)/4} / \ln n$ with probability tending to zero.
+```
+
+```{prf:corollary} $p = (\ln n)^{6 + \varepsilon} / n$
+:label: cor-average-case-stable-set-special-polylog
+:enumerator: 4.5 (17)
+
+Let $\varepsilon > 0$ and $p = (\ln n)^{6 + \varepsilon} / n$. Then
+$\operatorname{fc}(\mathrm{STAB}(G(n, p))) < (3/2)^{x}$ for
+$x = (\ln n)^{1 + \varepsilon/5}$ with probability tending to zero.
+```
+
+```{prf:corollary} $p = \delta / \ln n$
+:label: cor-average-case-stable-set-special-log
+:enumerator: 4.5 (18)
+
+Let $\delta > 0$, $0 < c < \sqrt{2}$ and $p = \delta / \ln n$. Then
+$\operatorname{fc}(\mathrm{STAB}(G(n, p))) < n^{c \ln(3/2) / \sqrt{\delta}}$ with probability
+tending to zero.
+```
+
+For (14), part (i) of the main theorem with $c = 1$ applies: $n p^4 = n^{1 - 4 \varepsilon}$ tends
+to infinity and $\ln(n p^4)/p = (1 - 4 \varepsilon)\, n^{\varepsilon} \ln n$. For (15), part (ii)
+applies: $n p^3 = n^{1 - 3 \varepsilon}$ tends to infinity and
+$p \ln(1/p) = \varepsilon\, n^{-\varepsilon} \ln n$.
+
+For (16) and (17), part (iii) applies with $c = 1$. In (16) take
+$\delta = \sqrt{\varepsilon / \ln n}$: then $p^3 n = n^{1 - 3 \varepsilon} \le 1$, the exponent is
+$\delta \sqrt{n^{(1 - \varepsilon)/2} / (\varepsilon \ln n)} = n^{(1 - \varepsilon)/4} / \ln n$, and
+$C \delta^8 = C (\varepsilon / \ln n)^4$ tends to zero. In (17) take
+$\delta = (\ln n)^{-\varepsilon/20}$: then
+$p^3 n = (\ln n)^{18 + 3 \varepsilon} / n^2 \le 1$ for large $n$, and since
+$\ln(1/p) \le \ln n$ the exponent is at least
+$(\ln n)^{-\varepsilon/20} \sqrt{(\ln n)^{3 + \varepsilon/2} / \ln n}
+= (\ln n)^{1 + \varepsilon/5}$; and $C \delta^8 = C (\ln n)^{-2 \varepsilon/5}$ tends to zero.
+
+For (18), part (i) applies with a constant $c'$ between $c$ and $\sqrt{2}$. With
+$\theta = (c/c')^2 < 1$ we have $n p^4 = n\, \delta^4 / \ln^4 n \ge n^{\theta}$ for large $n$, so
+$\ln(n p^4)/p \ge \theta \ln^2 n / \delta$ and
+$c' \sqrt{\ln(n p^4)/p} \ge c \ln n / \sqrt{\delta}$; and
+$(3/2)^{c \ln n / \sqrt{\delta}} = n^{c \ln(3/2)/\sqrt{\delta}}$.
+
 ## The upper bound
 
 ```{prf:proposition} The stability number of the random graph
@@ -501,16 +585,22 @@ $p \ge c/\sqrt[3]{n}$. In part (iii) the condition $p \le c/\sqrt[3]{n}$ is writ
 $p^3 n \le c^3$, the constant depends on $c$ only, and the condition $p > 1/n$ of the paper is
 not needed. The paper chooses $\ell$ so as to minimize the bound up to lower order terms; here
 $\ell = 2 \lceil \ln(1/p)/2 \rceil$, which changes the constants only.
+
+The five displays of Corollary 4.5 are separate statements. The edge probability is an element
+$p$ of the unit interval with the given value, and the vertex set is any finite set with $n$
+elements. Display (14) does not need $\varepsilon > 0$, display (16) does not need
+$\varepsilon < 1$, and in (17) the number $\varepsilon$ is any positive number. For (18) see the
+errata.
 :::
 
 ## Coverage
 
-This entry covers Section 4 of the paper except Corollary 4.5: Lemma 4.1 for the complete
-graph, Lemma 4.2, equation (10) for the complete graph, Lemma 4.3, Main Theorem 4.4 and
+This entry covers Section 4 of the paper: Lemma 4.1 for the complete graph, Lemma 4.2,
+equation (10) for the complete graph, Lemma 4.3, Main Theorem 4.4, Corollary 4.5 and
 Theorem 4.6. The framework of Section 2 (Definitions 2.1, 2.3 and 2.6, Lemma 2.5, Theorem 2.7
-and Theorem 2.12) is in the core. Not covered so far are the uniform model (Main Theorem 3.1,
-Lemma 3.2 and Corollary 3.3, which rest on Theorem 2.13) and Corollary 4.5, the special values
-of $p$.
+and Theorem 2.12) is in the core. Not covered is the uniform model of Section 3 (Main Theorem
+3.1, Lemma 3.2 and Corollary 3.3), which rests on Theorem 2.13, the robustness of the lower
+bound for unique disjointness.
 
 ## The formal statements at a glance
 
