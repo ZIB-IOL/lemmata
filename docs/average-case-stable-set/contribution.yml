@@ -6,35 +6,35 @@ cross_lists: [cs.CC, math.OC]
 topics: [extended-formulations]
 arxiv: "1311.4001"
 note: >-
-  Formalizes the two lemmas behind the lower bounds of @braun2016average for the random graph: Lemma
-  4.2, the lower bound on the formulation complexity of the stable set problem of a graph that
-  contains a subdivided clique as an induced subgraph, and Lemma 4.3, the second moment bound for
-  induced copies of a sparse graph in the binomial random graph of Mathlib; also equation (10) for
-  the complete graph and the upper bound by the number of stable sets from the proof of Theorem 4.6.
-  Built on the shared entry on extended formulations. The bounds for the random graph themselves are
-  not formalized yet. Numbers refer to the arXiv version.
+  Formalizes the lemmas behind the bounds of @braun2016average for the random graph: Lemma 4.1
+  (average degree of the induced subgraphs of a subdivided clique), Lemma 4.2 (a graph that contains
+  a subdivided clique as an induced subgraph has a stable set problem of high formulation
+  complexity), Lemma 4.3 (the second moment bound for induced copies of a sparse graph in the
+  binomial random graph of Mathlib), their combination, and the upper bound of Theorem 4.6. Built on
+  the shared entry on extended formulations. The three ranges of p of Main Theorem 4.4 are not
+  formalized yet. Numbers refer to the arXiv version.
 abstract: >-
   Braun, Fiorini and Pokutta study the number of inequalities that a linear program needs for random
   instances of the maximum stable set problem. In the non-uniform model the graph $G$ is fixed, the
   feasible solutions are its stable sets, and there is an objective function $S \mapsto |S \cap
   V(H)|$ for every induced subgraph $H$, with guarantee $\alpha(H)$; the formulation complexity
   $\operatorname{fc}(\mathrm{STAB}(G))$ is the least number of inequalities of a linear program for
-  this problem. This entry formalizes the two lemmas behind the lower bounds of the paper for the
-  random graph $G(n, p)$. The first is deterministic. Let $K_t^\sim$ be the subdivision of the
-  complete graph $K_t$ in which every edge is replaced by a path with $2\ell + 3$ edges, for an even
-  $\ell$. It has $t + (\ell + 1) t (t - 1)$ vertices and stability number $1 + (\ell +
-  1)\binom{t}{2}$. If $G$ contains $K_t^\sim$ as an induced subgraph, then
-  $\operatorname{fc}(\mathrm{STAB}(G)) \ge (3/2)^t - 2$: suitable stable sets and induced subgraphs
-  give the matrix of unique disjointness without one row inside the slack matrix, and the counting
-  argument of Kaibel and Weltge bounds the number of terms of an LP factorization. The second is the
-  second moment lemma for the binomial random graph of Mathlib. Let $H$ be a graph with $v$ vertices
-  all of whose induced subgraphs have average degree at most $d$, let $0 \lt p \lt 1$ and $g = v^2
-  p^{-d/2} (1 - p)^{-v/2} / n$. Then $G(n, p)$ has no induced copy of $H$ with probability at most
-  $g^2 e^g / 2$, and, with $n - v$ in place of $n$ in $g$, at most $c_0 g^2$ for the constant $c_0 =
-  e^{2w}/2 \approx 1.23$ of the paper, where $w e^w = 1/\sqrt{2}$. The hypothesis $p \le 1/2$ of the
-  paper is not needed. The entry also contains the bound of the formulation complexity by the number
-  of stable sets, which the paper uses for its upper bound. The lower and upper bounds for $G(n, p)$
-  themselves, and the uniform model, are not formalized yet.
+  this problem. This entry formalizes the lemmas behind the bounds of the paper for the binomial
+  random graph $G(n, p)$ of Mathlib. Let $K_t^\sim$ be the subdivision of the complete graph $K_t$
+  in which every edge is replaced by a path with $2\ell + 3$ edges. All its induced subgraphs have
+  average degree at most $2 + 1/(\ell + 1)$. If $\ell$ is even and $G$ contains $K_t^\sim$ as an
+  induced subgraph, then $\operatorname{fc}(\mathrm{STAB}(G)) \ge (3/2)^t - 2$: the slack matrix
+  contains the matrix of unique disjointness without one row. The second moment lemma: if $H$ has
+  $v$ vertices and all its induced subgraphs have average degree at most $d$, then for $0 \lt p \lt
+  1$ the graph $G(n, p)$ has no induced copy of $H$ with probability at most $g^2 e^g / 2$, where $g
+  = v^2 p^{-d/2} (1 - p)^{-v/2} / n$, and at most $c_0 g^2$ with the constant $c_0 \approx 1.23$ of
+  the paper if $n$ is replaced by $n - v$ in $g$. The hypothesis $p \le 1/2$ of the paper is not
+  needed. Together these give $\operatorname{fc}(\mathrm{STAB}(G(n, p))) \ge (3/2)^t - 2$ with
+  probability at least $1 - g^2 e^g / 2$ for the ratio $g$ of $K_t^\sim$. Also,
+  $\operatorname{fc}(\mathrm{STAB}(G))$ is at least the number of vertices and at most the number of
+  stable sets, and $\operatorname{fc}(\mathrm{STAB}(G(n, p))) \le (n + 1)^r$ with probability at
+  least $1 - n^{-(r + 1)}$ for every natural number $r \ge 4 \ln n / p$. The three ranges of $p$ of
+  the main theorem of the paper and the uniform model are not formalized yet.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -95,3 +95,31 @@ exports:
     kind: theorem
     page: index.md
     label: prop-average-case-stable-set-lambert-constant
+  - name: Lemmata.AverageCaseSTAB.gadget_average_degree
+    kind: theorem
+    page: index.md
+    label: lem-average-case-stable-set-gadget-average-degree
+  - name: Lemmata.AverageCaseSTAB.vertices_lower_bound
+    kind: theorem
+    page: index.md
+    label: prop-average-case-stable-set-vertices-lower-bound
+  - name: Lemmata.AverageCaseSTAB.random_graph_lower_bound
+    kind: theorem
+    page: index.md
+    label: prop-average-case-stable-set-random-lower-bound
+  - name: Lemmata.AverageCaseSTAB.stability_tail
+    kind: theorem
+    page: index.md
+    label: prop-average-case-stable-set-stability-tail
+  - name: Lemmata.AverageCaseSTAB.few_stable_sets_stability
+    kind: theorem
+    page: index.md
+    label: prop-average-case-stable-set-few-stable-sets-stability
+  - name: Lemmata.AverageCaseSTAB.upper_bound_exp
+    kind: theorem
+    page: index.md
+    label: prop-average-case-stable-set-upper-bound-exp
+  - name: Lemmata.AverageCaseSTAB.upper_bound
+    kind: theorem
+    page: index.md
+    label: thm-average-case-stable-set-upper-bound
