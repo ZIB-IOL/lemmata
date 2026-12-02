@@ -10,13 +10,14 @@ numbering:
 :::{note}
 This entry formalizes results of the paper *Average case polyhedral complexity of the maximum
 stable set problem* by Gábor Braun, Samuel Fiorini and Sebastian Pokutta [@braun2016average]:
-so far the reduction behind the lower bounds in the non-uniform model (Lemma 4.2), which bounds
-the formulation complexity of the stable set problem of every graph that contains a subdivided
-clique as an induced subgraph, together with the stability number of this subdivision and the
-upper bound by the number of stable sets that is used in Theorem 4.6. The probabilistic
-statements of the paper are not formalized yet. The entry builds on
-[Extended formulations: the core](../extended-formulations-core/index.md). Numbers refer to
-the arXiv version.
+so far the two lemmas behind the lower bounds in the non-uniform model. Lemma 4.2 bounds the
+formulation complexity of the stable set problem of every graph that contains a subdivided
+clique as an induced subgraph, and Lemma 4.3 bounds the probability that the random graph
+$G(n, p)$ has no induced copy of a given sparse graph. The entry also contains the stability
+number of the subdivision and the upper bound by the number of stable sets that is used in
+Theorem 4.6. The lower and upper bounds for $G(n, p)$ themselves are not formalized yet. The
+entry builds on [Extended formulations: the core](../extended-formulations-core/index.md).
+Numbers refer to the arXiv version.
 :::
 
 :::{admonition} Errata
@@ -30,6 +31,15 @@ $\ell$ inner vertices of the path in $S(b)$. Both middle vertices are selected w
 nor $j$ is in $b$, and this is the case in which one of them has to be dropped, as in the first
 row of Figure 3 of the paper. The counting formulas of the proof are those of the corrected
 description, and this is what is formalized.
+
+**Proof of Lemma 4.3.** The last display of the proof bounds
+$\binom{v}{k} \binom{n - v}{v - k} / \binom{n}{v}$ by
+$\frac{1}{k!} \bigl(\frac{v}{n - v}\bigr)^k$. The step before it gives
+$\binom{v}{k}^2\, k! / (n - v)^k$, which is at most
+$\frac{1}{k!} \bigl(\frac{v^2}{n - v}\bigr)^k$, and the printed bound is false in general: for
+$v = 4$, $k = 2$ and $n = 100$ the left side is about $0.0070$ and the printed bound is about
+$0.0009$. The main computation of the proof uses the bound with $v^2$, so the lemma is not
+affected.
 :::
 
 The paper studies how many inequalities a linear program needs for random instances of the
@@ -39,8 +49,9 @@ work for a whole family of graphs, which enter only through the objective functi
 objective functions are those of the induced subgraphs of $G$. The lower bounds in the
 non-uniform model for the random graph $G(n, p)$ have two parts: a subdivision of a clique
 $K_t$ occurs in $G(n, p)$ as an induced subgraph with high probability, and a graph with such
-an induced subgraph has formulation complexity at least $(3/2)^t - 2$. This entry contains the
-second part.
+an induced subgraph has formulation complexity at least $(3/2)^t - 2$. This entry contains both
+parts as separate statements; putting them together for the ranges of $p$ of the paper is the
+next step.
 
 ## The stable set problem of a graph
 
@@ -148,6 +159,108 @@ at most $2^t$ of them by the
 [lemma on sets of disjoint pairs](../extended-formulations-core/index.md#lem-extended-formulations-core-disjoint-pairs)
 of the core. There are $3^t - 2^t$ such pairs, hence $(r + 1)\, 2^t \ge 3^t - 2^t$.
 
+## Induced copies in the random graph
+
+In the binomial random graph $G(n, p)$ each of the $\binom{n}{2}$ pairs of vertices is an edge
+with probability $p$, independently of the others. Formally it is the measure
+`SimpleGraph.binomialRandom V p` of Mathlib on the graphs with a finite vertex set $V$, which
+gives a graph with $m$ edges the probability $p^m (1 - p)^{\binom{n}{2} - m}$.
+
+```{prf:definition} Average degree of the induced subgraphs
+:label: def-average-case-stable-set-avg-degree
+:nonumber:
+
+All induced subgraphs of a graph $H$ have *average degree at most $d$* if
+$2\, |E(H[S])| \le d\, |S|$ for every finite set $S$ of vertices of $H$.
+```
+
+```{prf:definition} The ratio
+:label: def-average-case-stable-set-existence-ratio
+:nonumber:
+
+For natural numbers $m$ and $v$ and real numbers $d$ and $p$,
+
+$$
+g(m, v, d, p) = \frac{v^2\, p^{-d/2}\, (1 - p)^{-v/2}}{m} .
+$$
+```
+
+```{prf:lemma} The second moment lemma
+:label: lem-average-case-stable-set-second-moment
+:enumerator: 4.3
+
+Let $H$ be a graph with $v$ vertices all of whose induced subgraphs have average degree at most
+$d$, let $0 < p < 1$ and $v < n$, and let $g = g(n - v, v, d, p)$. Then
+
+$$
+\mathbb{P}\bigl[ H \text{ is not an induced subgraph of } G(n, p) \bigr] \le c_0\, g^2,
+\qquad c_0 = \frac{e^{2 w}}{2},
+$$
+
+where $w$ is the positive number with $w e^{w} = 1/\sqrt{2}$.
+```
+
+```{prf:proposition} The second moment lemma, with the exponential
+:label: prop-average-case-stable-set-second-moment-exp
+:nonumber:
+
+Let $H$, $v$, $d$ and $p$ be as in the lemma, let $n \ge 1$ and $g = g(n, v, d, p)$. Then
+
+$$
+\mathbb{P}\bigl[ H \text{ is not an induced subgraph of } G(n, p) \bigr]
+\le \frac{g^2 e^{g}}{2} .
+$$
+```
+
+```{prf:proposition} The constant
+:label: prop-average-case-stable-set-lambert-constant
+:nonumber:
+
+There is exactly one positive number $w$ with $w e^{w} = 1/\sqrt{2}$, and
+$c_0 = e^{2 w}/2 < 5/4$.
+```
+
+The number $w$ is the value $W(1/\sqrt{2})$ of the Lambert function, and $c_0 \approx 1.23$.
+
+The proof is the second moment method, for labelled copies. For an injective map $f$ from the
+vertices of $H$ to $[n]$ let $X_f$ be the indicator of the event that $f$ is an induced copy:
+$f(x)$ and $f(y)$ are adjacent in the random graph exactly if $x$ and $y$ are adjacent in $H$.
+The event prescribes the $\binom{v}{2}$ pairs inside the image of $f$, so
+$\mathbb{E}[X_f] = \pi = p^{e} (1 - p)^{\binom{v}{2} - e}$ with $e = |E(H)|$. The sum $X$ of
+the $X_f$ over the $N = n (n - 1) \cdots (n - v + 1)$ injective maps has
+$\mathbb{E}[X] = N \pi$, and
+
+$$
+\mathbb{P}[X = 0]\, (N \pi)^2 \le \operatorname{Var}[X]
+= \sum_{f, f'} \bigl( \mathbb{E}[X_f X_{f'}] - \pi^2 \bigr) .
+$$
+
+For two maps $f$ and $f'$ let $K$ be the set of the vertices of $H$ that $f'$ sends into the
+image of $f$, and $k = |K|$. Dropping the conditions of $f'$ on the pairs inside the image of
+$f$ leaves a product of independent conditions, so
+$\mathbb{E}[X_f X_{f'}] \le \pi^2 p^{-a} (1 - p)^{-b}$, where $a$ is at most the number of
+edges of $H$ inside $K$ and $b$ at most the number of the other pairs inside $K$. By the
+hypothesis $a \le d k / 2$, and $b \le \binom{k}{2} \le k v / 2$. Hence
+$\mathbb{E}[X_f X_{f'}] \le \pi^2 \rho^k$ with $\rho = p^{-d/2} (1 - p)^{-v/2}$, and for
+$k \le 1$ there are no pairs inside $K$ and the covariance is not positive. With $\rho^k \le
+\sum_{T \subseteq K,\, |T| \ge 2} \rho^{|T|}$ for $k \ge 2$,
+
+$$
+\mathbb{P}[X = 0]\, N^2 \le \sum_{f} \sum_{|T| \ge 2} \rho^{|T|}\,
+\bigl| \{ f' : f'(T) \subseteq f(V(H)) \} \bigr|
+= N \sum_{j = 2}^{v} \binom{v}{j} \rho^{j}\, v^{\underline{j}}\, (n - j)^{\underline{v - j}} ,
+$$
+
+where $m^{\underline{j}} = m (m - 1) \cdots (m - j + 1)$: a set $T$ of $j$ vertices can be
+mapped into the image of $f$ in $v^{\underline{j}}$ ways, and each of them extends to
+$(n - j)^{\underline{v - j}}$ injective maps. Since $N = n^{\underline{j}}\,
+(n - j)^{\underline{v - j}}$ and $v^{\underline{j}} / n^{\underline{j}} \le (v/n)^j$, the term
+for $j$ is at most $N \binom{v}{j} (\rho v / n)^j \le N g^j / j!$ with $g = g(n, v, d, p)$,
+and $\sum_{j \ge 2} g^j / j! \le g^2 e^{g} / 2$.
+
+For the lemma, the ratio with the denominator $n - v$ is the larger one. If it is at most
+$2 w$, then $e^{g} \le e^{2 w}$; otherwise $c_0 g^2 > c_0 (2 w)^2 = 2 (w e^{w})^2 = 1$.
+
 :::{note}
 **Differences from the paper.** The stable set problem is the independent set problem of the
 core for the factor one; its instances are sets of vertices, which stand for the induced
@@ -158,17 +271,27 @@ paper passes through the nonnegative rank of the matrix of unique disjointness w
 removed; here the counting argument of Kaibel and Weltge is applied directly to an LP
 factorization of the slack matrix, which gives the same bound. Statements with stability numbers
 are proved in doubled form, with $t (t - 1)$ in place of $\binom{t}{2}$.
+
+In Lemma 4.3 the random graph is the measure of Mathlib on the graphs with an arbitrary finite
+vertex set, and $p$ is an element of the unit interval. The hypothesis $p \le 1/2$ of the paper
+is not needed: the proof bounds the number of non-edges of $H$ inside the common part of two
+copies by $\binom{k}{2}$ instead of trading edges against non-edges. It counts injective maps
+instead of subgraphs isomorphic to $H$, so the automorphism group of $H$ does not occur, and it
+sums over the subsets of the common part instead of counting the copies with a common part of a
+given size, which gives the denominator $n$ in place of $n - v$. The constant $c_0$ is given by
+the equation $w e^{w} = 1/\sqrt{2}$ and not through the Lambert function, which is not in
+Mathlib.
 :::
 
 ## Coverage
 
-This entry covers Lemma 4.2, equation (10) for the complete graph, and the step from the number
-of stable sets to the formulation complexity in the proof of Theorem 4.6. The framework of
-Section 2 (Definitions 2.1, 2.3 and 2.6, Lemma 2.5, Theorem 2.7 and Theorem 2.12) is in the
-core. Not covered so far are the uniform model (Main Theorem 3.1, Lemma 3.2 and Corollary 3.3,
-which rest on Theorem 2.13), the average degree of the gadgets (Lemma 4.1), the existence of
-gadgets in random graphs (Lemma 4.3), the lower bounds for $G(n, p)$ (Main Theorem 4.4 and
-Corollary 4.5) and the probabilistic part of Theorem 4.6.
+This entry covers Lemma 4.2, equation (10) for the complete graph, Lemma 4.3, and the step from
+the number of stable sets to the formulation complexity in the proof of Theorem 4.6. The
+framework of Section 2 (Definitions 2.1, 2.3 and 2.6, Lemma 2.5, Theorem 2.7 and Theorem 2.12)
+is in the core. Not covered so far are the uniform model (Main Theorem 3.1, Lemma 3.2 and
+Corollary 3.3, which rest on Theorem 2.13), the average degree of the gadgets (Lemma 4.1), the
+lower bounds for $G(n, p)$ (Main Theorem 4.4 and Corollary 4.5) and the probabilistic part of
+Theorem 4.6.
 
 ## The formal statements at a glance
 

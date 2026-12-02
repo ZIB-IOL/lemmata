@@ -6,31 +6,35 @@ cross_lists: [cs.CC, math.OC]
 topics: [extended-formulations]
 arxiv: "1311.4001"
 note: >-
-  Formalizes Lemma 4.2 of @braun2016average, the lower bound on the formulation complexity of the
-  stable set problem of a graph that contains a subdivided clique as an induced subgraph, with
-  equation (10) for the complete graph and the upper bound by the number of stable sets from the
-  proof of Theorem 4.6, on top of the shared entry on extended formulations. The probabilistic
-  results are not formalized yet. Numbers refer to the arXiv version.
+  Formalizes the two lemmas behind the lower bounds of @braun2016average for the random graph: Lemma
+  4.2, the lower bound on the formulation complexity of the stable set problem of a graph that
+  contains a subdivided clique as an induced subgraph, and Lemma 4.3, the second moment bound for
+  induced copies of a sparse graph in the binomial random graph of Mathlib; also equation (10) for
+  the complete graph and the upper bound by the number of stable sets from the proof of Theorem 4.6.
+  Built on the shared entry on extended formulations. The bounds for the random graph themselves are
+  not formalized yet. Numbers refer to the arXiv version.
 abstract: >-
   Braun, Fiorini and Pokutta study the number of inequalities that a linear program needs for random
   instances of the maximum stable set problem. In the non-uniform model the graph $G$ is fixed, the
   feasible solutions are its stable sets, and there is an objective function $S \mapsto |S \cap
   V(H)|$ for every induced subgraph $H$, with guarantee $\alpha(H)$; the formulation complexity
   $\operatorname{fc}(\mathrm{STAB}(G))$ is the least number of inequalities of a linear program for
-  this problem, and every extended formulation of the stable set polytope of $G$ gives one. This
-  entry formalizes the deterministic reduction behind the lower bounds of the paper for the random
-  graph $G(n, p)$. Let $K_t^\sim$ be the subdivision of the complete graph $K_t$ in which every edge
-  is replaced by a path with $2\ell + 3$ edges, for an even $\ell$. It has $t + (\ell + 1) t (t -
-  1)$ vertices and stability number $1 + (\ell + 1)\binom{t}{2}$. If $G$ contains $K_t^\sim$ as an
-  induced subgraph, then $\operatorname{fc}(\mathrm{STAB}(G)) \ge (3/2)^t - 2$. For the proof, every
-  set $b$ of vertices of $K_t$ is extended to a stable set $S(b)$ of the subdivision, and every
-  nonempty set $a$ gives two induced subgraphs, the subdivision of the clique on $a$ and the
-  matching of the middle vertices of its paths. The sum of the two slacks at $S(b)$ is $(1 - |a \cap
-  b|)^2$, the matrix of unique disjointness without one row, and the counting argument of Kaibel and
-  Weltge bounds the number of terms of an LP factorization of the slack matrix. The entry also
-  contains the bound of the formulation complexity by the number of stable sets, which the paper
-  uses for its upper bound. The probabilistic statements, on the existence of the subdivisions in
-  $G(n, p)$ and on random families of graphs in the uniform model, are not formalized yet.
+  this problem. This entry formalizes the two lemmas behind the lower bounds of the paper for the
+  random graph $G(n, p)$. The first is deterministic. Let $K_t^\sim$ be the subdivision of the
+  complete graph $K_t$ in which every edge is replaced by a path with $2\ell + 3$ edges, for an even
+  $\ell$. It has $t + (\ell + 1) t (t - 1)$ vertices and stability number $1 + (\ell +
+  1)\binom{t}{2}$. If $G$ contains $K_t^\sim$ as an induced subgraph, then
+  $\operatorname{fc}(\mathrm{STAB}(G)) \ge (3/2)^t - 2$: suitable stable sets and induced subgraphs
+  give the matrix of unique disjointness without one row inside the slack matrix, and the counting
+  argument of Kaibel and Weltge bounds the number of terms of an LP factorization. The second is the
+  second moment lemma for the binomial random graph of Mathlib. Let $H$ be a graph with $v$ vertices
+  all of whose induced subgraphs have average degree at most $d$, let $0 \lt p \lt 1$ and $g = v^2
+  p^{-d/2} (1 - p)^{-v/2} / n$. Then $G(n, p)$ has no induced copy of $H$ with probability at most
+  $g^2 e^g / 2$, and, with $n - v$ in place of $n$ in $g$, at most $c_0 g^2$ for the constant $c_0 =
+  e^{2w}/2 \approx 1.23$ of the paper, where $w e^w = 1/\sqrt{2}$. The hypothesis $p \le 1/2$ of the
+  paper is not needed. The entry also contains the bound of the formulation complexity by the number
+  of stable sets, which the paper uses for its upper bound. The lower and upper bounds for $G(n, p)$
+  themselves, and the uniform model, are not formalized yet.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -55,6 +59,14 @@ exports:
     kind: definition
     page: index.md
     label: def-average-case-stable-set-gadget
+  - name: Lemmata.AverageCaseSTAB.AvgDegreeLE
+    kind: definition
+    page: index.md
+    label: def-average-case-stable-set-avg-degree
+  - name: Lemmata.AverageCaseSTAB.existenceRatio
+    kind: definition
+    page: index.md
+    label: def-average-case-stable-set-existence-ratio
   - name: Lemmata.AverageCaseSTAB.few_stable_sets
     kind: theorem
     page: index.md
@@ -71,3 +83,15 @@ exports:
     kind: theorem
     page: index.md
     label: lem-average-case-stable-set-gadget-lower-bound
+  - name: Lemmata.AverageCaseSTAB.second_moment_lambert
+    kind: theorem
+    page: index.md
+    label: lem-average-case-stable-set-second-moment
+  - name: Lemmata.AverageCaseSTAB.second_moment
+    kind: theorem
+    page: index.md
+    label: prop-average-case-stable-set-second-moment-exp
+  - name: Lemmata.AverageCaseSTAB.lambert_constant
+    kind: theorem
+    page: index.md
+    label: prop-average-case-stable-set-lambert-constant

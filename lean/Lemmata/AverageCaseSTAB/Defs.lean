@@ -1,7 +1,9 @@
 module
 
 public import Lemmata.ExtendedFormulations.Main
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Mathlib.Data.Set.Card
 
 @[expose] public section
 
@@ -39,5 +41,15 @@ def gadgetStep (t ℓ : ℕ) : GadgetVertex t ℓ → GadgetVertex t ℓ → Pro
 edge is replaced by a path with `2 ℓ + 3` edges. -/
 def gadget (t ℓ : ℕ) : SimpleGraph (GadgetVertex t ℓ) :=
   SimpleGraph.fromRel (gadgetStep t ℓ)
+
+/-- Every induced subgraph of `H` has **average degree at most `d`**: for every finite set `S`
+of vertices, twice the number of edges of `H` inside `S` is at most `d |S|`. -/
+def AvgDegreeLE {W : Type*} (H : SimpleGraph W) (d : ℝ) : Prop :=
+  ∀ S : Finset W, 2 * ((H.induce (S : Set W)).edgeSet.ncard : ℝ) ≤ d * S.card
+
+/-- The quantity `g` of the second moment lemma, for a graph with `v` vertices all of whose
+induced subgraphs have average degree at most `d`: `v² p ^ (-d/2) (1 - p) ^ (-v/2) / m`. -/
+noncomputable def existenceRatio (m v : ℕ) (d p : ℝ) : ℝ :=
+  (v : ℝ) ^ 2 * p ^ (-(d / 2)) * (1 - p) ^ (-((v : ℝ) / 2)) / m
 
 end Lemmata.AverageCaseSTAB
