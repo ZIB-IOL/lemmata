@@ -104,6 +104,43 @@ def RandomGraphLowerBound : Prop :=
             {G | fcIndependentSet G 1 < (⌈(3 / 2 : ℝ) ^ t - 2⌉₊ : ℕ∞)} ≤
           g ^ 2 * Real.exp g / 2
 
+/-- **The random graph for large `p`.** For `0 < c < √2` and `η > 0` there is `M₀` such that
+for all `n` and `p` with `n p⁴ ≥ M₀` the formulation complexity of the stable set problem of
+the binomial random graph is below `(3/2) ^ (c √(ln (n p⁴) / p))` with probability at most
+`η`. -/
+def RandomGraphDense : Prop :=
+  ∀ c : ℝ, 0 < c → c < Real.sqrt 2 → ∀ η : ℝ, 0 < η → ∃ M₀ : ℝ,
+    ∀ {V : Type u} [Fintype V] [DecidableEq V] (p : unitInterval),
+      M₀ ≤ (Fintype.card V : ℝ) * (p : ℝ) ^ 4 →
+        (SimpleGraph.binomialRandom V p).real
+            {G | fcIndependentSet G 1 < (⌈(3 / 2 : ℝ) ^ (c * Real.sqrt
+              (Real.log ((Fintype.card V : ℝ) * (p : ℝ) ^ 4) / (p : ℝ)))⌉₊ : ℕ∞)} ≤ η
+
+/-- **The random graph for small `p`.** There are constants `C` and `p₀ > 0` such that for all
+`n ≥ 1` and `0 < p ≤ p₀` the formulation complexity of the stable set problem of the binomial
+random graph is below `(3/2) ^ (1 / √(p ln (1/p)))` with probability at most `C / (n p³)²`. -/
+def RandomGraphMiddle : Prop :=
+  ∃ C p₀ : ℝ, 0 < p₀ ∧ ∀ {V : Type u} [Fintype V] [DecidableEq V] (p : unitInterval),
+    0 < Fintype.card V → 0 < (p : ℝ) → (p : ℝ) ≤ p₀ →
+      (SimpleGraph.binomialRandom V p).real
+          {G | fcIndependentSet G 1 < (⌈(3 / 2 : ℝ) ^
+            (1 / Real.sqrt ((p : ℝ) * Real.log (1 / (p : ℝ))))⌉₊ : ℕ∞)} ≤
+        C / ((Fintype.card V : ℝ) * (p : ℝ) ^ 3) ^ 2
+
+/-- **The random graph for very small `p`.** For every `c > 0` there are `C` and `n₀` such that
+for all `n ≥ n₀`, all `p > 0` with `p³ n ≤ c³` and all `0 < δ < 1` the formulation complexity of
+the stable set problem of the binomial random graph is below
+`(3/2) ^ (δ √(√(p n) / ln (1/p)))` with probability at most `C δ⁸`. -/
+def RandomGraphSparse : Prop :=
+  ∀ c : ℝ, 0 < c → ∃ (C : ℝ) (n₀ : ℕ),
+    ∀ {V : Type u} [Fintype V] [DecidableEq V] (p : unitInterval) (δ : ℝ),
+      n₀ ≤ Fintype.card V → 0 < (p : ℝ) → (p : ℝ) ^ 3 * (Fintype.card V : ℝ) ≤ c ^ 3 →
+        0 < δ → δ < 1 →
+          (SimpleGraph.binomialRandom V p).real
+              {G | fcIndependentSet G 1 < (⌈(3 / 2 : ℝ) ^ (δ * Real.sqrt
+                (Real.sqrt ((p : ℝ) * Fintype.card V) / Real.log (1 / (p : ℝ))))⌉₊ : ℕ∞)} ≤
+            C * δ ^ 8
+
 /-- **The stability number of the random graph.** The binomial random graph on `n` vertices has
 a stable set with at least `r` vertices with probability at most
 `(n e ^ (-p (r - 1) / 2)) ^ r`. -/
