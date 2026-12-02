@@ -141,6 +141,66 @@ def RandomGraphSparse : Prop :=
                 (Real.sqrt ((p : ℝ) * Fintype.card V) / Real.log (1 / (p : ℝ))))⌉₊ : ℕ∞)} ≤
             C * δ ^ 8
 
+/-- **The edge probability `n ^ (-ε)` with `ε < 1/4`.** For every `η > 0` and all sufficiently
+large `n`, the formulation complexity of the stable set problem of the binomial random graph
+with `p = n ^ (-ε)` is below `(3/2) ^ √((1 - 4 ε) n ^ ε ln n)` with probability at most `η`. -/
+def SpecialDense : Prop :=
+  ∀ ε : ℝ, ε < 1 / 4 → ∀ η : ℝ, 0 < η → ∃ n₀ : ℕ,
+    ∀ {V : Type u} [Fintype V] [DecidableEq V] (p : unitInterval),
+      n₀ ≤ Fintype.card V → (p : ℝ) = (Fintype.card V : ℝ) ^ (-ε) →
+        (SimpleGraph.binomialRandom V p).real
+            {G | fcIndependentSet G 1 < (⌈(3 / 2 : ℝ) ^ Real.sqrt
+              ((1 - 4 * ε) * (Fintype.card V : ℝ) ^ ε * Real.log (Fintype.card V))⌉₊ : ℕ∞)} ≤
+          η
+
+/-- **The edge probability `n ^ (-ε)` with `ε < 1/3`.** For `0 < ε < 1/3`, every `η > 0` and all
+sufficiently large `n`, the formulation complexity of the stable set problem of the binomial
+random graph with `p = n ^ (-ε)` is below `(3/2) ^ (n ^ (ε/2) / √(ε ln n))` with probability at
+most `η`. -/
+def SpecialMiddle : Prop :=
+  ∀ ε : ℝ, 0 < ε → ε < 1 / 3 → ∀ η : ℝ, 0 < η → ∃ n₀ : ℕ,
+    ∀ {V : Type u} [Fintype V] [DecidableEq V] (p : unitInterval),
+      n₀ ≤ Fintype.card V → (p : ℝ) = (Fintype.card V : ℝ) ^ (-ε) →
+        (SimpleGraph.binomialRandom V p).real
+            {G | fcIndependentSet G 1 < (⌈(3 / 2 : ℝ) ^ ((Fintype.card V : ℝ) ^ (ε / 2) /
+              Real.sqrt (ε * Real.log (Fintype.card V)))⌉₊ : ℕ∞)} ≤ η
+
+/-- **The edge probability `n ^ (-ε)` with `ε ≥ 1/3`.** For every `η > 0` and all sufficiently
+large `n`, the formulation complexity of the stable set problem of the binomial random graph
+with `p = n ^ (-ε)` is below `(3/2) ^ (n ^ ((1 - ε)/4) / ln n)` with probability at most `η`. -/
+def SpecialSparse : Prop :=
+  ∀ ε : ℝ, 1 / 3 ≤ ε → ∀ η : ℝ, 0 < η → ∃ n₀ : ℕ,
+    ∀ {V : Type u} [Fintype V] [DecidableEq V] (p : unitInterval),
+      n₀ ≤ Fintype.card V → (p : ℝ) = (Fintype.card V : ℝ) ^ (-ε) →
+        (SimpleGraph.binomialRandom V p).real
+            {G | fcIndependentSet G 1 < (⌈(3 / 2 : ℝ) ^ ((Fintype.card V : ℝ) ^ ((1 - ε) / 4) /
+              Real.log (Fintype.card V))⌉₊ : ℕ∞)} ≤ η
+
+/-- **The edge probability `(ln n) ^ (6 + ε) / n`.** For `ε > 0`, every `η > 0` and all
+sufficiently large `n`, the formulation complexity of the stable set problem of the binomial
+random graph with `p = (ln n) ^ (6 + ε) / n` is below `(3/2) ^ ((ln n) ^ (1 + ε/5))` with
+probability at most `η`. -/
+def SpecialPolylog : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∀ η : ℝ, 0 < η → ∃ n₀ : ℕ,
+    ∀ {V : Type u} [Fintype V] [DecidableEq V] (p : unitInterval),
+      n₀ ≤ Fintype.card V →
+        (p : ℝ) = Real.log (Fintype.card V) ^ (6 + ε) / (Fintype.card V : ℝ) →
+          (SimpleGraph.binomialRandom V p).real
+              {G | fcIndependentSet G 1 <
+                (⌈(3 / 2 : ℝ) ^ (Real.log (Fintype.card V) ^ (1 + ε / 5))⌉₊ : ℕ∞)} ≤ η
+
+/-- **The edge probability `δ / ln n`.** For `δ > 0`, `0 < c < √2`, every `η > 0` and all
+sufficiently large `n`, the formulation complexity of the stable set problem of the binomial
+random graph with `p = δ / ln n` is below `n ^ (c ln (3/2) / √δ)` with probability at most
+`η`. -/
+def SpecialLog : Prop :=
+  ∀ δ : ℝ, 0 < δ → ∀ c : ℝ, 0 < c → c < Real.sqrt 2 → ∀ η : ℝ, 0 < η → ∃ n₀ : ℕ,
+    ∀ {V : Type u} [Fintype V] [DecidableEq V] (p : unitInterval),
+      n₀ ≤ Fintype.card V → (p : ℝ) = δ / Real.log (Fintype.card V) →
+        (SimpleGraph.binomialRandom V p).real
+            {G | fcIndependentSet G 1 < (⌈(Fintype.card V : ℝ) ^
+              (c * Real.log (3 / 2) / Real.sqrt δ)⌉₊ : ℕ∞)} ≤ η
+
 /-- **The stability number of the random graph.** The binomial random graph on `n` vertices has
 a stable set with at least `r` vertices with probability at most
 `(n e ^ (-p (r - 1) / 2)) ^ r`. -/

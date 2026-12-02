@@ -10,9 +10,9 @@ note: >-
   (average degree of the induced subgraphs of a subdivided clique), Lemma 4.2 (a graph that contains
   a subdivided clique as an induced subgraph has a stable set problem of high formulation
   complexity), Lemma 4.3 (the second moment bound for induced copies), Main Theorem 4.4 in its three
-  ranges of p with explicit quantifiers, and the upper bound of Theorem 4.6. Built on the shared
-  entry on extended formulations. Corollary 4.5 and the uniform model are not formalized yet.
-  Numbers refer to the arXiv version.
+  ranges of p with explicit quantifiers, Corollary 4.5 for special values of p, and the upper bound
+  of Theorem 4.6. Built on the shared entry on extended formulations. The uniform model of Section 3
+  is not formalized. Numbers refer to the arXiv version.
 abstract: >-
   Braun, Fiorini and Pokutta study the number of inequalities that a linear program needs for random
   instances of the maximum stable set problem. In the non-uniform model the graph $G$ is fixed, the
@@ -33,8 +33,8 @@ abstract: >-
   \ln(1/p)}$ and small $p$; and with probability $1 - O(\delta^8)$ for $x = \delta \sqrt{\sqrt{p
   n}/\ln(1/p)}$ and $p \le c/\sqrt[3]{n}$. In the other direction,
   $\operatorname{fc}(\mathrm{STAB}(G(n, p))) \le (n + 1)^r$ with probability at least $1 - n^{-(r +
-  1)}$ for every natural number $r \ge 4 \ln n/p$. The corollary on special values of $p$ and the
-  uniform model are not formalized yet.
+  1)}$ for every natural number $r \ge 4 \ln n/p$. The special cases of the corollary of the paper
+  are included; the uniform model is not formalized.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -119,6 +119,26 @@ exports:
     kind: theorem
     page: index.md
     label: thm-average-case-stable-set-random-sparse
+  - name: Lemmata.AverageCaseSTAB.special_dense
+    kind: theorem
+    page: index.md
+    label: cor-average-case-stable-set-special-dense
+  - name: Lemmata.AverageCaseSTAB.special_middle
+    kind: theorem
+    page: index.md
+    label: cor-average-case-stable-set-special-middle
+  - name: Lemmata.AverageCaseSTAB.special_sparse
+    kind: theorem
+    page: index.md
+    label: cor-average-case-stable-set-special-sparse
+  - name: Lemmata.AverageCaseSTAB.special_polylog
+    kind: theorem
+    page: index.md
+    label: cor-average-case-stable-set-special-polylog
+  - name: Lemmata.AverageCaseSTAB.special_log
+    kind: theorem
+    page: index.md
+    label: cor-average-case-stable-set-special-log
   - name: Lemmata.AverageCaseSTAB.stability_tail
     kind: theorem
     page: index.md

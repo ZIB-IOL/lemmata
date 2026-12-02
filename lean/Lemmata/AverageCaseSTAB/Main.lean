@@ -3,7 +3,9 @@ module
 public import Lemmata.AverageCaseSTAB.Statement
 public import Lemmata.AverageCaseSTAB.Proof.Extras
 public import Lemmata.AverageCaseSTAB.Proof.InducedCopies
+public import Lemmata.AverageCaseSTAB.Proof.Corollary
 public import Lemmata.AverageCaseSTAB.Proof.Dense
+public import Lemmata.AverageCaseSTAB.Proof.Polylog
 public import Lemmata.AverageCaseSTAB.Proof.RandomLower
 public import Lemmata.AverageCaseSTAB.Proof.Sparse
 public import Lemmata.AverageCaseSTAB.Proof.Upper
@@ -59,6 +61,23 @@ theorem random_graph_middle : RandomGraphMiddle := Proof.random_middle
 
 /-- Main Theorem 4.4 (iii): `p` up to `c n ^ (-1/3)`, with the probability `1 - O(δ⁸)`. -/
 theorem random_graph_sparse : RandomGraphSparse := fun c hc => Proof.random_sparse c hc
+
+/-- Corollary 4.5, display (14): `p = n ^ (-ε)` with `ε < 1/4`. -/
+theorem special_dense : SpecialDense := fun ε hε η hη => Proof.special_dense ε hε η hη
+
+/-- Corollary 4.5, display (15): `p = n ^ (-ε)` with `ε < 1/3`. -/
+theorem special_middle : SpecialMiddle := fun ε hε0 hε η hη =>
+  Proof.special_middle ε hε0 hε η hη
+
+/-- Corollary 4.5, display (16): `p = n ^ (-ε)` with `ε ≥ 1/3`. -/
+theorem special_sparse : SpecialSparse := fun ε hε η hη => Proof.special_sparse ε hε η hη
+
+/-- Corollary 4.5, display (17): `p = (ln n) ^ (6 + ε) / n`. -/
+theorem special_polylog : SpecialPolylog := fun ε hε η hη => Proof.special_polylog ε hε η hη
+
+/-- Corollary 4.5, display (18): `p = δ / ln n`, with the natural logarithm of `3/2`. -/
+theorem special_log : SpecialLog := fun δ hδ c hc0 hc η hη =>
+  Proof.special_log δ hδ c hc0 hc η hη
 
 /-- The first moment bound for the stability number of the random graph. -/
 theorem stability_tail : StabilityTail := fun p r => by
