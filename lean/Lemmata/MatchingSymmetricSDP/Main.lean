@@ -5,6 +5,8 @@ public import Lemmata.MatchingSymmetricSDP.Proof.SumOfSquares
 public import Lemmata.MatchingSymmetricSDP.Proof.DerivationTheorem
 public import Lemmata.MatchingSymmetricSDP.Proof.MainTheorem
 public import Lemmata.MatchingSymmetricSDP.Proof.Literal
+public import Lemmata.MatchingSymmetricSDP.Proof.TourDerivationTheorem
+public import Lemmata.MatchingSymmetricSDP.Proof.TourLiteral
 
 @[expose] public section
 
@@ -62,6 +64,41 @@ theorem derivation_theorem : DerivationTheorem := fun F hV hvan =>
 
 /-- For cliques with at least two vertices the degree of a derivation is the one of the paper. -/
 theorem derivations_literal : DerivationsLiteral := fun _ d hS => derivations_eq_span_mul hS d
+
+/-- Derivations from the tour constraints vanish at the tours. -/
+theorem tour_derivations_vanish : TourDerivationsVanish := fun _ _ _ _ _ hπ hF =>
+  Tour.eval_of_mem hπ hF
+
+/-- Derivations from the tour constraints can be weakened, multiplied by polynomials and moved by
+permutations of the vertices. -/
+theorem tour_derivation_rules : TourDerivationRules := fun S T _ _ _ _ hF =>
+  ⟨fun h => Tour.derivations_mono S T h hF, fun hq => Tour.mul_mem hF hq,
+    fun _ hσ => Tour.vertexPerm_mem hσ hF⟩
+
+/-- Multiplying by the variable of a new cell raises the degree of a derivation by one. -/
+theorem tour_degree_increase : TourDegreeIncrease := fun _ _ _ _ _ _ ha hb hF =>
+  Tour.mul_X_mem ha hb hF
+
+/-- The symmetrization of a tour polynomial is congruent to a constant. -/
+theorem tour_symmetrization_constant : TourSymmetrizationConstant := fun S T d _ hG hd => by
+  classical
+  exact Tour.tourSymm_sub_const_mem S T d hG hd
+
+/-- A polynomial that vanishes on the tours of a set of vertices through a set of positions has
+a derivation of degree `2 deg F - 1`. -/
+theorem tour_derivation_theorem_sets : TourDerivationTheoremSets := fun S T F hST hF hvan => by
+  classical
+  exact Tour.mem_of_eval_eq_zero F.totalDegree S T hST F hF le_rfl hvan
+
+/-- A polynomial that vanishes on all tours has a derivation of degree `2 deg F - 1`. -/
+theorem tour_derivation_theorem : TourDerivationTheorem := fun F hcard hvan => by
+  classical
+  exact Tour.mem_univ_of_eval_eq_zero hcard F hvan
+
+/-- For sets of the same size the degree of a derivation from the tour constraints is the one of
+the paper. -/
+theorem tour_derivations_literal : TourDerivationsLiteral := fun _ _ d hST =>
+  Tour.derivations_eq_span_mul hST d
 
 /-- A junta is the restriction of a polynomial of low degree. -/
 theorem junta_polynomial : JuntaPolynomial := fun _ _ hh => exists_poly_of_isJunta hh

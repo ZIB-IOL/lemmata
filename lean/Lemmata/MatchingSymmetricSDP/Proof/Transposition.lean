@@ -29,16 +29,6 @@ theorem permPoly_mono (σ : Perm V) (m : Multiset (Edge V)) :
   congr 1
   exact Multiset.map_congr rfl fun e _ => permPoly_X σ e
 
-theorem swap_mem {S : Finset V} {a u : V} (ha : a ∈ S) (hu : u ∈ S) {v : V} (hv : v ∈ S) :
-    swap a u v ∈ S := by
-  by_cases h1 : v = a
-  · rw [h1, swap_apply_left]
-    exact hu
-  · by_cases h2 : v = u
-    · rw [h2, swap_apply_right]
-      exact ha
-    · rwa [swap_apply_of_ne_of_ne h1 h2]
-
 /-- The image under a transposition of two vertices of `S` of a polynomial that vanishes on the
 perfect matchings of `S` vanishes on them. -/
 theorem eval_permPoly_swap {S : Finset V} {a u : V} (ha : a ∈ S) (hu : u ∈ S)

@@ -8,31 +8,32 @@ arxiv: "1504.00703"
 note: >-
   Formalizes Lemma 3.1, Proposition 3.3, Lemmas 3.7 and 3.8, Theorem 3.9 and the main theorem
   (Theorem 3.10) of @braun2017matching, the last with the degree bound of Grigoriev (Theorem 3.11)
-  as a hypothesis, on top of the symmetric SDP formulations and the sum of squares lemma of the
+  as a hypothesis, and from the part on the traveling salesperson problem Theorem 4.4 with Corollary
+  4.8 and Lemma 4.9, on top of the symmetric SDP formulations and the sum of squares lemma of the
   shared entry on extended formulations and of the entry on subgroups of small index. Numbers refer
   to the arXiv version.
 abstract: >-
-  A semidefinite program for a combinatorial problem is symmetric if the symmetries of the problem
-  act on it by permuting rows and columns of its matrices. Braun, Brown-Cohen, Huq, Pokutta,
-  Raghavendra, Roy, Weitz and Zink showed that no symmetric SDP of subexponential size approximates
-  the perfect matching problem within a factor $1 - \varepsilon/(n-1)$. This entry formalizes the
-  proof up to a degree lower bound of Grigoriev, which it takes as a hypothesis. The feasible
-  solutions are the perfect matchings of the complete graph on $n$ vertices, the objective functions
-  count the edges inside a set $U$ of odd size, and the completeness guarantee is $(|U| - 1 +
-  \varepsilon)/2$. For $n \ge 10$ and $4k \le n$, every function of an $A_n$-invariant set of fewer
-  than $\binom{n}{k}$ functions on the perfect matchings is a junta: it depends only on the edges
-  inside a set of fewer than $k$ vertices. Hence an $A_n$-symmetric SDP formulation of size $d$ with
+  A semidefinite program is symmetric if the symmetries of the problem permute the rows and columns
+  of its matrices. Braun, Brown-Cohen, Huq, Pokutta, Raghavendra, Roy, Weitz and Zink showed that no
+  symmetric SDP of subexponential size approximates the perfect matching problem within a factor $1
+  - \varepsilon/(n-1)$. This entry formalizes the proof up to a degree lower bound of Grigoriev,
+  which it takes as a hypothesis. The objective functions count the edges of a perfect matching of
+  $K_n$ inside a set $U$ of odd size, with the completeness guarantee $(|U| - 1 + \varepsilon)/2$.
+  For $n \ge 10$ and $4k \le n$, every function of an $A_n$-invariant set of fewer than
+  $\binom{n}{k}$ functions on the perfect matchings is a junta: it depends only on the edges inside
+  a set of fewer than $k$ vertices. So an $A_n$-symmetric SDP formulation of size $d$ with
   $\binom{d+1}{2} \lt \binom{n}{k}$ writes the slack of every odd set as a sum of squares of
   combinations of juntas plus a nonnegative constant. The paper states the junta property for all $k
-  \lt n/2$; it fails for $k$ close to $n/2$, and the entry gives a counterexample. The second
-  ingredient is about polynomials in the edge variables: a polynomial of degree $d$ that vanishes on
-  all perfect matchings of the complete graph on an even number of vertices is a combination of the
-  matching constraints $x_{uv} x_{uw}$, $\sum_u x_{uv} - 1$ and $x_{uv}^2 - x_{uv}$ in which every
-  term has degree at most $2d - 1$. Together they give, without any hypothesis: for even $n$,
-  $\varepsilon \lt 1$ and odd $m$ with $2m \le n$, such a formulation yields a sum of squares
-  refutation of degree $4k - 5$ of the matching constraints of $K_m$. If every such refutation has
-  degree at least $\lfloor m/t \rfloor$, as the theorem of Grigoriev asserts for a constant $t$, the
-  size satisfies $2^{\lfloor n/(8t) \rfloor} \le (d+1)^2$.
+  \lt n/2$; it fails for $k$ close to $n/2$; the entry gives a counterexample. Second, a polynomial
+  of degree $d$ in the edge variables that vanishes on all perfect matchings of $K_n$, $n$ even, is
+  a combination of the matching constraints with terms of degree at most $2d - 1$. Together they
+  give, without hypothesis: for even $n$, $\varepsilon \lt 1$ and odd $m$ with $2m \le n$, such a
+  formulation yields a sum of squares refutation of degree $4k - 5$ of the matching constraints of
+  $K_m$. If every such refutation has degree at least $\lfloor m/t \rfloor$, as the theorem of
+  Grigoriev asserts for a constant $t$, the size satisfies $2^{\lfloor n/(8t) \rfloor} \le (d+1)^2$.
+  For the traveling salesperson problem the entry has the same theorem for tours: a polynomial of
+  degree $d$ in variables $x_{ui}$ that vanishes at all bijections from $n$ vertices to $n$
+  positions is a combination of the tour constraints with terms of degree at most $2d - 1$.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -110,6 +111,34 @@ exports:
     kind: definition
     page: index.md
     label: def-matching-symmetric-sdp-odd-clique-bound
+  - name: Lemmata.MatchingSymmetricSDP.cellsIn
+    kind: definition
+    page: index.md
+    label: def-matching-symmetric-sdp-cells
+  - name: Lemmata.MatchingSymmetricSDP.tourPoint
+    kind: definition
+    page: index.md
+    label: def-matching-symmetric-sdp-tour-point
+  - name: Lemmata.MatchingSymmetricSDP.tourQuad
+    kind: definition
+    page: index.md
+    label: def-matching-symmetric-sdp-tour-quad
+  - name: Lemmata.MatchingSymmetricSDP.tourLin
+    kind: definition
+    page: index.md
+    label: def-matching-symmetric-sdp-tour-lin
+  - name: Lemmata.MatchingSymmetricSDP.tourDerivations
+    kind: definition
+    page: index.md
+    label: def-matching-symmetric-sdp-tour-derivations
+  - name: Lemmata.MatchingSymmetricSDP.vertexPerm
+    kind: definition
+    page: index.md
+    label: def-matching-symmetric-sdp-vertex-perm
+  - name: Lemmata.MatchingSymmetricSDP.tourSymm
+    kind: definition
+    page: index.md
+    label: def-matching-symmetric-sdp-tour-symm
   - name: Lemmata.MatchingSymmetricSDP.even_permutation
     kind: theorem
     page: index.md
@@ -166,3 +195,31 @@ exports:
     kind: theorem
     page: index.md
     label: cor-matching-symmetric-sdp-exponential
+  - name: Lemmata.MatchingSymmetricSDP.tour_derivations_literal
+    kind: theorem
+    page: index.md
+    label: prop-matching-symmetric-sdp-tour-derivations-literal
+  - name: Lemmata.MatchingSymmetricSDP.tour_derivations_vanish
+    kind: theorem
+    page: index.md
+    label: prop-matching-symmetric-sdp-tour-derivations-vanish
+  - name: Lemmata.MatchingSymmetricSDP.tour_derivation_rules
+    kind: theorem
+    page: index.md
+    label: prop-matching-symmetric-sdp-tour-derivation-rules
+  - name: Lemmata.MatchingSymmetricSDP.tour_degree_increase
+    kind: theorem
+    page: index.md
+    label: lem-matching-symmetric-sdp-tour-degree-increase
+  - name: Lemmata.MatchingSymmetricSDP.tour_symmetrization_constant
+    kind: theorem
+    page: index.md
+    label: cor-matching-symmetric-sdp-tour-symmetrization
+  - name: Lemmata.MatchingSymmetricSDP.tour_derivation_theorem_sets
+    kind: theorem
+    page: index.md
+    label: thm-matching-symmetric-sdp-tour-derivation-sets
+  - name: Lemmata.MatchingSymmetricSDP.tour_derivation_theorem
+    kind: theorem
+    page: index.md
+    label: thm-matching-symmetric-sdp-tour-derivation

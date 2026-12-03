@@ -98,13 +98,6 @@ theorem exists_isPerfectMatchingOn :
         rw [Finset.insert_erase hb, Finset.insert_erase ha]
       rwa [e] at h2
 
-omit [DecidableEq V] in
-/-- The value of a polynomial depends only on the variables in which it is supported. -/
-theorem eval_congr_of_supported {T : Set (Edge V)} {f g : Edge V → ℝ}
-    {p : MvPolynomial (Edge V) ℝ} (hp : p ∈ supported ℝ T) (h : ∀ e ∈ T, f e = g e) :
-    eval f p = eval g p :=
-  eval₂Hom_congr' rfl (fun e he _ => h e (mem_supported.mp hp he)) rfl
-
 /-- On the edges inside `S`, the point of a matching does not change when an edge outside `S`
 is added. -/
 theorem edgeIndicator_addEdge {S : Finset V} {a b : V} (ha : a ∉ S) (hb : b ∉ S) (ν : V → V)

@@ -126,6 +126,76 @@ def DerivationsLiteral : Prop :=
     derivations S d = Submodule.span ℝ {f | ∃ q p,
       (p ∈ quadConstraints S ∨ p ∈ linConstraints S) ∧ (q * p).totalDegree ≤ d ∧ f = q * p}
 
+/-! ### The tour polynomials and derivations -/
+
+/-- **Derivations vanish at the tours.** A polynomial with a derivation from the tour constraints
+of the vertices `S` and the positions `T` is zero at the point of every map that restricts to a
+bijection from `S` to `T`. -/
+def TourDerivationsVanish : Prop :=
+  ∀ {U : Type u} {P : Type v} [DecidableEq P] (S : Finset U) (T : Finset P) (d : ℕ)
+    (π : U → P) (F : MvPolynomial (U × P) ℝ),
+    Set.BijOn π S T → F ∈ tourDerivations S T d → MvPolynomial.eval (tourPoint π) F = 0
+
+/-- **Rules for derivations from the tour constraints.** A derivation of degree `d` is a
+derivation of every larger degree, its product with a polynomial of degree at most `e` is a
+derivation of degree `e + d`, and its image under a permutation of the vertices that maps `S`
+into itself is a derivation of degree `d`. -/
+def TourDerivationRules : Prop :=
+  ∀ {U : Type u} {P : Type v} (S : Finset U) (T : Finset P) (d e : ℕ)
+    (F q : MvPolynomial (U × P) ℝ), F ∈ tourDerivations S T d →
+      (d ≤ e → F ∈ tourDerivations S T e) ∧
+      (q.totalDegree ≤ e → q * F ∈ tourDerivations S T (e + d)) ∧
+      ∀ σ : Perm U, (∀ v ∈ S, σ v ∈ S) → vertexPerm σ F ∈ tourDerivations S T d
+
+/-- **A new cell.** A derivation of degree `d` for the vertices `S` and the positions `T`,
+multiplied by the variable of a cell `(a, b)` with `a ∉ S` and `b ∉ T`, is a derivation of degree
+`d + 1` for `S ∪ {a}` and `T ∪ {b}`. -/
+def TourDegreeIncrease : Prop :=
+  ∀ {U : Type u} {P : Type v} [DecidableEq U] [DecidableEq P] (S : Finset U) (T : Finset P)
+    (d : ℕ) (a : U) (b : P) (F : MvPolynomial (U × P) ℝ),
+    a ∉ S → b ∉ T → F ∈ tourDerivations S T d →
+      F * MvPolynomial.X (a, b) ∈ tourDerivations (insert a S) (insert b T) (d + 1)
+
+/-- **Symmetrized tour polynomials are constant.** For a polynomial `G` of degree at most `d` in
+the variables of the cells of `S` and `T`, the sum of the images of `G` under the permutations of
+the vertices in `S` is congruent to a constant, by a derivation of degree `d`. -/
+def TourSymmetrizationConstant : Prop :=
+  ∀ {U : Type u} {P : Type v} [DecidableEq U] (S : Finset U) (T : Finset P) (d : ℕ)
+    (G : MvPolynomial (U × P) ℝ),
+    G ∈ MvPolynomial.supported ℝ (cellsIn S T) → G.totalDegree ≤ d →
+      ∃ c : ℝ, tourSymm S G - MvPolynomial.C c ∈ tourDerivations S T d
+
+/-- **Low-degree derivations, for sets of vertices and positions.** Let `S` be a set of vertices
+and `T` a set of positions of the same size, in a nonempty type of positions, and let `F` be a
+polynomial in the variables of the cells of `S` and `T` that is zero at the point of every map
+that restricts to a bijection from `S` to `T`. Then `F` has a derivation of degree
+`2 deg F - 1` from the tour constraints of `S` and `T`. -/
+def TourDerivationTheoremSets : Prop :=
+  ∀ {U : Type u} {P : Type v} [DecidableEq P] [Nonempty P] (S : Finset U) (T : Finset P)
+    (F : MvPolynomial (U × P) ℝ),
+    S.card = T.card → F ∈ MvPolynomial.supported ℝ (cellsIn S T) →
+    (∀ π : U → P, Set.BijOn π S T → MvPolynomial.eval (tourPoint π) F = 0) →
+      F ∈ tourDerivations S T (2 * F.totalDegree - 1)
+
+/-- **Low-degree derivations for tours.** Let there be as many vertices as positions, and let
+`F` be a polynomial in the variables `x_{u,i}` that is zero at the points of all bijections from
+the vertices to the positions. Then `F` has a derivation of degree `2 deg F - 1` from the tour
+constraints. -/
+def TourDerivationTheorem : Prop :=
+  ∀ {U : Type u} {P : Type v} [Fintype U] [Fintype P] [DecidableEq P]
+    (F : MvPolynomial (U × P) ℝ), Fintype.card U = Fintype.card P →
+    (∀ σ : U ≃ P, MvPolynomial.eval (tourPoint σ) F = 0) →
+      F ∈ tourDerivations Finset.univ Finset.univ (2 * F.totalDegree - 1)
+
+/-- **The two ways to count the degree agree, for tours.** For a set of vertices and a set of
+positions of the same size, the derivations of degree `d` are the linear combinations of the
+products `q p` of a polynomial `q` and a tour constraint `p` with `deg (q p) ≤ d`, as in the
+paper. -/
+def TourDerivationsLiteral : Prop :=
+  ∀ {U : Type u} {P : Type v} (S : Finset U) (T : Finset P) (d : ℕ), S.card = T.card →
+    tourDerivations S T d = Submodule.span ℝ {f | ∃ q p,
+      (p ∈ tourQuad S T ∨ p ∈ tourLin S T) ∧ (q * p).totalDegree ≤ d ∧ f = q * p}
+
 /-! ### The main theorem -/
 
 /-- **Juntas are polynomials of low degree.** A junta of size less than `k` on the perfect
