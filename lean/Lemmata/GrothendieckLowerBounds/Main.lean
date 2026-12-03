@@ -2,6 +2,8 @@ module
 
 public import Lemmata.GrothendieckLowerBounds.Statement
 public import Lemmata.GrothendieckLowerBounds.ChargedSplit
+public import Lemmata.GrothendieckLowerBounds.ChangedParent
+public import Lemmata.GrothendieckLowerBounds.Rounding
 public import Lemmata.GrothendieckLowerBounds.Rotation
 public import Lemmata.GrothendieckLowerBounds.Sphere
 public import Lemmata.GrothendieckLowerBounds.Witness3
@@ -279,6 +281,85 @@ theorem order_three_split
   norm_num
 
 end ChargedSplit
+
+/-- Perturbing both objectives of a ratio within an entrywise budget. -/
+theorem perturbed_family_bound {q D s c F B : ℝ}
+    (hF : 0 ≤ F) (hB : 0 ≤ B) (hbase : B < c) (hsize : c ≤ s)
+    (hq : q ≤ F * s + B) (hD : s - B ≤ D) :
+    q / D ≤ (F * c + B) / (c - B) := by
+  have hc : 0 < c - B := sub_pos.mpr hbase
+  have hs : 0 < s - B := by linarith
+  have hpos : 0 ≤ F * s + B := add_nonneg (mul_nonneg hF (by linarith)) hB
+  calc
+    q / D ≤ (F * s + B) / (s - B) := by
+      apply (div_le_div_iff₀ (lt_of_lt_of_le hs hD) hs).2
+      exact (mul_le_mul_of_nonneg_right hq hs.le).trans (mul_le_mul_of_nonneg_left hD hpos)
+    _ ≤ (F * c + B) / (c - B) := by
+      apply (div_le_div_iff₀ hs hc).2
+      have h := mul_nonneg (mul_nonneg (show 0 ≤ F + 1 by linarith) hB) (sub_nonneg.mpr hsize)
+      nlinarith only [h]
+
+/-- Every signed linear combination of attained scores is controlled by its total weight. -/
+theorem sign_mixture_bound {n : ℕ} (w e : Fin n → ℝ) (C : ℝ)
+    (h : ∀ i, |e i| ≤ C) : |∑ i, w i * e i| ≤ (∑ i, |w i|) * C := by
+  calc
+    |∑ i, w i * e i| ≤ ∑ i, |w i * e i| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ i, |w i| * C := by
+      apply Finset.sum_le_sum
+      intro i _
+      rw [abs_mul]
+      exact mul_le_mul_of_nonneg_left (h i) (abs_nonneg _)
+    _ = (∑ i, |w i|) * C := by rw [Finset.sum_mul]
+
+namespace ChangedParent
+
+/-- The classical upper hypothesis is certified by the exhaustive near-sign list
+and the two complementary estimates. -/
+theorem order_three_changed_parent
+    (hC : ClassicalUpper (fun j i => matrix i j) 3851709641420152) :
+    GrothendieckLowerBound 3 (144063450712296358157292919 / 10 ^ 26) := by
+  have ha := ball_scaled_den u (10 ^ 60) (by norm_num) u_ball
+  have hb := ball_scaled_den v (10 ^ 60) (by norm_num) v_ball
+  simp only [Int.cast_pow, Int.cast_ofNat] at ha hb
+  obtain ⟨x, y, hx, hy, hv⟩ := exists_unit_ge (by norm_num) matrix _ _ ha hb
+  refine ⟨601 + 601, 321, matrix, 3851709641420152, by norm_num,
+    classicalUpper_of_transpose matrix _ hC, x, y, hx, hy, lt_of_lt_of_le ?_ hv⟩
+  have hobj := vectorObj_scaled matrixZ u v (10 ^ 60) (by norm_num)
+  rw [show matrix = fun i j => (matrixZ i j : ℝ) from rfl, hobj, objective]
+  norm_num
+
+end ChangedParent
+
+
+namespace Rounding
+
+/-- The classical upper hypothesis is certified by the comparison-rounding estimate
+and the exhaustive near-sign list. -/
+theorem order_three_rounding
+    (hC : ClassicalUpper (fun j i => matrix i j) 3851751647504592) :
+    GrothendieckLowerBound 3 (144063580573550098488089437 / 10 ^ 26) := by
+  have ha := ball_scaled_den u (10 ^ 60) (by norm_num) u_ball
+  have hb := ball_scaled_den v (10 ^ 60) (by norm_num) v_ball
+  simp only [Int.cast_pow, Int.cast_ofNat] at ha hb
+  obtain ⟨x, y, hx, hy, hv⟩ := exists_unit_ge (by norm_num) matrix _ _ ha hb
+  refine ⟨601 + 601, 321, matrix, 3851751647504592, by norm_num,
+    classicalUpper_of_transpose matrix _ hC, x, y, hx, hy, lt_of_lt_of_le ?_ hv⟩
+  have hobj := vectorObj_scaled matrixZ u v (10 ^ 60) (by norm_num)
+  rw [show matrix = fun i j => (matrixZ i j : ℝ) from rfl, hobj, objective]
+  norm_num
+
+end Rounding
+
+/-- Ceiling from the attained signing and the fixed complementary estimate. -/
+theorem rounding_certificate_ceiling {q s a x c : ℝ} (ha : 0 < a) (has : a ≤ s)
+    (haq : a ≤ q) (hx : 0 ≤ x) (h₁ : s - x ≤ c) (h₂ : a + x ≤ c) :
+    (q + x) / c ≤ (2 * q + s - a) / (s + a) := by
+  have hc : 0 < c := by linarith only [ha, hx, h₂]
+  have hsa : 0 < s + a := by linarith
+  apply (div_le_div_iff₀ hc hsa).2
+  have hsum : 0 ≤ 2 * c - s - a := by linarith
+  have hdiff : 0 ≤ c - a - x := by linarith
+  nlinarith only [mul_nonneg (sub_nonneg.mpr haq) hsum, mul_nonneg hsa.le hdiff]
 
 -- DOCS_END_MAIN
 
