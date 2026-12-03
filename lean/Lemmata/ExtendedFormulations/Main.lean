@@ -20,6 +20,7 @@ public import Lemmata.ExtendedFormulations.Proof.PSDSquare
 public import Lemmata.ExtendedFormulations.Proof.SumOfSquares
 public import Lemmata.ExtendedFormulations.Proof.Matching
 public import Lemmata.ExtendedFormulations.Proof.MatchingProblem
+public import Lemmata.ExtendedFormulations.Proof.MatchingOn
 public import Lemmata.ExtendedFormulations.Proof.SeedFormula
 public import Lemmata.ExtendedFormulations.Proof.SpanningTree
 public import Lemmata.ExtendedFormulations.Proof.Binomial
@@ -295,6 +296,16 @@ theorem insideEdges_spec : InsideEdgesSpec := fun μ U =>
 /-- Perfect matchings and their crossing numbers are transported along bijections. -/
 theorem matching_relabel : MatchingRelabel := fun e μ =>
   ⟨fun hμ => hμ.conjMap e, fun U => crossing_conjMap e μ U⟩
+
+/-- Perfect matchings of a set of vertices: existence, a new edge, and parity. -/
+theorem perfectMatchingOn_spec : PerfectMatchingOnSpec := fun S =>
+  ⟨fun h => exists_isPerfectMatchingOn _ S rfl h,
+    fun μ a b hμ ha hb hab => ⟨addEdge a b μ, hμ.addEdge ha hb hab, addEdge_left a b μ,
+      fun _ hx => addEdge_of_ne μ (fun e => ha (e ▸ hx)) fun e => hb (e ▸ hx)⟩,
+    fun _ _ hμ hU => hμ.odd_crossing_iff hU⟩
+
+/-- The perfect matchings of the set of all vertices are the perfect matchings. -/
+theorem perfectMatchingOn_univ : PerfectMatchingOnUniv := fun _ => isPerfectMatchingOn_univ_iff
 
 /-- The slack matrix of the matching problem on odd sets, and its rank. -/
 theorem matching_problem_slack : MatchingProblemSlack := fun _ _ ε =>

@@ -599,6 +599,25 @@ def MatchingRelabel : Prop :=
     (IsPerfectMatching μ → IsPerfectMatching fun w => e (μ (e.symm w))) ∧
       ∀ U : Finset V, crossing (fun w => e (μ (e.symm w))) (U.map e.toEmbedding) = crossing μ U
 
+/-- **Perfect matchings of a set of vertices.** A set with an even number of vertices has a
+perfect matching. A perfect matching of `S` and two further vertices `a ≠ b` form a perfect
+matching of `S ∪ {a, b}` in which `a` and `b` are partners. A perfect matching of `S` crosses a
+subset `U` of `S` an odd number of times exactly if `U` has an odd number of elements. -/
+def PerfectMatchingOnSpec : Prop :=
+  ∀ {V : Type u} [DecidableEq V] (S : Finset V),
+    (Even S.card → ∃ μ : V → V, IsPerfectMatchingOn S μ) ∧
+    (∀ (μ : V → V) (a b : V), IsPerfectMatchingOn S μ → a ∉ S → b ∉ S → a ≠ b →
+      ∃ ν : V → V, IsPerfectMatchingOn (insert a (insert b S)) ν ∧ ν a = b ∧
+        ∀ x ∈ S, ν x = μ x) ∧
+    ∀ (μ : V → V) (U : Finset V), IsPerfectMatchingOn S μ → U ⊆ S →
+      (Odd (crossing μ U) ↔ Odd U.card)
+
+/-- **Perfect matchings of all vertices.** The perfect matchings of the set of all vertices are
+the perfect matchings of the complete graph. -/
+def PerfectMatchingOnUniv : Prop :=
+  ∀ {V : Type u} [Fintype V] (μ : V → V),
+    IsPerfectMatchingOn Finset.univ μ ↔ IsPerfectMatching μ
+
 /-- **The matching problem and its slack matrix.** The slack of the objective function of a set
 `U` of odd size at a perfect matching is `(|δ(U) ∩ M| - 1 + ε) / 2`, an entry of the matrix
 `S^{+ε}`; and the nonnegative rank of `S^{+ε}` is at most the formulation complexity of

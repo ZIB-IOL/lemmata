@@ -123,11 +123,6 @@ def edgeIndicator (μ : V → V) : Edge V → ℝ := fun e =>
   Sym2.lift ⟨fun u v => if μ u = v ∧ μ v = u then (1 : ℝ) else 0, fun u v => by
     simp only [and_comm]⟩ e.1
 
-/-- A **perfect matching of the complete graph on** `S`, as a map on all vertices: an involution
-that maps `S` to itself without fixed points and fixes the vertices outside `S`. -/
-def IsPerfectMatchingOn (S : Finset V) (μ : V → V) : Prop :=
-  (∀ v, μ (μ v) = v) ∧ (∀ v ∈ S, μ v ∈ S ∧ μ v ≠ v) ∧ ∀ v, v ∉ S → μ v = v
-
 /-- The edges with both ends in `S`. -/
 def edgesIn (S : Finset V) : Set (Edge V) := {e | ∀ x ∈ e.1, x ∈ S}
 

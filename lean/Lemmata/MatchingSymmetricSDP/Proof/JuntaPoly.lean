@@ -20,11 +20,6 @@ open Lemmata.ExtendedFormulations MvPolynomial Equiv
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-omit [DecidableEq V] in
-theorem isPerfectMatchingOn_univ {μ : V → V} (h : IsPerfectMatching μ) :
-    IsPerfectMatchingOn Finset.univ μ :=
-  ⟨h.1, fun v _ => ⟨Finset.mem_univ _, h.2 v⟩, fun v hv => absurd (Finset.mem_univ v) hv⟩
-
 theorem eval_edgeVar_perfect {μ : V → V} (h : IsPerfectMatching μ) (u v : V) :
     eval (edgeIndicator μ) (edgeVar u v) = if μ u = v then 1 else 0 :=
   eval_edgeVar_of_mem (isPerfectMatchingOn_univ h) (Finset.mem_univ u) v

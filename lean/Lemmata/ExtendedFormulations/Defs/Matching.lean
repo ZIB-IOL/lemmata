@@ -39,6 +39,13 @@ instance instFintypePerfectMatching [Fintype V] [DecidableEq V] :
 instance instFintypeOddSet [Fintype V] [DecidableEq V] : Fintype {U : Finset V // Odd U.card} :=
   Subtype.fintype _
 
+/-- A **perfect matching of the complete graph on a set** `S` of vertices, as a map on all
+vertices: an involution that maps `S` to itself without fixed points and fixes the vertices
+outside `S`. All subsets of the vertices are treated in one type, which is convenient for
+arguments that remove vertices. -/
+def IsPerfectMatchingOn (S : Finset V) (μ : V → V) : Prop :=
+  (∀ v, μ (μ v) = v) ∧ (∀ v ∈ S, μ v ∈ S ∧ μ v ≠ v) ∧ ∀ v, v ∉ S → μ v = v
+
 /-- The number `|δ(U) ∩ M|` of **crossing edges**: the edges of the matching `μ` with exactly one
 endpoint in `U`, counted by their endpoints in `U`. -/
 def crossing [DecidableEq V] (μ : V → V) (U : Finset V) : ℕ :=

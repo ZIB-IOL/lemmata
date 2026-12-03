@@ -481,6 +481,7 @@ public import Lemmata.ExtendedFormulations.Proof.Information
 public import Lemmata.ExtendedFormulations.Proof.Laws
 public import Lemmata.ExtendedFormulations.Proof.LogBound
 public import Lemmata.ExtendedFormulations.Proof.Matching
+public import Lemmata.ExtendedFormulations.Proof.MatchingOn
 public import Lemmata.ExtendedFormulations.Proof.MatchingProblem
 public import Lemmata.ExtendedFormulations.Proof.PSDAlgebra
 public import Lemmata.ExtendedFormulations.Proof.PSDCalculus
@@ -1041,6 +1042,7 @@ public import Lemmata.MatchingSchemes.Proof.Weights
 public import Lemmata.MatchingSchemes.Statement
 public import Lemmata.MatchingSymmetricSDP.Defs
 public import Lemmata.MatchingSymmetricSDP.Main
+public import Lemmata.MatchingSymmetricSDP.PerfectMatchingOn
 public import Lemmata.MatchingSymmetricSDP.Proof.DerivationTheorem
 public import Lemmata.MatchingSymmetricSDP.Proof.Derivations
 public import Lemmata.MatchingSymmetricSDP.Proof.EvenPermutation
