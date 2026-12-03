@@ -1,6 +1,7 @@
 module
 
 public import Lemmata.AffineReductions.Proof.Zeros
+public import Lemmata.CommonInfoUDISJ.Main
 
 @[expose] public section
 
@@ -119,7 +120,8 @@ theorem independentSet_uniform (n : ℕ) (ρ : ℝ) (hρ0 : 0 < ρ) (hρ1 : ρ �
   set N : Matrix (Finset (Fin n)) (Finset (Fin n)) ℝ :=
     fun U S => M₀ U S + (if U = ∅ then 1 / ρ else 0) with hN
   have h2 : lpRank N ≤ r :=
-    (lpRank_add_rowConst_le M₀ _ fun U => by split_ifs <;> positivity).trans h1
+    (Lemmata.ExtendedFormulations.Proof.lpRank_shift_le M₀ _ fun U => by
+      split_ifs <;> positivity).trans h1
   have h3 : nonnegRank N ≤ ((r + 1 : ℕ) : ℕ∞) :=
     ((lpRank_bounds N).2).trans (by
       push_cast

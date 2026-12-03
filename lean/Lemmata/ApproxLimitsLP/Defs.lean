@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.CommonInfoUDISJ.Main
+public import Lemmata.ExtendedFormulations.Main
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 
 @[expose] public section

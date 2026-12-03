@@ -1,7 +1,6 @@
 module
 
 public import Lemmata.ExtendedFormulations.Main
-public import Lemmata.CommonInfoUDISJ.Main
 
 @[expose] public section
 

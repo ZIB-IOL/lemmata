@@ -1,6 +1,7 @@
 module
 
 public import Lemmata.ApproxLimitsLP.Proof.Dilate
+public import Lemmata.CommonInfoUDISJ.Main
 
 @[expose] public section
 
@@ -223,13 +224,23 @@ theorem cliqueOuter_subset : cliqueOuter α ⊆ corRelaxation α := by
 
 variable [Fintype α]
 
+/-- The lower bound of the entry `common-information-unique-disjointness` for the dilates of the
+relaxation of the correlation polytope, in the form with a size `r`: if a polyhedron between the
+correlation polytope and the dilate by `ρ ≥ 1` of its relaxation has an extension with `r`
+inequalities, then `2 ^ (n / (8 ρ)) ≤ r + 1`. -/
+theorem xcPair_cor_dilate (ρ : ℝ) (hρ : 1 ≤ ρ) (r : ℕ)
+    (h : xcPair (corPolytope α) (ρ • corRelaxation α) ≤ r) :
+    (2 : ℝ) ^ ((Fintype.card α : ℝ) / (8 * ρ)) ≤ r + 1 :=
+  le_of_not_gt fun hlt =>
+    absurd h (not_le.mpr (Lemmata.CommonInfoUDISJ.xc_cor_dilate ρ hρ r hlt))
+
 /-- **Lower bound for the maximum clique problem.** For `ρ ≥ 1`, every polyhedron between the
 correlation polytope and the dilate by `ρ` of the outer polyhedron of the encoding has extension
 complexity at least `2 ^ (n / (8 ρ)) - 1`. -/
 theorem xcPair_clique (ρ : ℝ) (hρ : 1 ≤ ρ) (r : ℕ)
     (h : xcPair (corPolytope α) (ρ • cliqueOuter α) ≤ r) :
     (2 : ℝ) ^ ((Fintype.card α : ℝ) / (8 * ρ)) ≤ r + 1 :=
-  Lemmata.CommonInfoUDISJ.Proof.xcPair_cor_dilate ρ hρ r
+  xcPair_cor_dilate ρ hρ r
     ((xcPair_mono_right (Set.smul_set_mono cliqueOuter_subset)).trans h)
 
 end Proof

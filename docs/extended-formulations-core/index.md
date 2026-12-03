@@ -2997,6 +2997,12 @@ The entries on papers about extended formulations import the core.
   [Approximation limits of linear programs (beyond hierarchies)](../approximation-limits-linear-programs/index.md)
   uses the rules for pairs, the factorization theorem for pairs and the dilates of the
   relaxation of the correlation polytope.
+  [Average case polyhedral complexity of the maximum stable set problem](../average-case-stable-set/index.md)
+  bounds the formulation complexity of the stable set problem of this page on random graphs,
+  with the factorization theorem for problems and the count of the disjoint pairs.
+  [On the existence of 0/1 polytopes with high semidefinite extension complexity](../semidefinite-extension-complexity-01-polytopes/index.md)
+  counts the polytopes with a small PSD factorization of a slack matrix, starting from the
+  factorization theorem for PSD extensions.
 - **Common information.**
   [Common information and unique disjointness](../common-information-unique-disjointness/index.md),
   [Information-theoretic approximations of the nonnegative rank](../information-theoretic-nonnegative-rank/index.md)
@@ -3021,6 +3027,16 @@ The entries on papers about extended formulations import the core.
   this page, with the stabilizers of the inequalities and the logarithmic bound; the group
   theory it needs is in the entry
   [Subgroups of small index in the symmetric and alternating groups](../small-index-subgroups/index.md).
+  [The matching problem has no small symmetric SDP](../matching-symmetric-sdp/index.md)
+  starts from the symmetric SDP formulations of this page and the lemma that turns them into
+  sums of squares, for the matching problem on odd sets, and uses the same theorem on subgroups
+  of small index.
+
+The entries of this list use each other only through exported theorems: the bounds of the entry
+on common information and unique disjointness for the shifts of the matrix of unique
+disjointness and for the dilates of the relaxation of the correlation polytope, the bound of the
+matching entry for the matching problem on odd sets, and the theorem on subgroups of small
+index. Objects that more than one of them needs are on this page.
 
 ## Earlier entries
 
@@ -3051,6 +3067,16 @@ space but none on the inequalities. Its polytope and its action on the edge spac
 this page. It proves that a symmetric extension of this page is such a program, and that such a
 program has the same image as a symmetric extension of this page on a subset of its
 inequalities, so its lower bounds hold for the symmetric extensions of this page.
+
+Three of the earlier entries continue another one and use its constructions directly.
+[A quadratic ceiling for common-information bounds on spanning-tree slack matrices](../spanning-tree-common-information/index.md)
+works with the factorization of the entry on the spanning-tree slack matrix and with the common
+information in bits of the entry on common information and hyperplane separation; the entry on
+symmetric formulations of the spanning-tree polytope uses the trees of the entry on the slack
+matrix; and the entry on SDP hardness uses the matchings and joins of the entry on LP hardness.
+The entry on LP hardness takes its rank bound from the matching entry, and the entry on
+symmetric formulations of the spanning-tree polytope takes the theorem on subgroups of small
+index, as exported theorems.
 
 ## The formal statements at a glance
 
