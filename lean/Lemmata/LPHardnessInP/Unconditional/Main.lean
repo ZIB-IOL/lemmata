@@ -30,7 +30,7 @@ variable {V : Type*}
 
 /-- The graph of a perfect matching that is given by an involution without fixed points: `v` is
 adjacent to its partner. -/
-def matchingGraph (μ : V → V) (hμ : MatchingSchemes.IsPerfectMatching μ) : SimpleGraph V where
+def matchingGraph (μ : V → V) (hμ : ExtendedFormulations.IsPerfectMatching μ) : SimpleGraph V where
   Adj v w := μ v = w
   symm := ⟨fun v w h => by rw [← h, hμ.1]⟩
   loopless := ⟨fun v h => hμ.2 v h⟩
@@ -38,7 +38,7 @@ def matchingGraph (μ : V → V) (hμ : MatchingSchemes.IsPerfectMatching μ) : 
 variable [Fintype V]
 
 /-- Every vertex of the graph of a perfect matching has degree one. -/
-theorem degree_matchingGraph (μ : V → V) (hμ : MatchingSchemes.IsPerfectMatching μ) (v : V) :
+theorem degree_matchingGraph (μ : V → V) (hμ : ExtendedFormulations.IsPerfectMatching μ) (v : V) :
     Graph.degree (matchingGraph μ hμ) v = 1 := by
   classical
   unfold Graph.degree
@@ -46,7 +46,7 @@ theorem degree_matchingGraph (μ : V → V) (hμ : MatchingSchemes.IsPerfectMatc
   exact ⟨μ v, rfl, fun w (hw : μ v = w) => hw.symm⟩
 
 /-- The matching of this entry that is given by an involution without fixed points. -/
-def ofInvolution (μ : {μ : V → V // MatchingSchemes.IsPerfectMatching μ}) : PerfectMatching V :=
+def ofInvolution (μ : {μ : V → V // ExtendedFormulations.IsPerfectMatching μ}) : PerfectMatching V :=
   ⟨matchingGraph μ.1 μ.2, degree_matchingGraph μ.1 μ.2⟩
 
 /-- A set of odd size, as an odd cut of this entry. -/
@@ -56,10 +56,10 @@ variable [DecidableEq V]
 
 /-- The number of edges of the graph of a perfect matching that cross a set is the number of
 vertices of the set whose partner lies outside. -/
-theorem cutCount_matchingGraph (μ : V → V) (hμ : MatchingSchemes.IsPerfectMatching μ)
-    (U : Finset V) : Graph.cutCount (matchingGraph μ hμ) U = MatchingSchemes.crossing μ U := by
+theorem cutCount_matchingGraph (μ : V → V) (hμ : ExtendedFormulations.IsPerfectMatching μ)
+    (U : Finset V) : Graph.cutCount (matchingGraph μ hμ) U = ExtendedFormulations.crossing μ U := by
   classical
-  unfold Graph.cutCount MatchingSchemes.crossing
+  unfold Graph.cutCount ExtendedFormulations.crossing
   symm
   refine Finset.card_bij (fun v _ => s(v, μ v)) ?_ ?_ ?_
   · intro v hv
@@ -86,8 +86,8 @@ theorem cutCount_matchingGraph (μ : V → V) (hμ : MatchingSchemes.IsPerfectMa
 
 /-- The crossing number of this entry at the matching of an involution. -/
 theorem crossing_ofInvolution (U : OddCut V)
-    (μ : {μ : V → V // MatchingSchemes.IsPerfectMatching μ}) :
-    Matching.crossing U (ofInvolution μ) = (MatchingSchemes.crossing μ.1 U.1 : ℝ) := by
+    (μ : {μ : V → V // ExtendedFormulations.IsPerfectMatching μ}) :
+    Matching.crossing U (ofInvolution μ) = (ExtendedFormulations.crossing μ.1 U.1 : ℝ) := by
   unfold Matching.crossing ofInvolution
   rw [cutCount_matchingGraph]
 
@@ -107,21 +107,22 @@ theorem shifted_crossing_rank (r : ℝ) (hr0 : 0 < r) (hr1 : r ≤ 1) :
   refine ⟨c, hc, n₀, fun V _ _ hV hn k hk => lt_of_lt_of_le (h V hV hn k hk) ?_⟩
   set S : Matrix (OddCut V) (PerfectMatching V) ℝ := fun U M => crossing U M - r with hS
   -- the slack matrix of the matching problem is half of a transposed submatrix
-  have e : MatchingSchemes.matchingSlack V (1 - r) =
+  have e : ExtendedFormulations.matchingSlack V (1 - r) =
       (fun μ U => (fun _ => (1 / 2 : ℝ)) μ *
         (S.submatrix toOddCut ofInvolution).transpose μ U * (fun _ => (1 : ℝ)) U :
-        Matrix {μ : V → V // MatchingSchemes.IsPerfectMatching μ} {U : Finset V // Odd U.card}
+        Matrix {μ : V → V // ExtendedFormulations.IsPerfectMatching μ} {U : Finset V // Odd U.card}
           ℝ) := by
     funext μ U
     have h1 : (S.submatrix toOddCut ofInvolution).transpose μ U =
-        (MatchingSchemes.crossing μ.1 U.1 : ℝ) - r := by
+        (ExtendedFormulations.crossing μ.1 U.1 : ℝ) - r := by
       change crossing (toOddCut U) (ofInvolution μ) - r = _
       rw [crossing_ofInvolution]
       rfl
     change _ = (1 / 2 : ℝ) * (S.submatrix toOddCut ofInvolution).transpose μ U * 1
     rw [h1]
-    simp only [MatchingSchemes.matchingSlack]
+    simp only [ExtendedFormulations.matchingSlack]
     ring
+  change nonnegRank (ExtendedFormulations.matchingSlack V (1 - r)) ≤ _
   rw [e]
   refine (nonnegRank_scale _ _ _ (fun _ => by norm_num) fun _ => zero_le_one).trans ?_
   rw [nonnegRank_transpose]

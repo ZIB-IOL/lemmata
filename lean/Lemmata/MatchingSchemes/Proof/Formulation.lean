@@ -7,10 +7,9 @@ public import Lemmata.MatchingSchemes.Proof.Rank
 /-!
 # The formulation complexity of the matching problem on odd sets
 
-The slack matrix of the approximation problem `Matching*_ε` is the matrix `S^{+ε}`: the slack of
-the objective function of the complete graph on an odd set `U` at a perfect matching depends
-only on the number of crossing edges. By the factorization theorem the formulation complexity is
-the nonnegative rank of the slack matrix, up to one.
+The slack matrix of the approximation problem `Matching*_ε` is the matrix `S^{+ε}`, and the
+nonnegative rank of `S^{+ε}` is at most the formulation complexity plus one; both facts are in
+the entry `extended-formulations-core`. Here are the trivial formulation and the lower bound.
 -/
 
 namespace Lemmata.MatchingSchemes
@@ -19,55 +18,6 @@ open Finset Lemmata.ExtendedFormulations
 open scoped Matrix
 
 variable {V : Type*} [DecidableEq V]
-
-/-- **The slack depends on the crossing edges only.** -/
-theorem slack_eq (ε : ℝ) (μ : V → V) (U : Finset V) :
-    ((U.card : ℝ) - 1 + ε) / 2 - insideEdges μ U = ((crossing μ U : ℝ) - 1 + ε) / 2 := by
-  rw [insideEdges_eq]
-  ring
-
-/-- The entries of the slack matrix are nonnegative. -/
-theorem matchingSlack_nonneg {ε : ℝ} (hε : 0 ≤ ε) (μ : {μ : V → V // IsPerfectMatching μ})
-    (U : {U : Finset V // Odd U.card}) : 0 ≤ matchingSlack V ε μ U := by
-  have h : (1 : ℝ) ≤ crossing μ.1 U.1 := by exact_mod_cast one_le_crossing μ.2 U.2
-  unfold matchingSlack
-  linarith
-
-/-- Every objective function satisfies the soundness guarantee. -/
-theorem isSoundInstance_oddSet (U : {U : Finset V // Odd U.card}) :
-    IsSoundInstance 1
-      (fun (U : {U : Finset V // Odd U.card}) (μ : {μ : V → V // IsPerfectMatching μ}) =>
-        insideEdges μ.1 U.1)
-      (fun U => ((U.1.card : ℝ) - 1) / 2) U := fun μ => by
-  simpa using insideEdges_le μ.2 U.2
-
-/-- The slack matrix of the problem contains the matrix `S^{+ε}`. -/
-theorem matchingSlack_eq_problemSlack (ε : ℝ) :
-    matchingSlack V ε = (problemSlack 1
-      (fun (U : {U : Finset V // Odd U.card}) (μ : {μ : V → V // IsPerfectMatching μ}) =>
-        insideEdges μ.1 U.1)
-      (fun U => ((U.1.card : ℝ) - 1 + ε) / 2)
-      (fun U => ((U.1.card : ℝ) - 1) / 2))ᵀ.submatrix id
-        (fun U => ⟨U, isSoundInstance_oddSet U⟩) := by
-  funext μ U
-  simp only [Matrix.submatrix_apply, Matrix.transpose_apply, problemSlack, matchingSlack, id]
-  rw [one_mul, slack_eq]
-
-/-- **Formulations give factorizations.** An LP formulation of `Matching*_ε` with `r`
-inequalities gives a nonnegative factorization of `S^{+ε}` with `r + 1` terms. -/
-theorem nonnegRank_matchingSlack_le_fc (ε : ℝ) (r : ℕ) (h : fcMatchingOddSets V ε ≤ r) :
-    nonnegRank (matchingSlack V ε) ≤ (r + 1 : ℕ) := by
-  unfold fcMatchingOddSets at h
-  rw [(problem_factorization (1 : ℝ) one_ne_zero _ _ _).1] at h
-  have h2 := (lpRank_bounds (problemSlack 1
-    (fun (U : {U : Finset V // Odd U.card}) (μ : {μ : V → V // IsPerfectMatching μ}) =>
-      insideEdges μ.1 U.1)
-    (fun U => ((U.1.card : ℝ) - 1 + ε) / 2) (fun U => ((U.1.card : ℝ) - 1) / 2))).2
-  have h3 := h2.trans (add_le_add_left h 1)
-  rw [matchingSlack_eq_problemSlack ε]
-  refine ((rank_submatrix _ _ _).1).trans ((nonnegRank_transpose _).le.trans ?_)
-  push_cast
-  exact h3
 
 /-- **The trivial formulation.** The formulation complexity of `Matching*_ε` is at most the
 number of sets of vertices. -/
@@ -84,7 +34,7 @@ theorem fcMatchingOddSets_le [Fintype V] {ε : ℝ} (hε : 0 ≤ ε) :
     intro U μ
     have h := matchingSlack_nonneg hε μ U.1
     simp only [hM, problemSlack, one_mul]
-    rw [slack_eq]
+    rw [matching_slack_eq]
     exact h
   have h1 := (lpRank_bounds M).1
   have h2 := (nonnegRank_le_card M hM0).1
@@ -109,7 +59,10 @@ theorem fcMatchingOddSets_ge {ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε < 1) :
         ∀ r : ℕ, fcMatchingOddSets V ε ≤ r → (2 : ℝ) ^ (c * Fintype.card V) ≤ r + 1 := by
   obtain ⟨c, hc, n₀, h⟩ := nonnegRank_matchingSlack_ge.{u} hε0 hε1
   refine ⟨c, hc, n₀, fun V _ _ hV hn r hr => ?_⟩
-  have h2 := h V hV hn (r + 1) (nonnegRank_matchingSlack_le_fc ε r hr)
+  have h2 := h V hV hn (r + 1) (by
+    refine (Lemmata.ExtendedFormulations.Proof.nonnegRank_matchingSlack_le ε).trans ?_
+    push_cast
+    exact add_le_add_left hr 1)
   push_cast at h2
   exact h2
 

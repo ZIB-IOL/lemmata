@@ -18,15 +18,6 @@ open Lemmata.ExtendedFormulations Equiv
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-omit [Fintype V] in
-/-- Every set of odd size satisfies the soundness guarantee. -/
-theorem isSoundInstance_oddSet (U : {U : Finset V // Odd U.card}) :
-    IsSoundInstance 1
-      (fun (U : {U : Finset V // Odd U.card}) (M : {μ : V → V // IsPerfectMatching μ}) =>
-        insideEdges M.1 U.1)
-      (fun U => ((U.1.card : ℝ) - 1) / 2) U := fun M => by
-  simpa using insideEdges_le M.2 U.2
-
 /-- **Sums of squares of juntas.** -/
 theorem sumOfSquares_juntas {F κ : Type*} [AddCommGroup F] [Module ℝ F] [Fintype κ]
     [MulAction (alternatingGroup V) κ] (ε : ℝ) (k : ℕ) (L : AffineSubspace ℝ F)

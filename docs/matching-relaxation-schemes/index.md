@@ -62,9 +62,10 @@ organized differently are listed at the end. Entropies and mutual information ar
 
 ## The slack matrix of the matching problem
 
-Perfect matchings, crossing edges and the edges inside a set are used by other entries too.
-Their definitions, and the proofs of the two lemmas on parity and on the edges inside an odd
-set, are in the entry
+Perfect matchings, crossing edges, the edges inside a set, the slack matrix $S^{+\varepsilon}$
+and the matching problem on odd sets are used by other entries too. Their definitions, the
+proofs of the two lemmas on parity and on the edges inside an odd set, and the relation between
+the problem and its slack matrix are in the entry
 [Extended formulations: the core](../extended-formulations-core/index.md).
 
 ```{prf:definition} Perfect matchings

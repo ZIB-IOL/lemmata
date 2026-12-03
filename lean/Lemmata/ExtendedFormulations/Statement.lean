@@ -9,6 +9,7 @@ public import Lemmata.ExtendedFormulations.Defs.Symmetric
 public import Lemmata.ExtendedFormulations.Defs.Correlation
 public import Lemmata.ExtendedFormulations.Defs.SymmetricSDP
 public import Lemmata.ExtendedFormulations.Defs.Matching
+public import Lemmata.ExtendedFormulations.Defs.MatchingProblem
 public import Lemmata.ExtendedFormulations.Defs.Graphs
 public import Lemmata.ExtendedFormulations.Defs.GraphProblems
 public import Lemmata.ExtendedFormulations.Defs.SpanningTree
@@ -580,6 +581,16 @@ def MatchingRelabel : Prop :=
   ∀ {V : Type u} {W : Type v} [DecidableEq V] [DecidableEq W] (e : V ≃ W) (μ : V → V),
     (IsPerfectMatching μ → IsPerfectMatching fun w => e (μ (e.symm w))) ∧
       ∀ U : Finset V, crossing (fun w => e (μ (e.symm w))) (U.map e.toEmbedding) = crossing μ U
+
+/-- **The matching problem and its slack matrix.** The slack of the objective function of a set
+`U` of odd size at a perfect matching is `(|δ(U) ∩ M| - 1 + ε) / 2`, an entry of the matrix
+`S^{+ε}`; and the nonnegative rank of `S^{+ε}` is at most the formulation complexity of
+`Matching*_ε` plus one. -/
+def MatchingProblemSlack : Prop :=
+  ∀ (V : Type u) [DecidableEq V] (ε : ℝ),
+    (∀ (μ : {μ : V → V // IsPerfectMatching μ}) (U : {U : Finset V // Odd U.card}),
+      ((U.1.card : ℝ) - 1 + ε) / 2 - insideEdges μ.1 U.1 = matchingSlack V ε μ U) ∧
+      nonnegRank (matchingSlack V ε) ≤ fcMatchingOddSets V ε + 1
 
 /-! ### Vertex covers and independent sets -/
 

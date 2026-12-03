@@ -452,6 +452,7 @@ public import Lemmata.ExtendedFormulations.Defs.GraphProblems
 public import Lemmata.ExtendedFormulations.Defs.Graphs
 public import Lemmata.ExtendedFormulations.Defs.Information
 public import Lemmata.ExtendedFormulations.Defs.Matching
+public import Lemmata.ExtendedFormulations.Defs.MatchingProblem
 public import Lemmata.ExtendedFormulations.Defs.PSD
 public import Lemmata.ExtendedFormulations.Defs.Problem
 public import Lemmata.ExtendedFormulations.Defs.Rank
@@ -478,6 +479,7 @@ public import Lemmata.ExtendedFormulations.Proof.Information
 public import Lemmata.ExtendedFormulations.Proof.Laws
 public import Lemmata.ExtendedFormulations.Proof.LogBound
 public import Lemmata.ExtendedFormulations.Proof.Matching
+public import Lemmata.ExtendedFormulations.Proof.MatchingProblem
 public import Lemmata.ExtendedFormulations.Proof.PSDAlgebra
 public import Lemmata.ExtendedFormulations.Proof.PSDCalculus
 public import Lemmata.ExtendedFormulations.Proof.PSDExtension

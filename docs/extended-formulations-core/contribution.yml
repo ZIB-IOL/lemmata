@@ -142,6 +142,14 @@ exports:
     kind: definition
     page: index.md
     label: def-extended-formulations-core-inside-edges
+  - name: Lemmata.ExtendedFormulations.matchingSlack
+    kind: definition
+    page: index.md
+    label: def-extended-formulations-core-matching-slack
+  - name: Lemmata.ExtendedFormulations.fcMatchingOddSets
+    kind: definition
+    page: index.md
+    label: def-extended-formulations-core-fc-matching-odd-sets
   - name: Lemmata.ExtendedFormulations.IsVertexCover
     kind: definition
     page: index.md
@@ -578,6 +586,10 @@ exports:
     kind: theorem
     page: index.md
     label: prop-extended-formulations-core-matching-relabel
+  - name: Lemmata.ExtendedFormulations.matching_problem_slack
+    kind: theorem
+    page: index.md
+    label: prop-extended-formulations-core-matching-problem-slack
   - name: Lemmata.ExtendedFormulations.vertexCover_compl
     kind: theorem
     page: index.md

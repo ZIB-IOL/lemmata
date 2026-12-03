@@ -19,6 +19,7 @@ public import Lemmata.ExtendedFormulations.Proof.LogBound
 public import Lemmata.ExtendedFormulations.Proof.PSDSquare
 public import Lemmata.ExtendedFormulations.Proof.SumOfSquares
 public import Lemmata.ExtendedFormulations.Proof.Matching
+public import Lemmata.ExtendedFormulations.Proof.MatchingProblem
 public import Lemmata.ExtendedFormulations.Proof.SeedFormula
 public import Lemmata.ExtendedFormulations.Proof.SpanningTree
 public import Lemmata.ExtendedFormulations.Proof.Binomial
@@ -288,6 +289,10 @@ theorem insideEdges_spec : InsideEdgesSpec := fun μ U =>
 /-- Perfect matchings and their crossing numbers are transported along bijections. -/
 theorem matching_relabel : MatchingRelabel := fun e μ =>
   ⟨fun hμ => hμ.conjMap e, fun U => crossing_conjMap e μ U⟩
+
+/-- The slack matrix of the matching problem on odd sets, and its rank. -/
+theorem matching_problem_slack : MatchingProblemSlack := fun _ _ ε =>
+  ⟨fun μ U => matching_slack_eq ε μ.1 U.1, Proof.nonnegRank_matchingSlack_le ε⟩
 
 /-- The complement of a vertex cover is an independent set, and conversely. -/
 theorem vertexCover_compl : VertexCoverCompl := fun G U => by

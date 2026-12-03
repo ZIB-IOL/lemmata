@@ -17,12 +17,13 @@ public import Mathlib.Algebra.Group.Nat.Even
 @[expose] public section
 
 /-!
-# The slack matrix of the matching problem
+# The matching problem
 
-Perfect matchings, the number of crossing edges and the number of edges inside a set are defined
+Perfect matchings, the number of crossing edges, the number of edges inside a set, the slack
+matrix `S^{+ε}` and the approximation problem `Matching*_ε` on the sets of odd size are defined
 in the entry `extended-formulations-core`; `PerfectMatching.lean` gives them the names of this
-entry. The slack matrix `S^{+ε}` of the matching problem has a row for every perfect matching
-and a column for every set of vertices of odd size.
+entry. This file defines the matching problem with all graphs as objective functions, the
+perfect matching polytope and the objects of the proof of the lower bound.
 -/
 
 namespace Lemmata.MatchingSchemes
@@ -30,22 +31,6 @@ namespace Lemmata.MatchingSchemes
 open Lemmata.ExtendedFormulations
 
 variable {V : Type*}
-
-/-- The **slack matrix** `S^{+ε}` of the matching problem. Its rows are the perfect matchings
-`μ`, its columns the sets `U` of odd size, and its entries are `(|δ(U) ∩ M| - 1 + ε) / 2`. -/
-noncomputable def matchingSlack (V : Type*) [DecidableEq V] (ε : ℝ) :
-    Matrix {μ : V → V // IsPerfectMatching μ} {U : Finset V // Odd U.card} ℝ :=
-  fun μ U => ((crossing μ.1 U.1 : ℝ) - 1 + ε) / 2
-
-/-- The **formulation complexity** of the approximation problem `Matching*_ε`: the feasible
-solutions are the perfect matchings, the objective functions are those of the complete graphs on
-the sets `U` of odd size, with the value `|E[U] ∩ M|`, and the approximation guarantee is
-`(|U| - 1 + ε) / 2`. -/
-noncomputable def fcMatchingOddSets (V : Type*) [DecidableEq V] (ε : ℝ) : ℕ∞ :=
-  fcLP 1
-    (fun (U : {U : Finset V // Odd U.card}) (μ : {μ : V → V // IsPerfectMatching μ}) =>
-      insideEdges μ.1 U.1)
-    (fun U => ((U.1.card : ℝ) - 1 + ε) / 2) (fun U => ((U.1.card : ℝ) - 1) / 2)
 
 /-- A **matching** of the complete graph on `V`, given by the map that sends every matched vertex
 to its partner and fixes the other vertices: an involution. -/
