@@ -14,8 +14,9 @@ The orbits of the inequalities of a small symmetric extension, the quadratic low
 its applications to the permutahedron, the cardinality indicating polytope, the spanning tree
 polytope and the Birkhoff polytope. The polytope of Section 4, with its symmetric extension and
 the logarithmic lower bound. The lower bound for symmetric extensions of the matching polytope,
-with the two lemmas on perfect matchings behind it. The semidefinite version of the lower bound
-through affine combinations.
+with the two lemmas on perfect matchings behind it. The quadratic lower bound for matroids.
+Weakly symmetric extensions. The semidefinite version of the lower bound through affine
+combinations.
 -/
 
 namespace Lemmata.AlgebraicSymmetricEF
@@ -132,6 +133,33 @@ def TreePolytopeBound : Prop :=
       (spanningTreePolytope (Fin n)) L s π ρ (treeAction n) →
     n * (n - 2) ≤ 2 * Fintype.card κ
 
+/-! ### Matroids -/
+
+/-- **The quadratic lower bound for matroids.** Let the alternating group of degree `n ≥ 10` act
+on the ground set of a matroid, and let the independent set polytope of the matroid have a
+symmetric extension. Let `J` be a set of numbers `j` with `1 ≤ j < n`, and for every `j ∈ J` let
+`H j` be a subgroup with the segment orbits for `j`, let `ζ j` be an exchange for `j`, let `A j`
+be a finite set of elements that `H j` maps to itself, and let `S j` be a finite independent set
+such that `|S j ∩ A i|` is the rank of `A i` for all `i ∈ J`, while `|ζ j • S j ∩ A j|` is less
+than the rank of `A j`. Then the extension has at least `n |J| / 2` inequalities. -/
+def MatroidBound : Prop :=
+  ∀ {n : ℕ} {α : Type u} {F : Type v} {κ : Type w} [DecidableEq α]
+    [MulAction (alternatingGroup (Fin n)) α] [AddCommGroup F] [Module ℝ F] [Fintype κ]
+    [MulAction (alternatingGroup (Fin n)) κ] (M : Matroid α) (L : AffineSubspace ℝ F)
+    (s : κ → F →ᵃ[ℝ] ℝ) (π : F →ᵃ[ℝ] (α → ℝ)) (ρ : alternatingGroup (Fin n) →* (F ≃ᵃ[ℝ] F))
+    (J : Finset ℕ) (H : ℕ → Subgroup (alternatingGroup (Fin n)))
+    (ζ : ℕ → alternatingGroup (Fin n)) (A S : ℕ → Finset α),
+    10 ≤ n →
+    IsSymmetricExtension (alternatingGroup (Fin n)) (matroidPolytope M) L s π ρ
+      (coordAction (alternatingGroup (Fin n)) α) →
+    (∀ j ∈ J, 1 ≤ j ∧ j < n) → (∀ j ∈ J, HasSegmentOrbits (H j) j) →
+    (∀ j ∈ J, IsExchange (ζ j) j) →
+    (∀ j ∈ J, ∀ h ∈ H j, ∀ e, h • e ∈ A j ↔ e ∈ A j) →
+    (∀ j ∈ J, M.Indep (S j : Set α)) →
+    (∀ j ∈ J, ∀ i ∈ J, ((S j ∩ A i).card : ℕ∞) = M.eRk (A i : Set α)) →
+    (∀ j ∈ J, ((((S j).image fun e => ζ j • e) ∩ A j).card : ℕ∞) < M.eRk (A j : Set α)) →
+    n * J.card ≤ 2 * Fintype.card κ
+
 /-! ### The polytope of Section 4 -/
 
 /-- **The logarithmic bound.** A matrix of LP rank at most `r` has at most `2^r` columns with
@@ -207,6 +235,28 @@ def MatchingBound : Prop :=
     IsSymmetricExtension (alternatingGroup (Fin n)) (matchingPolytope n ℓ) L s π ρ
       (treeAction n) →
     n.choose ((ℓ - 1) / 2) ≤ Fintype.card κ
+
+/-! ### Weakly symmetric extensions -/
+
+/-- **Weakly symmetric extensions.** Let a set `P`, on whose space the group `G` acts, have a
+weakly symmetric extension for a finite group `Gt` with the homomorphism `α` onto `G`. Then the
+points of the polyhedron of the extension that are fixed by the kernel of `α` form a symmetric
+extension of `P` for `G`, with the same projection: this set is a polyhedron in an affine
+subspace of the given one, described by at most as many inequalities, all among the given ones,
+and `G` acts on these inequalities and on the space, where an element of `G` acts on the points
+of the new polyhedron as its preimages under `α` do. -/
+def WeaklySymmetric : Prop :=
+  ∀ {Gt : Type u} {G : Type v} {κ : Type w} {E : Type x} {F : Type y} [Group Gt] [Finite Gt]
+    [Group G] [MulAction Gt κ] [Fintype κ] [AddCommGroup E] [Module ℝ E] [AddCommGroup F]
+    [Module ℝ F] (α : Gt →* G) (P : Set E) (L : AffineSubspace ℝ F) (s : κ → F →ᵃ[ℝ] ℝ)
+    (π : F →ᵃ[ℝ] E) (ρ : Gt →* (F ≃ᵃ[ℝ] F)) (η : G →* (E ≃ᵃ[ℝ] E)),
+    IsWeaklySymmetricExtension α P L s π ρ η →
+      ∃ (κ' : Type w) (_ : Fintype κ') (_ : MulAction G κ') (L' : AffineSubspace ℝ F)
+        (s' : κ' → F →ᵃ[ℝ] ℝ) (ρ' : G →* (F ≃ᵃ[ℝ] F)),
+        Fintype.card κ' ≤ Fintype.card κ ∧ L' ≤ L ∧ (∀ k', ∃ k, s' k' = s k) ∧
+        polyhedron L' s' = {x | x ∈ polyhedron L s ∧ ∀ h ∈ α.ker, ρ h x = x} ∧
+        (∀ g, ∀ x ∈ polyhedron L' s', ρ' (α g) x = ρ g x) ∧
+        IsSymmetricExtension G P L' s' π ρ' η
 
 /-! ### The semidefinite version -/
 

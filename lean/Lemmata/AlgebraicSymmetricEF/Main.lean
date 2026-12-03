@@ -7,6 +7,8 @@ public import Lemmata.AlgebraicSymmetricEF.Proof.SpanningTree
 public import Lemmata.AlgebraicSymmetricEF.Proof.PolytopeA
 public import Lemmata.AlgebraicSymmetricEF.Proof.SDPCertificate
 public import Lemmata.AlgebraicSymmetricEF.Proof.MatchingBound
+public import Lemmata.AlgebraicSymmetricEF.Proof.Matroid
+public import Lemmata.AlgebraicSymmetricEF.Proof.WeaklySymmetric
 
 public section
 
@@ -40,6 +42,10 @@ theorem treePolytope_bound : TreePolytopeBound := fun _ _ _ _ hn hsym =>
 
 theorem birkhoff_bound : BirkhoffBound := fun _ _ _ _ hn hsym => Proof.birkhoff_bound hn hsym
 
+theorem matroid_bound : MatroidBound :=
+  fun _ _ _ _ _ J H ζ A S hn hsym hJ hH hζ hA hS hfull hless =>
+    Proof.matroid_bound hn hsym J hJ H ζ A S hH hζ hA hS hfull hless
+
 theorem log_bound : LogBound := fun M C r hC hr => logarithmic_bound M C r hC hr
 
 theorem vertex_count : VertexCount := fun K h v C r hv hh hC hr =>
@@ -59,6 +65,9 @@ theorem prescribed_partners : PrescribedPartners := fun A B W φ hAB =>
 
 theorem matching_bound : MatchingBound := fun _ _ _ _ _ hn hℓ hℓn hsym =>
   Proof.matching_bound hn hℓ hℓn hsym
+
+theorem weakly_symmetric : WeaklySymmetric := fun α _ _ _ _ _ _ h =>
+  Proof.weakly_symmetric α h.1 h.2
 
 theorem sdp_certificate : SDPCertificate := fun P L G π sec c blocks hext hsec hc hblocks =>
   Proof.sdp_certificate P L G π hext sec hsec c hc blocks hblocks
