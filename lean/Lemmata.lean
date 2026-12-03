@@ -27,6 +27,7 @@ public import Lemmata.AlgebraicSymmetricEF.Proof.MatchingCount
 public import Lemmata.AlgebraicSymmetricEF.Proof.MatchingPolynomial
 public import Lemmata.AlgebraicSymmetricEF.Proof.MatchingRecurrence
 public import Lemmata.AlgebraicSymmetricEF.Proof.MatchingVectors
+public import Lemmata.AlgebraicSymmetricEF.Proof.Matroid
 public import Lemmata.AlgebraicSymmetricEF.Proof.Orbits
 public import Lemmata.AlgebraicSymmetricEF.Proof.Permutahedron
 public import Lemmata.AlgebraicSymmetricEF.Proof.PolytopeA
@@ -34,6 +35,7 @@ public import Lemmata.AlgebraicSymmetricEF.Proof.Quadratic
 public import Lemmata.AlgebraicSymmetricEF.Proof.SDPCertificate
 public import Lemmata.AlgebraicSymmetricEF.Proof.SpanningTree
 public import Lemmata.AlgebraicSymmetricEF.Proof.Tight
+public import Lemmata.AlgebraicSymmetricEF.Proof.WeaklySymmetric
 public import Lemmata.AlgebraicSymmetricEF.Statement
 public import Lemmata.AltLinMin.ALM
 public import Lemmata.AltLinMin.Main

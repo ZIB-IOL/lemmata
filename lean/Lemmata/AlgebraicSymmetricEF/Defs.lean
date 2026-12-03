@@ -4,6 +4,7 @@ public import Lemmata.ExtendedFormulations.Main
 public import Lemmata.SmallIndex.Main
 public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.Algebra.Group.Action.Sum
+public import Mathlib.Combinatorics.Matroid.Rank.ENat
 
 @[expose] public section
 
@@ -127,6 +128,21 @@ def matchingVector {V : Type*} [DecidableEq V] (μ : V → V) : Sym2 V → ℝ :
 incidence vectors of the matchings with exactly `ℓ` edges. -/
 def matchingPolytope (n ℓ : ℕ) : Set (Sym2 (Fin n) → ℝ) :=
   convexHull ℝ (matchingVector '' {μ : Fin n → Fin n | IsMatchingOfSize ℓ μ})
+
+/-- The **independent set polytope** of a matroid, by its inequalities: the vectors `x ≥ 0` with
+`∑_{e ∈ A} x e ≤ r(A)` for all finite sets `A`, where `r` is the rank function. -/
+def matroidPolytope {α : Type*} (M : Matroid α) : Set (α → ℝ) :=
+  {x | (∀ e, 0 ≤ x e) ∧ ∀ A : Finset α, ∑ e ∈ A, x e ≤ ((M.eRk (A : Set α)).toNat : ℝ)}
+
+/-- A **weakly symmetric extension** of the set `P`, on whose space the group `G` acts by the
+affine maps `η g`: a symmetric extension of `P` for a second group `Gt`, which acts on the space
+of `P` through a surjective homomorphism `α` from `Gt` to `G`. -/
+def IsWeaklySymmetricExtension {Gt G κ E F : Type*} [Group Gt] [Group G] [MulAction Gt κ]
+    [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F] (α : Gt →* G) (P : Set E)
+    (L : AffineSubspace ℝ F) (s : κ → F →ᵃ[ℝ] ℝ) (π : F →ᵃ[ℝ] E) (ρ : Gt →* (F ≃ᵃ[ℝ] F))
+    (η : G →* (E ≃ᵃ[ℝ] E)) : Prop :=
+  Function.Surjective α ∧
+    Lemmata.ExtendedFormulations.IsSymmetricExtension Gt P L s π ρ (η.comp α)
 
 /-- The polytope `𝔸_n` of Section 4: the points `x` of the unit cube with
 `∑_{i ∈ S} x i + ∑_{i ∉ S} (1 - x i) ≥ 1/2` for all sets `S` of coordinates. -/

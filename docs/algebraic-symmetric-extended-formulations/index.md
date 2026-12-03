@@ -10,11 +10,13 @@ numbering:
 :::{note}
 This entry formalizes results of the paper *An algebraic approach to symmetric extended
 formulations* by Gábor Braun and Sebastian Pokutta [@braun2012algebraic], with the conference
-version [@braun2012symmetric]: the lower bound for symmetric extensions of the matching polytope
+version [@braun2012symmetric]: weakly symmetric extensions (Proposition 2.10), the lower bound
+for symmetric extensions of the matching polytope
 (Theorem 5.3), the description of the orbits of the inequalities of a small
 symmetric extension (Theorem 6.1), the quadratic lower bound for symmetric extensions
 (Theorem 6.2), its applications to the permutahedron, the cardinality indicating polytope, the
-spanning tree polytope and the Birkhoff polytope (Corollaries 6.5 to 6.8), the polytope of
+spanning tree polytope and the Birkhoff polytope (Corollaries 6.5 to 6.8) and its version for
+matroids (Corollary 6.10), the polytope of
 Section 4 with its symmetric extension of linear size (Theorem 4.1, Lemmas 4.2 and 4.3 and
 Corollary 4.4), and the semidefinite version of the lower bound through affine combinations
 (Theorem 7.3). The framework of the
@@ -108,7 +110,64 @@ elements of $G$ permute the inequalities on $Q$ and $p$ is compatible with the t
 Its size is the number of inequalities. In the paper the inequalities are the facets of $Q$, and
 $G$ acts on them because it maps $Q$ to itself.
 
-Throughout, $G$ is the alternating group $A_n$ of the points $1, \dots, n$.
+## Weakly symmetric extensions
+
+Yannakakis, and Kaibel, Pashkovich and Theis, work with a weaker notion, in which the group that
+acts on the extension need not be the group that acts on the polytope. The paper shows that
+nothing is gained: a weakly symmetric extension contains a symmetric one.
+
+```{prf:definition} Weakly symmetric extension
+:label: def-algebraic-symmetric-extended-formulations-weakly-symmetric
+:enumerator: 2.9
+
+Let the group $G$ act by affine maps on the space of the set $P$. A *weakly symmetric extension*
+of $P$ consists of a group $\widetilde{G}$ with a surjective homomorphism
+$\alpha \colon \widetilde{G} \to G$ and a symmetric extension of $P$ for $\widetilde{G}$, where
+$\widetilde{G}$ acts on the space of $P$ through $\alpha$. So the projection $p$ satisfies
+$p(\tilde{g} x) = \alpha(\tilde{g})\, p(x)$ for $\tilde{g} \in \widetilde{G}$ and the points $x$
+of the extension.
+```
+
+```{prf:proposition} The fixed points of the kernel
+:label: prop-algebraic-symmetric-extended-formulations-weakly-symmetric
+:enumerator: 2.10
+
+Let $Q$ with the projection $p$ be a weakly symmetric extension of $P$ for a finite group
+$\widetilde{G}$ with the homomorphism $\alpha$ onto $G$, and let
+
+$$
+R = \{ x \in Q : h x = x \text{ for all } h \in \ker \alpha \}
+$$
+
+be the set of the points of $Q$ that are fixed by the kernel of $\alpha$. Then $R$ with the
+restriction of $p$ is a symmetric extension of $P$ for $G$. It is a polyhedron in an affine
+subspace of the one of $Q$, described by at most as many inequalities as $Q$, all of them
+inequalities of $Q$, and an element $\alpha(\tilde{g})$ of $G$ acts on the points of $R$ as
+$\tilde{g}$ does.
+```
+
+The kernel $K$ of $\alpha$ is a normal subgroup. So $\widetilde{G}$ maps $R$ to itself, and as
+$K$ acts trivially on $R$, the group $G$ acts on $R$. For a point $y \in Q$ the average of the
+points $h y$, $h \in K$, lies in $R$, and it has the same image under $p$ as $y$, because
+$p(h y) = \alpha(h)\, p(y) = p(y)$. Hence $p(R) = P$.
+
+In the formal setting a symmetric extension comes with an action of the group on the whole
+space and on the inequalities, and both have to be provided for $G$. Two inequalities $s_k$ and
+$s_{hk}$ with $h \in K$ agree on $R$, as $s_{hk}(x) = s_{hk}(h x) = s_k(x)$ for $x \in R$, and
+so they agree on the affine span of $R$. The new description takes this span as its affine
+subspace and one inequality from every orbit of $K$ on the inequalities; the group $G$ acts on
+these orbits. For the space, let $A x$ be the average of the points $h x$, $h \in K$. The map
+$A$ is affine, its values are fixed by $K$, and it fixes the points that are fixed by $K$. Let
+the element $\alpha(\tilde{g})$ of $G$ act by
+
+$$
+x \mapsto \tilde{g}(A x) + (x - A x) .
+$$
+
+This does not depend on the choice of $\tilde{g}$, it is an action of $G$ by affine maps, and on
+$R$ it is the action of $\tilde{g}$.
+
+In the rest of this entry $G$ is the alternating group $A_n$ of the points $1, \dots, n$.
 
 ## A polytope with a small symmetric extension
 
@@ -673,6 +732,52 @@ $\zeta_j(j + 1)$, which is one of the first $j$ columns because
 $j + 1 \in \zeta_j^{-1}(\{1, \dots, j\})$. So $f_j(\zeta_j v) = 1$. The Birkhoff polytope has $n^2$
 facets, so up to a constant factor it is its own smallest symmetric extension.
 
+## Matroids
+
+Section 6 of the paper ends with a version of the quadratic lower bound for matroids, in which
+the points $v_j$ are independent sets for which an exchange fails. Let $M$ be a matroid with
+rank function $r$, and let $A_n$ act on its ground set. The group then acts on the vectors
+indexed by the ground set by permuting the coordinates, $(g x)_e = x_{g^{-1} e}$.
+
+```{prf:definition} The independent set polytope of a matroid
+:label: def-algebraic-symmetric-extended-formulations-matroid-polytope
+:nonumber:
+
+The *independent set polytope* of a matroid $M$ with rank function $r$ is the set
+
+$$
+P(M) = \Bigl\{ x \ge 0 : \sum_{e \in F} x_e \le r(F) \text{ for all finite sets } F
+\text{ of elements} \Bigr\} .
+$$
+```
+
+```{prf:corollary} The quadratic lower bound for matroids
+:label: cor-algebraic-symmetric-extended-formulations-matroid
+:enumerator: 6.10
+
+Let $n \ge 10$, let $A_n$ act on the ground set of a matroid $M$ with rank function $r$, and
+let $J \subseteq \{1, \dots, n-1\}$ have $k$ elements. For every $j \in J$ let $H_j$ be a
+subgroup of $A_n$ with the orbits $\{1, \dots, j\}$ and $\{j+1, \dots, n\}$, let $F_j$ be a
+finite set of elements that is invariant under $H_j$, let $\zeta_j$ be an even permutation with
+$\zeta_j^{-1}(\{1, \dots, j\}) = \{1, \dots, j-1\} \cup \{j+1\}$, and let $S_j$ be a finite
+independent set with
+
+$$
+|S_j \cap F_i| = r(F_i) \quad \text{for all } i \in J, \qquad
+|\zeta_j S_j \cap F_j| \lt r(F_j) .
+$$
+
+Then every symmetric extension of $P(M)$ for $A_n$ has at least $nk/2$ inequalities.
+```
+
+This is the quadratic lower bound for faces given by inequalities
+([](#thm-algebraic-symmetric-extended-formulations-quadratic-faces)) with the functions
+$f_j(x) = r(F_j) - \sum_{e \in F_j} x_e$ and the incidence vectors $v_j$ of the sets $S_j$. The
+vector $v_j$ lies in $P(M)$, because $S_j \cap F$ is an independent subset of $F$ for every set
+$F$, so that $|S_j \cap F| \le r(F)$. The function $f_j$ is nonnegative on $P(M)$, its set of
+zeros is invariant under $H_j$ as $F_j$ is, and $f_i(v_j) = r(F_i) - |S_j \cap F_i| = 0$, while
+$f_j(\zeta_j v_j) = r(F_j) - |\zeta_j S_j \cap F_j| \gt 0$.
+
 ## The semidefinite version
 
 The lower bound of the core for symmetric extensions (Theorem 5.1 of the paper) considers affine
@@ -705,7 +810,12 @@ $x \in Q$ and $p(x) = \sum_v c_v v \in P$.
 **Differences from the paper.** The paper works with polytopes and counts facets. Here a
 symmetric extension is a polyhedron given by inequalities, with an action of the group on the
 inequalities as part of the data, and the size is the number of inequalities; an extension by a
-polytope with the action on its facets is a special case. Theorem 5.3 does not state the range
+polytope with the action on its facets is a special case. In Proposition 2.10 the group
+$\widetilde{G}$ is finite, which the proof in the paper uses when it averages over the kernel.
+A weakly symmetric extension is a symmetric extension for $\widetilde{G}$ in the sense of the
+core, so the proposition has to provide an action of $G$ on the whole space and on the
+inequalities, where the paper needs an action on $R$ only; the statement that $R$ has no larger
+dimension appears as the inclusion of the affine subspaces. Theorem 5.3 does not state the range
 of $\ell$ in the paper. For $2\ell \gt n$ the polytope is empty, and for $\ell = 0$ it is a
 point and the bound of the paper is $\binom{n}{-1} = 0$; the formal statement has
 $1 \le \ell \le n/2$. A matching is given by the map that exchanges the ends of its edges. In
@@ -725,7 +835,10 @@ $\zeta^{-1}(\{0, \dots, j-1\}) = \{0, \dots, j-2\} \cup \{j\}$, and the vertex $
 coordinates $\sigma(i) + 1$. Corollary 6.6 of the paper places the cardinality indicating
 polytope in $\mathbb{R}^n$; it lies in $\mathbb{R}^n \times \mathbb{R}^{n+1}$, and the row with
 the first $j$ entries in Corollary 6.8 is row $j + 1$, which has the index $j$ here. The
-condition $n \ge 10$ is explained in the errata. Theorem 7.3 is stated in the paper for
+condition $n \ge 10$ is explained in the errata. Corollary 6.10 assumes in the paper that the
+group preserves the independent sets of the matroid and that the sets $F_j$ are flats. Neither
+is used in the proof, and the formal statement has neither condition; the ground set may be
+infinite, and the sets $F_j$ and $S_j$ are finite. Theorem 7.3 is stated in the paper for
 symmetric SDP extensions (Definition 7.2), with blocks that refine the orbit partitions of the
 stabilizers of the facets. Its proof uses neither the group nor this form of the blocks, so the
 formal statement has an arbitrary PSD extension and an arbitrary partition; Lemma 7.1 on
@@ -735,18 +848,16 @@ positive semidefinite matrices in an affine subspace, the case in which $G$ is t
 
 ## Coverage
 
-This entry covers Section 4 of the paper (Theorem 4.1, Lemmas 4.2 and 4.3 and Corollary 4.4),
-the lower bound for the matching polytope (Theorem 5.3, for $1 \le \ell \le n/2$),
-Theorems 6.1 and 6.2 and Corollaries 6.5 to 6.8, for $n \ge 10$ and with the bound
-$n(n-2)/2$ in Corollary 6.7, and Theorem 7.3. The
-framework of Section 2 and Theorem 5.1 are in the core: symmetric extensions (Definitions 2.1
-and 2.2), equivariant sections (Definition 2.4 and Lemma 2.5, the second part), the bound on
-the index of a stabilizer (Lemma 2.6 and Observation 2.7), and the lower bound through affine
-combinations of the vertices (Theorem 5.1). Lemma 2.8 is the entry on subgroups of small index.
-Not yet covered are the version of
-Theorem 6.2 for matroids (Corollary 6.10), the description of $\mathbb{A}_n$ as the convex hull
-of the vectors with one coordinate $\frac{1}{2}$, and weakly symmetric extensions
-(Proposition 2.10).
+This entry covers weakly symmetric extensions (Definition 2.9 and Proposition 2.10), Section 4
+of the paper (Theorem 4.1, Lemmas 4.2 and 4.3 and Corollary 4.4), the lower bound for the
+matching polytope (Theorem 5.3, for $1 \le \ell \le n/2$), Theorems 6.1 and 6.2 and
+Corollaries 6.5 to 6.8 and 6.10, for $n \ge 10$ and with the bound $n(n-2)/2$ in Corollary 6.7,
+and Theorem 7.3. The framework of Section 2 and Theorem 5.1 are in the core: symmetric
+extensions (Definitions 2.1 and 2.2), equivariant sections (Definition 2.4 and Lemma 2.5, the
+second part), the bound on the index of a stabilizer (Lemma 2.6 and Observation 2.7), and the
+lower bound through affine combinations of the vertices (Theorem 5.1). Lemma 2.8 is the entry
+on subgroups of small index. Not covered is the description of $\mathbb{A}_n$ as the convex
+hull of the vectors with one coordinate $\frac{1}{2}$.
 
 ## The formal statements at a glance
 
