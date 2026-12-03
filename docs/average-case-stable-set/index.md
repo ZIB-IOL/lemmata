@@ -9,22 +9,29 @@ numbering:
 
 :::{note}
 This entry formalizes results of the paper *Average case polyhedral complexity of the maximum
-stable set problem* by Gábor Braun, Samuel Fiorini and Sebastian Pokutta [@braun2016average]:
-the lemmas behind the lower bounds for the random graph $G(n, p)$ in the non-uniform model,
-their combination, and the upper bound. Lemma 4.1 bounds the average degree of the induced
-subgraphs of a subdivided clique, Lemma 4.2 bounds the formulation complexity of the stable set
-problem of every graph that contains a subdivided clique as an induced subgraph, and Lemma 4.3
-bounds the probability that $G(n, p)$ has no induced copy of a given sparse graph. Together
-they give a lower bound for $G(n, p)$ for every choice of the subdivision, and Main Theorem 4.4
-chooses the subdivision for three ranges of $p$, with Corollary 4.5 for special values of $p$.
-Theorem 4.6 is the upper bound. The asymptotic statements of the paper are given with explicit
-quantifiers. The uniform model is not formalized yet. The entry builds on
-[Extended formulations: the core](../extended-formulations-core/index.md). Numbers refer to
-the arXiv version.
+stable set problem* by Gábor Braun, Samuel Fiorini and Sebastian Pokutta [@braun2016average],
+for both models of the paper. For the non-uniform model and the random graph $G(n, p)$:
+Lemma 4.1 bounds the average degree of the induced subgraphs of a subdivided clique, Lemma 4.2
+bounds the formulation complexity of the stable set problem of every graph that contains a
+subdivided clique as an induced subgraph, and Lemma 4.3 bounds the probability that $G(n, p)$
+has no induced copy of a given sparse graph. Together they give a lower bound for $G(n, p)$ for
+every choice of the subdivision, and Main Theorem 4.4 chooses the subdivision for three ranges
+of $p$, with Corollary 4.5 for special values of $p$. Theorem 4.6 is the upper bound. For the
+uniform model and a random family of graphs: Lemma 3.2, Main Theorem 3.1 and Corollary 3.3. The
+asymptotic statements of the paper are given with explicit quantifiers and constants. The entry
+builds on [Extended formulations: the core](../extended-formulations-core/index.md) and on
+[Common information and unique disjointness](../common-information-unique-disjointness/index.md).
+Numbers refer to the arXiv version.
 :::
 
 :::{admonition} Errata
 :class: warning
+
+**Proof of Corollary 3.3.** The last line of the proof states the bound
+$2^{\Omega(n^{1 - \varepsilon})}$. The exponent computed there is of the order
+$n / ((1 + \rho) \log n)$, which for $\rho = n^{1 - \varepsilon} / \log n$ is of the order
+$n^{\varepsilon}$; so the bound is $2^{\Omega(n^{\varepsilon})}$, as in the statement of the
+corollary.
 
 **Proof of Lemma 4.1.** The proof takes an induced subgraph of maximum average degree, notes
 that its average degree is at least $3/2$, and concludes that it has no vertex of degree at most
@@ -88,7 +95,11 @@ $K_t$ occurs in $G(n, p)$ as an induced subgraph with high probability, and a gr
 an induced subgraph has formulation complexity at least $(3/2)^t - 2$. This entry contains both
 parts, their combination for an arbitrary subdivision, and the choice of the subdivision for
 the three ranges of $p$ of the paper. The upper bound of the paper comes from the number of
-stable sets of $G(n, p)$.
+stable sets of $G(n, p)$. For the uniform model the paper takes a random family of graphs, each
+graph on a subset of $[n]$ being included with probability $p$; the family is likely to contain
+a graph of small stability number on every large set of vertices, and this puts a shifted
+matrix of unique disjointness into the slack matrix. The sections below follow the order of
+the proofs for the non-uniform model; the uniform model comes last.
 
 ## The stable set problem of a graph
 
@@ -546,6 +557,151 @@ vertices, and $n\, e^{-p r/2} \le 1/n$ for $p r \ge 4 \ln n$. For
 $r = \lceil 4 \ln n / p \rceil$ the bound $(n + 1)^r$ is $2^{O(\ln^2 n / p)}$ and the
 probability is at most $n^{-4 \ln n / p}$, which is the statement of the paper.
 
+## The uniform model
+
+In the uniform model there is one linear program for a whole family of graphs. The feasible
+solutions are all subsets of a ground set $V$ with $n$ elements, and the graphs enter through
+the objective functions.
+
+```{prf:definition} Graphs with vertices in $V$
+:label: def-average-case-stable-set-vertex-graph
+:nonumber:
+
+A *graph with vertices in $V$* is a pair of a set $a \subseteq V$ and a graph $G$ with vertex
+set $V(G) = a$.
+```
+
+```{prf:definition} The objective functions of the uniform model
+:label: def-average-case-stable-set-uniform-objective
+:enumerator: 2.8
+
+Let $\mathcal{G}$ be a family of graphs with vertices in $V$. *Objective functions of the
+uniform model* for $\mathcal{G}$ are functions $f_G$ on the subsets of $V$, one for every
+$G \in \mathcal{G}$, with
+
+1. $\max_{S \subseteq V} f_G(S) = \alpha(G)$, and
+2. $f_G(S) = |V(G) \cap S|$ whenever $|V(G) \cap S| \le 1$.
+```
+
+```{prf:definition} The formulation complexity in the uniform model
+:label: def-average-case-stable-set-fc-uniform
+:nonumber:
+
+For a family $\mathcal{G}$, objective functions $f$ and a relative error $\rho \ge 0$, the
+formulation complexity $\operatorname{fc}(\mathcal{G}, f, \rho)$ is the formulation complexity
+of the maximization problem with the feasible solutions $S \subseteq V$, the instances
+$G \in \mathcal{G}$, the objective functions $f_G$ and the guarantee
+$f_G^* = (1 + \rho)\, \alpha(G)$.
+```
+
+The class $\mathrm{STAB}^u(\mathcal{G}, \rho)$ of the paper consists of these problems for all
+objective functions of the uniform model, and its formulation complexity is the least
+$\operatorname{fc}(\mathcal{G}, f, \rho)$. The statements below are for every $f$.
+
+```{prf:definition} The edge deletion objective
+:label: def-average-case-stable-set-edge-deletion-objective
+:nonumber:
+
+For a graph $G$ with vertices in $V$ and $S \subseteq V$ let
+$f_G(S) = |V(G) \cap S| - |E(G[S])|$, the number of vertices of $G$ in $S$ minus the number of
+edges of $G$ with both ends in $S$.
+```
+
+```{prf:proposition} The edge deletion objective is admissible
+:label: prop-average-case-stable-set-edge-deletion
+:nonumber:
+
+For every family $\mathcal{G}$ the functions $f_G(S) = |V(G) \cap S| - |E(G[S])|$ are objective
+functions of the uniform model.
+```
+
+This is the example after Definition 2.8, whose first condition the paper leaves to the reader.
+A set $T$ of vertices that is not stable contains an edge; deleting one of its ends removes one
+vertex and at least one edge inside $T$. By induction $|T| \le \alpha(G) + |E(G[T])|$.
+
+```{prf:lemma} The stability number of the uniformly random graph
+:label: lem-average-case-stable-set-stability-half
+:enumerator: 3.2
+
+Let $n \ge 4$ and let $r$ be a natural number with $n^3 \le 2^r$. Then
+$\mathbb{P}[\alpha(G(n, 1/2)) \ge r] \le 1/n$.
+```
+
+The probability is at most $\binom{n}{r}\, 2^{-\binom{r}{2}}$, and
+$n^{r + 1} \le 2^{\binom{r}{2}}$ follows from $n^3 \le 2^r$ and $r \ge 6$. The condition on
+$r$ is $r \ge 3 \log_2 n$.
+
+```{prf:proposition} Families with good graphs on many vertex sets
+:label: prop-average-case-stable-set-uniform-lower-bound
+:nonumber:
+
+Let $\mathcal{G}$ be a family of graphs with vertices in $V$, let $F \subseteq V$ and let
+$s \ge 1$ be a natural number. Suppose that for every set $a$ with $F \subseteq a \subseteq V$
+the family contains a graph $G$ with $V(G) = a$ and $\alpha(G) \le s$. Then for all objective
+functions $f$ of the uniform model and all $\rho \ge 0$,
+
+$$
+\operatorname{fc}(\mathcal{G}, f, \rho) \ge 2^{(n - |F|)/(8 (1 + \rho) s)} - 1 .
+$$
+```
+
+For $a' \subseteq V \setminus F$ let $G_{a'} \in \mathcal{G}$ be a graph with vertex set
+$F \cup a'$ and $\alpha(G_{a'}) \le s$. For $b \subseteq V \setminus F$ with
+$|a' \cap b| \le 1$ the second condition on the objective functions gives the slack
+$(1 + \rho)\, \alpha(G_{a'}) - |a' \cap b|$ at the solution $b$. Adding the nonnegative number
+$(1 + \rho) (s - \alpha(G_{a'}))$ to the row of $G_{a'}$ gives a nonnegative matrix with rows and
+columns indexed by the subsets of $V \setminus F$, whose entries are $(1 + \rho) s$ on disjoint
+pairs and $(1 + \rho) s - 1$ on pairs with one common element. By the
+[bound for shifts of unique disjointness](../common-information-unique-disjointness/index.md#thm-common-information-unique-disjointness-nonneg-rank)
+its nonnegative rank is at least $2^{(n - |F|)/(8 (1 + \rho) s)}$. Shifts of rows do not increase
+the LP rank, and the nonnegative rank is at most the LP rank plus one.
+
+```{prf:theorem} The uniform model for a random family
+:label: thm-average-case-stable-set-uniform-model-exact
+:enumerator: 3.1
+
+Let $n \ge 6$ and $k = \lceil n/4 \rceil$, let $s$ be a natural number with $4 n^2 \le 2^s$,
+and let $p \in [0, 1]$ with $p \ge 2^{n - \binom{k}{2}}$. Let $\mathcal{G}$ be the random family
+that contains every graph with vertices in $[n]$ with probability $p$, independently. Then with
+probability at least $1 - 2^{-2^n}$,
+
+$$
+\operatorname{fc}(\mathcal{G}, f, 0) \ge 2^{(n - k)/(8 s)} - 1
+$$
+
+for all objective functions $f$ of the uniform model.
+```
+
+```{prf:corollary} The uniform model for a random family, with relative error
+:label: cor-average-case-stable-set-uniform-model
+:enumerator: 3.3
+
+In the situation of the theorem let $\rho \ge 0$. Then with probability at least
+$1 - 2^{-2^n}$,
+
+$$
+\operatorname{fc}(\mathcal{G}, f, \rho) \ge 2^{(n - k)/(8 (1 + \rho) s)} - 1
+$$
+
+for all objective functions $f$ of the uniform model.
+```
+
+With $s = \lceil \log_2(4 n^2) \rceil \le 2 \log_2 n + 3$ the bound of the theorem is
+$2^{\Omega(n / \log n)}$, and for $\rho \le n^{1 - \varepsilon} / \log n$ the bound of the
+corollary is $2^{\Omega(n^{\varepsilon})}$.
+
+For the proof, call a graph with vertex set $a$ *good* if its stability number is at most $s$.
+At most $\binom{j}{s + 1}\, 2^{\binom{j}{2} - \binom{s + 1}{2}}$ of the $2^{\binom{j}{2}}$ graphs
+on a set $a$ with $j$ elements are not good, and $10\, n^{s + 1} \le 2^{\binom{s + 1}{2}}$ follows
+from $4 n^2 \le 2^s$; so at least nine tenths of them are good. The family avoids a given set
+of $m$ graphs with probability $(1 - p)^m \le e^{-p m}$. Hence for $j \ge k$ the family
+contains no good graph on $a$ with probability at most
+$\exp(-\tfrac{9}{10}\, p\, 2^{\binom{k}{2}}) \le \exp(-\tfrac{9}{10}\, 2^n)$. Fix a set $F$ with
+$k$ elements. There are at most $2^n$ sets $a \supseteq F$, and
+$2^n \exp(-\tfrac{9}{10}\, 2^n) \le 2^{-2^n}$ for $n \ge 6$. So with probability at least
+$1 - 2^{-2^n}$ the family contains a good graph on every set that contains $F$, and the
+proposition applies.
+
 :::{note}
 **Differences from the paper.** The stable set problem is the independent set problem of the
 core for the factor one; its instances are sets of vertices, which stand for the induced
@@ -591,16 +747,35 @@ $p$ of the unit interval with the given value, and the vertex set is any finite 
 elements. Display (14) does not need $\varepsilon > 0$, display (16) does not need
 $\varepsilon < 1$, and in (17) the number $\varepsilon$ is any positive number. For (18) see the
 errata.
+
+In the uniform model a family is a set of pairs of a set $a \subseteq V$ and a graph on $a$,
+and the random family is the measure `ProbabilityTheory.setBernoulli Set.univ p` of Mathlib on
+the sets of such pairs. The stability number is `SimpleGraph.indepNum`. The statements hold for
+all objective functions that satisfy the two conditions of Definition 2.8, which is the minimum
+over the class of problems of the paper. The proof of Main Theorem 3.1 is not that of the
+paper. The paper shows that with probability at least $1 - 2^{-2^n}$ at most a fraction
+$1/(24 \log n)$ of the sets with $\lceil n/4 \rceil$ elements have no good graph in the family,
+and then applies Theorem 2.13, the robustness of the bound for unique disjointness when rows
+are deleted. The estimate (9) of the paper gives more: by the union bound, with the same
+probability no set with at least $\lceil n/4 \rceil$ elements is without a good graph. Then
+the graphs on the sets $F \cup a'$, for a fixed set $F$ with $\lceil n/4 \rceil$ elements, give
+a complete shifted matrix of unique disjointness on the $n - \lceil n/4 \rceil$ remaining
+elements, and the bound for shifts of unique disjointness applies without any deleted row. So
+Theorem 2.13 is not needed and not formalized. In the bound, a natural number $s$ with
+$4 n^2 \le 2^s$ replaces $3 \log n$; the hypothesis $n \ge 40$ becomes $n \ge 6$, the
+hypothesis on $p$ follows from that of the paper, and the hypothesis $n \ge 10$ of Lemma 3.2
+becomes $n \ge 4$. Corollary 3.3 is stated for every $\rho \ge 0$ with an explicit bound.
 :::
 
 ## Coverage
 
-This entry covers Section 4 of the paper: Lemma 4.1 for the complete graph, Lemma 4.2,
-equation (10) for the complete graph, Lemma 4.3, Main Theorem 4.4, Corollary 4.5 and
-Theorem 4.6. The framework of Section 2 (Definitions 2.1, 2.3 and 2.6, Lemma 2.5, Theorem 2.7
-and Theorem 2.12) is in the core. Not covered is the uniform model of Section 3 (Main Theorem
-3.1, Lemma 3.2 and Corollary 3.3), which rests on Theorem 2.13, the robustness of the lower
-bound for unique disjointness.
+This entry covers the results of Sections 3 and 4 of the paper. Section 3: Main Theorem 3.1,
+Lemma 3.2 and Corollary 3.3, with Definition 2.8 and the example after it. Section 4: Lemma 4.1
+for the complete graph, Lemma 4.2, equation (10) for the complete graph, Lemma 4.3, Main
+Theorem 4.4, Corollary 4.5 and Theorem 4.6. The framework of Section 2 (Definitions 2.1, 2.3
+and 2.6, Lemma 2.5, Theorem 2.7 and Theorem 2.12) is in the core. Not covered is Theorem 2.13,
+a result quoted from the paper on common information, which the proofs here do not use, and
+Example 2.14.
 
 ## The formal statements at a glance
 

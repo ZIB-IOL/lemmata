@@ -6,41 +6,43 @@ cross_lists: [cs.CC, math.OC]
 topics: [extended-formulations]
 arxiv: "1311.4001"
 note: >-
-  Formalizes the results of @braun2016average for the binomial random graph of Mathlib: Lemma 4.1
-  (average degree of the induced subgraphs of a subdivided clique), Lemma 4.2 (a graph that contains
-  a subdivided clique as an induced subgraph has a stable set problem of high formulation
-  complexity), Lemma 4.3 (the second moment bound for induced copies), Main Theorem 4.4 in its three
-  ranges of p with explicit quantifiers, Corollary 4.5 for special values of p, and the upper bound
-  of Theorem 4.6. Built on the shared entry on extended formulations. The uniform model of Section 3
-  is not formalized. Numbers refer to the arXiv version.
+  Formalizes the results of @braun2016average for both models. Non-uniform model, for the binomial
+  random graph of Mathlib: Lemmas 4.1, 4.2 and 4.3, Main Theorem 4.4 in its three ranges of p,
+  Corollary 4.5 and the upper bound of Theorem 4.6. Uniform model, for a random family of graphs:
+  Lemma 3.2, Main Theorem 3.1 and Corollary 3.3, proved without the robustness theorem (Theorem
+  2.13) that the paper uses. Asymptotic statements are given with explicit quantifiers and
+  constants. Built on the shared entry on extended formulations and on the entry on common
+  information and unique disjointness. Numbers refer to the arXiv version.
 abstract: >-
-  Braun, Fiorini and Pokutta study the number of inequalities that a linear program needs for random
-  instances of the maximum stable set problem. In the non-uniform model the graph $G$ is fixed, the
-  feasible solutions are its stable sets, and there is an objective function $S \mapsto |S \cap
-  V(H)|$ for every induced subgraph $H$, with guarantee $\alpha(H)$;
-  $\operatorname{fc}(\mathrm{STAB}(G))$ is the least number of inequalities of a linear program for
-  this problem. This entry formalizes the results of the paper for the binomial random graph $G(n,
-  p)$ of Mathlib. Let $K_t^\sim$ be the subdivision of $K_t$ in which every edge is replaced by a
-  path with $2\ell + 3$ edges. Its induced subgraphs have average degree at most $2 + 1/(\ell + 1)$,
-  and if $\ell$ is even and $G$ contains $K_t^\sim$ as an induced subgraph, then
-  $\operatorname{fc}(\mathrm{STAB}(G)) \ge (3/2)^t - 2$. By the second moment method, a graph with
-  $v$ vertices all of whose induced subgraphs have average degree at most $d$ is an induced subgraph
-  of $G(n, p)$ with probability at least $1 - g^2 e^g/2$, where $g = v^2 p^{-d/2} (1 - p)^{-v/2}/n$
-  and $0 \lt p \lt 1$; the hypothesis $p \le 1/2$ of the paper is not needed. The main theorem
-  follows in three ranges, with explicit quantifiers: $\operatorname{fc}(\mathrm{STAB}(G(n, p))) \ge
-  (3/2)^x$ holds with probability tending to one as $n p^4 \to \infty$ for $x = c \sqrt{\ln(n
-  p^4)/p}$ and any $c \lt \sqrt{2}$; with probability $1 - O(1/(n p^3)^2)$ for $x = 1/\sqrt{p
-  \ln(1/p)}$ and small $p$; and with probability $1 - O(\delta^8)$ for $x = \delta \sqrt{\sqrt{p
-  n}/\ln(1/p)}$ and $p \le c/\sqrt[3]{n}$. In the other direction,
+  Braun, Fiorini and Pokutta study the number $\operatorname{fc}$ of inequalities that a linear
+  program needs for random instances of the maximum stable set problem. This entry formalizes the
+  results of the paper, with explicit quantifiers in place of asymptotic notation. In the
+  non-uniform model the graph $G$ is fixed, the feasible solutions are its stable sets, and every
+  induced subgraph $H$ gives the objective $|S \cap V(H)|$ with guarantee $\alpha(H)$. Let
+  $K_t^\sim$ be the subdivision of $K_t$ in which every edge becomes a path with $2\ell + 3$ edges.
+  Its induced subgraphs have average degree at most $2 + 1/(\ell + 1)$, and if $\ell$ is even and
+  $G$ contains $K_t^\sim$ as an induced subgraph, then $\operatorname{fc}(\mathrm{STAB}(G)) \ge
+  (3/2)^t - 2$. By the second moment method, a graph with $v$ vertices whose induced subgraphs have
+  average degree at most $d$ is an induced subgraph of the binomial random graph $G(n, p)$ of
+  Mathlib with probability at least $1 - g^2 e^g/2$, where $g = v^2 p^{-d/2} (1 - p)^{-v/2}/n$.
+  Hence $\operatorname{fc}(\mathrm{STAB}(G(n, p))) \ge (3/2)^x$ with probability tending to one as
+  $n p^4 \to \infty$ for $x = c \sqrt{\ln(n p^4)/p}$ and any $c \lt \sqrt{2}$; with probability $1 -
+  O(1/(n p^3)^2)$ for $x = 1/\sqrt{p \ln(1/p)}$ and small $p$; and with probability $1 -
+  O(\delta^8)$ for $x = \delta \sqrt{\sqrt{p n}/\ln(1/p)}$ and $p \le c/\sqrt[3]{n}$. Conversely,
   $\operatorname{fc}(\mathrm{STAB}(G(n, p))) \le (n + 1)^r$ with probability at least $1 - n^{-(r +
-  1)}$ for every natural number $r \ge 4 \ln n/p$. The special cases of the corollary of the paper
-  are included; the uniform model is not formalized.
+  1)}$ for natural $r \ge 4 \ln n/p$. In the uniform model one linear program serves a family of
+  graphs on subsets of $[n]$. If every such graph is taken with probability $p \ge 2^{n -
+  \binom{k}{2}}$, $k = \lceil n/4 \rceil$, then with probability at least $1 - 2^{-2^n}$ every
+  problem of the model with relative error $\rho$ has $\operatorname{fc} \ge 2^{(n - k)/(8 (1 +
+  \rho) s)} - 1$, where $4 n^2 \le 2^s$. The proof needs no robustness theorem for unique
+  disjointness.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
 ai_use: >-
   The formalization and this page were developed with Claude (Anthropic) under the author's
-  direction and review, on top of the shared entry Extended formulations: the core.
+  direction and review, on top of the shared entry Extended formulations: the core and of the
+  entry Common information and unique disjointness.
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics
   (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$
@@ -67,6 +69,22 @@ exports:
     kind: definition
     page: index.md
     label: def-average-case-stable-set-existence-ratio
+  - name: Lemmata.AverageCaseSTAB.VertexGraph
+    kind: definition
+    page: index.md
+    label: def-average-case-stable-set-vertex-graph
+  - name: Lemmata.AverageCaseSTAB.IsUniformObjective
+    kind: definition
+    page: index.md
+    label: def-average-case-stable-set-uniform-objective
+  - name: Lemmata.AverageCaseSTAB.fcUniform
+    kind: definition
+    page: index.md
+    label: def-average-case-stable-set-fc-uniform
+  - name: Lemmata.AverageCaseSTAB.edgeDeletionObjective
+    kind: definition
+    page: index.md
+    label: def-average-case-stable-set-edge-deletion-objective
   - name: Lemmata.AverageCaseSTAB.few_stable_sets
     kind: theorem
     page: index.md
@@ -155,3 +173,23 @@ exports:
     kind: theorem
     page: index.md
     label: thm-average-case-stable-set-upper-bound
+  - name: Lemmata.AverageCaseSTAB.stability_half
+    kind: theorem
+    page: index.md
+    label: lem-average-case-stable-set-stability-half
+  - name: Lemmata.AverageCaseSTAB.edge_deletion_objective
+    kind: theorem
+    page: index.md
+    label: prop-average-case-stable-set-edge-deletion
+  - name: Lemmata.AverageCaseSTAB.uniform_lower_bound
+    kind: theorem
+    page: index.md
+    label: prop-average-case-stable-set-uniform-lower-bound
+  - name: Lemmata.AverageCaseSTAB.uniform_model_exact
+    kind: theorem
+    page: index.md
+    label: thm-average-case-stable-set-uniform-model-exact
+  - name: Lemmata.AverageCaseSTAB.uniform_model
+    kind: theorem
+    page: index.md
+    label: cor-average-case-stable-set-uniform-model

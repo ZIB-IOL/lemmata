@@ -3,11 +3,13 @@ module
 public import Lemmata.AverageCaseSTAB.Statement
 public import Lemmata.AverageCaseSTAB.Proof.Extras
 public import Lemmata.AverageCaseSTAB.Proof.InducedCopies
+public import Lemmata.AverageCaseSTAB.Proof.Objective
 public import Lemmata.AverageCaseSTAB.Proof.Corollary
 public import Lemmata.AverageCaseSTAB.Proof.Dense
 public import Lemmata.AverageCaseSTAB.Proof.Polylog
 public import Lemmata.AverageCaseSTAB.Proof.RandomLower
 public import Lemmata.AverageCaseSTAB.Proof.Sparse
+public import Lemmata.AverageCaseSTAB.Proof.Uniform
 public import Lemmata.AverageCaseSTAB.Proof.Upper
 
 public section
@@ -93,6 +95,30 @@ theorem upper_bound_exp : UpperBoundExp := fun p r => Proof.upper_bound_exp p r
 
 /-- Theorem 4.6: the upper bound for the random graph. -/
 theorem upper_bound : UpperBound := fun p r hr => Proof.upper_bound p r hr
+
+/-- Lemma 3.2: the stability number of the uniformly random graph. -/
+theorem stability_half : StabilityHalf := fun p r hp hn hr => by
+  classical
+  exact Proof.stability_half p hp r hn hr
+
+/-- The example after Definition 2.8: an objective function of the uniform model. -/
+theorem edge_deletion_objective : EdgeDeletionObjective := fun 𝒢 =>
+  Proof.isUniformObjective_edgeDeletion 𝒢
+
+/-- The deterministic part of Main Theorem 3.1 and Corollary 3.3. -/
+theorem uniform_lower_bound : UniformLowerBound := fun 𝒢 f ρ F s hf hρ hs hgood k hk =>
+  natCast_lt_of_forall_le (fun r hr =>
+    sub_le_iff_le_add.mpr (uniform_rank 𝒢 f hf ρ hρ F s hs hgood r hr)) k
+      (lt_sub_iff_add_lt.mpr hk)
+
+/-- Corollary 3.3: the uniform model for a random family of graphs, with relative error. -/
+theorem uniform_model : UniformModel := fun p ρ s hρ hn hs hp =>
+  Proof.uniform_model p ρ s hρ hn hs hp
+
+/-- Main Theorem 3.1: the uniform model for a random family of graphs. -/
+theorem uniform_model_exact : UniformModelExact := fun p s hn hs hp => by
+  have h := Proof.uniform_model p 0 s le_rfl hn hs hp
+  simpa using h
 -- DOCS_END_MAIN
 
 end Lemmata.AverageCaseSTAB
