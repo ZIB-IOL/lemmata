@@ -6,6 +6,9 @@ public section
 
 namespace Lemmata.SpanningTreeMinSplit
 
+open Lemmata.ExtendedFormulations (NonnegativeFactorization nonnegativeRank nonnegativeRank_le
+  le_nonnegativeRank)
+
 /-- The factor index handles empty sizes without a truncated-arithmetic artifact. -/
 theorem count_boundary :
     Fintype.card (Cert 0) = 0 ∧ Fintype.card (Cert 1) = 0 ∧

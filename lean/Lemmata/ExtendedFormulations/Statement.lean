@@ -1,6 +1,7 @@
 module
 
 public import Lemmata.ExtendedFormulations.Defs.Extension
+public import Lemmata.ExtendedFormulations.Defs.Bundled
 public import Lemmata.ExtendedFormulations.Defs.Cover
 public import Lemmata.ExtendedFormulations.Defs.PSD
 public import Lemmata.ExtendedFormulations.Defs.Problem
@@ -146,6 +147,22 @@ def RankSubmatrix : Prop :=
   ∀ {I : Type u} {J : Type v} {I' : Type w} {J' : Type x} (M : Matrix I J ℝ) (f : I' → I)
     (g : J' → J),
     nonnegRank (M.submatrix f g) ≤ nonnegRank M ∧ lpRank (M.submatrix f g) ≤ lpRank M
+
+/-- **The nonnegative rank through bundled factorizations.** Let the matrix `M` be given as a
+function of a row and a column, and call a family of `k` nonnegative functions on the rows
+together with a family of `k` nonnegative functions on the columns whose products add up to `M` a
+bundled factorization with `k` summands. The nonnegative rank of `M` is at most `k` exactly when
+there is a bundled factorization with `k` summands. A bound that holds for the number of summands
+of every bundled factorization is a lower bound on the nonnegative rank. If a bundled
+factorization exists, the nonnegative rank is a natural number `r` and there is a bundled
+factorization with `r` summands. -/
+def BundledRank : Prop :=
+  ∀ {I : Type u} {J : Type v} (M : I → J → ℝ),
+    (∀ k : ℕ, nonnegRank (M : Matrix I J ℝ) ≤ k ↔ Nonempty (NonnegativeFactorization M k)) ∧
+    (∀ x : ℕ∞, (∀ k : ℕ, NonnegativeFactorization M k → x ≤ k) →
+      x ≤ nonnegRank (M : Matrix I J ℝ)) ∧
+    ∀ k : ℕ, NonnegativeFactorization M k →
+      ∃ r : ℕ, nonnegRank (M : Matrix I J ℝ) = r ∧ Nonempty (NonnegativeFactorization M r)
 
 /-! ### LP formulations of a matrix -/
 

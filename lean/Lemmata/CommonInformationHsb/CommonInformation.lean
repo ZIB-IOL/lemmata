@@ -18,7 +18,7 @@ information of a seed the cost of the one is the information of the other.
 namespace Lemmata.CommonInformationHsb
 
 open scoped BigOperators
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 
 variable {I J : Type*} [Fintype I] [Fintype J]
 

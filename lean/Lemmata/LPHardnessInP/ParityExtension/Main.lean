@@ -11,7 +11,7 @@ public import Lemmata.LPHardnessInP.ParityExtension.ConcreteData
 
 namespace Lemmata.LPHardnessInP.ParityExtension
 
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 open Lemmata.LPHardnessInP.Parity
 
 -- DOCS_BEGIN_MAIN

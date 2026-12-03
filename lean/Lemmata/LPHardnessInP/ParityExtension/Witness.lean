@@ -10,7 +10,7 @@ public import Mathlib.Tactic
 namespace Lemmata.LPHardnessInP.ParityExtension
 
 open scoped BigOperators
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 open Lemmata.LPHardnessInP.Parity
 
 variable {I J : Type*} [Fintype I] [Fintype J]

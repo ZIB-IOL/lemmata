@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Ring
 
 namespace Lemmata.LPHardnessInP.CostTransfer
 
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 open Lemmata.LPHardnessInP.RankReduction
 open scoped BigOperators
 

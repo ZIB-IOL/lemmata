@@ -19,7 +19,7 @@ the affine form of Farkas' lemma of `extended-formulations-core`.
 
 namespace Lemmata.LPHardnessInP.Unconditional
 
-open Lemmata.SpanningTreeMinSplit Lemmata.ExtendedFormulations
+open Lemmata.ExtendedFormulations
 open Lemmata.LPHardnessInP.Matching Lemmata.LPHardnessInP.Formulation Lemmata.LPHardnessInP.Joins
 
 universe u v
@@ -46,7 +46,8 @@ theorem degree_matchingGraph (μ : V → V) (hμ : ExtendedFormulations.IsPerfec
   exact ⟨μ v, rfl, fun w (hw : μ v = w) => hw.symm⟩
 
 /-- The matching of this entry that is given by an involution without fixed points. -/
-def ofInvolution (μ : {μ : V → V // ExtendedFormulations.IsPerfectMatching μ}) : PerfectMatching V :=
+def ofInvolution (μ : {μ : V → V // ExtendedFormulations.IsPerfectMatching μ}) :
+    PerfectMatching V :=
   ⟨matchingGraph μ.1 μ.2, degree_matchingGraph μ.1 μ.2⟩
 
 /-- A set of odd size, as an odd cut of this entry. -/

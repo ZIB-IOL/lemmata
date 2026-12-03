@@ -370,6 +370,10 @@ exports:
     kind: theorem
     page: index.md
     label: prop-extended-formulations-core-rows-constant-sum
+  - name: Lemmata.ExtendedFormulations.bundled_rank
+    kind: theorem
+    page: index.md
+    label: prop-extended-formulations-core-bundled-rank
   - name: Lemmata.ExtendedFormulations.formulation_factorization
     kind: theorem
     page: index.md

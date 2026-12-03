@@ -44,8 +44,11 @@ nonnegative function on the columns whose products sum to $M$.
 ```
 
 This bundled form of a nonnegative factorization, a family of $k$ rank-one summands
-instead of a pair of nonnegative matrices, is the form in which the factorizations of
-this entry and of the entries that build on it are constructed.
+instead of a pair of nonnegative matrices, is the form in which the factorization of
+this entry is constructed. The bundled form and this characterization are part of
+[the core](../extended-formulations-core/index.md#prop-extended-formulations-core-bundled-rank),
+from which the other entries that use them take them; the statement is kept here as
+well.
 
 ```{prf:theorem} Full-slack nonnegative-rank bound
 :label: thm-spanning-tree-min-split

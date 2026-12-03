@@ -7,7 +7,7 @@ public import Lemmata.CommonInformationHsb.Factorization
 namespace Lemmata.CommonInformationHsb
 
 open scoped BigOperators
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 
 variable {I J K : Type*} [Fintype I] [Fintype J] [Fintype K]
 

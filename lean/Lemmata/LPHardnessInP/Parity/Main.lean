@@ -162,7 +162,7 @@ theorem parity_matching_lp_lower_bound
     (C : Lemmata.LPHardnessInP.Formulation.CertifiedLP (V := V)
       (fun (L : ParityLabel n) M => matchingCost L (2 * (α - 1) * n) M)
       (fun _ => ((n : ℝ) + 2 * (α - 1) * n) / α) m)
-    (source_lower_bound : (K : ℕ∞) ≤ Lemmata.SpanningTreeMinSplit.nonnegativeRank
+    (source_lower_bound : (K : ℕ∞) ≤ Lemmata.ExtendedFormulations.nonnegativeRank
       (fun (L : ParityLabel n) (M : ParityMatching n) =>
         (violationCount L M : ℝ) - 1 / (2 * α))) :
     K ≤ m + 1 := by

@@ -9,7 +9,7 @@ public import Lemmata.LPHardnessInP.Formulation.Main
 namespace Lemmata.LPHardnessInP.Joins
 
 open scoped BigOperators
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations hiding crossing matchingSlack
 open Lemmata.LPHardnessInP.Matching
 open Lemmata.LPHardnessInP.Formulation
 

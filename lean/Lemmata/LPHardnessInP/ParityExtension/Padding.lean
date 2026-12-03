@@ -10,7 +10,7 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 namespace Lemmata.LPHardnessInP.ParityExtension
 
 open scoped BigOperators
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 open Lemmata.LPHardnessInP.Parity
 
 /-- Add `d` pairs with left label one and right label zero. This changes

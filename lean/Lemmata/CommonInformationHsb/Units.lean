@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace Lemmata.CommonInformationHsb
 
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 open scoped BigOperators
 
 variable {I J : Type*} [Fintype I] [Fintype J]

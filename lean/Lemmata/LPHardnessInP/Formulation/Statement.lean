@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.SpanningTreeMinSplit.Main
+public import Lemmata.ExtendedFormulations.Main
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 
 @[expose] public section
@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 namespace Lemmata.LPHardnessInP.Formulation
 
 open scoped BigOperators
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 
 /-- An affine LP with a common realization of the solutions and explicit
 nonnegative certificates for the objective bounds.
