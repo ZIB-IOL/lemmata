@@ -20,7 +20,7 @@ namespace Lemmata.CommonInfoUDISJ
 open Lemmata.ExtendedFormulations
 open scoped Pointwise
 
-universe u v w
+universe u v w x
 
 /-! ### Entropy and Hellinger distance -/
 
@@ -330,6 +330,62 @@ def XcCorRemovalFixedSize : Prop :=
           ((Fintype.card α - j).choose j * (1 / 2) ^ (Fintype.card α + j + j))) *
             2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) →
         (k : ℕ∞) < xcPair (corPolytopeOn ℬ) (ρ • corRelaxationOn 𝒜)
+
+/-! ### Submatrices of arbitrary nonnegative matrices -/
+
+/-- **Removal of rows and columns of a nonnegative matrix.** Let `M` be a nonnegative matrix
+with a condition `ω`, and let `R` be a set of rows and `C` a set of columns. With the weights
+`ω z a b * M a b` of the triples of a value of the condition, a row and a column, the total
+weight times the common information of `M` is at most the weight of `R × C` times the common
+information of the submatrix on `R × C`, plus the weight of the rows outside `R` times the
+logarithm of their number, plus the weight of the entries with the row in `R` and the column
+outside `C` times the logarithm of the number of the columns outside `C`, plus the total weight
+times `log 3`. -/
+def RemovalGeneral : Prop :=
+  ∀ {Λ : Type u} {I : Type v} {J : Type w} [Fintype Λ] [Fintype I] [Fintype J] [DecidableEq I]
+    [DecidableEq J] (M : Matrix I J ℝ) (ω : Λ → Matrix I J ℝ) (R : Finset I) (C : Finset J),
+    (∀ a b, 0 ≤ M a b) → (∀ z a b, 0 ≤ ω z a b) →
+      (∑ z, ∑ a, ∑ b, ω z a b * M a b) * commonInfoGiven M ω ≤
+        (∑ z, ∑ a ∈ R, ∑ b ∈ C, ω z a b * M a b) *
+            commonInfoGiven (M.submatrix (Subtype.val : R → I) (Subtype.val : C → J))
+              (fun z => (ω z).submatrix Subtype.val Subtype.val) +
+          (∑ z, ∑ a ∈ Rᶜ, ∑ b, ω z a b * M a b) * Real.log Rᶜ.card +
+          (∑ z, ∑ a ∈ R, ∑ b ∈ Cᶜ, ω z a b * M a b) * Real.log Cᶜ.card +
+          (∑ z, ∑ a, ∑ b, ω z a b * M a b) * Real.log 3
+
+/-- **The printed form of the removal theorem fails.** There are a nonnegative matrix `M` whose
+entries sum to one, a set `R` of rows and a set `C` of columns for which inequality (14) of the
+paper fails for the trivial condition: with the row `A` and the column `B` of the induced
+distribution and the submatrix `S` on `R × C`,
+`P[A ∈ R, B ∈ C] · C[S] < C[M] - P[A ∉ R] · H[A] - P[B ∉ C] · H[B] - log 3`. -/
+def RemovalPrintedFails : Prop :=
+  ∃ (M : Matrix (Option (Fin 2048)) (Option (Fin 2048)) ℝ)
+    (R C : Finset (Option (Fin 2048))), (∀ a b, 0 ≤ M a b) ∧ ∑ a, ∑ b, M a b = 1 ∧
+      (∑ a ∈ R, ∑ b ∈ C, M a b) * commonInfo (M.submatrix
+          (Subtype.val : R → Option (Fin 2048)) (Subtype.val : C → Option (Fin 2048))) <
+        commonInfo M -
+          (∑ a ∈ Rᶜ, ∑ b, M a b) * entropy (law (inducedLaw M) Prod.fst) -
+          (∑ a, ∑ b ∈ Cᶜ, M a b) * entropy (law (inducedLaw M) Prod.snd) - Real.log 3
+
+/-- **Families of submatrices of a nonnegative matrix.** Let `M` be a nonnegative matrix with a
+condition `ω`, and let `(R i, C i)`, for `i` in a finite set with `m` elements, be sets of rows
+and of columns such that every entry lies in `R i × C i` for exactly `c ≥ 1` indices `i`. Then
+the sum over `i` of the weight of `R i × C i` times the common information of the submatrix on
+`R i × C i` is at least `c` times the total weight times the common information of `M` plus
+`log c - log m`. In terms of the random submatrix whose probability is proportional to its
+weight, the expected common information is at least the common information of `M` plus the
+logarithm of the fraction `c / m`. -/
+def RandomGeneral : Prop :=
+  ∀ {Λ : Type u} {I : Type v} {J : Type w} {ι : Type x} [Fintype Λ] [Fintype I] [Fintype J]
+    [Fintype ι] [DecidableEq I] [DecidableEq J] [DecidableEq ι] (M : Matrix I J ℝ)
+    (ω : Λ → Matrix I J ℝ) (R : ι → Finset I) (C : ι → Finset J) (c : ℕ), 0 < c →
+    (∀ a b, 0 ≤ M a b) → (∀ z a b, 0 ≤ ω z a b) →
+    (∀ a b, (Finset.univ.filter fun i => a ∈ R i ∧ b ∈ C i).card = c) →
+      c * (∑ z, ∑ a, ∑ b, ω z a b * M a b) *
+          (commonInfoGiven M ω + (Real.log c - Real.log (Fintype.card ι))) ≤
+        ∑ i, (∑ z, ∑ a ∈ R i, ∑ b ∈ C i, ω z a b * M a b) *
+          commonInfoGiven (M.submatrix (Subtype.val : R i → I) (Subtype.val : C i → J))
+            (fun z => (ω z).submatrix Subtype.val Subtype.val)
 
 /-! ### Approximate fooling sets -/
 

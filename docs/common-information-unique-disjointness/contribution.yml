@@ -7,9 +7,9 @@ topics: [extended-formulations, nonnegative-rank, common-information]
 note: >-
   Formalizes Lemmas 2.4, 2.5 and 3.5, Theorems 4.1, 4.4 (first claim) and 4.5, a bound for arbitrary
   submatrices of unique disjointness with Lemma 5.8 and Corollaries 5.3, 5.7 and 5.10 to 5.13 as
-  consequences, and Corollaries 6.1, 6.3 and 6.4 of @braun2013common, on top of the framework of
-  common information in the shared entry on extended formulations. Numbers refer to revision 5 of
-  the full version, ECCC report TR13-056.
+  consequences, Theorems 5.2 and 5.6 (the second in a corrected form), and Corollaries 6.1, 6.3 and
+  6.4 of @braun2013common, on top of the framework of common information in the shared entry on
+  extended formulations. Numbers refer to revision 5 of the full version, ECCC report TR13-056.
 abstract: >-
   Following Braun and Pokutta, common information shows that the shifts of the unique disjointness
   matrix have exponential nonnegative rank. Let $M$ be a nonnegative matrix whose rows and columns
@@ -208,3 +208,15 @@ exports:
     kind: theorem
     page: index.md
     label: cor-common-information-unique-disjointness-xc-cor-removal-fixed-size
+  - name: Lemmata.CommonInfoUDISJ.removal_general
+    kind: theorem
+    page: index.md
+    label: thm-common-information-unique-disjointness-removal-general
+  - name: Lemmata.CommonInfoUDISJ.removal_printed_fails
+    kind: theorem
+    page: index.md
+    label: prop-common-information-unique-disjointness-removal-printed-fails
+  - name: Lemmata.CommonInfoUDISJ.random_general
+    kind: theorem
+    page: index.md
+    label: thm-common-information-unique-disjointness-random-general
