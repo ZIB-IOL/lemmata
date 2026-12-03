@@ -185,6 +185,10 @@ exports:
     kind: theorem
     page: index.md
     label: cor-common-information-unique-disjointness-random-submatrices
+  - name: Lemmata.CommonInfoUDISJ.random_submatrices_uniform
+    kind: theorem
+    page: index.md
+    label: cor-common-information-unique-disjointness-random-submatrices-uniform
   - name: Lemmata.CommonInfoUDISJ.no_disjoint_pairs
     kind: theorem
     page: index.md
