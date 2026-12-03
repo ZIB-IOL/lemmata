@@ -1,0 +1,59 @@
+schema_version: 1
+id: three-space-coloring
+lean_namespace: Lemmata.ThreeSpaceColoring
+subject: math.CO
+cross_lists: [math.MG]
+contributors:
+  - {name: Nico Pelleriti, orcid: 0009-0000-5193-184X}
+abstract: >-
+  The unit-distance chromatic number of Euclidean three-space lies between
+  eight and fifteen. A uniform obstruction on the unit sphere and two
+  incompatible estimates for three-color overlap exclude measurable
+  seven-colorings. A three-dimensional transfer theorem extends the lower
+  bound to arbitrary colorings. A lattice coloring gives the upper bound.
+license: Apache-2.0
+ai_use: >-
+  The Lean formalization and accompanying explanations were prepared with Codex.
+pages:
+  - index.md
+exports:
+  - name: Lemmata.ThreeSpaceColoring.sphere_angle_criterion
+    kind: theorem
+    page: index.md
+    label: lem-three-space-coloring-angle
+  - name: Lemmata.ThreeSpaceColoring.compact_open_cover_impossible
+    kind: theorem
+    page: index.md
+    label: lem-three-space-coloring-cover
+  - name: Lemmata.ThreeSpaceColoring.overlap_volume_lower
+    kind: theorem
+    page: index.md
+    label: thm-three-space-coloring-volume
+  - name: Lemmata.ThreeSpaceColoring.spherical_translation_estimate
+    kind: theorem
+    page: index.md
+    label: thm-three-space-coloring-translation
+  - name: Lemmata.ThreeSpaceColoring.measurable_reduction
+    kind: theorem
+    page: index.md
+    label: thm-three-space-coloring-reduction
+  - name: Lemmata.ThreeSpaceColoring.spherical_compactness
+    kind: theorem
+    page: index.md
+    label: thm-three-space-coloring-compactness
+  - name: Lemmata.ThreeSpaceColoring.uniform_weak_sphere_exclusion
+    kind: theorem
+    page: index.md
+    label: thm-three-space-coloring-exclusion
+  - name: Lemmata.ThreeSpaceColoring.measurable_eight
+    kind: theorem
+    page: index.md
+    label: thm-three-space-coloring-eight
+  - name: Lemmata.ThreeSpaceColoring.measurable_spherical_completion
+    kind: theorem
+    page: index.md
+    label: thm-three-space-coloring-completion
+  - name: Lemmata.ThreeSpaceColoring.ordinary_bounds
+    kind: theorem
+    page: index.md
+    label: thm-three-space-coloring-ordinary
