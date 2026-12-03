@@ -27,6 +27,11 @@ element of `a` shows heads and no element of `b` shows tails, and zero otherwise
 def udisjCondition (α : Type*) [DecidableEq α] : Finset α → Matrix (Finset α) (Finset α) ℝ :=
   fun c a b => if Disjoint a c ∧ b ⊆ c then 1 else 0
 
+/-- The **condition that the row set and the column set are disjoint**: an event, with one
+value, whose weight is one at the disjoint pairs and zero at the others. -/
+def disjointCondition (α : Type*) [DecidableEq α] : Unit → Matrix (Finset α) (Finset α) ℝ :=
+  fun _ a b => if Disjoint a b then 1 else 0
+
 /-- The **mass** of a family `𝒜` of row sets and a family `ℬ` of column sets under the
 condition of unique disjointness: the probability that the row set lies in `𝒜` and the column
 set in `ℬ` when the row set `a`, the column set `b` and the coins `c` are uniform on the `4^n`

@@ -131,6 +131,147 @@ def NonnegRankSubmatrixUDISJ : Prop :=
       ∀ k : ℕ, (k : ℝ) < udisjMass 𝒜 ℬ * 2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) →
         (k : ℕ∞) < nonnegRank M
 
+/-- **The mass after a homogeneous removal.** If at most a `δr`-fraction of the row sets of
+every size is missing in `𝒜` and at most a `δc`-fraction of the column sets of every size is
+missing in `ℬ`, the mass of the two families is at least `1 - δr - δc`. -/
+def MassHomogeneous : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (𝒜 ℬ : Finset (Finset α)) (δr δc : ℝ),
+    (∀ k, ((Finset.univ.filter fun s : Finset α => s ∉ 𝒜 ∧ s.card = k).card : ℝ) ≤
+      δr * (Fintype.card α).choose k) →
+    (∀ k, ((Finset.univ.filter fun s : Finset α => s ∉ ℬ ∧ s.card = k).card : ℝ) ≤
+      δc * (Fintype.card α).choose k) →
+      1 - δr - δc ≤ udisjMass 𝒜 ℬ
+
+/-- **Homogeneous removal of rows and columns.** Let `M` be a nonnegative matrix on families
+`𝒜` and `ℬ` of subsets of an `n`-element set, with entries `ρ ≥ 1` on disjoint pairs and `ρ - 1`
+on pairs with exactly one common element. If at most a `δr`-fraction of the row sets of every
+size and at most a `δc`-fraction of the column sets of every size are missing, the nonnegative
+rank of `M` is at least `(1 - δr - δc) · 2 ^ (n / (8 ρ))`. -/
+def RemovalHomogeneous : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (𝒜 ℬ : Finset (Finset α)) (M : Matrix 𝒜 ℬ ℝ)
+    (ρ δr δc : ℝ), 1 ≤ ρ → (∀ a b, 0 ≤ M a b) → (∀ a b, Disjoint a.1 b.1 → M a b = ρ) →
+    (∀ a b, (a.1 ∩ b.1).card = 1 → M a b = ρ - 1) →
+    (∀ k, ((Finset.univ.filter fun s : Finset α => s ∉ 𝒜 ∧ s.card = k).card : ℝ) ≤
+      δr * (Fintype.card α).choose k) →
+    (∀ k, ((Finset.univ.filter fun s : Finset α => s ∉ ℬ ∧ s.card = k).card : ℝ) ≤
+      δc * (Fintype.card α).choose k) →
+      ∀ k : ℕ, (k : ℝ) < (1 - δr - δc) * 2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) →
+        (k : ℕ∞) < nonnegRank M
+
+/-- **Homogeneous removal of rows and columns, as printed.** In the situation of
+`RemovalHomogeneous`, with `0 ≤ δr < 1` and `0 ≤ δc < 1`, the nonnegative rank of `M` is at
+least `2 ^ ((1 / (8 ρ) - (δr + δc)) n) / 3`. -/
+def RemovalHomogeneousPrinted : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (𝒜 ℬ : Finset (Finset α)) (M : Matrix 𝒜 ℬ ℝ)
+    (ρ δr δc : ℝ), 1 ≤ ρ → 0 ≤ δr → δr < 1 → 0 ≤ δc → δc < 1 → (∀ a b, 0 ≤ M a b) →
+    (∀ a b, Disjoint a.1 b.1 → M a b = ρ) → (∀ a b, (a.1 ∩ b.1).card = 1 → M a b = ρ - 1) →
+    (∀ k, ((Finset.univ.filter fun s : Finset α => s ∉ 𝒜 ∧ s.card = k).card : ℝ) ≤
+      δr * (Fintype.card α).choose k) →
+    (∀ k, ((Finset.univ.filter fun s : Finset α => s ∉ ℬ ∧ s.card = k).card : ℝ) ≤
+      δc * (Fintype.card α).choose k) →
+      ∀ k : ℕ, (k : ℝ) < 2 ^ ((1 / (8 * ρ) - (δr + δc)) * Fintype.card α) / 3 →
+        (k : ℕ∞) < nonnegRank M
+
+/-- **The mass of the sets of a fixed size.** The mass of the family of all sets with `k`
+elements, taken for the rows and for the columns, is `C(n, k) · C(n - k, k) / 2^(n + 2k)`. For
+families `𝒜` and `ℬ` of sets with `k` elements in which at most a `δr`-fraction and a
+`δc`-fraction of all such sets are missing, the mass is at least `1 - δr - δc` times this
+number. For `n = 4k` the number is at least `1 / ((4k + 1) (2k + 1))`. -/
+def MassFixedSize : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (k : ℕ),
+    udisjMass (Finset.powersetCard k (Finset.univ : Finset α))
+        (Finset.powersetCard k Finset.univ) =
+      (Fintype.card α).choose k * ((Fintype.card α - k).choose k *
+        (1 / 2) ^ (Fintype.card α + k + k)) ∧
+    (∀ (𝒜 ℬ : Finset (Finset α)) (δr δc : ℝ), 𝒜 ⊆ Finset.powersetCard k Finset.univ →
+      ℬ ⊆ Finset.powersetCard k Finset.univ →
+      ((Finset.powersetCard k (Finset.univ : Finset α) \ 𝒜).card : ℝ) ≤
+        δr * (Fintype.card α).choose k →
+      ((Finset.powersetCard k (Finset.univ : Finset α) \ ℬ).card : ℝ) ≤
+        δc * (Fintype.card α).choose k →
+        (1 - δr - δc) * ((Fintype.card α).choose k * ((Fintype.card α - k).choose k *
+          (1 / 2) ^ (Fintype.card α + k + k))) ≤ udisjMass 𝒜 ℬ) ∧
+    (Fintype.card α = 4 * k → 1 ≤ ((4 * k + 1) * (2 * k + 1) : ℝ) *
+      udisjMass (Finset.powersetCard k (Finset.univ : Finset α))
+        (Finset.powersetCard k Finset.univ))
+
+/-- **Forgetting a condition.** The common information of a nonnegative matrix given a
+condition is at most its common information given the event whose weight is the sum of the
+weights of the condition: conditioning on a random variable that depends only on the row and
+the column does not increase the information of a seed. -/
+def CommonInfoForget : Prop :=
+  ∀ {Λ : Type u} {I : Type v} {J : Type w} [Fintype Λ] [Fintype I] [Fintype J]
+    (M : Matrix I J ℝ) (ω : Λ → Matrix I J ℝ), (∀ a b, 0 ≤ M a b) → (∀ z a b, 0 ≤ ω z a b) →
+      commonInfoGiven M ω ≤
+        commonInfoGiven M fun _ : Unit => (fun a b => ∑ z, ω z a b : Matrix I J ℝ)
+
+/-- **Sets of a fixed size.** Let `2k ≤ n`, and let `M` be a nonnegative matrix whose rows and
+columns are the subsets with `k` elements of an `n`-element set, with entries `1` on disjoint
+pairs and `1 - ε` on pairs with exactly one common element, where `ε ≤ 1`. Then the common
+information of `M` given the event that the row and the column are disjoint is at least
+`log 2 · ε · n / 8 + log (C(n, k) · C(n - k, k) / 2^(n + 2k))` nats. -/
+def CommonInfoFixedSize : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (k : ℕ)
+    (M : Matrix (Finset.powersetCard k (Finset.univ : Finset α))
+      (Finset.powersetCard k (Finset.univ : Finset α)) ℝ) (ε : ℝ),
+    2 * k ≤ Fintype.card α → ε ≤ 1 → (∀ a b, 0 ≤ M a b) →
+    (∀ a b, Disjoint a.1 b.1 → M a b = 1) → (∀ a b, (a.1 ∩ b.1).card = 1 → M a b = 1 - ε) →
+      Real.log 2 * ε * Fintype.card α / 8 + Real.log ((Fintype.card α).choose k *
+          ((Fintype.card α - k).choose k * (1 / 2) ^ (Fintype.card α + k + k))) ≤
+        commonInfoGiven M fun u => (disjointCondition α u).submatrix Subtype.val Subtype.val
+
+/-- **Sets of size `n / 4`.** For `n = 4k`, in the situation of `CommonInfoFixedSize`, the
+common information is at least `log 2 · ε · n / 8 - log ((n + 1) (n / 2 + 1))` nats. -/
+def CommonInfoQuarter : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (k : ℕ)
+    (M : Matrix (Finset.powersetCard k (Finset.univ : Finset α))
+      (Finset.powersetCard k (Finset.univ : Finset α)) ℝ) (ε : ℝ),
+    Fintype.card α = 4 * k → ε ≤ 1 → (∀ a b, 0 ≤ M a b) →
+    (∀ a b, Disjoint a.1 b.1 → M a b = 1) → (∀ a b, (a.1 ∩ b.1).card = 1 → M a b = 1 - ε) →
+      Real.log 2 * ε * Fintype.card α / 8 - Real.log ((4 * k + 1) * (2 * k + 1)) ≤
+        commonInfoGiven M fun u => (disjointCondition α u).submatrix Subtype.val Subtype.val
+
+/-- **Removal of rows and columns of a fixed size.** Let `𝒜` and `ℬ` be families of subsets
+with `k` elements of an `n`-element set in which at most a `δr`-fraction and a `δc`-fraction of
+all such sets are missing, and let `M` be a nonnegative matrix on `𝒜 × ℬ` with entries `ρ ≥ 1`
+on disjoint pairs and `ρ - 1` on pairs with exactly one common element. Then the nonnegative
+rank of `M` is at least
+`(1 - δr - δc) · C(n, k) · C(n - k, k) / 2^(n + 2k) · 2 ^ (n / (8 ρ))`. -/
+def RemovalFixedSize : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (k : ℕ) (𝒜 ℬ : Finset (Finset α))
+    (M : Matrix 𝒜 ℬ ℝ) (ρ δr δc : ℝ), 𝒜 ⊆ Finset.powersetCard k Finset.univ →
+    ℬ ⊆ Finset.powersetCard k Finset.univ → 1 ≤ ρ → (∀ a b, 0 ≤ M a b) →
+    (∀ a b, Disjoint a.1 b.1 → M a b = ρ) → (∀ a b, (a.1 ∩ b.1).card = 1 → M a b = ρ - 1) →
+    ((Finset.powersetCard k (Finset.univ : Finset α) \ 𝒜).card : ℝ) ≤
+      δr * (Fintype.card α).choose k →
+    ((Finset.powersetCard k (Finset.univ : Finset α) \ ℬ).card : ℝ) ≤
+      δc * (Fintype.card α).choose k →
+      ∀ r : ℕ, (r : ℝ) < (1 - δr - δc) * ((Fintype.card α).choose k *
+          ((Fintype.card α - k).choose k * (1 / 2) ^ (Fintype.card α + k + k))) *
+            2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) → (r : ℕ∞) < nonnegRank M
+
+/-- **Families of submatrices.** Let `(𝒜 i, ℬ i)`, for `i` in a finite set, be families of
+subsets of an `n`-element set such that every disjoint pair of a row set and a column set lies
+in `𝒜 i × ℬ i` for at least a `γ`-fraction of the indices `i`. For every `i` let `M i` be a
+nonnegative matrix on `𝒜 i × ℬ i` with entries `ρ ≥ 1` on disjoint pairs and `ρ - 1` on pairs
+with exactly one common element, of nonnegative rank at most `r i`. Then the average of the
+numbers `r i` is at least `γ · 2 ^ (n / (8 ρ))`. -/
+def RandomSubmatrices : Prop :=
+  ∀ {α : Type u} {ι : Type v} [Fintype α] [DecidableEq α] [Fintype ι]
+    (𝒜 ℬ : ι → Finset (Finset α)) (M : ∀ i, Matrix (𝒜 i) (ℬ i) ℝ) (ρ γ : ℝ) (r : ι → ℕ),
+    1 ≤ ρ → (∀ i a b, 0 ≤ M i a b) → (∀ i a b, Disjoint a.1 b.1 → M i a b = ρ) →
+    (∀ i a b, (a.1 ∩ b.1).card = 1 → M i a b = ρ - 1) →
+    (∀ a b : Finset α, Disjoint a b →
+      γ * Fintype.card ι ≤ ((Finset.univ.filter fun i => a ∈ 𝒜 i ∧ b ∈ ℬ i).card : ℝ)) →
+    (∀ i, nonnegRank (M i) ≤ r i) →
+      γ * Fintype.card ι * 2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) ≤ ∑ i, (r i : ℝ)
+
+/-- **Submatrices without disjoint pairs.** If no row set of `𝒜` is disjoint from a column set
+of `ℬ`, then `|𝒜| · |ℬ| ≤ 4^(n - 1)`. -/
+def NoDisjointPairs : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (𝒜 ℬ : Finset (Finset α)),
+    (∀ a ∈ 𝒜, ∀ b ∈ ℬ, ¬Disjoint a b) → 4 * (𝒜.card * ℬ.card) ≤ 4 ^ Fintype.card α
+
 /-! ### Approximate fooling sets -/
 
 /-- **Entropy and square roots.** The entropy of a distribution `p` on a finite set is at most

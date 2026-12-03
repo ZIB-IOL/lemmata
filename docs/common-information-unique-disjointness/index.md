@@ -15,9 +15,10 @@ factorizations (Lemma 3.5), the lower bound on the common information of the mat
 pattern of unique disjointness (Theorem 4.1), the nonnegative rank of the shifts of the unique
 disjointness matrix (Theorem 4.4), the resulting bound for approximations of the correlation
 polytope (Theorem 4.5), the robustness of these bounds under the removal of rows and columns
-(Section 5), in the form of a bound for arbitrary submatrices, and the information-theoretic
-fooling set method with its application to shifts and to the cube (Lemma 2.5, Corollaries 6.1,
-6.3 and 6.4). Numbers refer to revision 5 of the full version, ECCC report TR13-056.
+(Section 5: a bound for arbitrary submatrices, from which Corollaries 5.3, 5.7 and 5.10 and
+Lemma 5.8 are derived), and the information-theoretic fooling set method with its application
+to shifts and to the cube (Lemma 2.5, Corollaries 6.1, 6.3 and 6.4). Numbers refer to revision 5
+of the full version, ECCC report TR13-056.
 :::
 
 :::{admonition} Errata
@@ -480,6 +481,201 @@ sums over the coins $c'$ of the other elements apart, where the four sums are pr
 $R_s Q_t$; then no computation with the distribution of $(A_j, B_j)$ is needed, and the bound
 does not depend on the families.
 
+## Robustness: the removal of rows and columns
+
+The statements of the paper on the removal of rows and columns follow by estimating the mass.
+Under the condition a set $a$ is the row set with probability $3^{n - |a|} / 4^n$, and the
+same holds for the column set: there are $3^{n - |a|}$ pairs $(b, c)$ with $b \subseteq c$ and
+$a \cap c = \emptyset$. This depends only on the size of $a$.
+
+```{prf:proposition} The mass after a homogeneous removal
+:label: prop-common-information-unique-disjointness-mass-homogeneous
+:nonumber:
+
+Let $\mathcal{A}$ and $\mathcal{B}$ be families of subsets of $[n]$ such that, for every $k$, at
+most an $\alpha$-fraction of the sets with $k$ elements is missing in $\mathcal{A}$ and at most
+a $\beta$-fraction is missing in $\mathcal{B}$. Then
+$p(\mathcal{A}, \mathcal{B}) \ge 1 - \alpha - \beta$.
+```
+
+The row set lies outside $\mathcal{A}$ with probability at most
+$\alpha \sum_k \binom{n}{k} 3^{n-k} / 4^n = \alpha$, and the column set lies outside
+$\mathcal{B}$ with probability at most $\beta$.
+
+```{prf:theorem} Homogeneous removal of rows and columns
+:label: thm-common-information-unique-disjointness-removal-homogeneous
+:nonumber:
+
+Let $\rho \ge 1$, and let $M$ be a nonnegative matrix with the rows $\mathcal{A}$ and the
+columns $\mathcal{B}$ as in the proposition, with $M_{ab} = \rho$ if $a \cap b = \emptyset$ and
+$M_{ab} = \rho - 1$ if $|a \cap b| = 1$. Then
+
+$$
+\operatorname{rank}_+ M \ge (1 - \alpha - \beta) \cdot 2^{n / (8\rho)} .
+$$
+```
+
+```{prf:corollary} Homogeneous removal of rows and columns, as in the paper
+:label: cor-common-information-unique-disjointness-removal-homogeneous-printed
+:enumerator: 5.7
+
+In the same situation, for $0 \le \alpha, \beta \lt 1$,
+
+$$
+\operatorname{rank}_+ M \ge \frac{1}{3} \cdot 2^{(1/(8\rho) - (\alpha + \beta))\, n} .
+$$
+```
+
+This is the bound of the paper, $2^{(1/(8\rho) - (\alpha + \beta)) n - \log 3}$. It follows from
+the theorem: if $\alpha + \beta \le 2/3$, then $1 - \alpha - \beta \ge 1/3$; otherwise the
+exponent is negative, the bound is below $1$, and $M$ is not zero, because the empty set is
+among the rows and among the columns. The theorem shows that the removal costs at most the
+factor $1 - \alpha - \beta$, and nothing in the exponent.
+
+For random submatrices the paper states a bound on the expected nonnegative rank (Corollary
+5.3). The bound for submatrices gives a statement for the average over a family.
+
+```{prf:corollary} Families of submatrices
+:label: cor-common-information-unique-disjointness-random-submatrices
+:enumerator: 5.3
+
+Let $\rho \ge 1$ and let $(\mathcal{A}_i, \mathcal{B}_i)$, $i = 1, \dots, m$, be pairs of
+families of subsets of $[n]$ such that every pair of disjoint sets $(a, b)$ lies in
+$\mathcal{A}_i \times \mathcal{B}_i$ for at least $\gamma m$ indices $i$. For every $i$ let
+$M_i$ be a nonnegative matrix with the rows $\mathcal{A}_i$ and the columns $\mathcal{B}_i$,
+with entries $\rho$ at disjoint pairs and $\rho - 1$ at pairs with exactly one common element.
+Then
+
+$$
+\frac{1}{m} \sum_{i=1}^{m} \operatorname{rank}_+ M_i \ge \gamma \cdot 2^{n / (8\rho)} .
+$$
+```
+
+The masses $p(\mathcal{A}_i, \mathcal{B}_i)$ add up to at least $\gamma m$, since every
+disjoint pair is counted at least $\gamma m$ times and the probabilities of all pairs add up to
+one. If the pairs are all submatrices with $2^{(1 - \alpha) n}$ rows and $2^{(1 - \beta) n}$
+columns, then $\gamma = 2^{-(\alpha + \beta) n}$, and the average nonnegative rank of such a
+submatrix is at least $2^{(1/(8\rho) - \alpha - \beta) n}$, the bound of Corollary 5.3; this
+special case is not a formal statement of the entry. In the formal statement the ranks are
+bounded by natural numbers $r_i$ and the sum of the $r_i$ is estimated.
+
+The paper also notes how large a submatrix without any disjoint pair can be.
+
+```{prf:proposition} Submatrices without disjoint pairs
+:label: prop-common-information-unique-disjointness-no-disjoint-pairs
+:enumerator: 5.5
+
+If no set of $\mathcal{A}$ is disjoint from a set of $\mathcal{B}$, then
+$|\mathcal{A}| \cdot |\mathcal{B}| \le 4^{n-1}$.
+```
+
+A set and its complement cannot lie in $\mathcal{A}$ and in $\mathcal{B}$, so
+$|\mathcal{A}| + |\mathcal{B}| \le 2^n$. The sets that contain a fixed element, taken for both
+families, attain the bound. Such a submatrix has mass zero.
+
+The second topic of the section is the restriction to the sets of a fixed size $k$. Their mass
+is the probability that $A$ and $B$ both have $k$ elements.
+
+```{prf:proposition} The mass of the sets of a fixed size
+:label: prop-common-information-unique-disjointness-mass-fixed-size
+:nonumber:
+
+Let $\mathcal{K}$ be the family of the subsets of $[n]$ with $k$ elements. Then
+
+$$
+p(\mathcal{K}, \mathcal{K}) = \binom{n}{k} \binom{n-k}{k}\, 2^{-(n + 2k)} ,
+$$
+
+and for $n = 4k$ this is at least $1 / ((n + 1)(n/2 + 1))$. If
+$\mathcal{A}, \mathcal{B} \subseteq \mathcal{K}$ and at most an $\alpha$-fraction of
+$\mathcal{K}$ is missing in $\mathcal{A}$ and at most a $\beta$-fraction in $\mathcal{B}$, then
+$p(\mathcal{A}, \mathcal{B}) \ge (1 - \alpha - \beta)\, p(\mathcal{K}, \mathcal{K})$.
+```
+
+There are $\binom{n}{k} \binom{n-k}{k}$ disjoint pairs of sets with $k$ elements, each of
+probability $2^{-(n + 2k)}$, and every set of $\mathcal{K}$ lies in the same number of them. For
+$n = 4k$ the number of pairs is $\binom{4k}{2k} \binom{2k}{k}$, and a central binomial
+coefficient $\binom{2m}{m}$ is at least $4^m / (2m + 1)$.
+
+In Lemma 5.8 the condition is the event $A \cap B = \emptyset$ alone, without the coins.
+
+```{prf:definition} The condition that the row and the column are disjoint
+:label: def-common-information-unique-disjointness-disjoint-condition
+:nonumber:
+
+The condition with one value whose weight is $1$ at the pairs $(a, b)$ with
+$a \cap b = \emptyset$ and $0$ at the other pairs.
+```
+
+```{prf:lemma} Forgetting a condition
+:label: lem-common-information-unique-disjointness-forget
+:nonumber:
+
+Let $M$ be a nonnegative matrix and $\omega$ a condition with the values $z$, and let
+$\bar\omega$ be the condition with one value and the weights $\sum_z \omega_z(a, b)$. Then
+$C[M \mid \omega] \le C[M \mid \bar\omega]$.
+```
+
+Given the row and the column, the value of the condition is independent of the seed, so
+conditioning on it does not increase the information of the seed about the row and the column.
+This is the first step in the proof of Lemma 5.8 in the paper. For rows of one size and columns
+of one size, the sum of the weights of the condition of unique disjointness over the coins is
+$2^{n - |a| - |b|}$ at the disjoint pairs, a constant multiple of the weight of the event.
+
+```{prf:lemma} Sets of a fixed size
+:label: lem-common-information-unique-disjointness-fixed-size
+:enumerator: 5.8
+
+Let $2k \le n$ and $\varepsilon \le 1$, and let $M$ be a nonnegative matrix whose rows and
+columns are the subsets of $[n]$ with $k$ elements, with $M_{ab} = 1$ if $a \cap b = \emptyset$
+and $M_{ab} = 1 - \varepsilon$ if $|a \cap b| = 1$. Then
+
+$$
+C[M \mid A \cap B = \emptyset] \ge \ln 2 \cdot \frac{\varepsilon n}{8}
+  + \ln \Bigl( \binom{n}{k} \binom{n-k}{k}\, 2^{-(n + 2k)} \Bigr) .
+$$
+```
+
+```{prf:corollary} Sets of size $n/4$
+:label: cor-common-information-unique-disjointness-quarter
+:nonumber:
+
+For $n = 4k$, in the situation of the lemma,
+
+$$
+C[M \mid A \cap B = \emptyset] \ge \ln 2 \cdot \frac{\varepsilon n}{8}
+  - \ln \bigl( (n + 1)(n/2 + 1) \bigr) .
+$$
+```
+
+The paper states the lemma as $C[M_k \mid A \cap B = \emptyset] \ge n/(8\rho) - O(n^{1 - \epsilon})$
+bits for $k = n/4 + O(n^{1 - \epsilon})$, with $\varepsilon = 1/\rho$. The second term of the
+formal statement is the logarithm of the probability that both sets have $k$ elements. For
+$n = 4k$ it is of order $\ln n$. For other $k$ it is stated with the binomial coefficients and
+not evaluated further in this entry; by the usual estimates of binomial coefficients it is
+$-O((4k - n)^2 / n + \ln n)$.
+
+```{prf:corollary} Removal of rows and columns of a fixed size
+:label: cor-common-information-unique-disjointness-removal-fixed-size
+:enumerator: 5.10
+
+Let $\rho \ge 1$, let $\mathcal{A}$ and $\mathcal{B}$ be families of subsets of $[n]$ with $k$
+elements in which at most an $\alpha$-fraction and a $\beta$-fraction of all such sets are
+missing, and let $M$ be a nonnegative matrix with the rows $\mathcal{A}$ and the columns
+$\mathcal{B}$, with $M_{ab} = \rho$ if $a \cap b = \emptyset$ and $M_{ab} = \rho - 1$ if
+$|a \cap b| = 1$. Then
+
+$$
+\operatorname{rank}_+ M \ge (1 - \alpha - \beta)\, \binom{n}{k} \binom{n-k}{k}\,
+  2^{-(n + 2k)} \cdot 2^{n / (8\rho)} .
+$$
+```
+
+The paper has the bound $2^{(1/(8\rho) - (\alpha + \beta) H[1/4]) n - O(n^{1 - \epsilon})}$
+for $k = n/4 + O(n^{1 - \epsilon})$, where $H[1/4]$ is the binary entropy of $1/4$. Here the
+removal costs the factor $1 - \alpha - \beta$ and nothing in the exponent, and for $n = 4k$ the
+bound is at least $(1 - \alpha - \beta)\, 2^{n/(8\rho)} / ((n + 1)(n/2 + 1))$.
+
 ## Approximate fooling sets
 
 A fooling set of a nonnegative matrix $M$ is a set of entries $(a_i, b_i)$ with positive values
@@ -684,6 +880,21 @@ $\rho - 1 \le 1 / (2 (2n - 1)^2)$.
   in a form that does not depend on the submatrix. In the theorem on the nonnegative rank
   $\rho \ge 1$ is a hypothesis, because a submatrix need not contain a pair with exactly one
   common element.
+- The paper derives Corollaries 5.7 and 5.10 from a general theorem on the removal of rows and
+  columns (Theorem 5.6) and Corollary 5.3 from a general theorem on random submatrices
+  (Theorem 5.2). Here all three follow from the bound for submatrices, with better constants:
+  the removal of an $\alpha$-fraction of the rows and a $\beta$-fraction of the columns costs
+  the factor $1 - \alpha - \beta$ instead of the factor $2^{-(\alpha + \beta) n}/3$ of
+  Corollary 5.7 or $2^{-(\alpha + \beta) H[1/4] n}$ of Corollary 5.10. Corollary 5.7 is also
+  formalized with the bound as printed.
+- Corollary 5.3 is stated in the paper for a random submatrix whose probability is proportional
+  to the sum of its entries. The formal statement is for the uniform average over a family of
+  submatrices that covers every disjoint pair equally often, or at least a $\gamma$-fraction of
+  the time.
+- Lemma 5.8 and Corollary 5.10 are stated in the paper with error terms $O(n^{1 - \epsilon})$
+  for $k = n/4 + O(n^{1 - \epsilon})$. The formal statements hold for every $k \le n/2$ and
+  contain the probability $\binom{n}{k}\binom{n-k}{k} 2^{-(n+2k)}$ that both sets have $k$
+  elements; it is evaluated for $n = 4k$ only.
 - In Corollaries 6.1 and 6.3 the entries are a family indexed by a finite set; repetitions are
   allowed. In Corollary 6.3 the number $\delta_+$ bounds the crossed entries $M_{a_i b_j}$ with
   $i \ne j$. The paper writes it as a maximum over all pairs of entries of the fooling set, which
@@ -705,9 +916,11 @@ pairs). Not covered so far are the upper bounds of Proposition 4.3 with the seco
 Theorem 4.4 (the case $\rho = 1$, where the entry on exponential lower bounds has the stronger
 bound $(3/2)^n$ for the matrix $(1 - |a \cap b|)^2$), Corollary 6.6 on the bipartite matching
 polytope, which the paper states without proof, and Examples 6.7 and 6.8. Of Section 5 the
-entry has so far the bound for arbitrary submatrices, which contains inequality (15); the
-statements of the paper on the removal of rows and columns (Theorems 5.2 and 5.6, Lemmas 5.1
-and 5.8 and Corollaries 5.3, 5.7 and 5.10 to 5.13) are not covered yet.
+entry has the bound for arbitrary submatrices, which contains inequality (15), Observation
+5.5, Lemma 5.8 and Corollaries 5.3, 5.7 and 5.10 in the forms described above. Not covered yet
+are the two general theorems on submatrices (Theorems 5.2 and 5.6), Lemma 5.1, whose role is
+taken by the estimate for one element with weights, and the applications to extended
+formulations (Corollaries 5.11 to 5.13).
 
 ## The formal statements at a glance
 

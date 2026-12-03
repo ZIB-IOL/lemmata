@@ -6,31 +6,32 @@ cross_lists: [cs.CC, cs.IT]
 topics: [extended-formulations, nonnegative-rank, common-information]
 note: >-
   Formalizes Lemmas 2.4, 2.5 and 3.5, Theorems 4.1, 4.4 (first claim) and 4.5, a bound for arbitrary
-  submatrices of unique disjointness from the argument of Section 5, and Corollaries 6.1, 6.3 and
-  6.4 of @braun2013common, on top of the framework of common information in the shared entry on
-  extended formulations. Numbers refer to revision 5 of the full version, ECCC report TR13-056.
+  submatrices of unique disjointness with Lemma 5.8 and Corollaries 5.3, 5.7 and 5.10 as
+  consequences, and Corollaries 6.1, 6.3 and 6.4 of @braun2013common, on top of the framework of
+  common information in the shared entry on extended formulations. Numbers refer to revision 5 of
+  the full version, ECCC report TR13-056.
 abstract: >-
-  Common information gives a short proof that the shifts of the unique disjointness matrix have
-  exponential nonnegative rank. Following Braun and Pokutta, let $M$ be a nonnegative matrix whose
-  rows and columns are the subsets of an $n$-element set, with entry $1$ at disjoint pairs and $1 -
-  \varepsilon$ at pairs with exactly one common element. A nonnegative factorization of $M$ defines
-  a seed $\Pi$, the index of the term, given which the random row $A$ and the random column $B$ are
-  independent. For every seed $I[A, B; \Pi \mid D = 0, C] \ge \ln 2 \cdot \varepsilon n / 8$, where
-  $C$ consists of $n$ fair coins and $D = 0$ is the event that no element lies in $A$ when its coin
-  shows heads and none lies in $B$ when its coin shows tails. Under this condition the elements are
-  independent, so the information adds up, and for one element it is bounded by Lin's inequality
-  $h(p) \le 2 \ln 2 \sqrt{p(1-p)}$ and the cut-and-paste property of rank-one terms. Since a seed
-  with $r$ values has information at most $\ln r$, every nonnegative matrix with entries $\rho$ at
-  disjoint pairs and $\rho - 1$ at pairs with one common element has nonnegative rank at least
-  $2^{n/(8\rho)}$. Hence every polyhedron between the correlation polytope $\operatorname{COR}(n)$
-  and the dilate by $\rho \ge 1$ of its relaxation $Q(n)$ has extension complexity at least
-  $2^{n/(8\rho)} - 1$. The bound is robust: a submatrix with the rows $\mathcal{A}$ and the columns
-  $\mathcal{B}$ has nonnegative rank at least $p \cdot 2^{n/(8\rho)}$, where $p$ is the probability
-  of $A \in \mathcal{A}$, $B \in \mathcal{B}$ under the condition. The same tools give the
-  information-theoretic fooling set method: for entries $(a_i, b_i)$, $i = 1, \dots, m$, with
-  positive values, $\ln \operatorname{rank}_+ M \ge \ln m - \frac{\ln 2}{m} \sum_{i \ne j}
-  \sqrt{M_{a_i b_j} M_{a_j b_i} / (M_{a_i b_i} M_{a_j b_j})}$, so fooling sets survive small shifts
-  of the rows, as for the cube $[0, 1]^n$ in its dilates.
+  Following Braun and Pokutta, common information shows that the shifts of the unique disjointness
+  matrix have exponential nonnegative rank. Let $M$ be a nonnegative matrix whose rows and columns
+  are the subsets of an $n$-element set, with entry $1$ at disjoint pairs and $1 - \varepsilon$ at
+  pairs with exactly one common element. A nonnegative factorization of $M$ defines a seed $\Pi$,
+  the index of the term, given which the row $A$ and the column $B$ are independent. For every seed
+  $I[A, B; \Pi \mid D = 0, C] \ge \ln 2 \cdot \varepsilon n / 8$, where $C$ are $n$ fair coins and
+  $D = 0$ means that no element lies in $A$ if its coin shows heads or in $B$ if it shows tails.
+  Under this condition the elements are independent, the information adds up, and for one element it
+  is bounded by Lin's inequality $h(p) \le 2 \ln 2 \sqrt{p(1-p)}$ and the cut-and-paste property of
+  rank-one terms. Since a seed with $r$ values has information at most $\ln r$, every nonnegative
+  matrix with entries $\rho$ at disjoint pairs and $\rho - 1$ at pairs with one common element has
+  nonnegative rank at least $2^{n/(8\rho)}$. Hence every polyhedron between the correlation polytope
+  $\operatorname{COR}(n)$ and the dilate by $\rho \ge 1$ of its relaxation $Q(n)$ has extension
+  complexity at least $2^{n/(8\rho)} - 1$. The bound is robust: a submatrix with rows $\mathcal{A}$
+  and columns $\mathcal{B}$ has nonnegative rank at least $p \cdot 2^{n/(8\rho)}$, where $p$ is the
+  probability of $A \in \mathcal{A}$, $B \in \mathcal{B}$ under the condition; removing fractions
+  $\alpha$ of the rows and $\beta$ of the columns of every size costs a factor $1 - \alpha - \beta$.
+  The same tools give the information-theoretic fooling set method: for entries $(a_i, b_i)$, $i =
+  1, \dots, m$, with positive values, $\ln \operatorname{rank}_+ M \ge \ln m - \frac{\ln 2}{m}
+  \sum_{i \ne j} \sqrt{M_{a_i b_j} M_{a_j b_i} / (M_{a_i b_i} M_{a_j b_j})}$, so fooling sets
+  survive small shifts, as for the cube $[0, 1]^n$ in its dilates.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -67,6 +68,10 @@ exports:
     kind: definition
     page: index.md
     label: def-common-information-unique-disjointness-udisj-mass
+  - name: Lemmata.CommonInfoUDISJ.disjointCondition
+    kind: definition
+    page: index.md
+    label: def-common-information-unique-disjointness-disjoint-condition
   - name: Lemmata.CommonInfoUDISJ.lin_inequality
     kind: theorem
     page: index.md
@@ -135,3 +140,43 @@ exports:
     kind: theorem
     page: index.md
     label: thm-common-information-unique-disjointness-nonneg-rank-submatrix
+  - name: Lemmata.CommonInfoUDISJ.mass_homogeneous
+    kind: theorem
+    page: index.md
+    label: prop-common-information-unique-disjointness-mass-homogeneous
+  - name: Lemmata.CommonInfoUDISJ.removal_homogeneous
+    kind: theorem
+    page: index.md
+    label: thm-common-information-unique-disjointness-removal-homogeneous
+  - name: Lemmata.CommonInfoUDISJ.removal_homogeneous_printed
+    kind: theorem
+    page: index.md
+    label: cor-common-information-unique-disjointness-removal-homogeneous-printed
+  - name: Lemmata.CommonInfoUDISJ.mass_fixedSize
+    kind: theorem
+    page: index.md
+    label: prop-common-information-unique-disjointness-mass-fixed-size
+  - name: Lemmata.CommonInfoUDISJ.commonInfo_forget
+    kind: theorem
+    page: index.md
+    label: lem-common-information-unique-disjointness-forget
+  - name: Lemmata.CommonInfoUDISJ.commonInfo_fixedSize
+    kind: theorem
+    page: index.md
+    label: lem-common-information-unique-disjointness-fixed-size
+  - name: Lemmata.CommonInfoUDISJ.commonInfo_quarter
+    kind: theorem
+    page: index.md
+    label: cor-common-information-unique-disjointness-quarter
+  - name: Lemmata.CommonInfoUDISJ.removal_fixedSize
+    kind: theorem
+    page: index.md
+    label: cor-common-information-unique-disjointness-removal-fixed-size
+  - name: Lemmata.CommonInfoUDISJ.random_submatrices
+    kind: theorem
+    page: index.md
+    label: cor-common-information-unique-disjointness-random-submatrices
+  - name: Lemmata.CommonInfoUDISJ.no_disjoint_pairs
+    kind: theorem
+    page: index.md
+    label: prop-common-information-unique-disjointness-no-disjoint-pairs
