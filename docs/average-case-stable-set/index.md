@@ -761,7 +761,10 @@ probability no set with at least $\lceil n/4 \rceil$ elements is without a good 
 the graphs on the sets $F \cup a'$, for a fixed set $F$ with $\lceil n/4 \rceil$ elements, give
 a complete shifted matrix of unique disjointness on the $n - \lceil n/4 \rceil$ remaining
 elements, and the bound for shifts of unique disjointness applies without any deleted row. So
-Theorem 2.13 is not needed and not formalized. In the bound, a natural number $s$ with
+Theorem 2.13 is not needed. It is Corollary 5.10 of the paper on common information and unique
+disjointness, and it is formalized in the entry on that paper, in a stronger form
+([](../common-information-unique-disjointness/index.md#cor-common-information-unique-disjointness-removal-fixed-size)).
+In the bound, a natural number $s$ with
 $4 n^2 \le 2^s$ replaces $3 \log n$; the hypothesis $n \ge 40$ becomes $n \ge 6$, the
 hypothesis on $p$ follows from that of the paper, and the hypothesis $n \ge 10$ of Lemma 3.2
 becomes $n \ge 4$. Corollary 3.3 is stated for every $\rho \ge 0$ with an explicit bound.
@@ -773,8 +776,9 @@ This entry covers the results of Sections 3 and 4 of the paper. Section 3: Main 
 Lemma 3.2 and Corollary 3.3, with Definition 2.8 and the example after it. Section 4: Lemma 4.1
 for the complete graph, Lemma 4.2, equation (10) for the complete graph, Lemma 4.3, Main
 Theorem 4.4, Corollary 4.5 and Theorem 4.6. The framework of Section 2 (Definitions 2.1, 2.3
-and 2.6, Lemma 2.5, Theorem 2.7 and Theorem 2.12) is in the core. Not covered is Theorem 2.13,
-a result quoted from the paper on common information, which the proofs here do not use.
+and 2.6, Lemma 2.5, Theorem 2.7 and Theorem 2.12) is in the core. Theorem 2.13, a result
+quoted from the paper on common information, is not used by the proofs here; it is part of the
+entry [Common information and unique disjointness](../common-information-unique-disjointness/index.md).
 Example 2.14, the family of all complete graphs, is the case $F = \emptyset$, $s = 1$ of the
 proposition on families with good graphs, which gives the bound $2^{n/8} - 1$ for it; the
 example itself, with the unshifted matrix of unique disjointness, is not a separate statement.
