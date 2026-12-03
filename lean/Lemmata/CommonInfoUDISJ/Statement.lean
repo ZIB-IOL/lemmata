@@ -331,6 +331,85 @@ def XcCorRemovalFixedSize : Prop :=
             2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) →
         (k : ℕ∞) < xcPair (corPolytopeOn ℬ) (ρ • corRelaxationOn 𝒜)
 
+/-! ### Sets of a fixed size near `n / 4` -/
+
+/-- **A lower bound for binomial coefficients.** For `m ≤ n`,
+`2^n · exp (-(2m - n)² / n) ≤ (n + 1) · C(n, m)`. -/
+def BinomialLowerBound : Prop :=
+  ∀ n m : ℕ, m ≤ n →
+    (2 : ℝ) ^ n * Real.exp (-((2 * (m : ℝ) - n) ^ 2 / n)) ≤ (n + 1) * (n.choose m : ℝ)
+
+/-- **The mass of the sets of a fixed size, a lower bound.** For `2k ≤ n` the mass of the
+family of all sets with `k` elements, taken for the rows and for the columns, is at least
+`exp (-(4k - n)² / n) / ((n + 1) (2k + 1))`. -/
+def MassNearQuarter : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (k : ℕ), 2 * k ≤ Fintype.card α →
+    Real.exp (-((4 * (k : ℝ) - Fintype.card α) ^ 2 / Fintype.card α)) ≤
+      ((Fintype.card α + 1) * (2 * k + 1) : ℝ) *
+        udisjMass (Finset.powersetCard k (Finset.univ : Finset α))
+          (Finset.powersetCard k Finset.univ)
+
+/-- **Sets of a fixed size near `n / 4`.** In the situation of `CommonInfoFixedSize`, the common
+information is at least `log 2 · ε · n / 8 - (4k - n)² / n - log ((n + 1) (2k + 1))` nats. -/
+def CommonInfoNearQuarter : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (k : ℕ)
+    (M : Matrix (Finset.powersetCard k (Finset.univ : Finset α))
+      (Finset.powersetCard k (Finset.univ : Finset α)) ℝ) (ε : ℝ),
+    2 * k ≤ Fintype.card α → ε ≤ 1 → (∀ a b, 0 ≤ M a b) →
+    (∀ a b, Disjoint a.1 b.1 → M a b = 1) → (∀ a b, (a.1 ∩ b.1).card = 1 → M a b = 1 - ε) →
+      Real.log 2 * ε * Fintype.card α / 8 -
+          ((4 * (k : ℝ) - Fintype.card α) ^ 2 / Fintype.card α +
+            Real.log ((Fintype.card α + 1) * (2 * k + 1))) ≤
+        commonInfoGiven M fun u => (disjointCondition α u).submatrix Subtype.val Subtype.val
+
+/-- **Removal of rows and columns of a fixed size near `n / 4`.** In the situation of
+`RemovalFixedSize` with `2k ≤ n`, the nonnegative rank of `M` is at least
+`(1 - δr - δc) · exp (-(4k - n)² / n) / ((n + 1) (2k + 1)) · 2 ^ (n / (8 ρ))`. -/
+def RemovalNearQuarter : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (k : ℕ) (𝒜 ℬ : Finset (Finset α))
+    (M : Matrix 𝒜 ℬ ℝ) (ρ δr δc : ℝ), 2 * k ≤ Fintype.card α →
+    𝒜 ⊆ Finset.powersetCard k Finset.univ →
+    ℬ ⊆ Finset.powersetCard k Finset.univ → 1 ≤ ρ → (∀ a b, 0 ≤ M a b) →
+    (∀ a b, Disjoint a.1 b.1 → M a b = ρ) → (∀ a b, (a.1 ∩ b.1).card = 1 → M a b = ρ - 1) →
+    ((Finset.powersetCard k (Finset.univ : Finset α) \ 𝒜).card : ℝ) ≤
+      δr * (Fintype.card α).choose k →
+    ((Finset.powersetCard k (Finset.univ : Finset α) \ ℬ).card : ℝ) ≤
+      δc * (Fintype.card α).choose k →
+      ∀ r : ℕ, (r : ℝ) < (1 - δr - δc) *
+          (Real.exp (-((4 * (k : ℝ) - Fintype.card α) ^ 2 / Fintype.card α)) /
+            ((Fintype.card α + 1) * (2 * k + 1))) *
+              2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) → (r : ℕ∞) < nonnegRank M
+
+/-- **Approximations of the correlation polytope for the sets of a fixed size near `n / 4`.**
+For the vertices and the inequalities of the sets with `j` elements, `2j ≤ n` and `ρ ≥ 1`, the
+extension complexity of the pair is at least
+`exp (-(4j - n)² / n) / ((n + 1) (2j + 1)) · 2 ^ (n / (8 ρ)) - 1`. -/
+def XcCorNearQuarter : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (j : ℕ) (ρ : ℝ), 2 * j ≤ Fintype.card α → 1 ≤ ρ →
+    ∀ k : ℕ, (k : ℝ) + 1 <
+        Real.exp (-((4 * (j : ℝ) - Fintype.card α) ^ 2 / Fintype.card α)) /
+          ((Fintype.card α + 1) * (2 * j + 1)) * 2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) →
+      (k : ℕ∞) < xcPair (corPolytopeOn (Finset.powersetCard j (Finset.univ : Finset α)))
+        (ρ • corRelaxationOn (Finset.powersetCard j (Finset.univ : Finset α)))
+
+/-- **Approximations of the correlation polytope after the removal of vertices and
+inequalities of a fixed size near `n / 4`.** In the situation of `XcCorRemovalFixedSize` with
+`2j ≤ n`, the extension complexity of the pair is at least
+`(1 - δr - δc) · exp (-(4j - n)² / n) / ((n + 1) (2j + 1)) · 2 ^ (n / (8 ρ)) - 1`. -/
+def XcCorRemovalNearQuarter : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (j : ℕ) (𝒜 ℬ : Finset (Finset α))
+    (ρ δr δc : ℝ), 2 * j ≤ Fintype.card α → 𝒜 ⊆ Finset.powersetCard j Finset.univ →
+    ℬ ⊆ Finset.powersetCard j Finset.univ → 1 ≤ ρ →
+    ((Finset.powersetCard j (Finset.univ : Finset α) \ 𝒜).card : ℝ) ≤
+      δr * (Fintype.card α).choose j →
+    ((Finset.powersetCard j (Finset.univ : Finset α) \ ℬ).card : ℝ) ≤
+      δc * (Fintype.card α).choose j →
+      ∀ k : ℕ, (k : ℝ) + 1 < (1 - δr - δc) *
+          (Real.exp (-((4 * (j : ℝ) - Fintype.card α) ^ 2 / Fintype.card α)) /
+            ((Fintype.card α + 1) * (2 * j + 1))) *
+              2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) →
+        (k : ℕ∞) < xcPair (corPolytopeOn ℬ) (ρ • corRelaxationOn 𝒜)
+
 /-! ### Submatrices of arbitrary nonnegative matrices -/
 
 /-- **Removal of rows and columns of a nonnegative matrix.** Let `M` be a nonnegative matrix

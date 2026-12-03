@@ -7,31 +7,32 @@ topics: [extended-formulations, nonnegative-rank, common-information]
 note: >-
   Formalizes Lemmas 2.4, 2.5 and 3.5, Theorems 4.1, 4.4 (first claim) and 4.5, a bound for arbitrary
   submatrices of unique disjointness with Lemma 5.8 and Corollaries 5.3, 5.7 and 5.10 to 5.13 as
-  consequences, Theorems 5.2 and 5.6 (the second in a corrected form), and Corollaries 6.1, 6.3 and
-  6.4 of @braun2013common, on top of the framework of common information in the shared entry on
-  extended formulations. Numbers refer to revision 5 of the full version, ECCC report TR13-056.
+  consequences (those for sets of a fixed size with explicit error terms), Theorems 5.2 and 5.6 (the
+  second in a corrected form), and Corollaries 6.1, 6.3 and 6.4 of @braun2013common, on top of the
+  framework of common information in the shared entry on extended formulations. Numbers refer to
+  revision 5 of the full version, ECCC report TR13-056.
 abstract: >-
   Following Braun and Pokutta, common information shows that the shifts of the unique disjointness
   matrix have exponential nonnegative rank. Let $M$ be a nonnegative matrix whose rows and columns
   are the subsets of an $n$-element set, with entry $1$ at disjoint pairs and $1 - \varepsilon$ at
   pairs with exactly one common element. A nonnegative factorization of $M$ defines a seed $\Pi$,
-  the index of the term, given which the row $A$ and the column $B$ are independent. For every seed
-  $I[A, B; \Pi \mid D = 0, C] \ge \ln 2 \cdot \varepsilon n / 8$, where $C$ are $n$ fair coins and
-  $D = 0$ means that no element lies in $A$ if its coin shows heads or in $B$ if it shows tails.
-  Under this condition the elements are independent, the information adds up, and for one element it
-  is bounded by Lin's inequality $h(p) \le 2 \ln 2 \sqrt{p(1-p)}$ and the cut-and-paste property of
-  rank-one terms. Since a seed with $r$ values has information at most $\ln r$, every nonnegative
-  matrix with entries $\rho$ at disjoint pairs and $\rho - 1$ at pairs with one common element has
-  nonnegative rank at least $2^{n/(8\rho)}$. Hence every polyhedron between the correlation polytope
-  $\operatorname{COR}(n)$ and the dilate by $\rho \ge 1$ of its relaxation $Q(n)$ has extension
-  complexity at least $2^{n/(8\rho)} - 1$. The bound is robust: a submatrix with rows $\mathcal{A}$
-  and columns $\mathcal{B}$ has nonnegative rank at least $p \cdot 2^{n/(8\rho)}$, where $p$ is the
-  probability of $A \in \mathcal{A}$, $B \in \mathcal{B}$ under the condition; removing fractions
-  $\alpha$ of the rows and $\beta$ of the columns of every size costs a factor $1 - \alpha - \beta$.
-  The same tools give the information-theoretic fooling set method: for entries $(a_i, b_i)$, $i =
-  1, \dots, m$, with positive values, $\ln \operatorname{rank}_+ M \ge \ln m - \frac{\ln 2}{m}
-  \sum_{i \ne j} \sqrt{M_{a_i b_j} M_{a_j b_i} / (M_{a_i b_i} M_{a_j b_j})}$, so fooling sets
-  survive small shifts, as for the cube $[0, 1]^n$ in its dilates.
+  given which the row $A$ and the column $B$ are independent. For every seed $I[A, B; \Pi \mid D =
+  0, C] \ge \ln 2 \cdot \varepsilon n / 8$, where $C$ are $n$ fair coins and $D = 0$ means that no
+  element lies in $A$ if its coin shows heads or in $B$ if it shows tails. Given the condition the
+  information adds up over the elements, and for one element it is bounded by Lin's inequality $h(p)
+  \le 2 \ln 2 \sqrt{p(1-p)}$ and the cut-and-paste property of rank-one terms. Since a seed with $r$
+  values has information at most $\ln r$, every nonnegative matrix with entries $\rho$ at disjoint
+  pairs and $\rho - 1$ at pairs with one common element has nonnegative rank at least
+  $2^{n/(8\rho)}$. Hence every polyhedron between the correlation polytope $\operatorname{COR}(n)$
+  and the dilate by $\rho \ge 1$ of its relaxation $Q(n)$ has extension complexity at least
+  $2^{n/(8\rho)} - 1$. The bound is robust: a submatrix with rows $\mathcal{A}$ and columns
+  $\mathcal{B}$ has nonnegative rank at least $p \cdot 2^{n/(8\rho)}$, where $p$ is the probability
+  of $A \in \mathcal{A}$, $B \in \mathcal{B}$ under the condition; removing fractions $\alpha$ of
+  the rows and $\beta$ of the columns costs a factor $1 - \alpha - \beta$, and restricting to sets
+  of size $k$ a factor $e^{-(4k-n)^2/n} / ((n+1)(2k+1))$. The same tools give the
+  information-theoretic fooling set method: for entries $(a_i, b_i)$, $i = 1, \dots, m$, with
+  positive values, $\ln \operatorname{rank}_+ M \ge \ln m - \frac{\ln 2}{m} \sum_{i \ne j}
+  \sqrt{M_{a_i b_j} M_{a_j b_i} / (M_{a_i b_i} M_{a_j b_j})}$, so fooling sets survive small shifts.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -208,6 +209,30 @@ exports:
     kind: theorem
     page: index.md
     label: cor-common-information-unique-disjointness-xc-cor-removal-fixed-size
+  - name: Lemmata.CommonInfoUDISJ.binomial_lower_bound
+    kind: theorem
+    page: index.md
+    label: lem-common-information-unique-disjointness-binomial-lower-bound
+  - name: Lemmata.CommonInfoUDISJ.mass_nearQuarter
+    kind: theorem
+    page: index.md
+    label: prop-common-information-unique-disjointness-mass-near-quarter
+  - name: Lemmata.CommonInfoUDISJ.commonInfo_nearQuarter
+    kind: theorem
+    page: index.md
+    label: lem-common-information-unique-disjointness-near-quarter
+  - name: Lemmata.CommonInfoUDISJ.removal_nearQuarter
+    kind: theorem
+    page: index.md
+    label: cor-common-information-unique-disjointness-removal-near-quarter
+  - name: Lemmata.CommonInfoUDISJ.xc_cor_nearQuarter
+    kind: theorem
+    page: index.md
+    label: cor-common-information-unique-disjointness-xc-cor-near-quarter
+  - name: Lemmata.CommonInfoUDISJ.xc_cor_removal_nearQuarter
+    kind: theorem
+    page: index.md
+    label: cor-common-information-unique-disjointness-xc-cor-removal-near-quarter
   - name: Lemmata.CommonInfoUDISJ.removal_general
     kind: theorem
     page: index.md

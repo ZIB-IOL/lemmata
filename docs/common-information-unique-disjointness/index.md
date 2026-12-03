@@ -78,6 +78,17 @@ establish it as stated. Theorem 5.2 is formalized for the distribution given the
 uniform average over the family
 ([](#cor-common-information-unique-disjointness-random-submatrices)).
 
+**Lemma 5.8 and Corollaries 5.10, 5.11 and 5.13.** The four statements are for
+$0 \lt \epsilon \le 1$ and sets of size $k = n/4 + O(n^{1 - \epsilon})$, with an error term
+$O(n^{1 - \epsilon})$ in the exponent. The proof of Lemma 5.8 ends with
+$n + O(\log n) - n\,(1 - 1/(8\rho) + O(n^{-\epsilon})) = n/(8\rho) - O(n^{1 - \epsilon})$, where
+$O(\log n)$ stands for a term $-\log n - O(1)$ from the estimate of a multinomial coefficient.
+For $\epsilon = 1$ this is $n/(8\rho) - O(\log n)$ and not $n/(8\rho) - O(1)$. So the proof
+gives the statements for $0 \lt \epsilon \lt 1$, the range in which Corollary 5.10 is quoted
+in [@braun2016average], and for $\epsilon = 1$ with the error term $O(\log n)$. The formal
+statements have the explicit error term $(4k - n)^2/n + \ln((n + 1)(2k + 1))$ nats
+([](#lem-common-information-unique-disjointness-near-quarter)).
+
 **Corollary 6.4.** The corollary is stated for a combinatorial $n$-cube $P$: every
 $\rho$-approximate extended formulation of $P$ with $\rho - 1 = (4n)^{-2}$ has size at least
 $\sqrt{2}\, n$. This fails for $n = 3$. Let $T$ be the tetrahedron with the vertices
@@ -695,9 +706,10 @@ $$
 The paper states the lemma as $C[M_k \mid A \cap B = \emptyset] \ge n/(8\rho) - O(n^{1 - \epsilon})$
 bits for $k = n/4 + O(n^{1 - \epsilon})$, with $\varepsilon = 1/\rho$. The second term of the
 formal statement is the logarithm of the probability that both sets have $k$ elements. For
-$n = 4k$ it is of order $\ln n$. For other $k$ it is stated with the binomial coefficients and
-not evaluated further in this entry; by the usual estimates of binomial coefficients it is
-$-O((4k - n)^2 / n + \ln n)$.
+$n = 4k$ it is of order $\ln n$. For other $k$ it is at least
+$-(4k - n)^2 / n - \ln((n + 1)(2k + 1))$; this is
+[the form of the lemma for $k$ near $n/4$](#lem-common-information-unique-disjointness-near-quarter)
+below.
 
 ```{prf:corollary} Removal of rows and columns of a fixed size
 :label: cor-common-information-unique-disjointness-removal-fixed-size
@@ -718,7 +730,9 @@ $$
 The paper has the bound $2^{(1/(8\rho) - (\alpha + \beta) H[1/4]) n - O(n^{1 - \epsilon})}$
 for $k = n/4 + O(n^{1 - \epsilon})$, where $H[1/4]$ is the binary entropy of $1/4$. Here the
 removal costs the factor $1 - \alpha - \beta$ and nothing in the exponent, and for $n = 4k$ the
-bound is at least $(1 - \alpha - \beta)\, 2^{n/(8\rho)} / ((n + 1)(n/2 + 1))$. The corollary is
+bound is at least $(1 - \alpha - \beta)\, 2^{n/(8\rho)} / ((n + 1)(n/2 + 1))$; for other $k$ see
+[the corollary for $k$ near $n/4$](#cor-common-information-unique-disjointness-removal-near-quarter).
+The corollary is
 quoted as Theorem 2.13 in the paper of Braun, Fiorini and Pokutta on the average case
 complexity of the stable set problem [@braun2016average], for the matrix with the entries
 $\rho + 1$ and $\rho$; the entry
@@ -822,6 +836,126 @@ $\log \operatorname{xc}(P_k^{\alpha}, \rho Q_k^{\beta}) \ge
 (1/(8\rho) - (\alpha + \beta) H[1/4])\, n - O(n^{1 - \epsilon})$,
 the first and the third for $k = n/4 + O(n^{1 - \epsilon})$. As for Theorem 4.5, what the
 argument gives is a bound on the extension complexity plus one.
+
+## Robustness: sets of a fixed size near $n/4$
+
+The paper states Lemma 5.8 and Corollaries 5.10, 5.11 and 5.13 for sets of size
+$k = n/4 + O(n^{1 - \epsilon})$, with an error term $O(n^{1 - \epsilon})$ in the exponent. In
+the statements above, the dependence on $k$ is the factor
+$p(\mathcal{K}, \mathcal{K}) = \binom{n}{k} \binom{n-k}{k}\, 2^{-(n + 2k)}$, which was evaluated
+for $n = 4k$ only. This section bounds it for every $k \le n/2$.
+
+```{prf:lemma} A lower bound for binomial coefficients
+:label: lem-common-information-unique-disjointness-binomial-lower-bound
+:nonumber:
+
+For natural numbers $m \le n$ with $n \ge 1$,
+
+$$
+\binom{n}{m} \ge \frac{2^n}{n + 1}\, \exp\Bigl( - \frac{(2m - n)^2}{n} \Bigr) .
+$$
+```
+
+The number $n^n = (m + (n - m))^n$ is the sum of the $n + 1$ terms
+$\binom{n}{j} m^j (n - m)^{n - j}$. The quotient of the terms of index $j + 1$ and $j$ is
+$(n - j)\, m / ((j + 1)(n - m))$, which is at least $1$ for $j < m$ and at most $1$ for
+$j \ge m$. So the term of index $m$ is the largest one, and
+$n^n \le (n + 1) \binom{n}{m} m^m (n - m)^{n - m}$. With $x = (2m - n)/n$ one has
+$m = \tfrac{n}{2} (1 + x)$ and $n - m = \tfrac{n}{2} (1 - x)$, and $1 \pm x \le e^{\pm x}$ gives
+$m^m (n - m)^{n - m} \le (n/2)^n e^{m x - (n - m) x} = (n/2)^n e^{(2m - n)^2 / n}$.
+
+```{prf:proposition} The mass of the sets of a fixed size, a lower bound
+:label: prop-common-information-unique-disjointness-mass-near-quarter
+:nonumber:
+
+Let $n \ge 1$ and $2k \le n$, and let $\mathcal{K}$ be the family of the subsets of $[n]$ with
+$k$ elements. Then
+
+$$
+p(\mathcal{K}, \mathcal{K}) \ge \frac{1}{(n + 1)(2k + 1)}\,
+  \exp\Bigl( - \frac{(4k - n)^2}{n} \Bigr) .
+$$
+```
+
+A disjoint pair of sets with $k$ elements is a set with $2k$ elements, the union, and a choice
+of $k$ of its elements, so $\binom{n}{k} \binom{n-k}{k} = \binom{n}{2k} \binom{2k}{k}$ and
+
+$$
+p(\mathcal{K}, \mathcal{K}) = \binom{n}{2k}\, 2^{-n} \cdot \binom{2k}{k}\, 4^{-k} .
+$$
+
+The first factor is at least $e^{-(4k - n)^2/n} / (n + 1)$ by the lemma and the second is at
+least $1/(2k + 1)$. In terms of the random sets: given the condition, the union of $A$ and $B$
+is a uniform random subset of $[n]$, and $A$ is a uniform random subset of the union. For
+$n = 4k$ the bound is the one of the proposition on the mass of the sets of a fixed size. For
+$k = n/4 + t$ the exponent is $-16 t^2 / n$.
+
+```{prf:lemma} Sets of a fixed size near $n/4$
+:label: lem-common-information-unique-disjointness-near-quarter
+:enumerator: 5.8
+
+Let $n \ge 1$, $2k \le n$ and $\varepsilon \le 1$, and let $M$ be a nonnegative matrix whose
+rows and columns are the subsets of $[n]$ with $k$ elements, with $M_{ab} = 1$ if
+$a \cap b = \emptyset$ and $M_{ab} = 1 - \varepsilon$ if $|a \cap b| = 1$. Then
+
+$$
+C[M \mid A \cap B = \emptyset] \ge \ln 2 \cdot \frac{\varepsilon n}{8}
+  - \frac{(4k - n)^2}{n} - \ln \bigl( (n + 1)(2k + 1) \bigr) .
+$$
+```
+
+```{prf:corollary} Removal of rows and columns of a fixed size near $n/4$
+:label: cor-common-information-unique-disjointness-removal-near-quarter
+:enumerator: 5.10
+
+Let $n \ge 1$, $2k \le n$ and $\rho \ge 1$, let $\mathcal{A}$ and $\mathcal{B}$ be families of
+subsets of $[n]$ with $k$ elements in which at most an $\alpha$-fraction and a $\beta$-fraction
+of all such sets are missing, and let $M$ be a nonnegative matrix with the rows $\mathcal{A}$
+and the columns $\mathcal{B}$, with $M_{ab} = \rho$ if $a \cap b = \emptyset$ and
+$M_{ab} = \rho - 1$ if $|a \cap b| = 1$. Then
+
+$$
+\operatorname{rank}_+ M \ge \frac{1 - \alpha - \beta}{(n + 1)(2k + 1)}\,
+  \exp\Bigl( - \frac{(4k - n)^2}{n} \Bigr) \cdot 2^{n / (8\rho)} .
+$$
+```
+
+```{prf:corollary} Vertices and inequalities of a fixed size near $n/4$
+:label: cor-common-information-unique-disjointness-xc-cor-near-quarter
+:enumerator: 5.11
+
+Let $n \ge 1$, $2k \le n$ and $\rho \ge 1$, and let $\mathcal{K}$ be the family of the subsets
+of $[n]$ with $k$ elements. Then
+
+$$
+\operatorname{xc}\bigl(P_{\mathcal{K}}, \rho\, Q_{\mathcal{K}}\bigr)
+  \ge \frac{1}{(n + 1)(2k + 1)}\, \exp\Bigl( - \frac{(4k - n)^2}{n} \Bigr)
+  \cdot 2^{n / (8\rho)} - 1 .
+$$
+```
+
+```{prf:corollary} Removal of vertices and inequalities of a fixed size near $n/4$
+:label: cor-common-information-unique-disjointness-xc-cor-removal-near-quarter
+:enumerator: 5.13
+
+Let $n \ge 1$, $2k \le n$ and $\rho \ge 1$, and let $\mathcal{A}$ and $\mathcal{B}$ be families
+of subsets of $[n]$ with $k$ elements in which at most a $\beta$-fraction and an
+$\alpha$-fraction of all such sets are missing. Then
+
+$$
+\operatorname{xc}\bigl(P_{\mathcal{B}}, \rho\, Q_{\mathcal{A}}\bigr)
+  \ge \frac{1 - \alpha - \beta}{(n + 1)(2k + 1)}\, \exp\Bigl( - \frac{(4k - n)^2}{n} \Bigr)
+  \cdot 2^{n / (8\rho)} - 1 .
+$$
+```
+
+These are the four statements of the paper for sets of a fixed size, in their range. Let
+$k = n/4 + t$ with $|t| \le c\, n^{1 - \epsilon}$. Then
+$(4k - n)^2 / n \le 16 c^2 n^{1 - 2\epsilon}$, so the bounds are
+$2^{n/(8\rho) - O(n^{1 - 2\epsilon} + \log n)}$, times $1 - \alpha - \beta$ where rows and
+columns are removed. For $0 \lt \epsilon \lt 1$ the error term is within the
+$O(n^{1 - \epsilon})$ of the paper, and smaller for $\epsilon \lt 1/2$. For $\epsilon = 1$ see
+the errata.
 
 ## Robustness: submatrices of arbitrary matrices
 
@@ -1139,10 +1273,15 @@ $\rho - 1 \le 1 / (2 (2n - 1)^2)$.
 - Corollaries 5.11 to 5.13 are formalized for arbitrary families of vertices and of
   inequalities, with the constants of the statements on the nonnegative rank and with the loss
   of one of the factorization theorem for pairs, as in Theorem 4.5 (see the erratum above).
-- Lemma 5.8 and Corollary 5.10 are stated in the paper with error terms $O(n^{1 - \epsilon})$
-  for $k = n/4 + O(n^{1 - \epsilon})$. The formal statements hold for every $k \le n/2$ and
-  contain the probability $\binom{n}{k}\binom{n-k}{k} 2^{-(n+2k)}$ that both sets have $k$
-  elements; it is evaluated for $n = 4k$ only.
+- Lemma 5.8 and Corollaries 5.10, 5.11 and 5.13 are stated in the paper with error terms
+  $O(n^{1 - \epsilon})$ for $k = n/4 + O(n^{1 - \epsilon})$. The formal statements come in two
+  forms, both for every $k \le n/2$: with the probability
+  $\binom{n}{k}\binom{n-k}{k} 2^{-(n+2k)}$ that both sets have $k$ elements, and with the lower
+  bound $e^{-(4k - n)^2/n} / ((n + 1)(2k + 1))$ for it. The second form gives the error term
+  $O(n^{1 - 2\epsilon} + \log n)$ in the range of the paper. The lower bound for binomial
+  coefficients behind it is proved here from the largest term of a binomial expansion, without
+  Stirling's formula; its formal statement includes $n = 0$, where the quotient $(2m - n)^2/n$
+  is read as zero.
 - In Corollaries 6.1 and 6.3 the entries are a family indexed by a finite set; repetitions are
   allowed. In Corollary 6.3 the number $\delta_+$ bounds the crossed entries $M_{a_i b_j}$ with
   $i \ne j$. The paper writes it as a maximum over all pairs of entries of the fooling set, which
@@ -1166,7 +1305,8 @@ bound $(3/2)^n$ for the matrix $(1 - |a \cap b|)^2$), Corollary 6.6 on the bipar
 polytope, which the paper states without proof, and Examples 6.7 and 6.8. Of Section 5 the
 entry has the bound for arbitrary submatrices, which contains inequality (15), Theorems 5.2
 and 5.6, Observation 5.5, Lemma 5.8 and Corollaries 5.3, 5.7 and 5.10 to 5.13, in the forms
-described above. Lemma 5.1 is not formalized as stated; its role is taken by the estimate for
+described above; the statements for sets of a fixed size $k$ hold for every $k \le n/2$ with
+explicit error terms. Lemma 5.1 is not formalized as stated; its role is taken by the estimate for
 one element with weights. Remarks 5.4 and 5.9 are not covered.
 
 ## The formal statements at a glance

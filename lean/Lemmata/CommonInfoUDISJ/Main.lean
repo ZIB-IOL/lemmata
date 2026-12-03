@@ -8,6 +8,7 @@ public import Lemmata.CommonInfoUDISJ.Proof.Submatrix
 public import Lemmata.CommonInfoUDISJ.Proof.Mass
 public import Lemmata.CommonInfoUDISJ.Proof.Removal
 public import Lemmata.CommonInfoUDISJ.Proof.Families
+public import Lemmata.CommonInfoUDISJ.Proof.NearQuarter
 public import Lemmata.CommonInfoUDISJ.Proof.General
 public import Lemmata.CommonInfoUDISJ.Proof.Counterexample
 
@@ -99,6 +100,25 @@ theorem xc_cor_removal_fixedSize : XcCorRemovalFixedSize :=
   fun j 𝒜 ℬ ρ δr δc h𝒜 hℬ hρ hr hc k hk =>
     Proof.xc_cor_families_of_le 𝒜 ℬ ρ hρ
       (udisjMass_ge_of_fixedSize j 𝒜 ℬ h𝒜 hℬ δr δc hr hc) k hk
+
+theorem binomial_lower_bound : BinomialLowerBound := fun _ _ hm => two_pow_mul_exp_le_choose hm
+
+theorem mass_nearQuarter : MassNearQuarter := fun k hk => exp_le_mul_udisjMass k hk
+
+theorem commonInfo_nearQuarter : CommonInfoNearQuarter := fun k M ε hk hε hM0 h0 h1 =>
+  Proof.commonInfo_nearQuarter k hk M ε hε hM0 h0 h1
+
+theorem removal_nearQuarter : RemovalNearQuarter :=
+  fun k 𝒜 ℬ M ρ δr δc hk h𝒜 hℬ hρ hM0 h0 h1 hr hc =>
+    natCast_lt_of_forall_le fun r hrank =>
+      Proof.removal_nearQuarter k hk 𝒜 ℬ h𝒜 hℬ M ρ δr δc hρ hM0 h0 h1 hr hc r hrank
+
+theorem xc_cor_nearQuarter : XcCorNearQuarter := fun j ρ hj hρ k hk =>
+  Proof.xc_cor_nearQuarter j hj ρ hρ k hk
+
+theorem xc_cor_removal_nearQuarter : XcCorRemovalNearQuarter :=
+  fun j 𝒜 ℬ ρ δr δc hj h𝒜 hℬ hρ hr hc k hk =>
+    Proof.xc_cor_removal_nearQuarter j hj 𝒜 ℬ h𝒜 hℬ ρ δr δc hρ hr hc k hk
 
 theorem removal_general : RemovalGeneral := fun M ω R C hM0 hω =>
   Proof.removal_general M ω R C hM0 hω
