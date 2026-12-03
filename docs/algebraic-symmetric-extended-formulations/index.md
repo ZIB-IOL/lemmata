@@ -220,8 +220,11 @@ $v$ such that $\mu(v) \ne v$.
 :label: def-algebraic-symmetric-extended-formulations-matching-vector
 :nonumber:
 
-The *incidence vector* $\chi(\mu) \in \mathbb{R}^{\binom{V}{2}}$ of a matching $\mu$ has the
-entry $1$ at the pairs $\{u, v\}$ with $u \ne v$ and $\mu(u) = v$, and $0$ at the other pairs.
+The *incidence vector* $\chi(\mu)$ of a map $\mu \colon V \to V$ is the vector indexed by the
+unordered pairs of vertices with the entry $1$ at the pairs $\{u, v\}$ with $u \ne v$,
+$\mu(u) = v$ and $\mu(v) = u$, and the entry $0$ at the other pairs. For a matching, the entry
+is $1$ exactly at its edges. As in the core, the pairs $\{v, v\}$ are indices in Lean, and the
+vectors vanish there.
 ```
 
 ```{prf:definition} The $\ell$-matching polytope
