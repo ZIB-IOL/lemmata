@@ -366,6 +366,7 @@ public import Lemmata.CocubicCovering.Proof.Word
 public import Lemmata.CocubicCovering.Proof.ZeroKernel
 public import Lemmata.CommonInfoUDISJ.Defs
 public import Lemmata.CommonInfoUDISJ.Main
+public import Lemmata.CommonInfoUDISJ.Proof.BinomialMode
 public import Lemmata.CommonInfoUDISJ.Proof.Coarsen
 public import Lemmata.CommonInfoUDISJ.Proof.Counterexample
 public import Lemmata.CommonInfoUDISJ.Proof.Cube
@@ -379,6 +380,7 @@ public import Lemmata.CommonInfoUDISJ.Proof.Glue
 public import Lemmata.CommonInfoUDISJ.Proof.Hellinger
 public import Lemmata.CommonInfoUDISJ.Proof.Lin
 public import Lemmata.CommonInfoUDISJ.Proof.Mass
+public import Lemmata.CommonInfoUDISJ.Proof.NearQuarter
 public import Lemmata.CommonInfoUDISJ.Proof.Rank
 public import Lemmata.CommonInfoUDISJ.Proof.Reindex
 public import Lemmata.CommonInfoUDISJ.Proof.Removal
