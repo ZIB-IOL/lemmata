@@ -774,8 +774,10 @@ Lemma 3.2 and Corollary 3.3, with Definition 2.8 and the example after it. Secti
 for the complete graph, Lemma 4.2, equation (10) for the complete graph, Lemma 4.3, Main
 Theorem 4.4, Corollary 4.5 and Theorem 4.6. The framework of Section 2 (Definitions 2.1, 2.3
 and 2.6, Lemma 2.5, Theorem 2.7 and Theorem 2.12) is in the core. Not covered is Theorem 2.13,
-a result quoted from the paper on common information, which the proofs here do not use, and
-Example 2.14.
+a result quoted from the paper on common information, which the proofs here do not use.
+Example 2.14, the family of all complete graphs, is the case $F = \emptyset$, $s = 1$ of the
+proposition on families with good graphs, which gives the bound $2^{n/8} - 1$ for it; the
+example itself, with the unshifted matrix of unique disjointness, is not a separate statement.
 
 ## The formal statements at a glance
 
