@@ -14,9 +14,10 @@ bit by the Hellinger distance (Lemma 2.4), the cut-and-paste property of nonnega
 factorizations (Lemma 3.5), the lower bound on the common information of the matrices with the
 pattern of unique disjointness (Theorem 4.1), the nonnegative rank of the shifts of the unique
 disjointness matrix (Theorem 4.4), the resulting bound for approximations of the correlation
-polytope (Theorem 4.5), and the information-theoretic fooling set method with its application to
-shifts and to the cube (Lemma 2.5, Corollaries 6.1, 6.3 and 6.4). Numbers refer to revision 5 of
-the full version, ECCC report TR13-056.
+polytope (Theorem 4.5), the robustness of these bounds under the removal of rows and columns
+(Section 5), in the form of a bound for arbitrary submatrices, and the information-theoretic
+fooling set method with its application to shifts and to the cube (Lemma 2.5, Corollaries 6.1,
+6.3 and 6.4). Numbers refer to revision 5 of the full version, ECCC report TR13-056.
 :::
 
 :::{admonition} Errata
@@ -353,6 +354,132 @@ the bound is $2^{n^{\epsilon}/8} - 1$. In @braun2015approximation this pair is t
 bounds for linear programs that approximate the maximum clique problem; the encoding of that
 problem is not part of this entry.
 
+## Robustness: submatrices of unique disjointness
+
+Section 5 of the paper shows that the bound on the nonnegative rank is robust: it survives the
+removal of rows and columns. The formal development of this section starts from one statement
+for an arbitrary submatrix, which is not in the paper in this form. It measures what is left of
+the matrix by a probability. Recall that under the condition the triple $(A, B, C)$ is uniform
+on $4^n$ triples.
+
+```{prf:definition} The mass of two families
+:label: def-common-information-unique-disjointness-udisj-mass
+:nonumber:
+
+For a family $\mathcal{A}$ of row sets and a family $\mathcal{B}$ of column sets, the *mass*
+$p(\mathcal{A}, \mathcal{B})$ is the probability of $A \in \mathcal{A}$ and $B \in \mathcal{B}$
+under the condition of unique disjointness:
+
+$$
+p(\mathcal{A}, \mathcal{B}) = \sum_{\substack{a \in \mathcal{A},\ b \in \mathcal{B} \\
+  a \cap b = \emptyset}} 2^{-(n + |a| + |b|)} .
+$$
+```
+
+```{prf:proposition} The mass as a probability
+:label: prop-common-information-unique-disjointness-udisj-mass-spec
+:nonumber:
+
+The number of the triples $(a, b, c)$ with $a \in \mathcal{A}$, $b \in \mathcal{B}$,
+$a \cap c = \emptyset$ and $b \subseteq c$ is $4^n\, p(\mathcal{A}, \mathcal{B})$. The mass of
+the families of all subsets is $1$.
+```
+
+For disjoint sets $a$ and $b$ there are $2^{n - |a| - |b|}$ sets $c$ with $b \subseteq c$ and
+$a \cap c = \emptyset$, and for intersecting sets there is none.
+
+```{prf:theorem} Common information of submatrices of unique disjointness
+:label: thm-common-information-unique-disjointness-common-info-submatrix
+:nonumber:
+
+Let $\mathcal{A}$ and $\mathcal{B}$ be families of subsets of $[n]$ with
+$p(\mathcal{A}, \mathcal{B}) \gt 0$, let $\varepsilon \le 1$, and let $M$ be a nonnegative matrix
+with the rows $\mathcal{A}$ and the columns $\mathcal{B}$, with $M_{ab} = 1$ if
+$a \cap b = \emptyset$ and $M_{ab} = 1 - \varepsilon$ if $|a \cap b| = 1$. Then
+
+$$
+C[M \mid D = 0, C] \ge \ln 2 \cdot \frac{\varepsilon n}{8} + \ln p(\mathcal{A}, \mathcal{B}) .
+$$
+```
+
+```{prf:theorem} Nonnegative rank of submatrices of shifted unique disjointness
+:label: thm-common-information-unique-disjointness-nonneg-rank-submatrix
+:nonumber:
+
+Let $\rho \ge 1$, let $\mathcal{A}$ and $\mathcal{B}$ be families of subsets of $[n]$, and let
+$M$ be a nonnegative matrix with the rows $\mathcal{A}$ and the columns $\mathcal{B}$, with
+$M_{ab} = \rho$ if $a \cap b = \emptyset$ and $M_{ab} = \rho - 1$ if $|a \cap b| = 1$. Then
+
+$$
+\operatorname{rank}_+ M \ge p(\mathcal{A}, \mathcal{B}) \cdot 2^{n / (8\rho)} .
+$$
+```
+
+For the families of all subsets these are Theorems 4.1 and 4.4. The second statement follows
+from the first as Theorem 4.4 follows from Theorem 4.1. The proof of the first follows the
+proof of Theorem 4.1, with two changes.
+
+*Subadditivity in place of the direct sum.* On a submatrix the pairs $(A_j, B_j)$ are no longer
+independent given the coins. Instead, the entropy of a tuple is at most the sum of the entropies
+of its components, so for every seed
+
+$$
+I[A, B; \Pi \mid D = 0, C] \ge H[A, B \mid D = 0, C]
+  - \sum_{j=1}^{n} H[A_j, B_j \mid D = 0, C, \Pi] .
+$$
+
+This is inequality (15) of the paper, from its proof of Lemma 5.8. Under the condition the
+triple $(A, B, C)$ is uniform on $N = 4^n p(\mathcal{A}, \mathcal{B})$ triples, and $C$ has at
+most $2^n$ values, so
+
+$$
+H[A, B \mid D = 0, C] \ge \ln N - n \ln 2 = \ln p(\mathcal{A}, \mathcal{B}) + n \ln 2 .
+$$
+
+*One element, with weights.* Fix $j$, and define $\tau_s(c', k)$ and $\upsilon_t(c', k)$ as
+before, with the sums over the rows of $\mathcal{A}$ and the columns of $\mathcal{B}$. Let
+$R_s(c')$ be the number of the rows of $\mathcal{A}$ with $A_j = s$ that avoid the heads of
+$c'$, and $Q_t(c')$ the number of the columns of $\mathcal{B}$ with $B_j = t$ that avoid its
+tails. The pattern of $M$ now gives
+
+$$
+\sum_k \tau_s \upsilon_t = R_s Q_t \quad \text{for } (s, t) \ne (1, 1), \qquad
+\sum_k \tau_1 \upsilon_1 = (1 - \varepsilon)\, R_1 Q_1 ,
+$$
+
+and $\sum_{c'} (2 R_0 Q_0 + R_0 Q_1 + R_1 Q_0) = N$. With $p, q, r, t$ as before, the
+Cauchy–Schwarz inequality and $qr = pt$ give
+
+$$
+\begin{aligned}
+\Bigl(\sum_k pt\Bigr)^2 &\le (1 - \varepsilon)\, R_0 Q_1 \cdot R_1 Q_0, \\
+\Bigl(\sum_k p (q + r)\Bigr)^2 &\le R_0 Q_0 \Bigl(R_0 Q_1 + R_1 Q_0 + 2 \sum_k pt\Bigr) ,
+\end{aligned}
+$$
+
+and from these, by the inequality of the arithmetic and the geometric mean,
+
+$$
+\sum_k (pq + pr) \le \Bigl(1 - \frac{\varepsilon}{8}\Bigr)\,
+  \frac{2 R_0 Q_0 + R_0 Q_1 + R_1 Q_0}{2} .
+$$
+
+By the lemma on the entropy of a bit, $H[A_j, B_j \mid D = 0, C, \Pi]$ is at most
+$2 \ln 2 / N$ times the sum of the left-hand sides over $c'$. So
+
+$$
+H[A_j, B_j \mid D = 0, C, \Pi] \le \ln 2 \cdot \Bigl(1 - \frac{\varepsilon}{8}\Bigr)
+$$
+
+for every $j$, whatever the families are. Together,
+$I[A, B; \Pi \mid D = 0, C] \ge \ln p(\mathcal{A}, \mathcal{B}) + \ln 2 \cdot \varepsilon n / 8$.
+
+The paper has the estimate for one element as Lemma 5.1, for a pair of bits with an arbitrary
+distribution, and uses it for the rows and columns of a fixed size. The formal version keeps the
+sums over the coins $c'$ of the other elements apart, where the four sums are products
+$R_s Q_t$; then no computation with the distribution of $(A_j, B_j)$ is needed, and the bound
+does not depend on the families.
+
 ## Approximate fooling sets
 
 A fooling set of a nonnegative matrix $M$ is a set of entries $(a_i, b_i)$ with positive values
@@ -552,6 +679,11 @@ $\rho - 1 \le 1 / (2 (2n - 1)^2)$.
   $\rho \ge 1$ as in the paper.
 - Theorem 4.5 is formalized as the lower bound $2^{n/(8\rho)} - 1$, with a real exponent; see
   the erratum above.
+- The two theorems on submatrices are not stated in the paper. Their proof is the argument of
+  the paper for Lemma 5.8, applied to an arbitrary submatrix, with the estimate for one element
+  in a form that does not depend on the submatrix. In the theorem on the nonnegative rank
+  $\rho \ge 1$ is a hypothesis, because a submatrix need not contain a pair with exactly one
+  common element.
 - In Corollaries 6.1 and 6.3 the entries are a family indexed by a finite set; repetitions are
   allowed. In Corollary 6.3 the number $\delta_+$ bounds the crossed entries $M_{a_i b_j}$ with
   $i \ne j$. The paper writes it as a maximum over all pairs of entries of the fooling set, which
@@ -571,9 +703,11 @@ and mutual information), Definitions 3.1 and 3.3 (common information, induced di
 Lemma 3.4 (the bound by the nonnegative rank) and Theorem 2.7 (the factorization theorem for
 pairs). Not covered so far are the upper bounds of Proposition 4.3 with the second claim of
 Theorem 4.4 (the case $\rho = 1$, where the entry on exponential lower bounds has the stronger
-bound $(3/2)^n$ for the matrix $(1 - |a \cap b|)^2$), the robustness results of Section 5,
-Corollary 6.6 on the bipartite matching polytope, which the paper states without proof, and
-Examples 6.7 and 6.8.
+bound $(3/2)^n$ for the matrix $(1 - |a \cap b|)^2$), Corollary 6.6 on the bipartite matching
+polytope, which the paper states without proof, and Examples 6.7 and 6.8. Of Section 5 the
+entry has so far the bound for arbitrary submatrices, which contains inequality (15); the
+statements of the paper on the removal of rows and columns (Theorems 5.2 and 5.6, Lemmas 5.1
+and 5.8 and Corollaries 5.3, 5.7 and 5.10 to 5.13) are not covered yet.
 
 ## The formal statements at a glance
 

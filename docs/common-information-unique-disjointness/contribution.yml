@@ -5,31 +5,32 @@ subject: math.CO
 cross_lists: [cs.CC, cs.IT]
 topics: [extended-formulations, nonnegative-rank, common-information]
 note: >-
-  Formalizes Lemmas 2.4, 2.5 and 3.5, Theorems 4.1, 4.4 (first claim) and 4.5 and Corollaries 6.1,
-  6.3 and 6.4 of @braun2013common, on top of the framework of common information in the shared entry
-  on extended formulations. Numbers refer to revision 5 of the full version, ECCC report TR13-056.
+  Formalizes Lemmas 2.4, 2.5 and 3.5, Theorems 4.1, 4.4 (first claim) and 4.5, a bound for arbitrary
+  submatrices of unique disjointness from the argument of Section 5, and Corollaries 6.1, 6.3 and
+  6.4 of @braun2013common, on top of the framework of common information in the shared entry on
+  extended formulations. Numbers refer to revision 5 of the full version, ECCC report TR13-056.
 abstract: >-
   Common information gives a short proof that the shifts of the unique disjointness matrix have
   exponential nonnegative rank. Following Braun and Pokutta, let $M$ be a nonnegative matrix whose
   rows and columns are the subsets of an $n$-element set, with entry $1$ at disjoint pairs and $1 -
   \varepsilon$ at pairs with exactly one common element. A nonnegative factorization of $M$ defines
   a seed $\Pi$, the index of the term, given which the random row $A$ and the random column $B$ are
-  independent. This entry proves that for every seed $I[A, B; \Pi \mid D = 0, C] \ge \ln 2 \cdot
-  \varepsilon n / 8$, where $C$ consists of $n$ fair coins and $D = 0$ is the event that no element
-  lies in $A$ when its coin shows heads and none lies in $B$ when its coin shows tails. Under this
-  condition the elements are independent, so the information adds up over the elements, and for one
-  element it is bounded through the Hellinger distance: Lin's inequality $h(p) \le 2 \ln 2
-  \sqrt{p(1-p)}$ for the entropy of a bit, and the cut-and-paste property, which says that a
-  rank-one term cannot tell the pairs $(a_1, b_1)$, $(a_2, b_2)$ from the pairs $(a_1, b_2)$, $(a_2,
-  b_1)$. Since a seed with $r$ values has information at most $\ln r$, every nonnegative matrix with
-  entries $\rho$ at disjoint pairs and $\rho - 1$ at pairs with one common element has nonnegative
-  rank at least $2^{n/(8\rho)}$. By the factorization theorem for pairs, every polyhedron between
-  the correlation polytope $\operatorname{COR}(n)$ and the dilate by $\rho \ge 1$ of its relaxation
-  $Q(n)$ has extension complexity at least $2^{n/(8\rho)} - 1$. The same tools give the
+  independent. For every seed $I[A, B; \Pi \mid D = 0, C] \ge \ln 2 \cdot \varepsilon n / 8$, where
+  $C$ consists of $n$ fair coins and $D = 0$ is the event that no element lies in $A$ when its coin
+  shows heads and none lies in $B$ when its coin shows tails. Under this condition the elements are
+  independent, so the information adds up, and for one element it is bounded by Lin's inequality
+  $h(p) \le 2 \ln 2 \sqrt{p(1-p)}$ and the cut-and-paste property of rank-one terms. Since a seed
+  with $r$ values has information at most $\ln r$, every nonnegative matrix with entries $\rho$ at
+  disjoint pairs and $\rho - 1$ at pairs with one common element has nonnegative rank at least
+  $2^{n/(8\rho)}$. Hence every polyhedron between the correlation polytope $\operatorname{COR}(n)$
+  and the dilate by $\rho \ge 1$ of its relaxation $Q(n)$ has extension complexity at least
+  $2^{n/(8\rho)} - 1$. The bound is robust: a submatrix with the rows $\mathcal{A}$ and the columns
+  $\mathcal{B}$ has nonnegative rank at least $p \cdot 2^{n/(8\rho)}$, where $p$ is the probability
+  of $A \in \mathcal{A}$, $B \in \mathcal{B}$ under the condition. The same tools give the
   information-theoretic fooling set method: for entries $(a_i, b_i)$, $i = 1, \dots, m$, with
   positive values, $\ln \operatorname{rank}_+ M \ge \ln m - \frac{\ln 2}{m} \sum_{i \ne j}
-  \sqrt{M_{a_i b_j} M_{a_j b_i} / (M_{a_i b_i} M_{a_j b_j})}$, so a fooling set still bounds the
-  nonnegative rank after small shifts of the rows, as for the cube $[0, 1]^n$ in its dilates.
+  \sqrt{M_{a_i b_j} M_{a_j b_i} / (M_{a_i b_i} M_{a_j b_j})}$, so fooling sets survive small shifts
+  of the rows, as for the cube $[0, 1]^n$ in its dilates.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -62,6 +63,10 @@ exports:
     kind: definition
     page: index.md
     label: def-common-information-unique-disjointness-cube
+  - name: Lemmata.CommonInfoUDISJ.udisjMass
+    kind: definition
+    page: index.md
+    label: def-common-information-unique-disjointness-udisj-mass
   - name: Lemmata.CommonInfoUDISJ.lin_inequality
     kind: theorem
     page: index.md
@@ -118,3 +123,15 @@ exports:
     kind: theorem
     page: index.md
     label: cor-common-information-unique-disjointness-cube
+  - name: Lemmata.CommonInfoUDISJ.udisjMass_spec
+    kind: theorem
+    page: index.md
+    label: prop-common-information-unique-disjointness-udisj-mass-spec
+  - name: Lemmata.CommonInfoUDISJ.commonInfo_submatrix_udisj
+    kind: theorem
+    page: index.md
+    label: thm-common-information-unique-disjointness-common-info-submatrix
+  - name: Lemmata.CommonInfoUDISJ.nonnegRank_submatrix_udisj
+    kind: theorem
+    page: index.md
+    label: thm-common-information-unique-disjointness-nonneg-rank-submatrix

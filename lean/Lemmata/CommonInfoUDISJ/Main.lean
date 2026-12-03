@@ -4,6 +4,8 @@ public import Lemmata.CommonInfoUDISJ.Statement
 public import Lemmata.CommonInfoUDISJ.Proof.CutPaste
 public import Lemmata.CommonInfoUDISJ.Proof.Rank
 public import Lemmata.CommonInfoUDISJ.Proof.Cube
+public import Lemmata.CommonInfoUDISJ.Proof.Submatrix
+public import Lemmata.CommonInfoUDISJ.Proof.Mass
 
 public section
 
@@ -32,6 +34,14 @@ theorem nonnegRank_shifted_udisj : NonnegRankShiftedUDISJ := fun M ρ hρ hM0 h0
 theorem xc_cor_dilate : XcCorDilate := fun ρ hρ k hk =>
   natCast_lt_of_forall_le (fun r hr => sub_le_iff_le_add.mpr (Proof.xcPair_cor_dilate ρ hρ r hr)) k
     (lt_sub_iff_add_lt.mpr hk)
+
+theorem udisjMass_spec : UdisjMassSpec := ⟨fun 𝒜 ℬ => sum_udisjCondition_mem 𝒜 ℬ, udisjMass_univ⟩
+
+theorem commonInfo_submatrix_udisj : CommonInfoSubmatrixUDISJ := fun 𝒜 ℬ M ε hε hM0 h0 h1 hp =>
+  commonInfo_submatrix 𝒜 ℬ M ε hε hM0 h0 h1 hp
+
+theorem nonnegRank_submatrix_udisj : NonnegRankSubmatrixUDISJ := fun 𝒜 ℬ M ρ hρ hM0 h0 h1 =>
+  natCast_lt_of_forall_le fun r hr => Proof.nonnegRank_submatrix 𝒜 ℬ M ρ hρ hM0 h0 h1 r hr
 
 theorem entropy_sqrt : EntropySqrt := fun p hp => entropy_le_sum_sqrt p hp
 

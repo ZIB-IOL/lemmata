@@ -27,6 +27,16 @@ element of `a` shows heads and no element of `b` shows tails, and zero otherwise
 def udisjCondition (α : Type*) [DecidableEq α] : Finset α → Matrix (Finset α) (Finset α) ℝ :=
   fun c a b => if Disjoint a c ∧ b ⊆ c then 1 else 0
 
+/-- The **mass** of a family `𝒜` of row sets and a family `ℬ` of column sets under the
+condition of unique disjointness: the probability that the row set lies in `𝒜` and the column
+set in `ℬ` when the row set `a`, the column set `b` and the coins `c` are uniform on the `4^n`
+triples with `a` disjoint from `c` and `b ⊆ c`. A disjoint pair `(a, b)` has the probability
+`2^(-(n + |a| + |b|))`, and the other pairs have probability zero. -/
+noncomputable def udisjMass {α : Type*} [Fintype α] [DecidableEq α] (𝒜 ℬ : Finset (Finset α)) :
+    ℝ :=
+  ∑ a ∈ 𝒜, ∑ b ∈ ℬ,
+    if Disjoint a b then (1 / 2 : ℝ) ^ (Fintype.card α + a.card + b.card) else 0
+
 /-- The **cube** `[-1, 1]^n`. -/
 def cube (n : ℕ) : Set (Fin n → ℝ) :=
   {x | ∀ i, |x i| ≤ 1}
