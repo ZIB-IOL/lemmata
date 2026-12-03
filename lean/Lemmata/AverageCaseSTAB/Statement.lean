@@ -5,6 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Probability.Combinatorics.BinomialRandomGraph.Defs
+public import Mathlib.Probability.Distributions.SetBernoulli
 
 @[expose] public section
 
@@ -15,7 +16,8 @@ The statements of the entry, as propositions. The stable set problem of a graph 
 independent set problem of the core with factor one: the feasible solutions are the stable sets
 of `G`, and there is an objective function for every induced subgraph. The random graph is the
 binomial random graph of Mathlib, the measure `SimpleGraph.binomialRandom V p` on the graphs
-with vertex set `V`.
+with vertex set `V`. The random family of graphs of the uniform model is the random subset
+`ProbabilityTheory.setBernoulli Set.univ p` of the set of all graphs with vertices in `V`.
 -/
 
 namespace Lemmata.AverageCaseSTAB
@@ -236,5 +238,65 @@ def UpperBound : Prop :=
       (SimpleGraph.binomialRandom V p).real
           {G | (((Fintype.card V + 1) ^ r : ℕ) : ℕ∞) < fcIndependentSet G 1} ≤
         1 / (Fintype.card V : ℝ) ^ (r + 1)
+
+/-! ### The uniform model -/
+
+/-- **The stability number of the uniformly random graph.** For `n ≥ 4` and a natural number `r`
+with `n³ ≤ 2 ^ r`, the binomial random graph on `n` vertices with edge probability `1/2` has a
+stable set with at least `r` vertices with probability at most `1/n`. -/
+def StabilityHalf : Prop :=
+  ∀ {V : Type u} [Fintype V] (p : unitInterval) (r : ℕ), (p : ℝ) = 1 / 2 →
+    4 ≤ Fintype.card V → Fintype.card V ^ 3 ≤ 2 ^ r →
+      (SimpleGraph.binomialRandom V p).real
+          {G | ∃ I : Finset V, IsIndependentSet G I ∧ r ≤ I.card} ≤
+        1 / (Fintype.card V : ℝ)
+
+/-- **The edge deletion objective.** For every family of graphs, the functions
+`f_G(S) = |V(G) ∩ S| - |E(G[S])|` are objective functions of the uniform model. -/
+def EdgeDeletionObjective : Prop :=
+  ∀ {V : Type u} [DecidableEq V] (𝒢 : Set (VertexGraph V)),
+    IsUniformObjective 𝒢 edgeDeletionObjective
+
+/-- **Families with good graphs on many vertex sets.** Let `𝒢` be a family of graphs with
+vertices in an `n`-element set, `F` a set of vertices and `s ≥ 1`, and suppose that for every
+set `a ⊇ F` the family contains a graph with vertex set `a` and stability number at most `s`.
+Then every problem of the uniform model for `𝒢` with relative error `ρ ≥ 0` has formulation
+complexity at least `2 ^ ((n - |F|) / (8 (1 + ρ) s)) - 1`. -/
+def UniformLowerBound : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (𝒢 : Set (VertexGraph V))
+    (f : VertexGraph V → Finset V → ℝ) (ρ : ℝ) (F : Finset V) (s : ℕ),
+    IsUniformObjective 𝒢 f → 0 ≤ ρ → 1 ≤ s →
+    (∀ a : Finset V, F ⊆ a → ∃ G ∈ 𝒢, G.1 = a ∧ G.2.indepNum ≤ s) →
+      ∀ k : ℕ, (k : ℝ) + 1 < 2 ^ (((Fintype.card V : ℝ) - F.card) / (8 * ((1 + ρ) * s))) →
+        (k : ℕ∞) < fcUniform 𝒢 f ρ
+
+/-- **The uniform model for a random family, with relative error.** Let `n ≥ 6`, `k = ⌈n/4⌉`,
+`ρ ≥ 0`, let `s` be a natural number with `4 n² ≤ 2 ^ s`, and let `2 ^ n ≤ p 2 ^ C(k, 2)`. Put
+every graph with vertices in an `n`-element set into the family `𝒢` with probability `p`,
+independently. The probability that some problem of the uniform model for `𝒢` with relative
+error `ρ` has formulation complexity below `2 ^ ((n - k) / (8 (1 + ρ) s)) - 1` is at most
+`2 ^ (-2 ^ n)`. -/
+def UniformModel : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (p : unitInterval) (ρ : ℝ) (s : ℕ), 0 ≤ ρ →
+    6 ≤ Fintype.card V → 4 * Fintype.card V ^ 2 ≤ 2 ^ s →
+    (2 : ℝ) ^ Fintype.card V ≤ (p : ℝ) * 2 ^ ((Fintype.card V + 3) / 4).choose 2 →
+      (ProbabilityTheory.setBernoulli (Set.univ : Set (VertexGraph V)) p).real
+          {𝒢 | ∃ f, IsUniformObjective 𝒢 f ∧ fcUniform 𝒢 f ρ <
+            (⌈(2 : ℝ) ^ (((Fintype.card V : ℝ) - ((Fintype.card V + 3) / 4 : ℕ)) /
+              (8 * ((1 + ρ) * s))) - 1⌉₊ : ℕ∞)} ≤
+        1 / 2 ^ 2 ^ Fintype.card V
+
+/-- **The uniform model for a random family.** The exact case `ρ = 0`: the probability that
+some problem of the uniform model for the random family has formulation complexity below
+`2 ^ ((n - k) / (8 s)) - 1` is at most `2 ^ (-2 ^ n)`. -/
+def UniformModelExact : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (p : unitInterval) (s : ℕ),
+    6 ≤ Fintype.card V → 4 * Fintype.card V ^ 2 ≤ 2 ^ s →
+    (2 : ℝ) ^ Fintype.card V ≤ (p : ℝ) * 2 ^ ((Fintype.card V + 3) / 4).choose 2 →
+      (ProbabilityTheory.setBernoulli (Set.univ : Set (VertexGraph V)) p).real
+          {𝒢 | ∃ f, IsUniformObjective 𝒢 f ∧ fcUniform 𝒢 f 0 <
+            (⌈(2 : ℝ) ^ (((Fintype.card V : ℝ) - ((Fintype.card V + 3) / 4 : ℕ)) / (8 * s)) -
+              1⌉₊ : ℕ∞)} ≤
+        1 / 2 ^ 2 ^ Fintype.card V
 
 end Lemmata.AverageCaseSTAB

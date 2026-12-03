@@ -52,11 +52,14 @@ public import Lemmata.AverageCaseSTAB.Proof.Embedding
 public import Lemmata.AverageCaseSTAB.Proof.Estimates
 public import Lemmata.AverageCaseSTAB.Proof.Existence
 public import Lemmata.AverageCaseSTAB.Proof.Extras
+public import Lemmata.AverageCaseSTAB.Proof.Families
 public import Lemmata.AverageCaseSTAB.Proof.Gadget
+public import Lemmata.AverageCaseSTAB.Proof.GraphCount
 public import Lemmata.AverageCaseSTAB.Proof.Independent
 public import Lemmata.AverageCaseSTAB.Proof.InducedCopies
 public import Lemmata.AverageCaseSTAB.Proof.LongPaths
 public import Lemmata.AverageCaseSTAB.Proof.LowerBound
+public import Lemmata.AverageCaseSTAB.Proof.Objective
 public import Lemmata.AverageCaseSTAB.Proof.Polylog
 public import Lemmata.AverageCaseSTAB.Proof.RandomGraph
 public import Lemmata.AverageCaseSTAB.Proof.RandomLower
@@ -66,6 +69,8 @@ public import Lemmata.AverageCaseSTAB.Proof.Sparse
 public import Lemmata.AverageCaseSTAB.Proof.Special
 public import Lemmata.AverageCaseSTAB.Proof.Stable
 public import Lemmata.AverageCaseSTAB.Proof.TrivialBound
+public import Lemmata.AverageCaseSTAB.Proof.Uniform
+public import Lemmata.AverageCaseSTAB.Proof.UniformRank
 public import Lemmata.AverageCaseSTAB.Proof.Upper
 public import Lemmata.AverageCaseSTAB.Statement
 public import Lemmata.AwayStepFW.Convergence

@@ -10,6 +10,10 @@ entry shows its own last change and links to the exact commit.
 
 Newest first. Add an item in the same pull request as the change it describes.
 
+## 2026-12-03
+
+- **Updated entry:** [Average case polyhedral complexity of the maximum stable set problem](average-case-stable-set/index.md) now contains the uniform model of the paper: Lemma 3.2, Main Theorem 3.1 and Corollary 3.3, for a random family of graphs on the subsets of an n-element set. With probability at least 1 - 2^(-2^n) every problem of the uniform model with relative error ρ has formulation complexity at least 2^((n - k)/(8 (1 + ρ) s)) - 1, where k is n/4 rounded up and 4 n^2 ≤ 2^s. The proof does not use the robustness theorem for unique disjointness that the paper quotes. An erratum for the proof of Corollary 3.3 was added.
+
 ## 2026-12-02
 
 - **Updated entry:** [Average case polyhedral complexity of the maximum stable set problem](average-case-stable-set/index.md) now contains Corollary 4.5, the five special edge probabilities, which completes Section 4 of the paper. The last display is proved with the natural logarithm of 3/2 in the exponent; an erratum for the proof of the corollary was added.
