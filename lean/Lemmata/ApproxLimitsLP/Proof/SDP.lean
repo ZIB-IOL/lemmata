@@ -101,7 +101,7 @@ theorem sdp_inapprox :
         ∀ r : ℕ, xc K ≤ r → (2 : ℝ) ^ ((Fintype.card α : ℝ) / (8 * ρ)) ≤ r + 1 := by
   obtain ⟨S, h1, h2, h3⟩ := exists_spectrahedron (α := α)
   refine ⟨S, h1, h2, h3, fun ρ hρ K hSK hK r hr => ?_⟩
-  exact Lemmata.CommonInfoUDISJ.Proof.xcPair_cor_dilate ρ hρ r
+  exact xcPair_cor_dilate ρ hρ r
     ((xcPair_le_xc (h1.trans hSK) (hK.trans (l1Neighbourhood_subset h2 hρ))).trans hr)
 
 end Proof

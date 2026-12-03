@@ -11,7 +11,7 @@ namespace Lemmata.SpanningTreeSymmetricEF.ApproximationSharpness
 open scoped BigOperators
 open SimpleGraph SDPBounds TreeModels ApproximationUpper ApproximationChecks
 open Approximation GraphSubsetBounds
-open Lemmata.ExtendedFormulations (graphIncidence)
+open Lemmata.ExtendedFormulations (graphIncidence sum_graphIncidence)
 noncomputable section
 
 variable {A B : Type*} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
@@ -170,18 +170,6 @@ theorem mass_sumArcs (y : Matrix A A ℝ) (z : Matrix B B ℝ)
     projection_mass y hd, projection_mass z hzd]
   simp [internalWeight_edgeWeights, sumArcs, Fintype.sum_sum_type]
 
-omit [DecidableEq A] in
-/-- Every actual tree satisfies the cardinality equation, including a singleton tree. -/
-theorem tree_mass {G : SimpleGraph A} (hG : G.IsTree) :
-    (∑ e, graphIncidence G e) = (Fintype.card A : ℝ) - 1 := by
-  classical
-  have he := objective_graphIncidence (fun _ => 1) G
-  simp only [objective, one_mul, Finset.sum_const, nsmul_eq_mul, mul_one] at he
-  rw [he]
-  have hc : (G.edgeFinset.card : ℝ) + 1 = Fintype.card A := by
-    exact_mod_cast hG.card_edgeFinset
-  linarith
-
 /-- Optional equation x(E)=|V|-1, intersected with the actual relaxation. -/
 def cardinalitySlice (R : Set (Sym2 A → ℝ)) : Set (Sym2 A → ℝ) :=
   {x | x ∈ R ∧ (∑ e, x e) = (Fintype.card A : ℝ) - 1}
@@ -192,7 +180,7 @@ theorem approximation_cardinalitySlice {R : Set (Sym2 A → ℝ)} {beta : ℝ}
     (h : MaxApproximation (treeIncidence (V := A)) R beta) :
     MaxApproximation treeIncidence (cardinalitySlice R) beta := by
   refine ⟨h.factor_ge_one, ?_, ?_⟩
-  · intro T; exact ⟨h.contains T, tree_mass T.property⟩
+  · intro T; exact ⟨h.contains T, sum_graphIncidence T.property⟩
   · intro c hc x hx; exact h.bound c hc x hx.1
 
 /-- Cardinality-constrained LP witness on a triangle and a genuine background tree.
@@ -205,7 +193,7 @@ theorem lp_cardinality_witness [Nonempty B] :
   obtain ⟨hf, hv⟩ := lp_witness hz
   refine ⟨projection (sumArcs triangleY z), ⟨⟨_, hf, rfl⟩, ?_⟩, hv⟩
   rw [mass_sumArcs _ _ triangle_lp_feasible.diagonal hz.diagonal,
-    projection_eq_graphIncidence hp, tree_mass hT, projection_mass _ triangle_lp_feasible.diagonal]
+    projection_eq_graphIncidence hp, sum_graphIncidence hT, projection_mass _ triangle_lp_feasible.diagonal]
   norm_num [internalWeight, edgeWeights, triangleY, Fin.sum_univ_succ, Fintype.card_sum]
   ring
 
@@ -217,7 +205,7 @@ theorem sdp_cardinality_witness [Nonempty B] :
   obtain ⟨hf, hv⟩ := sdp_witness hz
   refine ⟨projection (sumArcs cycleY z), ⟨⟨_, _, hf, rfl⟩, ?_⟩, hv⟩
   rw [mass_sumArcs _ _ four_cycle_feasible.diagonal_y hz.diagonal_y,
-    projection_eq_graphIncidence hp, tree_mass hT, projection_mass _ four_cycle_feasible.diagonal_y,
+    projection_eq_graphIncidence hp, sum_graphIncidence hT, projection_mass _ four_cycle_feasible.diagonal_y,
     four_cycle_weight]
   simp only [Fintype.card_sum, Fintype.card_fin, Nat.cast_add, Nat.cast_ofNat]
   ring

@@ -42,7 +42,7 @@ theorem treeCoordinates_mass {T : SimpleGraph V} (hT : T.IsTree) :
     (∑ e, treeCoordinates T e) = (Fintype.card V : ℝ) - 1 := by
   change (∑ e : Edge V, ExtendedFormulations.graphIncidence T e.val) = _
   rw [sum_nondiagonal]
-  · exact ApproximationSharpness.tree_mass hT
+  · exact ExtendedFormulations.sum_graphIncidence hT
   · intro e he
     simp [ExtendedFormulations.graphIncidence, T.not_isDiag_of_mem_edgeSet, he]
 

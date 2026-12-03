@@ -40,17 +40,6 @@ theorem sdpRank_eq_psdRank_of_zeros (M : Matrix I J ℝ) (h : ∀ i, ∃ j, M i 
     ⟨hf.1, hf.2.1, fun i j => by rw [hf.2.2.2 i j, hμ i, add_zero]⟩
   simpa using hn.psdRank_le
 
-/-- Adding a nonnegative constant to every row does not increase the LP rank. -/
-theorem lpRank_add_rowConst_le (M : Matrix I J ℝ) (c : I → ℝ) (hc : ∀ i, 0 ≤ c i) :
-    lpRank (fun i j => M i j + c i : Matrix I J ℝ) ≤ lpRank M := by
-  refine enat_le_of_forall_nat fun r hr => ?_
-  obtain ⟨T, U, μ, hf⟩ := lpRank_le_iff.mp hr
-  refine lpRank_le_iff.mpr ⟨T, U, fun i => μ i + c i, hf.1, hf.2.1,
-    fun i => add_nonneg (hf.2.2.1 i) (hc i), fun i j => ?_⟩
-  change M i j + c i = ∑ k, T i k * U k j + (μ i + c i)
-  rw [hf.2.2.2 i j]
-  ring
-
 end Proof
 
 end Lemmata.AffineReductions

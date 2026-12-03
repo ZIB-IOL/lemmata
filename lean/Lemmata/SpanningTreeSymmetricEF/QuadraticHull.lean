@@ -13,7 +13,7 @@ separation. Edmonds' convex-hull conclusion is not an assumed interface. -/
 namespace Lemmata.SpanningTreeSymmetricEF.QuadraticHull
 open scoped BigOperators
 open SimpleGraph ApproximationUpper ApproximationSharpness
-open Lemmata.ExtendedFormulations (graphIncidence)
+open Lemmata.ExtendedFormulations (graphIncidence sum_graphIncidence)
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
 
@@ -33,7 +33,7 @@ theorem all_objective_dominance (x : Sym2 V → ℝ)
     (⊤ : SimpleGraph V) connected_top (fun e => c e + C) hc
   rw [sum_top_edges_eq_sum _ (by intro e he; rw [hd e he, mul_zero]),
     ← objective_graphIncidence] at hw
-  have hmass := tree_mass hT
+  have hmass := sum_graphIncidence hT
   have hsplit (z : Sym2 V → ℝ) :
       (∑ e, (c e + C) * z e) = (∑ e, c e * z e) + C * ∑ e, z e := by
     simp only [add_mul, Finset.sum_add_distrib, Finset.mul_sum]
