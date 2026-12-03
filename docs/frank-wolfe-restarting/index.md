@@ -366,6 +366,16 @@ hypotheses ($h_1 \le h_0 \max\{1/2, 1 - 100\}$ and $C \ge \max\{h_0 k, 2 C'/M\}$
 $h_1 \gt C/(1 + k) \approx 1.98$. The lemma holds with $k \ge 1/(2^\beta - 1)$.
 :::
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Theorem 7.3.** The recursion has the constant $(\alpha/c)/(2L)$
+  ([](#thm-frank-wolfe-restarting-strongly-convex)); the paper has $\alpha/(8Lc)$.
+- **Proposition 7.2.** The primal gap is bounded with the constant $(c/z)^r$, without a second
+  burn-in condition ([](#prop-frank-wolfe-restarting-fractional-fw)); the argument of the paper
+  gives $(2c/z)^r$. For $\theta = 1/2$ the bound has the factor $2$ where the paper has $8$.
+:::
+
 :::{note}
 **Differences from the paper.**
 - The statements hold in real normed spaces.

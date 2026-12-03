@@ -443,6 +443,23 @@ The baseline rate $f(x_t) - f^\star \le \eta_t L D^2$ (Theorem 3.1 with Proposit
 error bound bring $\nabla f(x_t)$ close to $\nabla f(x^\star)$, and strict complementarity then
 separates the vertices of $F$ from the others.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Theorem 3.1.** The theorem needs no convexity of $f$
+  ([](#thm-frank-wolfe-affine-invariant-open-loop-strong-zero)); the paper assumes that $f$ is
+  convex.
+- **Propositions 3.6, 4.3 and 5.3.** The sufficient conditions for the growth properties hold
+  for every norm, and Proposition 3.6 for every exponent $p \gt 0$
+  ([](#prop-frank-wolfe-affine-invariant-open-loop-uniform-strong)). The paper uses the norm
+  whose unit ball is $(\mathcal{C} - \mathcal{C})/2$, and $p \ge 2$.
+- **Proposition 5.4 and Corollary 5.5.** The statements hold for every compact convex set
+  $\mathcal{C}^* \subseteq \mathcal{C}$ that contains the minimizers and has the radius
+  property, not only for the optimal face of a polytope, and they need no uniqueness of the
+  minimizer ([](#prop-frank-wolfe-affine-invariant-open-loop-face),
+  [](#cor-frank-wolfe-affine-invariant-open-loop-face)).
+:::
+
 :::{note}
 **Differences from the paper.**
 - The statements hold in real normed spaces, for every Frank–Wolfe run, with the Frank–Wolfe gaps of

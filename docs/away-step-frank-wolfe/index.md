@@ -316,6 +316,14 @@ Sparsity scaling and strong convexity at $x_t$ give $\|x^*\|_0\, f'(x_t)(a_t - v
 quadratic term costs at most $c\,(LD^2/2)(1 - c)^{t-1}$. Here $c \le 1/16$, because two distinct
 $0/1$ vertices give $D \ge 1$ and $\mu \le L$.
 
+:::{admonition} Stronger than the book
+:class: tip
+
+- **Theorem 3.2.** The exponent of the linear rate of pairwise Frank–Wolfe is
+  $\lfloor (t-1)/(2|V|! + 2) \rfloor$ ([](#thm-away-step-frank-wolfe-pairwise)). The book has
+  $(t-1)/(3|V|! + 1)$, which is never larger, up to the rounding.
+:::
+
 :::{note}
 **Differences from the book.** The theorems are stated for any constant $\delta > 0$ with the
 scaling property, in particular the pyramidal width. In Theorem 2.29 the contraction factor is

@@ -294,6 +294,20 @@ $\frac{1}{\sqrt{2}}\min\{a, b\} \le \sqrt{\frac{a^2 b^2}{a^2 + b^2}} < \min\{a, 
 term is nondecreasing in $a$ and in $b$.
 ```
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Proposition 4.8.** For two factors the rate constant $\alpha$ is given by
+  $\alpha^2 = \delta_1^2 \delta_2^2/(\delta_1^2 + \delta_2^2)$, which is at least
+  $\min\{\delta_1, \delta_2\}/\sqrt{2}$ ([](#prop-frank-wolfe-product-polytopes-rate)); the
+  paper has $\min\{\delta_1, \delta_2\}/2$ for $k = 2$.
+- **Corollary A.3.** The pyramidal width of a product of $k$ polytopes is given exactly, and
+  hence $\delta \ge \min_i \delta_i/\sqrt{k}$ ([](#cor-frank-wolfe-product-polytopes-many)).
+  The paper has $\min_i \delta_i/\sqrt{2}^{\lceil \log_2(k+1) \rceil}$.
+- **Lemma 4.3.** The lemma does not assume that the polytope is full-dimensional
+  ([](#lem-frank-wolfe-product-polytopes-relint)).
+:::
+
 :::{note}
 **Differences from the paper.**
 - Theorem 4.5 is also stated as two bounds: below by the affine pyramidal widths of the factors, in

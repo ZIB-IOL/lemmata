@@ -469,6 +469,19 @@ $\langle \nabla f(x_t), a_t - v_t \rangle \ge (\omega/\mu) h_t^{1-\theta}$, and 
 follow the recursion of Lemma 3.5 in the number of progress steps. The formal proof carries the
 invariant of Lemma 3.5 along the run, advancing it in progress steps only.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Setting.** The statements hold in real normed spaces, and apart from Lemma 3.4 they need no
+  unique minimizer. The paper works in $\mathbb{R}^d$ with the Euclidean norm and assumes
+  throughout that the minimizer is unique.
+- **Lemma 3.2.** The inequality holds for every $x \in C$
+  ([](#lem-frank-wolfe-open-loop-acceleration-gm)); the paper states it for the points of $C$
+  in the ball of radius $\beta$ around the minimizer.
+- **Lemma 4.2.** The lemma does not need that all minimizers of the linear functional lie in
+  the optimal face ([](#lem-frank-wolfe-open-loop-acceleration-scaling-boundary)).
+:::
+
 :::{note}
 **Differences from the paper.**
 - The paper works in $\mathbb{R}^d$ with the Euclidean norm and assumes a unique minimizer; the

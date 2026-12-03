@@ -386,6 +386,18 @@ the iterate has reached $p$, $F(r, 0) = (0, 1/\sqrt 2)$ is not in $M$. The state
 points with $s \gt 0$, which is what is formalized; the lower bound only uses such points.
 :::
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Theorem 6.** The lower bound has explicit constants, $f(x_t) - f(p) \ge 9/(54 + 8t)^2$ for
+  all $t \le T$, and holds for every run with exact line search from the constructed starting
+  point ([](#thm-frank-wolfe-strongly-convex-lower-bound-lower)); the paper states it with
+  $\Omega$.
+- **Corollary 17.** The bound holds for every ellipsoid, with the quadratic adapted to it and
+  with the same constants ([](#cor-frank-wolfe-strongly-convex-lower-bound-ellipsoid)); the
+  paper states the existence of an ellipsoid and a quadratic.
+:::
+
 :::{note}
 **Differences from the paper.**
 

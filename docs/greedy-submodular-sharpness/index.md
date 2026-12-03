@@ -344,6 +344,19 @@ $(2/(2c))^{1/\theta} \cdot 4$.
   requires $c \ge 2^\theta$. The conclusion of Observation 4 is not affected.
 :::
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Theorems 2 and 4.** The guarantees under dynamic sharpness hold for every $k$
+  ([](#thm-greedy-submodular-sharpness-dynamic-monotonic),
+  [](#thm-greedy-submodular-sharpness-dynamic-submodular)); the paper proves them for
+  sufficiently large $k$.
+- **Theorem 3.** The guarantee holds for every monotone function and every set
+  $S^\star \subseteq V$ that satisfies the sharpness inequality
+  ([](#thm-greedy-submodular-sharpness-submodular)). Submodularity and the optimality of
+  $S^\star$, which the paper assumes, are not needed.
+:::
+
 :::{note}
 **Differences from the paper.**
 - Set functions are defined on all finite subsets of a type, and the problem is over the subsets of

@@ -286,6 +286,15 @@ $$
 
 In the continuous case the binary entropy is bounded by $\log 2$.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Corollaries 2.3 and 2.5.** The two corollaries hold for every joint law of $(X, \hat X)$
+  with finitely many values ([](#cor-information-diffusion-fano-entropy),
+  [](#cor-information-diffusion-fano-distance-entropy)). The Markov chain of the paper is not
+  needed for them.
+:::
+
 :::{note}
 **Differences from the paper.** The paper takes $\rho$ symmetric and counts the balls
 $\{\hat x \mid \rho(x, \hat x) \le t\}$; the formal statements bound the sections

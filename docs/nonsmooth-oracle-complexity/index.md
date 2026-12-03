@@ -501,6 +501,16 @@ points the maximal oracle reveals no more than the single-coordinate oracle, whi
 VI.3 and VI.5 and Proposition VI.7. These arguments need families of instances with continuous
 random perturbations and are not formalized.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Lemma III.1.** The Fano term is $P_e \log(|F| - 1)$
+  ([](#lem-nonsmooth-oracle-complexity-information)); the paper has $P_e \log |F|$.
+- **Sections IV and V.** The hard functions are defined on the whole space, and the algorithms
+  may query arbitrary points, not only points of the domain
+  ([](#thm-nonsmooth-oracle-complexity-box), [](#thm-nonsmooth-oracle-complexity-lp)).
+:::
+
 :::{note}
 **Differences from the paper.**
 - Algorithms are deterministic query trees, and the prior on the instances is arbitrary. A
