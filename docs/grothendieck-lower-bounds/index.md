@@ -5,11 +5,11 @@ title: Bounds for finite-order Grothendieck constants
 ```{include} ../_generated/provenance/grothendieck-lower-bounds.md
 ```
 
-An explicit $301\times321$ integer matrix and a rotation argument for the
+An explicit $1202\times321$ integer matrix and a rotation argument for the
 406-direction local model of Designolle et al. give
 
 $$
-1.4397098471655953 < K_G(3) < 1.451263576 .
+1.4406341981605324897358640445 < K_G(3) < 1.451263576 .
 $$ (eq-grothendieck-lower-bounds-bound)
 
 The lower witness uses rational vectors and an exhaustive classical search.
@@ -41,9 +41,211 @@ different quantities.
 In Lean, $K_G(d)>x$ is stated without the supremum: some matrix with a classical upper bound
 $B>0$ has unit vectors in $\mathbb R^d$ whose value exceeds $xB$.
 
+## The 1202-row lower witness
+
+Let $M$ be the $601\times321$ integer matrix `parentRows` of `Data3Charged.lean`
+and $V$ the integer matrix `displacementRows` of the same size. The witness is
+the stacked matrix
+
+$$
+W=\begin{pmatrix}M+V\\ M-V\end{pmatrix}\in\mathbb Z^{1202\times321}.
+$$ (eq-grothendieck-lower-bounds-charged-stack)
+
+The signed symmetries act on the 601 rows of $M$ in 16 orbits. Their action
+on the first 301 rows agrees with the signed row action of the earlier
+301-row witness. Four additional orbits have sizes 60, 60, 30 and 60, and
+the last two have sizes 30 and 60. The search refitted the parent
+coefficients and both families of vector directions. Every row of $M$
+and every row of $V$ is nonzero.
+
+```{prf:lemma} Score of a split matrix
+:label: lem-grothendieck-lower-bounds-charged-split
+
+For integer matrices $M,V$ of the same size and every real vector $b$,
+
+$$
+\Bigl\|\begin{pmatrix}M+V\\ M-V\end{pmatrix}b\Bigr\|_1
+ =2\sum_i\max\bigl(|M_ib|,|V_ib|\bigr).
+$$
+```
+
+```{prf:proof} of [](#lem-grothendieck-lower-bounds-charged-split)
+:nonumber:
+
+For real $h,x$ one has $|h+x|+|h-x|=2\max(|h|,|x|)$. Apply this to
+$h=M_ib$ and $x=V_ib$ and sum over the rows.
+```
+
+In particular $C(W)\ge2C(M)$. For the matrices used here equality holds, as
+shown below. On the vector side the two copies of a row may use different
+directions, which is where the split gains.
+
+Write $C_\circ=3851709641415792$.
+
+```{prf:proposition} An attaining column signing for the split
+:label: prop-grothendieck-lower-bounds-charged-attained
+
+There is a Bob signing $b_\circ$ with $\|Wb_\circ\|_1=C_\circ$.
+```
+
+```{prf:proof} of [](#prop-grothendieck-lower-bounds-charged-attained)
+:nonumber:
+
+Take the 321 signs in `signingRows`. Integer evaluation of the 1202 row sums
+and summation of their absolute values gives $C_\circ$.
+```
+
+At this signing $|V_i b_\circ|\le |M_i b_\circ|$ for every row, so
+$\|Mb_\circ\|_1=C_\circ/2$. This is an integer evaluation outside Lean.
+
+```{prf:theorem} A strict order-three bound from 1202 settings
+:label: thm-grothendieck-lower-bounds-order-three-charged
+
+If $2\sum_i\max(|M_ib|,|V_ib|)\le C_\circ$ for every Bob signing $b$, then
+$K_G(3)>1.4406341981605324897358640445$.
+```
+
+```{prf:proof} of [](#thm-grothendieck-lower-bounds-order-three-charged)
+:nonumber:
+
+By [](#lem-grothendieck-lower-bounds-charged-split) the hypothesis says
+$\|Wb\|_1\le C_\circ$ for every signing, that is $C(W)\le C_\circ$. The 1523
+archived triples have integer numerators and common denominator $D=10^{60}$,
+and each squared numerator norm is at most $D^2$. Their exact vector score is
+$N/D^2$, where
+
+$$
+\begin{aligned}
+N={}&5548904630808231630930925208648943\cdot10^{102}\\
+    &+5215112716703140052105663223821264\cdot10^{68}\\
+    &+2621612092116954015700217749579211\cdot10^{34}\\
+    &+1348023118038898134489313269884992.
+\end{aligned}
+$$
+
+The ratio $N/(D^2C_\circ)$ begins $1.4406341981605324897358640445028\ldots$. Lean
+evaluates the integer numerator and proves the strict decimal comparison.
+Passing to unit vectors can only increase the score, as in the proof of
+[](#thm-grothendieck-lower-bounds-order-three-orbit).
+```
+
+**Classical upper bound.** The hypothesis of
+[](#thm-grothendieck-lower-bounds-order-three-charged) is established outside
+Lean, in two regions of Bob signings. Let $K$ be the 141-row reference matrix
+and $T=639751292$.
+
+*High region, $\|Kb\|_1>T$.* Choose an Alice signing $a$ maximizing
+$a^{\mathsf T}Kb$ for this $b$. Then $\|K^{\mathsf T}a\|_1>T$, so a signed
+symmetry takes $a$ to a listed record. For each listed $a$ the search
+enumerates the Bob signings with $a^{\mathsf T}Kb>T$ by the exact cost of
+flipping signs from a maximizing assignment. The list has 983,450 Alice
+records, representing 126,520,920,188 eligible sign pairs.
+
+All 60 signed column symmetries preserve
+$b\mapsto\sum_i\max(|M_ib|,|V_ib|)$. The verifier checks the row
+permutation for the two absolute fields together. For a displacement
+supported on a single column, its absolute field equals its sole coefficient
+in absolute value for every signing. This invariance allows the search to use
+orbit representatives. The maximum in this region is $C_\circ$ for $W$ and
+$C_\circ/2$ for $M$.
+
+*Complement, $\|Kb\|_1\le T$.* For the parent, a signed row transport, a joint estimate for five signed
+embeddings of the reference game, an integer Gram factor for the residual
+and the sum of absolute rounding errors give the rational bound
+
+$$
+\|Mb\|_1\le\frac{6018296314275782856219630687661}{3125000000000000}
+ <1925854820568251 .
+$$ (eq-grothendieck-lower-bounds-charged-complement)
+
+```{prf:lemma} Tangent bound
+:label: lem-grothendieck-lower-bounds-charged-tangent
+
+Let $A,B,U,t$ be real with $B\ge0$, $U>0$, $t\le A$ and $AB\le U^2$. Then
+$\sqrt{(A-t)B}\le U-tB/(2U)$.
+```
+
+```{prf:proof} of [](#lem-grothendieck-lower-bounds-charged-tangent)
+:nonumber:
+
+Put $r=\sqrt{(A-t)B}$. From $(U-r)^2\ge0$ we get
+$2Ur\le U^2+r^2=U^2+AB-tB\le2U^2-tB$. Divide by $2U$.
+```
+
+For the split, let $S$ contain the rows on which the maximum chooses
+$|V_i b|$. On other rows choose Alice's sign to attain $|M_i b|$.
+Set her sign to zero on $S$. The linear comparisons still apply at this
+assignment. Filling the missing signs uniformly and independently gives
+the zeroed payoff in expectation, with $b$ fixed in the complement.
+
+In the Gram estimate write $d_i$ for the positive row diagonals, $w_j$ for
+the positive column weights and $R$ for the residual of the Gram
+factorization. Set $A=\sum_i d_i+\sum_{ij}|R_{ij}|$ and $B=\sum_j w_j^{-1}$.
+The certified value $U=13777272925$ satisfies $AB\le U^2$.
+Zeroing the rows in $S$ replaces $A$ by $A-t$, where $t=\sum_{i\in S}d_i$.
+By [](#lem-grothendieck-lower-bounds-charged-tangent), the residual estimate
+then decreases by at least $tB/(2U)$.
+The residual enters the parent matrix with coefficient $300$, and the
+verifier checks $\|V_i\|_1\le 300\,d_i B/(2U)$ for every row. The total
+saving therefore covers $\sum_{i\in S}|V_i b|$. The split satisfies twice
+the bound in [](#eq-grothendieck-lower-bounds-charged-complement). Its
+integer score obeys
+
+$$
+\|Wb\|_1\le3851709641136501=C_\circ-279291 .
+$$
+
+Together the two regions give the hypothesis, and with
+[](#prop-grothendieck-lower-bounds-charged-attained) they give $C(W)=C_\circ$
+and $C(M)=C_\circ/2$. The exhibited ratio for the parent begins $1.4406340078179913\ldots$.
+The split raises it by about $1.9\times10^{-7}$.
+
+A rational Gram certificate for $W$ bounds the gain from changing both sets of
+vectors on this matrix, in arbitrary real dimension, by $7.3\times10^{-35}$ in
+the ratio. For this parent and its row allowances, every real choice of
+displacements has ratio below $1.44063562996047335677$, also in arbitrary
+dimension. Bhattiprolu and Heinävaara conjecture that $K_G(3)=1/\ln 2$. The new
+lower bound is about $0.00206084$ below that value. See
+@heinavaara2023research, §3.15.
+
+**Independent check of the high region.** A second implementation, which
+shares no code with the search and is written in another language (Rust),
+enumerated all 126,520,920,188 eligible pairs on the 983,450 supplied
+records. It obtained $C_\circ/2$ for $M$ and $C_\circ$ for $W$. For each
+matrix it enumerated the 117,877 records above the earlier cutoff $640611292$
+once. These records account for 124,367,866,382 of the eligible pairs.
+On the other 865,573 records it also ran a branch-and-bound that
+matched the enumeration on every record. The collaborator recomputed both
+exact vector numerators and all ball conditions, checked the common attaining
+signing and verified the split payoff symmetry. The Rust verifier did not
+check that the record list is complete, and it did not check the bound on
+the complement. Those two parts rest on the primary certificate alone.
+The [verifier](certificate-k3-1202/kgverify.zip) and
+[run logs](certificate-k3-1202/kgverify-addendum-601.zip) document these
+checks.
+
+**Reproduction.** The [proof archive](certificate-k3-1202/proof.zip) contains
+the two matrices, the triples, the record list, the decomposition and Gram
+data for the complement, the checkers and written proofs of both regions. In a
+repository checkout the [replay script](certificate-k3-1202/reproduce.py) first
+compares the five Lean tables with the archive and then replays the integer
+computations. Run it with Python 3.11 or later and a C++17 compiler with
+OpenMP.
+
+```bash
+python3 -B docs/grothendieck-lower-bounds/certificate-k3-1202/reproduce.py
+```
+
+Add `--from-scratch` to regenerate the 983,450 records from the 81-row base as
+well. The [replay transcript](certificate-k3-1202/verification.txt) records the
+default calculation. The [notes](certificate-k3-1202/README.txt) give the
+standalone commands and the commands for the independent verifier.
+
 ## The 301-row lower witness
 
-Let $W$ be the matrix in `Data3Orbit.lean`. Starting from the 141 reference
+The earlier 301-row witness gives $K_G(3)>1.4397098471655953$. It uses the
+same 141-row reference game at a higher cutoff.
+In this section $W$ denotes the matrix in `Data3Orbit.lean`. Starting from the 141 reference
 directions, add two neighbors to each direction in a 15-element orbit and to
 each direction in a 30-element orbit. Three further orbits, of sizes 10, 30
 and 30, place directions at centers of gaps in the intermediate configuration
@@ -136,9 +338,8 @@ vectors on this particular matrix, even in arbitrary real dimension, by
 $7.2\times10^{-35}$ in the ratio. With the displayed directions fixed, the
 certificate gives a ceiling of $1.4397119$ for the search using arbitrary
 row transports, the specified perturbation bound, 24 comparison groups and
-128 listed embeddings. Bhattiprolu and Heinävaara conjecture that
-$K_G(3)=1/\ln 2$. The new lower bound is about $0.00298519$ below that
-value. See @heinavaara2023research, §3.15.
+128 listed embeddings. This bound is about $0.00298519$ below the conjectured
+value $1/\ln 2$.
 
 **Reproduction.** The [computation archive](certificate-k3-301/computation.zip)
 contains the proof, matrix, triples, sign lists, solver checkpoints and
@@ -410,12 +611,12 @@ python3 docs/grothendieck-lower-bounds/rotation-upper/verify.py
 Márton et al. report the stronger global upper bound $K_G(3)\le1.44705$,
 attributed to unpublished work of L. E. Porto et al. communicated by
 Sébastien Designolle. Their preprint states the bound without its proof.
-Taken with the 301-row lower witness, it leaves a gap of about $0.00734015$.
+Taken with the 1202-row lower witness, it leaves a gap of about $0.00641580$.
 The grid-rotation proof above uses only the older published finite model.
 See @marton2026exact and @designolle2023improved.
 
-A global local model reaching the 301-row witness ratio would need visibility
-$0.6945843997446660\ldots$. The finite model used here has
+A global local model reaching the 1202-row witness ratio would need visibility
+$0.6941387350632420\ldots$. The finite model used here has
 $w_{\rm D}=0.6919401772871383\ldots$ even before extending it to all directions.
 Improving only the geometric extension factor up to one would therefore
 still leave a gap at this witness.
@@ -675,7 +876,7 @@ published local-model estimate for order three.
 
 | Order | Previously reported ratio | New rigorous lower bound |
 | --- | --- | --- |
-| $3$ | $\approx1.438746$ | $>1.4397098471655953$ |
+| $3$ | $\approx1.438746$ | $>1.4406341981605324897358640445$ |
 | $5$ | $\approx1.498904$ | $>1.49936483533988$ |
 | $6$ | $\approx1.498904$, by monotonicity | $>1.49936483533988$ |
 
@@ -698,16 +899,21 @@ computation remains a cited input to this result.
 ## Formal scope
 
 Each order-three lower-bound theorem in Lean takes the classical upper bound for its explicit matrix
-as its single hypothesis. The data are in `Data3.lean`, `Data3Split.lean` and
-`Data3Orbit.lean`. For the 301-row witness the hypothesis ranges over Bob
-signings, as in the exhaustive computation. Lean proves the change of signing
+as its single hypothesis. The data are in `Data3.lean`, `Data3Split.lean`,
+`Data3Orbit.lean` and `Data3Charged.lean`. For the 301-row and 1202-row witnesses the
+hypothesis ranges over Bob signings, as in the exhaustive computations. For the 1202-row
+witness it is stated for the row maxima $2\sum_i\max(|M_ib|,|V_ib|)$. Lean proves the
+row-score identity and the tangent inequality $\sqrt{(A-t)B}\le U-tB/(2U)$.
+The external certificate uses that inequality to establish the complementary bound.
+Lean proves the change of signing
 convention and the one-norm transport inequality. For orders five and six the hypothesis is the bound
 cited from @marton2026exact for the matrix of `Data5.lean`. Lean checks by computation
 (`native_decide`, declared in the manifest) that every vector lies in the unit ball, that
 the value is the stated rational number, and that the signs attain the classical values;
 it proves the passage to unit vectors, the passage from order five to six, the
 perturbation lemma and the certificate-reuse theorem. The exhaustive classical computations
-for order three use Python and C++. For order five the classical bound comes from
+for order three use Python and C++. An independent Rust program also recomputed the
+high-region maxima of the 601-row parent and the 1202-row split. For order five the classical bound comes from
 @marton2026exact. For the upper bound, Lean proves the averaging lemma and derives the uniform
 numerical ratio from the finite-model score bound, the mixed moments and the two
 deviation bounds. The written spherical argument supplies the latter geometric

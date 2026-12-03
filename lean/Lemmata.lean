@@ -947,7 +947,9 @@ public import Lemmata.GreedySharp.Greedy
 public import Lemmata.GreedySharp.Main
 public import Lemmata.GreedySharp.Recursion
 public import Lemmata.GreedySharp.Statement
+public import Lemmata.GrothendieckLowerBounds.ChargedSplit
 public import Lemmata.GrothendieckLowerBounds.Data3
+public import Lemmata.GrothendieckLowerBounds.Data3Charged
 public import Lemmata.GrothendieckLowerBounds.Data3Orbit
 public import Lemmata.GrothendieckLowerBounds.Data3Split
 public import Lemmata.GrothendieckLowerBounds.Data5
