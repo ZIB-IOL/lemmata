@@ -15,8 +15,10 @@ perfect matchings (Lemma 3.1), the proposition that the functions of a small sym
 functions on perfect matchings are juntas (Proposition 3.3), the first step of the proof of
 the main theorem, which combines the proposition with the sum of squares lemma (Lemma 2.3),
 the theorem on low-degree derivations in the ideal of the perfect matchings (Theorem 3.9) with
-the lemmas it rests on (Lemmas 3.7 and 3.8), and the main theorem (Theorem 3.10). The proof of
-the main theorem uses a lower bound of Grigoriev on the degree of Positivstellensatz calculus
+the lemmas it rests on (Lemmas 3.7 and 3.8), and the main theorem (Theorem 3.10); and, from
+the part on the traveling salesperson problem, the theorem on low-degree derivations in the
+ideal of the tours (Theorem 4.4) with Corollary 4.8 and Lemma 4.9. The proof of the main
+theorem uses a lower bound of Grigoriev on the degree of Positivstellensatz calculus
 refutations (Theorem 3.11), which is not formalized: the main theorem is stated with this bound
 as a hypothesis, and the reduction to it without any hypothesis. The
 framework of symmetric SDP formulations (Definition 2.2) and Lemma 2.3 are part of the entry
@@ -44,6 +46,24 @@ $c_1 c_2$ changes $h_B$ from $0$ to $1$ and no edge inside $W$. The stabilizer o
 counterexample to the lemma. The proof of the main theorem uses both statements for
 $k = \lceil \beta n \rceil$ with a small constant $\beta$, where they hold, so nothing else is
 affected. Here they are proved for $4k \le n$.
+
+**Proof of Corollary 4.8.** The proof computes
+$\sum_{\sigma \in S_n} \sigma x_M = (n - k)! \sum_{|M'| = k} x_{M'}$ and concludes that the sum
+is congruent to $(n - k)! \binom{n}{k}$. The permutations move the vertices only, so the sum
+runs over the partial matchings $M'$ with the same positions as $M$, and the constant is
+$(n - k)!$. For $n = 2$ and $M = \{(1, 1)\}$ the sum is $x_{11} + x_{21}$, which is $1$ on both
+tours, not $2$. The corollary is not affected.
+
+**Proof of Theorem 4.4.** The coefficient $L'_{bv}$ is a polynomial for the vertices other than
+$a$, $u$ and the positions other than $b$, $v$. The proof calls this instance
+$\mathcal{Q}_{n-4}$, on the graph $K_n \setminus \{a, b, u, v\}$, and applies Lemma 4.9 twice;
+these are the words of the proof of Theorem 3.9. Here the instance has $n - 2$ vertices and
+$n - 2$ positions, with different names on the two sides, so the induction needs the theorem for
+a set of vertices and a set of positions that are not the same set. What is needed is
+$L'_{bv} x_{ab} x_{uv} \in D_{2d-1}$, which is one application of Lemma 4.9 with the cells
+$(a, b)$, $(u, v)$ in place of $(a, b)$, $(b, a)$; two applications of the lemma as stated would
+give the degree $2d + 1$. The theorem is not affected. Here it is proved for a set of vertices
+and a set of positions of the same size, and the lemma is stated for one new cell.
 :::
 
 A semidefinite program is symmetric if the symmetries of the problem act on it by permuting
@@ -529,6 +549,207 @@ $k = \lfloor \lfloor m/t \rfloor / 4 \rfloor + 1$; then $\binom{n}{k} \ge 2^k$ a
 $\binom{d+1}{2} \le (d+1)^2$. With the theorem of Grigoriev this is the main theorem of the
 paper: the size is at least $2^{\alpha n}$ for a constant $\alpha \gt 0$.
 
+## Tours and the tour polynomials
+
+The second result of the paper is about the traveling salesperson problem. A tour of $n$
+vertices is a bijection $\sigma$ from the vertices to the positions $1, \dots, n$: the vertex $u$
+is the $\sigma(u)$-th vertex of the tour. Functions on tours are represented by polynomials in
+variables $x_{ui}$, one for every vertex $u$ and every position $i$, where $x_{ui}$ stands for
+$\sigma(u) = i$. As for matchings, the key step is a theorem on low-degree derivations
+(Theorem 4.4). This section proves it, together with the statements of Section 4.1 of the paper
+that it rests on.
+
+Vertices and positions are two types $U$ and $P$. The induction removes vertices and positions,
+so all statements are for a finite set $S$ of vertices and a finite set $T$ of positions.
+
+```{prf:definition} Cells
+:label: def-matching-symmetric-sdp-cells
+:nonumber:
+
+A *cell* is a pair $(u, i)$ of a vertex and a position. The cells of $S$ and $T$ are those with
+$u \in S$ and $i \in T$. A polynomial *in the variables of $S$ and $T$* is a polynomial in the
+variables $x_{ui}$ of these cells.
+```
+
+```{prf:definition} The point of a map
+:label: def-matching-symmetric-sdp-tour-point
+:nonumber:
+
+The point of a map $\pi$ from the vertices to the positions has the coordinate $1$ at the cells
+$(u, \pi(u))$ and $0$ at the other cells. A *tour of $S$ through $T$* is a map that restricts to
+a bijection from $S$ to $T$.
+```
+
+```{prf:definition} The tour constraints of degree two
+:label: def-matching-symmetric-sdp-tour-quad
+:nonumber:
+
+For $S$ and $T$ these are the polynomials $x_{ui} x_{uj}$ for $u \in S$ and $i \ne j$ in $T$,
+the polynomials $x_{ui} x_{vi}$ for $u \ne v$ in $S$ and $i \in T$, and $x_{ui}^2 - x_{ui}$ for
+$u \in S$ and $i \in T$.
+```
+
+```{prf:definition} The tour constraints of degree one
+:label: def-matching-symmetric-sdp-tour-lin
+:nonumber:
+
+For $S$ and $T$ these are the polynomials $\sum_{i \in T} x_{ui} - 1$ for $u \in S$ and
+$\sum_{u \in S} x_{ui} - 1$ for $i \in T$.
+```
+
+Together these are the polynomials $\mathcal{Q}_n$ of the paper: no vertex is at two positions,
+no position has two vertices, every vertex has a position, every position has a vertex, and the
+variables take the values $0$ and $1$.
+
+```{prf:definition} Derivations from the tour constraints
+:label: def-matching-symmetric-sdp-tour-derivations
+:nonumber:
+
+A polynomial $F$ has a *derivation of degree at most $d$* from the tour constraints of $S$ and
+$T$ if $F = \sum_k q_k p_k$ for polynomials $q_k$ and tour constraints $p_k$ of $S$ and $T$ such
+that $\deg q_k + 2 \le d$ if $p_k$ has degree two and $\deg q_k + 1 \le d$ if $p_k$ has degree
+one. These polynomials form a subspace $D_d(S, T)$.
+```
+
+```{prf:proposition} The degree of a term, for tours
+:label: prop-matching-symmetric-sdp-tour-derivations-literal
+:nonumber:
+
+If $|S| = |T|$, then $D_d(S, T)$ is the set of the combinations $\sum_k q_k p_k$ of tour
+constraints $p_k$ of $S$ and $T$ with $\deg(q_k p_k) \le d$ for all $k$.
+```
+
+This is the count of the paper. If $S$ is not empty and $T$ is empty, the constraint of a vertex
+is the constant $-1$, and the two counts differ.
+
+```{prf:proposition} Derivations vanish at the tours
+:label: prop-matching-symmetric-sdp-tour-derivations-vanish
+:nonumber:
+
+A polynomial in $D_d(S, T)$ is zero at the point of every tour of $S$ through $T$.
+```
+
+```{prf:definition} The action of the permutations of the vertices
+:label: def-matching-symmetric-sdp-vertex-perm
+:nonumber:
+
+A permutation $\sigma$ of the vertices acts on the polynomials by
+$\sigma \cdot x_{ui} = x_{\sigma(u)\, i}$. The positions are not moved.
+```
+
+```{prf:proposition} Rules for derivations from the tour constraints
+:label: prop-matching-symmetric-sdp-tour-derivation-rules
+:nonumber:
+
+Let $F \in D_d(S, T)$. Then $F \in D_e(S, T)$ for all $e \ge d$; $q F \in D_{e + d}(S, T)$ for
+every polynomial $q$ of degree at most $e$; and $\sigma \cdot F \in D_d(S, T)$ for every
+permutation $\sigma$ of the vertices that maps $S$ into itself.
+```
+
+```{prf:lemma} A new cell
+:label: lem-matching-symmetric-sdp-tour-degree-increase
+:enumerator: 4.9
+
+Let $F \in D_d(S, T)$, let $a$ be a vertex outside $S$ and $b$ a position outside $T$. Then
+$F x_{ab} \in D_{d+1}(S \cup \{a\}, T \cup \{b\})$.
+```
+
+The constraints of degree two of $S$ and $T$ are constraints of the larger sets. For the
+constraint of a vertex $u \in S$ and of a position $i \in T$,
+
+$$
+\begin{aligned}
+\Bigl( \sum_{j \in T} x_{uj} - 1 \Bigr) x_{ab}
+  &= \Bigl( \sum_{j \in T \cup \{b\}} x_{uj} - 1 \Bigr) x_{ab} - x_{ub} x_{ab} , \\
+\Bigl( \sum_{v \in S} x_{vi} - 1 \Bigr) x_{ab}
+  &= \Bigl( \sum_{v \in S \cup \{a\}} x_{vi} - 1 \Bigr) x_{ab} - x_{ai} x_{ab} ,
+\end{aligned}
+$$
+
+and the last terms are constraints of degree two: two vertices at the position $b$, and the
+vertex $a$ at two positions. The paper states the lemma for two new vertices $a$, $b$ and two
+new positions with the same names and the product $x_{ab} x_{ba}$; the proof of the theorem
+needs the cells $(a, b)$ and $(u, v)$ of two vertices and two positions that are not related,
+see the errata.
+
+```{prf:definition} Symmetrization over the vertices
+:label: def-matching-symmetric-sdp-tour-symm
+:nonumber:
+
+The symmetrization of a polynomial $F$ over $S$ is the sum $\sum_\sigma \sigma \cdot F$ over the
+permutations $\sigma$ of $S$, extended by the identity outside $S$.
+```
+
+```{prf:corollary} Symmetrized tour polynomials are constant
+:label: cor-matching-symmetric-sdp-tour-symmetrization
+:enumerator: 4.8
+
+Let $G$ be a polynomial of degree at most $d$ in the variables of $S$ and $T$. Then there is a
+constant $c$ with $\sum_\sigma \sigma \cdot G - c \in D_d(S, T)$.
+```
+
+The proof is the one of the lemma for matchings. Let $m$ be a product of variables. If a
+variable occurs twice in $m$, one copy can be removed. If two different cells of $m$ have the
+same vertex or the same position, $m$ is a multiple of a constraint of degree two. Otherwise
+write $m = m' x_{ui}$, and let $R$ be the set of the vertices of $S$ that are in no cell of
+$m'$; it contains $u$. The transposition of $u$ with $w \in R$ maps $m$ to $m' x_{wi}$, and
+
+$$
+\sum_{w \in R} m' x_{wi} - m' = m' \Bigl( \sum_{w \in S} x_{wi} - 1 \Bigr)
+  - \sum_{w \in S \setminus R} m' x_{wi} \in D_{\deg m}(S, T) ,
+$$
+
+since a vertex $w$ of a cell $(w, j)$ of $m'$ has $j \ne i$, so $m' x_{wi}$ is a multiple of
+$x_{wj} x_{wi}$. Hence $|R|$ times the symmetrization of $m$ is congruent to the symmetrization
+of $m'$. Lemmas 4.5 to 4.7 of the paper are not needed.
+
+```{prf:theorem} Low-degree derivations, for sets of vertices and positions
+:label: thm-matching-symmetric-sdp-tour-derivation-sets
+:nonumber:
+
+Let $S$ be a set of vertices and $T$ a set of positions with $|S| = |T|$, and let $F$ be a
+polynomial in the variables of $S$ and $T$ that is zero at all tours of $S$ through $T$. Then
+$F \in D_{2 \deg F - 1}(S, T)$.
+```
+
+Here the type of the positions is assumed to be nonempty, so that maps from the vertices to the
+positions exist.
+
+```{prf:theorem} Low-degree derivations for tours
+:label: thm-matching-symmetric-sdp-tour-derivation
+:enumerator: 4.4
+
+Let there be $n$ vertices and $n$ positions. Every polynomial $F$ in the variables $x_{ui}$ that
+is zero at the points of all bijections from the vertices to the positions has a derivation of
+degree $2 \deg F - 1$ from the tour constraints.
+```
+
+The proof follows the one for matchings, by induction on $d = \deg F$ for all $S$ and $T$ of the
+same size. Let $\tau$ be the transposition of two vertices $a$ and $u$ of $S$. In
+$F - \tau \cdot F$ the monomials without a cell of $a$ or of $u$ cancel. For $d = 1$ the
+difference is $\sum_{j \in T} \delta_j (x_{aj} - x_{uj})$; evaluating at a tour with $a$ at the
+position $b$ and $u$ at the position $v$ gives $\delta_b = \delta_v$, so the difference is a
+multiple of the difference of the constraints of the vertices $a$ and $u$. For $d \ge 2$, a
+monomial $m' x_{ab}$ is congruent in degree $d + 1$ to $\sum_{v \ne b} m' x_{ab} x_{uv}$, by the
+constraint of the vertex $u$ and since $x_{ab} x_{ub}$ is a constraint; and $m'$ can be
+contracted along the cells $(a, b)$ and $(u, v)$: the variables of these two cells are set to
+$1$ and the variables of the other cells with the vertex $a$ or $u$ or the position $b$ or $v$
+to $0$. So
+
+$$
+F - \tau \cdot F \;\equiv\; \sum_{b \ne v} R_{bv}\, x_{ab} x_{uv} \pmod{D_{d+1}(S, T)}
+$$
+
+with polynomials $R_{bv}$ of degree at most $d - 1$ in the variables of $S \setminus \{a, u\}$
+and $T \setminus \{b, v\}$. A tour of $S \setminus \{a, u\}$ through $T \setminus \{b, v\}$
+extends to a tour of $S$ through $T$ with $a$ at $b$ and $u$ at $v$, at which the left-hand
+side vanishes and the right-hand side is the value of $R_{bv}$. By induction
+$R_{bv} \in D_{2d-3}(S \setminus \{a, u\}, T \setminus \{b, v\})$, and by the lemma on a new
+cell, applied twice, $R_{bv} x_{ab} x_{uv} \in D_{2d-1}(S, T)$. So
+$F - \sigma \cdot F \in D_{2d-1}(S, T)$ for all permutations $\sigma$ of $S$, and with the
+corollary on symmetrized polynomials $|S|!\, F$ is congruent to a constant, which is zero
+because a tour exists.
+
 :::{note}
 **Differences from the paper.** The objective functions here are those of the complete graphs
 on the sets of odd size, not all functions $f_F$. A symmetric SDP formulation of the problem of
@@ -564,6 +785,16 @@ paper takes $m$ to be $n/2$ or $n/2 - 1$; here $m$ is any odd number with $2m \l
 assumes $0 \le \varepsilon \lt 1$; only $\varepsilon \lt 1$ is used. The translation of the
 additive guarantee $\max f + \varepsilon/2$ into the approximation factor
 $1 - \varepsilon/(n-1)$ at the end of the paper's proof is not formalized.
+
+For tours, the vertices and the positions are two types, where the paper uses $[n]$ for both,
+and the constraints and derivations are those of a set of vertices and a set of positions. The
+constraints $x_{ij} x_{ik}$ and $x_{ij} x_{kj}$ of the paper are taken for $j \ne k$ and for
+$i \ne k$. Theorem 4.4 is stated in the paper for multilinear polynomials whose monomials are
+partial matchings; here it is for all polynomials, and membership in the ideal is the
+hypothesis that the polynomial vanishes on the tours. Corollary 4.8 is proved by the argument
+with transpositions used for Lemma 3.7, without Lemmas 4.5 to 4.7. Lemma 4.9 is stated for one
+new cell. The case of degree one of Theorem 4.4 is again proved directly, without the
+description of the perfect matching polytope of the complete bipartite graph.
 :::
 
 ## Coverage
@@ -572,8 +803,11 @@ This entry covers Lemma 3.1, Proposition 3.3, Lemmas 3.7 and 3.8, Theorem 3.9 an
 theorem (Theorem 3.10) with the degree bound of Grigoriev (Theorem 3.11) as a hypothesis.
 Definition 2.2 and Lemma 2.3 are in the core, and Lemma 3.2 is the entry on subgroups of small
 index. Lemmas 3.4 to 3.6 are not formalized; the proof of Lemma 3.7 here does not use them. Not
-covered are the theorem of Grigoriev, the approximation factor $1 - \varepsilon/(n-1)$, and
-the results on the traveling salesman problem (Section 4).
+covered are the theorem of Grigoriev and the approximation factor $1 - \varepsilon/(n-1)$.
+From Section 4, on the traveling salesperson problem, the entry covers Theorem 4.4,
+Corollary 4.8 and Lemma 4.9; Lemmas 4.5 to 4.7 are not formalized and not needed. The
+statements on tours and symmetric SDPs (Theorem 4.1, Proposition 4.2, Lemma 4.3) are not yet
+covered.
 
 ## The formal statements at a glance
 

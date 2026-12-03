@@ -29,6 +29,11 @@ every edge. The matching constraints are the polynomials `x_{uv} x_{uw}`, `∑_u
 polynomial as a combination `∑ q_p p` of the constraints `p` in which every term has degree at
 most `d`. All sub-cliques live in one polynomial ring: the constraints and the derivations are
 those of the complete graph on a set `S` of vertices.
+
+For the traveling salesperson problem a tour is a bijection from the vertices to the positions,
+and the variable `x_{u,i}` says that the vertex `u` is at the position `i`. The tour constraints
+and their derivations are defined in the same way, for a set `S` of vertices and a set `T` of
+positions.
 -/
 
 namespace Lemmata.MatchingSymmetricSDP
@@ -145,6 +150,61 @@ def OddCliqueDegreeBound (lb : ℕ → ℕ) : Prop :=
     0 < c → C c + ∑ i, G i ^ 2 ∈ derivations (Finset.univ : Finset (Fin m)) D → lb m ≤ D
 
 end Polynomials
+
+/-! ### The tour polynomials -/
+
+section Tours
+
+open MvPolynomial
+
+variable {U P : Type*}
+
+/-- The **cells** of a set `S` of vertices and a set `T` of positions: the pairs `(u, i)` with
+`u ∈ S` and `i ∈ T`. The variable `x_{u,i}` of a cell stands for "the vertex `u` is at the
+position `i`". -/
+def cellsIn (S : Finset U) (T : Finset P) : Set (U × P) := {e | e.1 ∈ S ∧ e.2 ∈ T}
+
+/-- The **tour constraints of degree two** of the vertices `S` and the positions `T`: the
+polynomials `x_{u,i} x_{u,j}` for a vertex `u` and positions `i ≠ j`, the polynomials
+`x_{u,i} x_{v,i}` for vertices `u ≠ v` and a position `i`, and `x_{u,i}² - x_{u,i}`. -/
+def tourQuad (S : Finset U) (T : Finset P) : Set (MvPolynomial (U × P) ℝ) :=
+  {p | (∃ u ∈ S, ∃ i ∈ T, ∃ j ∈ T, i ≠ j ∧ p = X (u, i) * X (u, j)) ∨
+    (∃ u ∈ S, ∃ v ∈ S, ∃ i ∈ T, u ≠ v ∧ p = X (u, i) * X (v, i)) ∨
+    ∃ u ∈ S, ∃ i ∈ T, p = X (u, i) ^ 2 - X (u, i)}
+
+/-- The **tour constraints of degree one** of the vertices `S` and the positions `T`: the
+polynomials `∑_{i ∈ T} x_{u,i} - 1` for the vertices `u` of `S`, and `∑_{u ∈ S} x_{u,i} - 1` for
+the positions `i` of `T`. -/
+def tourLin (S : Finset U) (T : Finset P) : Set (MvPolynomial (U × P) ℝ) :=
+  {p | (∃ u ∈ S, p = ∑ i ∈ T, X (u, i) - 1) ∨ ∃ i ∈ T, p = ∑ u ∈ S, X (u, i) - 1}
+
+/-- The polynomials with a **derivation of degree at most** `d` from the tour constraints of the
+vertices `S` and the positions `T`: the linear combinations of products `q * p` of a polynomial
+`q` and a tour constraint `p`, where the degree of `q` plus the degree two or one of the
+constraint is at most `d`. -/
+noncomputable def tourDerivations (S : Finset U) (T : Finset P) (d : ℕ) :
+    Submodule ℝ (MvPolynomial (U × P) ℝ) :=
+  Submodule.span ℝ
+    ({f | ∃ q, ∃ p ∈ tourQuad S T, q.totalDegree + 2 ≤ d ∧ f = q * p} ∪
+      {f | ∃ q, ∃ p ∈ tourLin S T, q.totalDegree + 1 ≤ d ∧ f = q * p})
+
+/-- The **point of a map** `π` from vertices to positions: the cell `(u, i)` has the coordinate
+one if `π u = i`, and zero otherwise. A map that restricts to a bijection from `S` to `T` is a
+tour of the vertices `S` through the positions `T`. -/
+def tourPoint [DecidableEq P] (π : U → P) : U × P → ℝ := fun e => if π e.1 = e.2 then 1 else 0
+
+/-- The action of a permutation of the vertices on the polynomials: the variable of the cell
+`(u, i)` goes to the variable of `(σ u, i)`. The positions are not moved. -/
+noncomputable def vertexPerm (σ : Perm U) :
+    MvPolynomial (U × P) ℝ →ₐ[ℝ] MvPolynomial (U × P) ℝ :=
+  rename (Prod.map σ id)
+
+/-- The sum of the images of a polynomial under the permutations of the vertices in `S`. -/
+noncomputable def tourSymm [DecidableEq U] (S : Finset U) :
+    MvPolynomial (U × P) ℝ →ₗ[ℝ] MvPolynomial (U × P) ℝ :=
+  ∑ σ : Perm {v // v ∈ S}, (vertexPerm (Perm.ofSubtype σ)).toLinearMap
+
+end Tours
 
 variable [Fintype V] [DecidableEq V]
 

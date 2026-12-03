@@ -1,70 +1,23 @@
 module
 
 public import Lemmata.MatchingSymmetricSDP.Proof.Matchings
-public import Mathlib.Algebra.MvPolynomial.Monad
 
 @[expose] public section
 
 /-!
-# Substitutions and the contraction of an edge
+# The contraction of an edge
 
-A substitution of polynomials of degree at most one for the variables does not increase the
-degree. Contracting the edge `{a, b}` sets its variable to one and the variables of the other
-edges at `a` or `b` to zero. Modulo the matching constraints, a polynomial times `x_{ab}` is its
-contraction times `x_{ab}`.
+Contracting the edge `{a, b}` sets its variable to one and the variables of the other edges at
+`a` or `b` to zero. Modulo the matching constraints, a polynomial times `x_{ab}` is its
+contraction times `x_{ab}`. The facts about substitutions that this uses are in
+`Proof/Monomials.lean`.
 -/
 
 namespace Lemmata.MatchingSymmetricSDP
 
 open Lemmata.ExtendedFormulations MvPolynomial Equiv
 
-variable {V : Type*}
-
-section Substitution
-
-variable {τ : Type*} (f : Edge V → MvPolynomial τ ℝ)
-
-theorem aeval_mono (m : Multiset (Edge V)) : aeval f (mono m) = (m.map f).prod := by
-  rw [mono, map_multiset_prod, Multiset.map_map]
-  congr 1
-  exact Multiset.map_congr rfl fun e _ => aeval_X f e
-
-theorem totalDegree_aeval_mono_le (hf : ∀ e, (f e).totalDegree ≤ 1) (m : Multiset (Edge V)) :
-    (aeval f (mono m)).totalDegree ≤ Multiset.card m := by
-  rw [aeval_mono]
-  refine (totalDegree_multiset_prod _).trans ?_
-  rw [Multiset.map_map]
-  calc (m.map (totalDegree ∘ f)).sum ≤ (m.map fun _ => 1).sum :=
-        Multiset.sum_map_le_sum_map _ _ fun e _ => hf e
-    _ = Multiset.card m := by simp
-
-/-- A substitution of polynomials of degree at most one does not increase the degree. -/
-theorem totalDegree_aeval_le (hf : ∀ e, (f e).totalDegree ≤ 1) (F : MvPolynomial (Edge V) ℝ) :
-    (aeval f F).totalDegree ≤ F.totalDegree := by
-  conv_lhs => rw [as_sum F]
-  rw [map_sum]
-  refine totalDegree_finsetSum_le fun s hs => ?_
-  rw [monomial_eq_mono, map_smul]
-  refine (totalDegree_smul_le _ _).trans ((totalDegree_aeval_mono_le f hf _).trans ?_)
-  rw [Finsupp.card_toMultiset]
-  exact le_totalDegree hs
-
-/-- A substitution maps the polynomials in the variables of `T` into a subalgebra that contains
-the images of these variables. -/
-theorem aeval_mem_of_supported {B : Subalgebra ℝ (MvPolynomial τ ℝ)} {T : Set (Edge V)}
-    (hf : ∀ e ∈ T, f e ∈ B) {F : MvPolynomial (Edge V) ℝ} (hF : F ∈ supported ℝ T) :
-    aeval f F ∈ B := by
-  refine mem_of_mono_mem (B.toSubmodule.comap (aeval f).toLinearMap) T F.totalDegree
-    (fun m _ hm => ?_) hF le_rfl
-  change aeval f (mono m) ∈ B
-  rw [aeval_mono]
-  refine B.multiset_prod_mem fun p hp => ?_
-  obtain ⟨e, he, rfl⟩ := Multiset.mem_map.mp hp
-  exact hf e (hm e he)
-
-end Substitution
-
-variable [DecidableEq V]
+variable {V : Type*} [DecidableEq V]
 
 /-- **Contracting the edge** `{a, b}`: its variable becomes one, the variables of the other edges
 at `a` or at `b` become zero, and the other variables stay. -/

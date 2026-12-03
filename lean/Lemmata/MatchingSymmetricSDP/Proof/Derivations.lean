@@ -1,8 +1,7 @@
 module
 
 public import Lemmata.MatchingSymmetricSDP.Proof.Polynomials
-public import Mathlib.Data.Finsupp.Multiset
-public import Mathlib.Algebra.MvPolynomial.Variables
+public import Lemmata.MatchingSymmetricSDP.Proof.Monomials
 public import Mathlib.GroupTheory.Perm.Support
 
 @[expose] public section
@@ -10,11 +9,11 @@ public import Mathlib.GroupTheory.Perm.Support
 /-!
 # Derivations: the calculus
 
-Monomials are products of variables over a multiset of edges, and a statement that is linear in
-the polynomial can be checked on these products. Multiplying a derivation for a clique by the
-variable of an edge disjoint from the clique gives a derivation for the larger clique
-(Lemma 3.8 of the paper). The permutations of the vertices act on the polynomials, and the
-permutations of a clique preserve its derivations.
+Multiplying a derivation for a clique by the variable of an edge disjoint from the clique gives a
+derivation for the larger clique (Lemma 3.8 of the paper). The permutations of the vertices act
+on the polynomials, and the permutations of a clique preserve its derivations. The products of
+variables over a multiset of edges, on which linear statements are checked, are in
+`Proof/Monomials.lean`.
 -/
 
 namespace Lemmata.MatchingSymmetricSDP
@@ -22,49 +21,6 @@ namespace Lemmata.MatchingSymmetricSDP
 open Lemmata.ExtendedFormulations MvPolynomial Equiv
 
 variable {V : Type*} [DecidableEq V]
-
-/-- The product of the variables of a multiset of edges. -/
-noncomputable def mono (m : Multiset (Edge V)) : MvPolynomial (Edge V) ℝ := (m.map X).prod
-
-omit [DecidableEq V] in
-theorem mono_zero : mono (0 : Multiset (Edge V)) = 1 := by
-  simp [mono]
-
-omit [DecidableEq V] in
-theorem mono_cons (e : Edge V) (m : Multiset (Edge V)) : mono (e ::ₘ m) = X e * mono m := by
-  simp [mono]
-
-omit [DecidableEq V] in
-theorem totalDegree_mono_le (m : Multiset (Edge V)) : (mono m).totalDegree ≤ Multiset.card m := by
-  refine (totalDegree_multiset_prod _).trans ?_
-  rw [Multiset.map_map]
-  have h : (m.map (totalDegree ∘ (X : Edge V → MvPolynomial (Edge V) ℝ))) = m.map fun _ => 1 :=
-    Multiset.map_congr rfl fun e _ => totalDegree_X e
-  rw [h, Multiset.map_const', Multiset.sum_replicate, smul_eq_mul, mul_one]
-
-omit [DecidableEq V] in
-/-- A monomial is a constant times the product of the variables of a multiset of edges. -/
-theorem monomial_eq_mono (s : Edge V →₀ ℕ) (a : ℝ) :
-    monomial s a = a • mono (Finsupp.toMultiset s) := by
-  rw [monomial_eq, mono, Finsupp.toMultiset_map, Finsupp.prod_toMultiset,
-    Finsupp.prod_mapDomain_index (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _),
-    smul_eq_C_mul]
-
-omit [DecidableEq V] in
-/-- **Checking on monomials.** A subspace of polynomials that contains the products of the
-variables of all multisets of at most `d` edges from a set `T` contains every polynomial of
-degree at most `d` in the variables of `T`. -/
-theorem mem_of_mono_mem (A : Submodule ℝ (MvPolynomial (Edge V) ℝ)) (T : Set (Edge V)) (d : ℕ)
-    (h : ∀ m : Multiset (Edge V), Multiset.card m ≤ d → (∀ e ∈ m, e ∈ T) → mono m ∈ A)
-    {G : MvPolynomial (Edge V) ℝ} (hG : G ∈ supported ℝ T) (hd : G.totalDegree ≤ d) : G ∈ A := by
-  rw [as_sum G]
-  refine Submodule.sum_mem _ fun s hs => ?_
-  rw [monomial_eq_mono]
-  refine Submodule.smul_mem _ _ (h _ ?_ fun e he => ?_)
-  · rw [Finsupp.card_toMultiset]
-    exact (le_totalDegree hs).trans hd
-  · rw [Finsupp.mem_toMultiset] at he
-    exact (mem_supported.mp hG) ((mem_vars_iff_mem_support e).mpr ⟨s, hs, he⟩)
 
 /-! ### The variable of an edge inside `S` -/
 
@@ -180,17 +136,6 @@ theorem totalDegree_permPoly_le (σ : Perm V) (F : MvPolynomial (Edge V) ℝ) :
     (permPoly σ F).totalDegree ≤ F.totalDegree :=
   totalDegree_rename_le _ _
 
-omit [DecidableEq V] in
-/-- A permutation that maps `S` into itself permutes the sum over `S`. -/
-theorem sum_perm_of_mapsTo {S : Finset V} {σ : Perm V} (hσ : ∀ v ∈ S, σ v ∈ S)
-    {M : Type*} [AddCommMonoid M] (g : V → M) : ∑ u ∈ S, g (σ u) = ∑ u ∈ S, g u := by
-  have hS : S.map σ.toEmbedding = S := by
-    refine Finset.eq_of_subset_of_card_le (fun x hx => ?_) (by rw [Finset.card_map])
-    obtain ⟨u, hu, rfl⟩ := Finset.mem_map.mp hx
-    exact hσ u hu
-  conv_rhs => rw [← hS, Finset.sum_map]
-  rfl
-
 /-- A permutation that maps the clique `S` into itself preserves its derivations. -/
 theorem permPoly_mem_derivations {S : Finset V} {d : ℕ} {σ : Perm V} (hσ : ∀ v ∈ S, σ v ∈ S)
     {F : MvPolynomial (Edge V) ℝ} (hF : F ∈ derivations S d) :
@@ -222,11 +167,6 @@ theorem permPoly_mem_derivations {S : Finset V} {d : ℕ} {σ : Perm V} (hσ : �
 theorem symm_apply (S : Finset V) (F : MvPolynomial (Edge V) ℝ) :
     symm S F = ∑ σ : Perm {v // v ∈ S}, permPoly (Perm.ofSubtype σ) F := by
   simp [symm]
-
-theorem ofSubtype_mem {S : Finset V} (σ : Perm {v // v ∈ S}) {v : V} (hv : v ∈ S) :
-    Perm.ofSubtype σ v ∈ S := by
-  rw [Perm.ofSubtype_apply_of_mem σ hv]
-  exact (σ ⟨v, hv⟩).2
 
 /-- The symmetrization does not change when the polynomial is moved by a permutation of `S`. -/
 theorem symm_permPoly (S : Finset V) (τ : Perm {v // v ∈ S}) (F : MvPolynomial (Edge V) ℝ) :
