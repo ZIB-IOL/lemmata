@@ -95,6 +95,42 @@ def XcCorDilate : Prop :=
     ∀ k : ℕ, (k : ℝ) + 1 < 2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) →
       (k : ℕ∞) < xcPair (corPolytope α) (ρ • corRelaxation α)
 
+/-! ### Robustness: submatrices of unique disjointness -/
+
+/-- **The mass of two families.** For families `𝒜` of row sets and `ℬ` of column sets, the
+number of the triples of a set `c` of coins, a row set `a ∈ 𝒜` and a column set `b ∈ ℬ` with `a`
+disjoint from `c` and `b ⊆ c` is `4^n` times the mass of the two families. The mass of all row
+sets and all column sets is one. -/
+def UdisjMassSpec : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α],
+    (∀ 𝒜 ℬ : Finset (Finset α), ∑ c : Finset α, ∑ a ∈ 𝒜, ∑ b ∈ ℬ, udisjCondition α c a b =
+      4 ^ Fintype.card α * udisjMass 𝒜 ℬ) ∧
+    udisjMass (Finset.univ : Finset (Finset α)) Finset.univ = 1
+
+/-- **Common information of submatrices of unique disjointness.** Let `𝒜` and `ℬ` be families of
+subsets of an `n`-element set with positive mass `p`, and let `M` be a nonnegative matrix with
+the rows `𝒜` and the columns `ℬ`, with entries `1` on disjoint pairs and `1 - ε` on pairs with
+exactly one common element, where `ε ≤ 1`. Then the common information of `M` given the
+condition of unique disjointness is at least `log 2 · ε · n / 8 + log p` nats. -/
+def CommonInfoSubmatrixUDISJ : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (𝒜 ℬ : Finset (Finset α)) (M : Matrix 𝒜 ℬ ℝ)
+    (ε : ℝ), ε ≤ 1 → (∀ a b, 0 ≤ M a b) → (∀ a b, Disjoint a.1 b.1 → M a b = 1) →
+    (∀ a b, (a.1 ∩ b.1).card = 1 → M a b = 1 - ε) → 0 < udisjMass 𝒜 ℬ →
+      Real.log 2 * ε * Fintype.card α / 8 + Real.log (udisjMass 𝒜 ℬ) ≤
+        commonInfoGiven M fun c => (udisjCondition α c).submatrix Subtype.val Subtype.val
+
+/-- **Nonnegative rank of submatrices of shifted unique disjointness.** Let `𝒜` and `ℬ` be
+families of subsets of an `n`-element set with mass `p`, and let `M` be a nonnegative matrix
+with the rows `𝒜` and the columns `ℬ`, with entries `ρ ≥ 1` on disjoint pairs and `ρ - 1` on
+pairs with exactly one common element. Then the nonnegative rank of `M` is at least
+`p · 2 ^ (n / (8 ρ))`: every natural number below this bound is below the rank. -/
+def NonnegRankSubmatrixUDISJ : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (𝒜 ℬ : Finset (Finset α)) (M : Matrix 𝒜 ℬ ℝ)
+    (ρ : ℝ), 1 ≤ ρ → (∀ a b, 0 ≤ M a b) → (∀ a b, Disjoint a.1 b.1 → M a b = ρ) →
+    (∀ a b, (a.1 ∩ b.1).card = 1 → M a b = ρ - 1) →
+      ∀ k : ℕ, (k : ℝ) < udisjMass 𝒜 ℬ * 2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) →
+        (k : ℕ∞) < nonnegRank M
+
 /-! ### Approximate fooling sets -/
 
 /-- **Entropy and square roots.** The entropy of a distribution `p` on a finite set is at most
