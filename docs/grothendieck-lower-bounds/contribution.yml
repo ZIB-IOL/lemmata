@@ -5,17 +5,14 @@ subject: math.OC
 cross_lists: [math.FA, quant-ph]
 topics: [bell-inequalities]
 abstract: >-
-  An explicit $1202\times321$ integer matrix gives
-  $K_G(3)>1.4406341981605324897358640445$. It stacks $M+V$ on $M-V$ for a
-  $601\times321$ matrix $M$ and bounded row displacements $V$.
-  Averaging rotations of the published 406-direction local model of Designolle et al.
-  gives $K_G(3)<1.451263576$. The rotation argument uses the published finite-model
-  result and exact rational bounds. Lean checks the lower witness vectors and their
-  objective and proves the uniform numerical upper estimate from the model and geometric
-  hypotheses. An exhaustive sign search above a reference cutoff and a rational bound
-  on its complement certify the classical value of the 1202-row matrix. An independent
-  program reproduced the search above the cutoff. New vectors
-  on the matrix of Márton et al. give $K_G(5),K_G(6)>1.49936483533988$.
+  A sharper rounding estimate and a new integer matrix give $K_G(3)>1.44063580573550098488089437$.
+  An exhaustive classical search and a complementary bound certify its value.
+  Averaging the published 406-setting finite-model residual gives
+  $K_G(3)<1.450259749626$. The entry gives exact-arithmetic verifiers and proves
+  limits for perturbed parents, spherical-harmonic matrices and uniform grid comparisons.
+  Lean checks the changed-parent vectors, their score, an attaining signing and
+  the final scalar implication for the upper bound. New vectors on the matrix of Márton et al. give
+  $K_G(5),K_G(6)>1.49936483533988$.
 contributors:
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
 ai_use: >-
@@ -33,7 +30,16 @@ ai_use: >-
   exact vector payoffs for the 601-row parent and the 1202-row split. It did not check
   the completeness of the record list or the bound on the complement, which rest on
   the primary certificate alone.
-  The second agent also drafted the section on the 1202-row witness.
+  The second agent also drafted the section on the 1202-row witness. On the refitted
+  witness it independently enumerated the high region and reproduced the rational vector
+  score. It checked the source geometry numerically and identified the signed icosahedral
+  relabelings and supplied finite-grid sign strategies used to test the harmonic matrix.
+  Codex derived the Haar residual estimate, the changed-parent witness and the harmonic-family
+  ceilings and implemented their verification.
+  The KG3 collaborator fitted the rectangular games, wrote their exact Rust search and
+  tested the parent residual. Codex rechecked the first two searches, certified the
+  rectangular ceilings and the 49,152-setting score, and developed the comparison-rounding
+  witness, its replay and its Lean arithmetic.
 acknowledgements: >-
   Research reported in this paper was partially supported by the Berlin Mathematics
   Research Center MATH$^+$ (EXC-2046/2, project ID 390685689), funded by the Deutsche
@@ -44,6 +50,38 @@ native_computation: true
 pages:
   - index.md
 exports:
+  - name: Lemmata.GrothendieckLowerBounds.rounding_certificate_ceiling
+    kind: theorem
+    page: index.md
+    label: lem-grothendieck-lower-bounds-rounding-ceiling
+  - name: Lemmata.GrothendieckLowerBounds.Rounding.order_three_rounding
+    kind: theorem
+    page: index.md
+    label: thm-grothendieck-lower-bounds-order-three-rounding
+  - name: Lemmata.GrothendieckLowerBounds.perturbed_family_bound
+    kind: theorem
+    page: index.md
+    label: lem-grothendieck-lower-bounds-perturbed-family-ceiling
+  - name: Lemmata.GrothendieckLowerBounds.sign_mixture_bound
+    kind: theorem
+    page: index.md
+    label: lem-grothendieck-lower-bounds-sign-mixture
+  - name: Lemmata.GrothendieckLowerBounds.ChangedParent.order_three_changed_parent
+    kind: theorem
+    page: index.md
+    label: thm-grothendieck-lower-bounds-order-three-changed-parent
+  - name: Lemmata.GrothendieckLowerBounds.haar_residual_endpoint
+    kind: theorem
+    page: index.md
+    label: thm-grothendieck-lower-bounds-haar-residual
+  - name: Lemmata.GrothendieckLowerBounds.transfer_certificate_ceiling
+    kind: theorem
+    page: index.md
+    label: lem-grothendieck-lower-bounds-transfer-ceiling
+  - name: Lemmata.GrothendieckLowerBounds.comparison_floor
+    kind: theorem
+    page: index.md
+    label: lem-grothendieck-lower-bounds-comparison-floor
   - name: Lemmata.GrothendieckLowerBounds.ChargedSplit.order_three_split
     kind: theorem
     page: index.md

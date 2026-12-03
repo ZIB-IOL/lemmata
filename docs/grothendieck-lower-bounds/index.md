@@ -5,20 +5,20 @@ title: Bounds for finite-order Grothendieck constants
 ```{include} ../_generated/provenance/grothendieck-lower-bounds.md
 ```
 
-An explicit $1202\times321$ integer matrix and a rotation argument for the
-406-direction local model of Designolle et al. give
+A $1202\times321$ integer matrix obtained by bounding the comparison-matrix rounding errors and a rotation argument for the
+406-direction finite model of Designolle et al. give
 
 $$
-1.4406341981605324897358640445 < K_G(3) < 1.451263576 .
+1.44063580573550098488089437 < K_G(3) < 1.450259749626 .
 $$ (eq-grothendieck-lower-bounds-bound)
 
 The lower witness uses rational vectors and an exhaustive classical search.
-The upper bound follows by averaging one common rotation of the finite measurement
-grid. A stronger upper bound of $1.44705$ has been reported for unpublished work
-of Porto et al. For orders five and six we obtain
-$K_G(5),K_G(6)>1.49936483533988$ using new
-vectors on a matrix with a previously computed classical value. See @designolle2023improved
-and @marton2026exact.
+For the upper bound we average the published finite-model residual before
+estimating a Bell score. Omar's nearest-vertex and radial argument gives
+$K_G(3)<1.4503918$ on the same grid. Márton et al. report $K_G(3)\le1.44705$
+from unpublished work of Porto et al. For orders five and six a separate matrix
+gives $K_G(5),K_G(6)>1.49936483533988$. See @designolle2023improved,
+@omar2026rotation, @marton2026exact and @heilman2026primaldual.
 
 ## The constants
 
@@ -240,6 +240,133 @@ Add `--from-scratch` to regenerate the 983,450 records from the 81-row base as
 well. The [replay transcript](certificate-k3-1202/verification.txt) records the
 default calculation. The [notes](certificate-k3-1202/README.txt) give the
 standalone commands and the commands for the independent verifier.
+
+### Refitting the displacements on near-maximizing signings
+
+Keeping the same $601\times321$ parent, refit the displacements against 122
+near-maximizing Bob signings and all their signed translates. The resulting
+$1202\times321$ matrix has the same classical maximum $C_\circ$ and gives
+
+$$
+ K_G(3)>1.4406345070863321887076224.
+$$
+
+The [new computation](rotation-residual/computation.zip) specifies all 601
+integer displacement rows. It checks every row allowance, the 60 payoff
+symmetries and the attaining signing. The preceding complementary bound applies.
+On the high region the integer search checks all 983,450 reference records.
+Starting with the published Bob vectors and alternating twelve pairs of
+rational best responses gives a vector score above the displayed multiple of
+$C_\circ$. A separate implementation reproduced the rational numerator and
+the high-region maximum by enumerating all 126,520,920,188 eligible sign pairs.
+The complete reference list and complementary bound come from the original
+certificate. The original Lean tables certify the preceding witness. The
+refitted tables are checked by the external exact-arithmetic replay.
+
+In a checkout, run the [replay script](rotation-residual/reproduce.py) with
+Python 3.11 or later and a C++17 compiler with OpenMP. To run from the
+downloads alone, extract the [new computation](rotation-residual/computation.zip),
+create a `base` directory inside it, and save the [original proof](certificate-k3-1202/proof.zip)
+and [Rust verifier](certificate-k3-1202/kgverify.zip) there as `proof.zip` and
+`kgverify.zip`. Run `python3 -B verify.py --threads 4` from the extracted
+directory. In a checkout the corresponding command is
+
+```bash
+python3 -B docs/grothendieck-lower-bounds/rotation-residual/reproduce.py --threads 4
+```
+
+### Changing the parent on two signed orbits
+
+Let $V$ be the refitted displacements. Add the integer correction $H$ to
+the parent in both halves, giving
+$W'=\bigl(\begin{smallmatrix}M+H+V\\ M+H-V\end{smallmatrix}\bigr)$. The correction is supported on two
+signed row-column orbits. Its two zero-based representative entries are
+$H_{81,274}=-1455$ and $H_{511,135}=3128$. All entries and the signed action
+are in the [computation archive](rotation-residual/computation.zip).
+
+```{prf:theorem} The changed-parent witness
+:label: thm-grothendieck-lower-bounds-order-three-changed-parent
+
+If $\|W'b\|_1\le 3851709641420152$ for every Bob signing $b$, then
+$K_G(3)>1.44063450712296358157292919$.
+```
+
+```{prf:proof} of [](#thm-grothendieck-lower-bounds-order-three-changed-parent)
+:nonumber:
+
+Use the 1202 Alice triples and 321 Bob triples in `Data3ChangedParent.lean`,
+with common denominator $10^{60}$. Lean checks their squared norms, their
+integer objective and a Bob signing attaining $3851709641420152$. Dividing
+the vector objective by the hypothesized classical maximum gives the strict
+inequality. Maximization over the spheres gives at least the displayed
+unit-ball score.
+```
+
+The perturbation changes $\|Wb\|_1$ at every signing by at most
+$2\sum_{ij}|H_{ij}|=274980$. On the low-reference region the refit's
+upper bound becomes $C_\circ-279291+274980=3851709641411481$.
+On the high region a second exhaustive pass over all 983,450 records lists
+every Bob mask whose refit score exceeds $C_\circ-25000000$, up to the
+signed symmetries. All other high-region signings have changed-parent score
+at most $3851709616690772$. There are 122 retained masks. The correction
+respects the same symmetries, and the largest of the 122 exact scores is
+$3851709641420152$. This proves the hypothesis and identifies $C(W')$ exactly.
+The replay above regenerates the high-mask list, recomputes the rational
+vectors, and compares all five new Lean tables with the certificate.
+A weighted Gram factorization also bounds this exact matrix's ratio by
+$1.44063450712296358157292992$ in every vector dimension. The gap to its
+exhibited rank-three strategy is less than $7.21\times10^{-25}$.
+
+### Changing the parent after accounting for rounding
+
+Five terms of the parent decomposition are rounded averages of 60 signed embeddings.
+For each exact average $A_\ell$, write $E_\ell=60(B_\ell-A_\ell)$, where $B_\ell$
+is the rounded matrix. The old split certificate charged $26387373688.56$ for
+these errors. On the nonzero rows and columns of each $E_\ell$, Cauchy–Schwarz
+bounds its sign norm by
+$\sqrt{n_\ell m_\ell\max_j\sum_k |(E_\ell^\mathsf{T}E_\ell)_{jk}|}$.
+Summing the resulting bounds saves $18366749681.0069$ in the split score.
+
+Let $R=\sum_\ell w_\ell E_\ell/20000$ be the aggregate rounding error in the
+parent. For the new perturbation $H$ we bound $H+R$ by one rational
+diagonal semidefinite certificate. On the complementary region the resulting
+integer upper bound is $3851751645453008$. On the high-reference region the exhaustive
+search over 983,450 records retains 161 Bob masks whose previous split score
+exceeds $3851669641415792$. The new score at all omitted high signings is at
+most $3851746053729995$. Its maximum on the retained masks is $3851751647504592$, attained by the
+deposited signing.
+
+```{prf:theorem} The comparison-rounding witness
+:label: thm-grothendieck-lower-bounds-order-three-rounding
+
+If the classical score of the displayed $1202\times321$ integer matrix is
+at most $3851751647504592$ for every Bob signing, then $K_G(3)>1.44063580573550098488089437$.
+```
+
+```{prf:proof} of [](#thm-grothendieck-lower-bounds-order-three-rounding)
+:nonumber:
+
+The rational triples in `Data3Rounding.lean` lie in the three-dimensional
+unit ball and have common denominator $10^{60}$. Lean checks their norms,
+integer objective, an attaining signing and the division by the classical cap.
+The integer search and the complementary estimate above prove its hypothesis.
+The [verification packet](comparison-rounding/verification.zip) includes the
+semidefinite weights, exact inputs, high-search transcript, C++ source and
+the algebra for the complementary estimate.
+```
+
+This exceeds the proved $1.44063563013471443$ ceiling for the preceding family with perturbation budget $274980$.
+
+The same packet includes an intermediate $1362\times321$ witness giving
+$K_G(3)>1.44063451038401460153579434$. It retains every stabilizer translate
+of the displacement at two row orbits. Averaging the admissible row choices
+preserves the complementary estimate. Its exact classical score is
+$23110257848520912$. The new fixed $1202\times321$ matrix has unrestricted
+ratio at most $1.44063580573554412$.
+
+```bash
+python3 -B docs/grothendieck-lower-bounds/comparison-rounding/reproduce.py --threads 4 --orbit
+```
 
 ## The 301-row lower witness
 
@@ -608,10 +735,16 @@ digit for digit.
 python3 docs/grothendieck-lower-bounds/rotation-upper/verify.py
 ```
 
+Omar extends the same 406-direction local model by pairing a nearest vertex
+with a point on the radial boundary of its convex hull. Bounds on the spherical
+averages of these two maps give $K_G(3)<1.4503918$, including the rounding
+allowance for the published grid. The note includes an exact-arithmetic
+certificate and verifier. See @omar2026rotation.
+
 Márton et al. report the stronger global upper bound $K_G(3)\le1.44705$,
 attributed to unpublished work of L. E. Porto et al. communicated by
 Sébastien Designolle. Their preprint states the bound without its proof.
-Taken with the 1202-row lower witness, it leaves a gap of about $0.00641580$.
+Taken with the refitted 1202-row witness, the reported upper bound leaves a gap of about $0.00641549$.
 The grid-rotation proof above uses only the older published finite model.
 See @marton2026exact and @designolle2023improved.
 
@@ -620,6 +753,85 @@ $0.6941387350632420\ldots$. The finite model used here has
 $w_{\rm D}=0.6919401772871383\ldots$ even before extending it to all directions.
 Improving only the geometric extension factor up to one would therefore
 still leave a gap at this witness.
+
+## Averaging the error in the finite local model
+
+Omar's proof uses the shrunk finite visibility. Equation (D1) in Appendix D of
+@designolle2023improved supplies an additional input. For the Gram matrix $G'$ of the
+actual 406 unit directions there is a local matrix $L$ such that
+
+$$
+ v_0G'=L+E,\qquad v_0=173/250,\qquad \|E\|_F^2\le\upsilon.
+$$
+
+The Julia supplement gives $\upsilon$ as an exact rational and makes the
+underlying local decomposition available from the authors on request. The
+following argument averages $E$ before estimating its contribution. It allows
+a displacement of $10^{-6}$ from each corresponding rational unit vertex.
+
+For $z$ uniform on the sphere, write $s(z)$ and $c(z)$ for convex combinations
+of signed coordinate vectors representing Alice's and Bob's choices of finite
+settings. Use the same Haar rotation $R$ on both measurement inputs. In
+$s(Rx)^\top Lc(Ry)$ each party uses a local mixture. Its Bell score is bounded
+by the classical value $C$. For the error term, $E^\top s(Rx)$ and $c(Ry)$ are
+vectors in $L^2(SO(3);\mathbb R^{406})$. If each unsigned Alice label is sampled
+with probability at most $p_*$ and $s_B\ge\mathbb E\|c(z)\|^2$, Jensen's
+inequality gives $\mathbb E\|E^\top s(Rx)\|^2\le p_*\upsilon$. Hence the
+absolute error in the averaged score is at most
+$k\sqrt{p_*s_B\upsilon}\,C$, where $k$ bounds the unrestricted real Grothendieck constant.
+
+Alice starts with the nearest vertex. Triangulate each gnomonic normal cell by
+joining its vertex to consecutive polar corners. On the triangle with neighboring
+vertex $w$, let $r$ be the barycentric coordinate of the cell vertex $v$. Give
+$w$ weight $\max(0,1-50r)/2$ and give $v$ the remaining weight. Reflection in
+$(v-w)^\perp$ exchanges the two triangles across the edge, so their mass
+transfers cancel. The original nearest-vertex probabilities still apply. The
+planar polar triangle areas bound their solid angles, giving $p_*\le0.0026922413385$.
+
+For Bob let $q=\rho(z)z$ lie on a facet and let $p$ be the origin's perpendicular
+projection on its plane. If all barycentric coordinates of $q$ are at least
+$1/200$, use $q+(13/1000)(q-p)$. Use $q$ elsewhere. The three resulting weights
+are nonnegative on every facet. Use them on the corresponding actual vertices.
+Exact simplex integration gives $s_B\le0.5091538008714$. If the mean projection
+of a selected unit vertex on $z$ is $g$, moving it by at most $\varepsilon$
+costs at most $\varepsilon\sqrt{1-g^2}+\varepsilon^2/2$ in mean projection.
+This follows by resolving its displacement into normal and tangential components
+and applying Cauchy–Schwarz.
+
+Write $Q$ for the rank-three optimum and $S$ for the mean score of the two
+rounded vector strategies. Haar equivariance makes the mean rotated responses
+scalar multiples of the input directions. Subtracting these means leaves a
+Hilbert-space score bounded by the product of the two residual norms times
+$kC$. The [derivation and exact integrations](rotation-residual/proof.txt)
+give the following constants for $k=1.7799$ from @heilman2026primaldual.
+
+```{prf:theorem} From the averaged scores to the order-three upper endpoint
+:label: thm-grothendieck-lower-bounds-haar-residual
+
+Put $g=996487592497427012/10^{18}$, $d=5697372926552/10^{18}$ and
+$h=70908000414603/10^{18}$. If $C>0$,
+$v_0 S\le(1+d)C$ and $gQ\le S+hC$, then $Q/C<1.450259749626$.
+```
+
+```{prf:proof} of [](#thm-grothendieck-lower-bounds-haar-residual)
+:nonumber:
+
+Multiply the second inequality by $v_0$ and use the first. Exact rational
+comparison gives $((1+d)/v_0+h)/g<1.450259749626$.
+```
+
+The two score estimates hold for every finite matrix. Their common rational
+upper endpoint is strictly below $1.450259749626$, so taking the supremum gives
+$K_G(3)<1.450259749626$. With Krivine's classical upper bound in both
+Hilbert-space estimates the same calculation gives $K_G(3)<1.450259852877$.
+The [computation supplement](rotation-residual/computation.zip) includes the
+exact arithmetic, frozen geometry, original Julia supplement, and its source
+verifier and license. The 406-setting residual is a cited input. Run the
+following from a checkout for the upper endpoints and both method obstructions.
+
+```bash
+python3 -B docs/grothendieck-lower-bounds/rotation-residual/reproduce.py --upper-only
+```
 
 ## The earlier 81-row order-three witness
 
@@ -860,6 +1072,292 @@ $K_G(d)$, whose definition ranges over all matrices.
 This ceiling is checked by `certificate-k5/verify_ceiling.py` with exact integer arithmetic;
 it is not formalized.
 
+## Limits of the certified constructions
+
+These limits specify what can still be gained while holding particular data fixed.
+
+| Fixed construction | Certified limit | Scope |
+| --- | --- | --- |
+| 601-row parent and its row allowances | Ratio below $1.44063562996047335677$ | All real displacements within those allowances, including weighted zero-mean splits, in every vector dimension. Relative to the refitted witness, less than $0.000001123$ remains. |
+| Comparison-rounding $1202\times321$ witness | At most $1.44063580573554412$ | All real vector dimensions on the new fixed matrix. |
+| Changed-parent $1202\times321$ matrix | Ratio below $1.44063450712296358157292992$ | Allowing any dimension gains less than $7.21\times10^{-25}$ in the ratio over the exhibited rank-three vectors. |
+| The same two-part split family plus any entrywise perturbation of total absolute size $274980$ or less | Ratio below $1.44063563013471443$ | Includes the changed parent. Both sets of vectors may vary in any dimension. |
+| Fixed $32768\times32768$ integer harmonic matrix | Ratio below $1.4450306599141$ | All strategies in every vector dimension. |
+| Eight harmonic weights with the printed vectors | Ratio below $1.4455194850984$ | All eight real coefficients may change, with the two feature tables and the rank-three strategy fixed. |
+| Eight harmonic weights dominated in magnitude by the first | Ratio below $1.4455342011688$ | The two feature tables are fixed. Every vector may change in any dimension. Allowing higher weights up to $1.001$ times the magnitude of the first instead gives a ceiling of $1.4469797354597$. |
+| Eleven harmonic weights on the $49152$-setting grids | Ratio below $1.4451078676575$ with the printed vectors | With all vectors free, first-degree dominance gives $1.4454316117514$. The particular printed matrix has unrestricted ceiling $1.4451026363631$. |
+| Published 301-row comparison family | Ratio below $1.4397119$ | The displayed directions, the specified perturbation bound, the 24 comparison groups and 128 listed embeddings. Row transports may vary. |
+| Matrix used for orders five and six | Ratio below $1.49936483534006$ | All real vector dimensions on this fixed matrix. The Gram certificate and an attaining classical signing suffice. |
+
+```{prf:lemma} A ratio bound under a uniform perturbation
+:label: lem-grothendieck-lower-bounds-perturbed-family-ceiling
+
+Suppose $F\ge0$, $0\le B<c\le s$, $q\le Fs+B$ and $D\ge s-B$.
+Then $q/D\le(Fc+B)/(c-B)$.
+```
+
+```{prf:proof} of [](#lem-grothendieck-lower-bounds-perturbed-family-ceiling)
+:nonumber:
+
+First bound $q/D$ by $(Fs+B)/(s-B)$. After clearing positive denominators,
+the remaining inequality is $(F+1)B(s-c)\ge0$.
+```
+
+For the bounded perturbations, let $F=1.44063562996047335677$ and $B=274980$.
+Every allowed two-part split $W$ has $Q_\infty(W)\le F C(W)$ and
+$C(W)\ge 2C(M)=C_\circ$. A perturbation $E$ with
+$\sum|E_{ij}|\le B$ increases the numerator and decreases the denominator
+by at most $B$ each. The function $(Fs+B)/(s-B)$ decreases for $s>B$.
+Evaluation at $s=C_\circ$ gives the stated ceiling. It leaves less than
+$0.000001124$ above the changed-parent lower witness.
+
+The new complementary estimate also limits the lower endpoints obtainable by
+changing the parent again. Keep the displacement table, the exact comparison
+averages and the reference cutoff fixed. For the unrounded split $W_*$ a
+diagonal dual gives $Q_\infty(W_*)\le q=110978096295051627497/20000$, and
+a signing gives $C(W_*)\ge s=19258545315297683349/5000$. Both are checked
+by the [same verifier](comparison-rounding/verification.zip).
+
+```{prf:lemma} Ceiling for the comparison-rounding proof
+:label: lem-grothendieck-lower-bounds-rounding-ceiling
+
+For $0<a\le s$, $a\le q$, $x\ge0$, $s-x\le c$ and $a+x\le c$,
+one has $(q+x)/c\le(2q+s-a)/(s+a)$.
+```
+
+```{prf:proof} of [](#lem-grothendieck-lower-bounds-rounding-ceiling)
+:nonumber:
+
+Expand $(q-a)(2c-s-a)+(s+a)(c-a-x)\ge0$ and divide by $c(s+a)>0$.
+```
+
+Here $x$ bounds $2Q_\infty(H+R)$ and $a$ is the unrounded complementary
+constant minus one to allow for integer flooring. The new vector score is
+at most $q+x$. The signing and the complementary estimate give the two
+lower constraints on the certified classical endpoint $c$. Substitution
+bounds every lower endpoint obtainable in this way by $1.44064263929113$.
+
+There is also a lower limit on **upper estimates** obtainable from a uniform
+grid comparison. Suppose $0<\lambda\le1$, $e\ge0$, and for every finite game
+$Q_{P'}\ge\lambda Q_3-eC$, where $P'$ is the 406-direction hull and
+$Q_{P'}$ its two-sided vector optimum. A finite local visibility $w$ then gives
+the inferred upper estimate $(w^{-1}+e)/\lambda$. With the published shrunk
+visibility, every such estimate is at least $1.448509982409$, or at least
+$1.448795607796$ if $e=0$. Even allowing any local visibility on the same
+grid, the estimate is at least $1.440659063778$. These figures bound the stated
+method. The raw-residual proof uses additional information about $L+E$.
+
+For the test game $M(x,y)=x\cdot y$ on the probability sphere, $C=1/4$ and
+$Q_3\ge1/3$. By Frobenius duality its hull score is
+$\frac13(\sup_{\|B\|_F^2=3}\mathbb E h_{P'}(Bx))^2$. Finite equal-weight
+Gram games approximate these three values. A rational upper bound $H$ on
+the squared supremum therefore implies $\lambda-3e/4\le H$.
+
+```{prf:lemma} Floor for a uniform finite-grid comparison
+:label: lem-grothendieck-lower-bounds-comparison-floor
+
+For $0<\lambda\le1$, $s\ge4/3$, $H\le1$ and
+$\lambda-3e/4\le H$, one has $s+(4/3)(1-H)\le(s+e)/\lambda$.
+```
+
+```{prf:proof} of [](#lem-grothendieck-lower-bounds-comparison-floor)
+:nonumber:
+
+Use $e\ge4(\lambda-H)/3$ and $(1-\lambda)(s-4H/3)\ge0$, then divide by $\lambda$.
+```
+
+For $e=0$ the lower limit is $s/H$. Take $s=w^{-1}$. The finite-strategy
+certificate also gives $w^{-1}>1.437360723682$ for every local visibility
+of the grid. The [full proof and arithmetic](rotation-residual/proof.txt)
+bound $H$ using the support defect and spherical fourth moments, with outward
+rounding on 8192 intervals. The supplement checks the separate finite strategy
+at the same $10^{-6}$ tolerance.
+
+### An eight-coefficient spherical-harmonic family
+
+Take the two integer feature tables $H,G$ in the [matrix and verification
+code](rotation-residual/zonal-matrix.zip). Each has 32,768 rows and 136
+columns, grouped by the odd harmonic degrees $\ell=1,3,\ldots,15$.
+Write $H_\ell,G_\ell$ for the blocks and set
+$Z(k)=\sum_\ell k_\ell H_\ell G_\ell^{\mathsf T}$. The archive gives an
+integer choice of $k$, rank-three ball strategies $X,Y$, and a pair of signs.
+The respective exact vector and sign scores are
+
+$$
+q=\frac{144115160859272941265049507803571590727}{12500000000000},
+\qquad s=7978532923620396052610807.
+$$
+
+Both players' signs are exact best responses to each other. The quotient
+$q/s=1.4450291775584047\ldots$ compares the two exhibited strategies.
+Proving $K_G(3)>1.445$ with these vectors would require
+$C(Z(k))<q/1.445$, only $20.193$ parts per million above $s$.
+The global classical maximum of this matrix is open.
+
+```{prf:lemma} A signed mixture of attained scores
+:label: lem-grothendieck-lower-bounds-sign-mixture
+
+For a finite family of real weights $w_t$ and scores $|e_t|\le C$,
+$|\sum_t w_t e_t|\le C\sum_t |w_t|$.
+```
+
+```{prf:proof} of [](#lem-grothendieck-lower-bounds-sign-mixture)
+:nonumber:
+
+Apply the triangle inequality and bound each summand by $C|w_t|$.
+```
+
+For each degree let $q_\ell$ be the score of $X,Y$ on $H_\ell G_\ell^{\mathsf T}$.
+For eight further explicit sign pairs let $e_{t\ell}$ be their scores on the
+same block. An exact linear solve gives $q_\ell=\sum_t w_t e_{t\ell}$ for all
+eight degrees and $L=\sum_t|w_t|<1.4455194850984$. Thus these fixed vectors
+have score at most $L C(Z(k))$ for every real choice of the eight coefficients.
+
+There is also a ceiling when the vectors vary in any dimension. Let $p_i>0$
+be the archived integer quadrature weights, $A=\sum_i 1/p_i$, and
+$D_k$ the block diagonal matrix with entries $|k_\ell|$. Weighted
+Cauchy–Schwarz bounds the unrestricted score by
+
+$$
+Q_\infty(Z(k))\le A\sqrt{B_H(k)B_G(k)},\qquad
+B_H(k)=\lambda_{\max}\!\left(D_k^{1/2} H^{\mathsf T}
+  \operatorname{diag}(p) H D_k^{1/2}\right),
+$$
+
+with the analogous $B_G(k)$. Indeed, if $U$ is the matrix of Alice's unit
+vectors, then $\|D_k^{1/2}H^{\mathsf T}U\|_F^2\le B_H(k)A$. Apply the same
+estimate on Bob's side and take the Frobenius inner product. The verifier
+upper-bounds these eigenvalues by integer row sums after a positive diagonal
+scaling. For the printed integer $k$ this yields
+$Q_\infty(Z(k))/s<1.4450306599141$.
+
+For a nonzero game with $|k_\ell|\le t|k_1|$ at every higher degree and $t\ge1$, normalize
+$k_1=1$ by rescaling and, if necessary, changing sign. The all-ones diagonal
+gives $B_H(k)\le tB_H(\mathbf1)$ and the analogous bound for $G$.
+The fixed strategy has score at least
+$q_1-t\sum_{\ell>1}|q_\ell|>0$ for the two values of $t$ below.
+Dividing by $L$ bounds the classical maximum from below. Together these
+inequalities give $Q_\infty(Z(k))/C(Z(k))<1.4455342011688$ for $t=1$
+and $<1.4469797354597$ for $t=1.001$. Both conclusions allow every vector on
+both sides to change. Reaching the reported $1.44705$ on these same grids
+therefore requires leaving even the latter coefficient range.
+
+To reproduce the two exhibited scores and all these ceilings, extract the
+[matrix archive](rotation-residual/zonal-matrix.zip) and run the command
+below with Python 3.11 or later and NumPy.
+
+```bash
+python3 -B verify.py
+```
+
+### A 49,152-setting matrix with eleven harmonic degrees
+
+On a second pair of grids take the odd degrees
+$1,3,5,7,9,11,13,15,17,21,25$. A fixed-point recurrence reconstructs both
+$49152\times265$ integer tables from the printed three-component coordinates.
+The [matrix, strategies and verifier](rotation-residual/eleven-degrees.zip)
+give the exact vector score $q'$ and an attained classical score $s'$,
+
+$$
+q'=\frac{81064770916460246414758987052063494053}{3125000000000},
+\qquad s'=17950791945408718420227504.
+$$
+
+Here $q'/s'=1.44510207528209\ldots$. The signing is an exact best response
+for each party with the other fixed. It was found while testing 1,252
+transfers from the collaborator's 181-direction grid. A proof of
+$K_G(3)>1.445$ from these vectors would require showing
+$C(Z)<q'/1.445$, which allows a further $70.641$ parts per million above
+$s'$. That classical upper bound remains open.
+
+The fixed matrix has $Q_\infty(Z)/C(Z)<1.4451026363631$. An exact
+eleven-sign-pair decomposition gives a ceiling of $1.4451078676575$ for the
+displayed vectors across all eleven real coefficients. For arbitrary vectors
+and dimensions the ceiling is $1.4454316117514$ when the first coefficient
+dominates in magnitude, and $1.4461543275573$ when the others may be up to
+$1.0005$ times its magnitude. These limits apply to these two integer feature
+tables.
+
+For the last two estimates put $d=49152\cdot32768^2$ and
+$T=H^{\mathsf T}H-dI$. Then
+$\lambda_{\max}(H^{\mathsf T}H)\le d+\|T^4\|_\infty^{1/4}$, where the
+matrix infinity norm is the maximum absolute row sum. The integer verifier
+uses the same estimate for $G$ and applies the sign-mixture argument above.
+Extract the [eleven-degree archive](rotation-residual/eleven-degrees.zip)
+and run `python3 -B verify.py` with NumPy to regenerate the matrices, both
+scores and all four ceilings.
+
+### Classical upper certificate for the 49,152-setting matrix
+
+For the displayed rank-three payoff $q$, averaging two finite Bell inequalities over rotations gives
+
+$$
+C(Z)\le19187072374859300833198981,\qquad
+1.35198982869618 < q/C(Z)\le1.44510207528210 .
+$$
+
+The upper endpoint uses the attained signing. Improving the global lower bound
+with $q$ would require $C(Z)\le18006459351770296113962120$.
+One auxiliary inequality comes from an $81\times126$ integer game supplied by
+the KG3 collaborator and the other from CHSH. We smooth the two sign arrays by
+the odd part of a nonnegative spherical kernel of degree 60. The auxiliary
+classical optima bound their rotation averages. A weighted Gram estimate
+controls the remaining harmonic coefficients.
+
+```{prf:lemma} Ceiling for a comparison with an additive residual
+:label: lem-grothendieck-lower-bounds-transfer-ceiling
+
+Suppose $R\ge1$, $r,q\ge0$, $D>0$, $1\le Rt+r$ and $t+r\le D$.
+Then $q/D\le qR$.
+```
+
+```{prf:proof} of [](#lem-grothendieck-lower-bounds-transfer-ceiling)
+:nonumber:
+
+Since $(R-1)r\ge0$, one has $1\le R(t+r)\le RD$. Multiply by $q/D$.
+```
+
+For the two rectangular pilots of width 126 with 46 or 81 rows, and for
+CHSH, the degree-one coefficient bounds $1$ by $Rt+r$. Here $t$ is the sum
+of the absolute comparison weights and $r$ bounds the residual coefficient in
+degree one. The normalized classical-score estimate is at least $t+r$ because
+the degree-one Gram block on each grid has trace three. The lemma gives a
+ceiling of $1.42945469210879$ for lower bounds on the displayed strategy
+obtained by this comparison with the printed kernel. Allowing arbitrary
+integral-one nonnegative smoothing kernels gives $1.43781783662094$.
+
+| Auxiliary matrix | Attained classical score | Upper bound on $Q_\infty/C$ |
+| --- | ---: | ---: |
+| $46\times126$ | $14335373469542$ | $1.4331142778866606$ |
+| $81\times126$ | $19824502844868$ | $1.4378182335000169$ |
+| $96\times126$ | $22873104234556$ | $1.4385487764580394$ |
+| $96\times321$ | $54658265666428$ | $1.4399184424388734$ |
+| $106\times321$ | $63355344236078$ | $1.4404189814772760$ |
+
+The same comparison using any of the five matrices and any normalized
+nonnegative kernels has ceiling $1.44041858388032$. In general, write
+$\bar q=q/(49152^2\,32768^2\,10^7)<1$. Each auxiliary degree-one coefficient
+$\mu_1$ is itself a rank-three Bell payoff divided by a certified classical
+upper bound. Applying the lemma with $R=\max(1,\max_j|\mu_{1j}|)$ bounds the
+returned lower endpoint by $\bar qR$, since a normalized nonnegative kernel
+has $|h_1|\le1$. Thus an auxiliary witness must already exceed any global
+record above one that this comparison could certify. For the printed kernel
+the bound improves to $\bar q\max(1,h_1^2\max_j|\mu_{1j}|)$. Using the
+global upper bound in this entry gives a ceiling of $1.4418238380752$ with
+that kernel for any choice of auxiliary Bell games.
+
+Each upper bound uses an attained signing and a rational diagonal semidefinite
+certificate. A second run of the collaborator's search reproduced the first two
+classical maxima. Polished rank-three witnesses on those two matrices attain
+ratios above $1.4331142778863510$ and $1.4378182334997096$.
+The collaborator’s subsequent $106\times721$ matrix also has fixed-game ratio at most $1.4405675196369573$ in every dimension, using an attained signing of $135335284854664$ and a diagonal Gram certificate. The data are in the [rectangular certificate](comparison-rounding/rectangular.zip).
+
+The [rectangular and full-matrix archive](rotation-residual/classical-comparison.zip)
+contains the proof, input matrices, solver and all verifiers. Extract it and
+run `python3 -B replay.py --threads 4` with NumPy, Rust and GNU g++ with
+libquadmath. Lean checks the scalar comparison lemma. The archive checks the
+matrix inequalities and the harmonic estimates.
+
 ## Relation to earlier bounds and matrix construction
 
 @designolle2026better develops finite-order Grothendieck witnesses using
@@ -876,7 +1374,7 @@ published local-model estimate for order three.
 
 | Order | Previously reported ratio | New rigorous lower bound |
 | --- | --- | --- |
-| $3$ | $\approx1.438746$ | $>1.4406341981605324897358640445$ |
+| $3$ | $\approx1.438746$ | $>1.44063580573550098488089437$ |
 | $5$ | $\approx1.498904$ | $>1.49936483533988$ |
 | $6$ | $\approx1.498904$, by monotonicity | $>1.49936483533988$ |
 
@@ -900,8 +1398,8 @@ computation remains a cited input to this result.
 
 Each order-three lower-bound theorem in Lean takes the classical upper bound for its explicit matrix
 as its single hypothesis. The data are in `Data3.lean`, `Data3Split.lean`,
-`Data3Orbit.lean` and `Data3Charged.lean`. For the 301-row and 1202-row witnesses the
-hypothesis ranges over Bob signings, as in the exhaustive computations. For the 1202-row
+`Data3Orbit.lean`, `Data3Charged.lean` and `Data3ChangedParent.lean`. For the 301-row and 1202-row witnesses the
+hypothesis ranges over Bob signings, as in the exhaustive computations. For the original 1202-row
 witness it is stated for the row maxima $2\sum_i\max(|M_ib|,|V_ib|)$. Lean proves the
 row-score identity and the tangent inequality $\sqrt{(A-t)B}\le U-tB/(2U)$.
 The external certificate uses that inequality to establish the complementary bound.
@@ -913,13 +1411,13 @@ the value is the stated rational number, and that the signs attain the classical
 it proves the passage to unit vectors, the passage from order five to six, the
 perturbation lemma and the certificate-reuse theorem. The exhaustive classical computations
 for order three use Python and C++. An independent Rust program also recomputed the
-high-region maxima of the 601-row parent and the 1202-row split. For order five the classical bound comes from
+high-region maxima of the original 601-row parent, its 1202-row split and the intermediate refit. The changed-parent exhaustive scan is checked by C++ and exact integer arithmetic. For order five the classical bound comes from
 @marton2026exact. For the upper bound, Lean proves the averaging lemma and derives the uniform
 numerical ratio from the finite-model score bound, the mixed moments and the two
 deviation bounds. The written spherical argument supplies the latter geometric
 inputs. The Python checker verifies the radius and visibility against the published
 supplement. The finite local model is a cited input, and the fixed-matrix ceilings
-are checked separately by exact arithmetic.
+are checked separately by exact arithmetic. For the raw-residual upper bound Lean proves the final scalar implication from the two averaged score estimates. It also proves the algebraic comparison-floor lemma. The sphere integrals, the proof of the two score estimates, the refitted lower witness and the numerical family limits are supplied by the written arguments and external verifiers.
 
 ```{literalinclude} ../../lean/Lemmata/GrothendieckLowerBounds/Main.lean
 :language: lean

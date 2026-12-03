@@ -1,0 +1,292 @@
+# Narrowing the interval for the real Grothendieck constant of order three
+
+The calculations in this archive give
+
+$$
+1.44063450712296358157292919 < K_G(3) < 1.450259749626.
+$$
+
+The upper calculation uses the published squared error of the 406-direction finite local model of Designolle et al. and allows a displacement of each grid vertex of up to $10^{-6}$. Using Krivine’s classical constant for the Hilbert-space step gives $1.450259852877$. The endpoint displayed above uses the improved unrestricted constant of Heilman, Jones and Malavolta. The lower calculation uses the reference-signing certificate distributed with Lemmata entry 2611.00009. The new computations use integer and rational arithmetic. Omar’s earlier argument on the same grid gives $1.4503918$. Márton et al. also report $1.44705$ from unpublished work by Porto et al. [Heilman, Jones and Malavolta](https://arxiv.org/abs/2610.10477v2) · [Designolle et al.](https://doi.org/10.1103/PhysRevResearch.5.043059) · [Lemmata entry](https://lemmata.iol.berlin/html/2611.00009) · [Omar’s proof and code](https://github.com/omar7550/grothendieck-kg3-bound/tree/cbe8fc9787690106058c82d6ce53a43baf0c1a0f) · [Márton et al.](https://arxiv.org/abs/2611.22893)
+
+The KG3 collaborator independently reproduced the source spherical means and first mixed-response estimate numerically, identified the signed icosahedral relabelings, and independently enumerated the high region with their Rust verifier and recomputed the integer vector objective. The new proof, integer witness and exact-arithmetic verifiers are supplied for review.
+
+## Lower bound from a refitted integer matrix
+
+Let $M$ be the published $601\times321$ parent. The file `fresh-displacements.txt` specifies a new matrix $V$ of the same size. Stack $M+V$ over $M-V$ to obtain $W$. Every Bob signing $b$ satisfies
+
+$$
+\|Wb\|_1=2\sum_i\max\{|M_i b|,|V_i b|\}.
+$$
+
+We fitted the rows of $V$ on the signings close to the old maximum. Across the 983,450 canonical reference records, 122 distinct Bob masks had old score greater than $3\,851\,709\,641\,415\,792-10^9$ before applying the signed symmetries. On each row orbit we maximized the projection of $V_iY$ in a direction perpendicular to $M_iY$, subject to the existing row allowance and constraints from these masks. Here $Y$ denotes the old rational Bob strategy. This search proposes the integer coefficients. The proof checks those coefficients directly.
+
+The classical maximum of the new matrix is $C=3\,851\,709\,641\,415\,792$. For $\|Kb\|_1\le639751292$, the archived tangent argument applies to every displacement satisfying its row allowances. The verifier checks all 601 allowances on the new data. For $\|Kb\|_1>639751292$, it checks all 60 signed symmetries and searches the complete archived list of reference records. The collaborator independently enumerated all 126,520,920,188 eligible sign pairs on the 983,450 records and obtained the same maximum. Their independently written integer-vector program reproduced the numerator. The archive includes their original transcripts. A separate local Rust replay checked every thousandth record, 984 records in all. To check attainment, the main verifier evaluates the original maximizing Bob signing on the new matrix.
+
+Starting with the archived Bob vectors over $D=10^{60}$, alternate a response by Alice and a response by Bob twelve times, then take one last response by Alice. For an integer field $h\ne0$, use the vector with coordinate numerators $\operatorname{sgn}(h_k)\lfloor D|h_k|/\lceil\|h\|_2\rceil\rfloor$. For a zero field use the first coordinate vector. All resulting triples lie in the unit ball. The checker verifies their lengths and compares the integer objective numerator divided by $D^2 C$ to the strict lower endpoint. Multilinearity extends the bound from the unit balls to the spheres.
+
+## Changing the integer parent
+
+Write $H$ for the matrix in `parent-change.txt`. It has nonzero coefficients on two signed row-column orbits. Use the new parent $M+H$ with the refitted displacements $V$, so both halves of the preceding witness gain $H$. Its classical score at any Bob signing changes by at most $2\sum_{ij}|H_{ij}|=274980$. On the low-reference region the original bound $C-279291$ gives an upper bound of $3851709641411481$ on the new score. The full high-region scan of the preceding refit retains every Bob signing with score strictly above $C-25000000$, up to the signed symmetry, in 122 masks. Every omitted high-region signing therefore has new score at most $3851709616690772$. The new parent has the same signed symmetry, and exact evaluation of the retained masks gives a maximum of $3851709641420152$. One retained signing attains it.
+
+Twelve pairs of rational best responses on the changed matrix, followed by Alice’s final response, give $K_G(3)>1.44063450712296358157292919$. The gain over the intermediate refit is about $3.66\times10^{-11}$. The change establishes a lower bound for a different parent. The $1.44063562996047335677$ ceiling below concerns the original parent and its row allowances.
+
+The weighted Gram certificate in `parent-gram.json` bounds the unrestricted ratio for this changed parent by $1.44063450712296358157292992$. Its margin above the exhibited rank-three payoff divided by $C(W')$ is below $7.21\times10^{-25}$. For the full family of two-part splits with the archived row allowances, write $F=1.44063562996047335677$ and $B=274980$. Every allowed split $V$ has $Q_\infty(V)\le F C(V)$ and $C(V)\ge C$. An arbitrary additive perturbation of entrywise norm at most $B$ gives ratio at most $(F C(V)+B)/(C(V)-B)\le (FC+B)/(C-B)<1.44063563013471443$.
+
+## Upper bound from moving inside a triangular face
+
+Let $P$ be the convex hull of the 812 signed rational unit vectors of Omar’s certificate. Write $h_P$ for the support function, $\rho$ for the radial function and $\eta$ for a certified lower bound on the inradius. Let $z$ be uniform on $S^2$, put $\alpha=\mathbb E h_P(z)$, $\beta=\mathbb E\rho(z)$ and $\mu=\mathbb E\rho(z)^2$. Write $P'$ for the finite-model hull with corresponding vertices at distance at most $\varepsilon=10^{-6}$ from those of $P$. Then $\theta P\subseteq P'$ for $\theta=1-\varepsilon/\eta$, by comparison of support functions.
+
+For $q=\rho(z)z$, let $F$ be the face containing $q$, let $p$ be the perpendicular foot of the origin on its plane, and let $\lambda_i$ be the three barycentric coordinates of $q$. Use the following Bob response in $P$ with $t=13/1000$.
+
+$$
+ b(z)=\begin{cases}
+ q+t(q-p),&\min_i\lambda_i\ge 1/200,\\
+ q,&\text{otherwise.}
+ \end{cases}
+$$
+
+The foot $p$ is the circumcenter of $F$. If $p_i$ are its barycentric coordinates, the modified coordinates are $(1+t)\lambda_i-tp_i$. The checker verifies $(1+t)/200\ge tp_i$ on every face. The coordinates sum to one. The actual Bob response $\theta b(z)$ is therefore in $P'$. Alice uses the perturbed vertex $a(z)$ corresponding to a support-maximizing vertex of $P$. Thus $\|a(z)\|=1$ and $\mathbb E\langle a(z),z\rangle\ge\alpha-\varepsilon$. Ties on the cell boundaries have zero spherical measure.
+
+Let $E$ be the event that the face modification applies and put
+$$
+ J=\mathbb E[\mathbf1_E\|q-p\|^2],\qquad
+ U=\mathbb E[\mathbf1_E\|q-p\|^2/\rho].
+$$
+Since $q\cdot(q-p)=\|q-p\|^2$, the mean projection $\gamma_b=\mathbb E\langle z,b(z)\rangle$ is $\beta+tU$. Direct expansion gives
+$$
+ v_b=\mathbb E\|b(z)-\gamma_bz\|^2
+  =\mu-\beta^2+2t(J-\beta U)+t^2(J-U^2).
+$$
+
+For completeness, write $C(A)$ for the classical value of a matrix $A$, $Q_3(A)$ for its three-dimensional vector optimum and $Q_{P'}(A)$ for its optimum over the two copies of $P'$. The published finite model gives $Q_{P'}(A)\le C(A)/w$. For a bounded measurable map $f$ and Haar rotation $R$, the mean of $R^\top f(Rx)$ equals $\gamma_f x$ for every unit $x$. Subtract this mean from both players’ random vectors. Their residual inner products form a Hilbert-space score, with each vector having squared norm $\mathbb E\|f(z)\|^2-\gamma_f^2$. The real Grothendieck inequality bounds the absolute residual score by the product of those norms times $K_G(\infty)C(A)$. Applying the resulting inequality to vectors attaining $Q_3(A)$ gives
+$$
+ K_G(3)\le
+ \frac{w^{-1}/\theta+K_G(\infty)\sqrt{[1-(\alpha-\varepsilon)^2]v_b}}
+      {(\alpha-\varepsilon)(\beta+tU)}.
+$$
+We use Omar’s certified bounds on $\alpha,\beta,\mu,w^{-1}$ and on Krivine’s upper bound for $K_G(\infty)$.
+
+On a face with vertices $v_i$, write $q=\sum_i\lambda_i v_i$, $y=1-\|q\|^2=2\sum_{i<j}(1-v_i\cdot v_j)\lambda_i\lambda_j$ and $r^2=1-\|p\|^2$. Then $\|q-p\|^2=r^2-y$ and the solid-angle element is $|\det(v_1,v_2,v_3)|\|q\|^{-3}d\lambda_1d\lambda_2$. The integrands for $J$ and $U$, apart from the determinant and the normalization $4\pi$, are $(r^2-y)(1-y)^{-3/2}$ and $(r^2-y)(1-y)^{-2}$. The factor $r^2-y$ is nonnegative. Put $s=1-\eta^2<1/100$. For both series the omitted tail after degree two is between zero and $4s^3/(1-2s)$. The inner triangles have coordinates $\lambda_i=1/200+(197/200)u_i$ with $u_i\ge0$ summing to one. Their polynomial moments follow from $\int u_1^i u_2^j u_3^k\,du_1du_2=i!j!k!/(i+j+k+2)!$. The program rounds each face outward, uses the certified interval for $\pi$ and takes an integer upper square root. It gives $K_G(3)\le1.450380486557$ with the vertex tolerance and $K_G(3)\le1.450377550412$ at the rational vertices.
+
+## Averaging the finite-model error on the sphere
+
+The sharper upper bound uses more information from the 406-setting model. Write $G'_{ij}=\langle v'_i,v'_j\rangle$. Designolle et al. construct a local correlation matrix $L$ with
+
+$$
+ v_0G'=L+E,\qquad v_0=173/250,\qquad \|E\|_F^2\le\upsilon.
+$$
+
+Here $\upsilon$ is the exact rational in their Julia supplement. Appendix D, equation (D1), uses this residual to shrink the finite visibility. We keep $E$ through the spherical averaging instead. The supplement supplies $\upsilon$ and says that the explicit local model is available from the authors on request. The archive verifies the published rational against that supplement and uses the existence of $L$ as a cited mathematical input. [Designolle et al.](https://doi.org/10.1103/PhysRevResearch.5.043059) · [Julia supplement](https://journals.aps.org/prresearch/supplemental/10.1103/PhysRevResearch.5.043059/DIB_23_sup.jl)
+
+### Bounding the contribution of the finite residual
+
+Encode a signed vertex by a signed coordinate vector in $\mathbb R^{406}$. Let $s(z)$ be Alice’s code and $c(z)$ Bob’s, both convex combinations of signed coordinate vectors. Let $a'(z)$ and $b'(z)$ be the associated combinations of the actual vertices. Use a common Haar rotation $R$. For arbitrary unit settings $x,y$,
+
+$$
+ v_0\langle a'(Rx),b'(Ry)\rangle=s(Rx)^\top Lc(Ry)+s(Rx)^\top E c(Ry).
+$$
+
+The first term defines a local correlation at every rotation, by linearity in the vertex mixtures. In the second term take $E^\top s(Rx)$ and $c(Ry)$ as vectors in $L^2(SO(3);\mathbb R^{406})$. Let $p_i$ be the probability of choosing the unsigned label $i$ when Alice’s convex combination is sampled, and $p_*\ge\max_i p_i$. Jensen’s inequality gives $\mathbb E\|E^\top s(Rx)\|^2\le\sum_i p_i\|E_{i,:}\|_2^2\le p_*\upsilon$. Put $s_B\ge\mathbb E\|c(Ry)\|^2$. The contribution of the second term to any Bell score is at most $k\sqrt{p_*s_B\upsilon}\,C(M)$ in absolute value, where $k$ is Krivine’s upper bound on the real Grothendieck constant.
+
+For nearest-vertex Alice, the probability $p_i$ is the combined solid angle of the two opposite normal cells, divided by $4\pi$. For a cell at $v$ triangulate its gnomonic image in the plane $v\cdot x=1$ by joining $v$ to adjacent polar vertices $q_F,q_{F'}$. Each such triangle has planar area $|\det(v,q_F,q_{F'})|/2$. This bounds its solid angle above because the radial Jacobian is $\|x\|^{-3}\le1$. The sum gives $p_*\le0.0026922413385$.
+
+Bob keeps the face response from the preceding section. On the modified triangle his weights are $\lambda'_i=(1+t)\lambda_i-tp_i^{F}$, where $p_i^{F}$ are the nonnegative barycentric coordinates of the foot. Put $u=(1-3/200)^2$, the fraction of the area of each face where the modification applies. With respect to uniform planar barycentric measure, the full-triangle mean of $\sum_i\lambda_i^2$ is $1/2$. On the inner triangle its mean is $1/3+u/6$, and the mean of $\sum_i\lambda_i p_i^{F}$ is $1/3$. Since $\sum_i(p_i^{F})^2\le1$, comparison of solid-angle density with planar density, using $1\le\rho^{-3}\le\eta^{-3}$, gives
+
+$$
+ s_B\le\eta^{-3}\left(\frac12+u\left[(2t+t^2)(1/3+u/6)-2t(1+t)/3+t^2\right]\right)
+ \le 0.5091538008714.
+$$
+
+### Interpolating Alice across Voronoi edges
+
+Consider a normal-cell triangle $(v,q_F,q_{F'})$ and the vertex $w$ in the neighboring cell across its polar edge. Denote the barycentric coordinate of $v$ in this triangle by $r$. Write $x$ for the point on its plane and $z=x/\|x\|$ for the corresponding sphere direction. Both polar vertices satisfy $(v-w)\cdot q_F=(v-w)\cdot q_{F'}=0$. Consequently $\langle v-w,z\rangle=r(1-v\cdot w)/\|x\|$.
+
+Use the weight $d=(1-r/\zeta)/2$ on $w$ when $0\le r\le\zeta=1/50$, and take $d=0$ elsewhere. The response is $(1-d)v+dw$. Reflection in $(v-w)^\perp$ exchanges the two triangles on that edge, preserves spherical area and preserves $r$. The mass transferred from $v$ to $w$ equals the mass transferred from $w$ to $v$. Hence every marginal label probability $p_i$ stays equal to its nearest-vertex value.
+
+For each cell triangle let $D=|\det(v,q_F,q_{F'})|$ and $e=1-v\cdot w$. Write $H=\sum D e/(4\pi)$ and $H'=\sum D(e-2\varepsilon)/(4\pi)$, summing over all the triangles on both sides of every edge. The checker verifies $e>2\varepsilon$ throughout. The projection lost by mixing the nominal vertices is at most
+
+$$
+ L_1=H(\zeta^2/12-\zeta^3/24).
+$$
+
+Indeed the gap is $der/\|x\|$, and the area density $D\|x\|^{-3}$ is at most $D$. Integrating over the other barycentric coordinate supplies the factor $1-r$. For the corresponding actual vertices $v',w'$, the squared response norm is $1-2d(1-d)(1-v'\cdot w')$. Since $1-v'\cdot w'\ge e-2\varepsilon$ and $\|x\|^{-3}\ge\eta^3$, the mean squared norm decreases by at least
+
+$$
+ L_2=H'\eta^3(\zeta/3-\zeta^2/8).
+$$
+
+These calculations use $\int_0^\zeta (1-r)d(r)r\,dr=\zeta^2/12-\zeta^3/24$ and $\int_0^\zeta (1-r)2d(r)(1-d(r))\,dr=\zeta/3-\zeta^2/8$.
+
+### Returning to the actual model directions
+
+Suppose a random signed unit vertex $v$ is chosen at $z$ with mean projection $g=\mathbb E(v\cdot z)>0$. The corresponding $v'$ has $\|v'-v\|\le\varepsilon$. The unit-length identity $v\cdot(v'-v)=-\|v'-v\|^2/2$ bounds the mean loss of projection by
+
+$$
+ \delta(g)=\varepsilon\sqrt{1-g^2}+\varepsilon^2/2.
+$$
+
+To see this, decompose $z$ along $v$ and its orthogonal complement and use $\mathbb E\sqrt{1-(v\cdot z)^2}\le\sqrt{1-g^2}$. The function $g-\delta(g)$ increases on $[0,1]$. Thus $a=(\alpha-L_1)-\delta(\alpha-L_1)$ and $b_0=(\beta+tU)-\delta(\beta+tU)$ are lower bounds on the actual mean projections. The actual Alice residual has mean-square norm at most $1-L_2-a^2$. For Bob, $\|b'-b\|\le\varepsilon$ by using identical barycentric weights on corresponding vertices. Removing the projection onto $z$ is an orthogonal projection in $L^2(S^2;\mathbb R^3)$, so his residual norm is at most $\sqrt{v_b}+\varepsilon$.
+
+Haar equivariance now gives $\mathbb E R^\top a'(Rx)=g_a x$ and $\mathbb E R^\top b'(Ry)=g_b y$. Subtract these means. The two centered functions define a second Hilbert-space score, bounded in absolute value by the product of their norms times $k C(M)$. Applying both estimates to vectors attaining the three-dimensional optimum proves
+
+$$
+ K_G(3)\le \frac{(1+k\sqrt{p_* s_B\upsilon})/v_0
+ + k\sqrt{1-L_2-a^2}\,(\sqrt{v_b}+\varepsilon)}{a b_0}
+ < 1.450259852877.
+$$
+
+The script `check_haar_upper.py` uses rational arithmetic with outward rounding. Keeping Alice on the single nearest vertex throughout gives $1.450260707572$ with the same bound on $s_B$. Putting the separate theorem $K_G(\infty)\le 1.7799$ of Heilman, Jones and Malavolta into the same inequality gives $K_G(3)<1.450259749626$. The archive checks both substitutions. It takes the unrestricted bound as a cited theorem in the second calculation. [Heilman, Jones and Malavolta](https://arxiv.org/abs/2610.10477v2)
+
+### A stronger finite local model from signed relabelings
+
+The collaborator identified 60 unsigned-setting permutations with compatible sign flips from the icosahedral arrangement. Let $S$ average their simultaneous signed relabelings of the two parties. Every one maps the local polytope to itself. For any fixed setting index each source index occurs at most ten times among its 60 images. Jensen’s inequality gives $\max_i\|(SE)_{i,:}\|_2\le\sqrt{\upsilon/6}$. The sharp real $L^1$ Khintchine inequality gives $C(M)\ge 2^{-1/2}\sum_i\|M_{i,:}\|_2$ by randomizing Bob’s signs. By duality, the local gauge of a matrix $B$ is at most $\sqrt{2}\max_i\|B_{i,:}\|_2$. Here the local gauge is the smallest $t$ such that $B/t$ belongs to the local correlation polytope.
+
+Write $G$ for the Gram matrix of the packaged rational directions. The checker bounds the local gauge of $G-SG$ by $0.0000000985142$. For $G-G'$ write each difference of inner products as the sum of two rank-three vector correlations, each with one factor of norm at most $\varepsilon$. Its local gauge is at most $2\varepsilon K_G(3)$, and averaging signed relabelings can only decrease this gauge. Thus $v_0G-SL=SE+v_0(G-SG)+v_0S(G-G')$ has local gauge at most $0.0000519911711$, using the preceding face-only bound for $K_G(3)$. Dividing $v_0$ by one plus the correction gives a finite local visibility strictly greater than $0.6919640239800$ on $G$. With the face response this gives the intermediate global bound $1.450327569533$. `check_symmetry_upper.py` verifies the permutations, their multiplicities and the Gram defect directly. Approximate rotational symmetry is used only to discover the permutations. [Szarek, *On the best constants in the Khinchin inequality*](https://doi.org/10.4064/sm-58-2-197-208)
+
+## An obstruction for the 406-direction comparison method
+
+Consider arguments that prove, for every real matrix $A$, a uniform comparison
+$$
+ Q_{P'}(A)\ge\lambda Q_3(A)-e C(A),
+ \qquad 0<\lambda\le1,\quad e\ge0,
+$$
+and then use the finite model to conclude $K_G(3)\le(w^{-1}+e)/\lambda$. With the published shrunk visibility $w_D=v_0/(1+\sqrt{\upsilon})$, every bound obtained in this way from this grid is at least **1.448509982409**. When $e=0$ the floor is **1.448795607796**. These numbers concern the stated method. The proof uses a test game with classical-to-vector ratio $3/4$. The sharper Haar proof above has the additional input $L+E$ from before shrinking the finite visibility.
+
+Take the continuum kernel $A(x,y)=x\cdot y$ on two copies of the uniform probability sphere. Its classical optimum is $1/4$. Indeed $\sup_{|f|\le1}\|\int x f(x)\,d\sigma(x)\|=\mathbb E|x_1|=1/2$. Playing the two unit vectors themselves gives $Q_3(A)\ge1/3$. For the polytope score, Frobenius duality and the identical feasible sets on the two sides give
+$$
+ Q_{P'}(A)=\frac13\left(\sup_{\|B\|_F^2=3}\mathbb E h_{P'}(Bx)\right)^2.
+$$
+In detail, the score for two maps is the Frobenius inner product of their matrices $\int p(x)x^\top\,d\sigma(x)$. The maximum is the square of the maximum Frobenius norm. Dualizing that norm allows one to choose a support-maximizing $p(x)$ pointwise. These three tests also follow as limits of finite Gram matrices with equal empirical weights tending weakly to the uniform sphere. The functions $|u\cdot x|$ and $h_{P'}(Bx)$ are jointly continuous in $x$ and their compact parameter sets, so the finite averages converge uniformly in the optimizations.
+
+Put $E=BB^\top-I$ and $S=\|E\|_F$. For $X=\|Bx\|^2$, spherical fourth moments give $\mathbb E X=1$ and $\operatorname{Var}X=2S^2/15$. Therefore
+$$
+ 1-\mathbb E\sqrt X=\frac12\mathbb E\frac{(X-1)^2}{(1+\sqrt X)^2}.
+$$
+For $S\le1/2$, use $X\le1+S$ in this equation. For $S\ge1/2$, the bound $X\le3$ already gives a uniform deficit of at least $1/[60(1+\sqrt3)^2]$.
+
+Write $g(u)=1-h_{P'}(u)$ and $d'=\mathbb E g$. On the unit sphere, $0\le g\le m=1-\eta+\varepsilon$ and $d'\ge d=1-\alpha-\varepsilon$. Define $T_0=\mathbb E[g(u)uu^\top]/d'$. Its eigenvalues sum to one. For each unit vector $v$, $|v\cdot u|$ is uniform on $[0,1]$. At a fixed mean $d'$, the smallest possible weighted average of $|v\cdot u|^2$ assigns weight $m$ to the initial interval of length $d'/m$. The largest assigns it to the final interval of the same length. With $p=d/m$ this gives
+$$
+ p^2/3\le v^\top T_0v\le1-p+p^2/3.
+$$
+The certified geometry places these eigenvalues in $[1/20,2/3]$. The extreme triples with this restriction and sum one are the permutations of $(2/3,17/60,1/20)$. Thus $\|T_0-I/3\|_F\le9/20$.
+
+For $S\le1/2$, set $A=I+E$ and $D_0=A^{-1}$. The image direction $u=Bx/\|Bx\|$, weighted by $\|Bx\|$, has density $1/(|\det B|(u^\top D_0u)^2)$ relative to the uniform sphere. This follows by the solid-angle change of variables under a linear map. Since $|\det B|\le1$, Jensen’s inequality under the probability density $g/d'$ bounds the integrated support defect from below by $d/(\operatorname{tr}(T_0D_0))^2$. The identity $D_0=I-E+E^2(I+E)^{-1}$ and $\operatorname{tr}E=0$ give
+$$
+ \operatorname{tr}(T_0D_0)\le1+(9/20)S+\frac{2S^2}{3(1-S)}.
+$$
+Here the trace of the last positive semidefinite term is bounded using $\|T_0\|_{\rm op}\le2/3$. Altogether,
+$$
+ 1-\mathbb E h_{P'}(Bx)\ge
+ \frac{S^2}{15(1+\sqrt{1+S})^2}
+ +\frac{d}{[1+(9/20)S+2S^2/(3(1-S))]^2}
+ \qquad(0\le S\le1/2).
+$$
+The checker uses the upper endpoint of Omar’s interval for $\alpha$. On each of 8192 subintervals of $[0,1/2]$ it gives a rational lower bound on this expression. Let $L$ be the minimum of these bounds and the bound derived for $S\ge1/2$, and put $H=(1-L)^2$. The continuum test game forces $\lambda-3e/4\le H$. For $w^{-1}>4/3$ and $\lambda\le1$, the inferred upper bound is at least $w^{-1}+(4/3)(1-H)$. With $e=0$ it is at least $w^{-1}/H$. This proves the two numerical floors above.
+
+### Improving the finite visibility on this grid
+
+A separate finite calculation uses the published 1202-row matrix and its certified classical maximum. The file `finite-strategy.json` assigns each measurement setting a signed index into the 406-direction grid. Playing those vertices bounds $w^{-1}$ from below for **any** local visibility of their Gram matrix. We found the indices by rotating the published strategy and then alternating nearest-vertex lookups in a floating-point search. The verification evaluates the specified indices with integers. It truncates each rational coordinate toward zero at scale $10^{14}$ and allows a further $10^{-6}$ of Euclidean error for every vertex. Telescoping the two unit-ball inner products costs at most $2(10^{-6}+2\cdot10^{-14})\sum_{ij}|W_{ij}|$ in the unnormalized score.
+
+This gives $w^{-1}>1.4373607$. Combined with the geometric obstruction, **every** local visibility on the same grid gives a comparison floor above **1.4406590**. Thus even a new finite decomposition on these 406 directions cannot bring this class of upper proofs down to the lower witness in this note. With the published visibility, the stronger floor of $1.4485099$ already exceeds the $1.44705$ reported for Porto et al.
+
+On the lower side, the published Gram certificate bounds the entire family with the same 601-row parent and row allowances by $1.44063562996047335677$. Relative to the intermediate refit, this family has less than $0.000001123$ of possible improvement. [Published family certificate](https://lemmata.iol.berlin/html/2611.00009)
+
+## An eight-coefficient spherical-harmonic family
+
+Take the two integer feature tables $H,G$ in the companion matrix archive. Each has 32,768 rows and 136
+columns, grouped by the odd harmonic degrees $\ell=1,3,\ldots,15$.
+Write $H_\ell,G_\ell$ for the blocks and set
+$Z(k)=\sum_\ell k_\ell H_\ell G_\ell^{\mathsf T}$. The archive gives an
+integer choice of $k$, rank-three ball strategies $X,Y$, and a pair of signs.
+The respective exact vector and sign scores are
+
+$$
+q=\frac{144115160859272941265049507803571590727}{12500000000000},
+\qquad s=7978532923620396052610807.
+$$
+
+Both players' signs are exact best responses to each other. The quotient
+$q/s=1.4450291775584047\ldots$ compares the two exhibited strategies.
+Proving $K_G(3)>1.445$ with these vectors would require
+$C(Z(k))<q/1.445$, only $20.193$ parts per million above $s$.
+The global classical maximum of this matrix is open.
+
+For each degree let $q_\ell$ be the score of $X,Y$ on $H_\ell G_\ell^{\mathsf T}$.
+For eight further explicit sign pairs let $e_{t\ell}$ be their scores on the
+same block. An exact linear solve gives $q_\ell=\sum_t w_t e_{t\ell}$ for all
+eight degrees and $L=\sum_t|w_t|<1.4455194850984$. Thus these fixed vectors
+have score at most $L C(Z(k))$ for every real choice of the eight coefficients.
+
+There is also a ceiling when the vectors vary in any dimension. Let $p_i>0$
+be the archived integer quadrature weights, $A=\sum_i 1/p_i$, and
+$D_k$ the block diagonal matrix with entries $|k_\ell|$. Weighted
+Cauchy–Schwarz bounds the unrestricted score by
+
+$$
+Q_\infty(Z(k))\le A\sqrt{B_H(k)B_G(k)},\qquad
+B_H(k)=\lambda_{\max}\!\left(D_k^{1/2} H^{\mathsf T}
+  \operatorname{diag}(p) H D_k^{1/2}\right),
+$$
+
+with the analogous $B_G(k)$. Indeed, if $U$ is the matrix of Alice's unit
+vectors, then $\|D_k^{1/2}H^{\mathsf T}U\|_F^2\le B_H(k)A$. Apply the same
+estimate on Bob's side and take the Frobenius inner product. The verifier
+upper-bounds these eigenvalues by integer row sums after a positive diagonal
+scaling. For the printed integer $k$ this yields
+$Q_\infty(Z(k))/s<1.4450306599141$.
+
+For $|k_\ell|\le t|k_1|$ at every higher degree and $t\ge1$, normalize
+$k_1=1$ by rescaling and, if necessary, changing sign. The all-ones diagonal
+gives $B_H(k)\le tB_H(\mathbf1)$ and the analogous bound for $G$.
+The fixed strategy has score at least
+$q_1-t\sum_{\ell>1}|q_\ell|>0$ for the two values of $t$ below.
+Dividing by $L$ bounds the classical maximum from below. Together these
+inequalities give $Q_\infty(Z(k))/C(Z(k))<1.4455342011688$ for $t=1$
+and $<1.4469797354597$ for $t=1.001$. Both conclusions allow every vector on
+both sides to change. Reaching the reported $1.44705$ on these same grids
+therefore requires leaving even the latter coefficient range.
+
+To reproduce the two exhibited scores and all these ceilings, extract the
+companion matrix archive and run the command
+below with Python 3.11 or later and NumPy.
+
+```bash
+python3 -B verify.py
+```
+
+## A 49,152-setting matrix with eleven harmonic degrees
+
+On a second pair of grids take the odd degrees
+$1,3,5,7,9,11,13,15,17,21,25$. A fixed-point recurrence reconstructs both
+$49152\times265$ integer tables from the printed three-component coordinates.
+The companion eleven-degree archive
+give the exact vector score $q'$ and an attained classical score $s'$,
+
+$$
+q'=\frac{81064770916460246414758987052063494053}{3125000000000},
+\qquad s'=17950791945408718420227504.
+$$
+
+Here $q'/s'=1.44510207528209\ldots$. The signing is an exact best response
+for each party with the other fixed. It was found while testing 1,252
+transfers from the collaborator's 181-direction grid. A proof of
+$K_G(3)>1.445$ from these vectors would require showing
+$C(Z)<q'/1.445$, which allows a further $70.641$ parts per million above
+$s'$. That classical upper bound remains open.
+
+The fixed matrix has $Q_\infty(Z)/C(Z)<1.4451026363631$. An exact
+eleven-sign-pair decomposition gives a ceiling of $1.4451078676575$ for the
+displayed vectors across all eleven real coefficients. For arbitrary vectors
+and dimensions the ceiling is $1.4454316117514$ when the first coefficient
+dominates in magnitude, and $1.4461543275573$ when the others may be up to
+$1.0005$ times its magnitude. These limits apply to these two integer feature
+tables.
+
+For the last two estimates put $d=49152\cdot32768^2$ and
+$T=H^{\mathsf T}H-dI$. Then
+$\lambda_{\max}(H^{\mathsf T}H)\le d+\|T^4\|_\infty^{1/4}$, where the
+matrix infinity norm is the maximum absolute row sum. The integer verifier
+uses the same estimate for $G$ and applies the sign-mixture argument above.
+Extract the eleven-degree archive
+and run `python3 -B verify.py` with NumPy to regenerate the matrices, both
+scores and all four ceilings.

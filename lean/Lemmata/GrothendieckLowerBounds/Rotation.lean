@@ -142,4 +142,34 @@ theorem order_three_rotation_upper {Ω : Type*} [MeasurableSpace Ω]
     _ ≤ C * (14512635753 / 10 ^ 10 * l) := mul_le_mul_of_nonneg_left hcap hC.le
     _ = l * (14512635753 / 10 ^ 10 * C) := by ring
 
+/-- The finite-model and centered score inequalities imply the explicit endpoint. -/
+theorem haar_residual_endpoint {Q C S : ℝ} (hC : 0 < C)
+    (hfinite : (173 / 250 : ℝ) * S ≤ (1 + 5697372926552 / 10 ^ 18) * C)
+    (hcenter : (996487592497427012 / 10 ^ 18 : ℝ) * Q ≤ S +
+      (70908000414603 / 10 ^ 18) * C) : Q / C < 1450259749626 / 10 ^ 12 := by
+  apply (div_lt_iff₀ hC).2
+  linarith only [hC, hfinite, hcenter]
+
+/-- A uniform two-parameter comparison has a floor on its inferred upper estimate. -/
+theorem comparison_floor {l e s H : ℝ} (hl : 0 < l) (hl1 : l ≤ 1)
+    (hs : 4 / 3 ≤ s) (hH : H ≤ 1) (hcomp : l - 3 * e / 4 ≤ H) :
+    s + (4 / 3) * (1 - H) ≤ (s + e) / l := by
+  apply (le_div_iff₀ hl).2
+  have hprod := mul_nonneg (sub_nonneg.mpr hl1) (show 0 ≤ s - 4 * H / 3 by linarith)
+  nlinarith only [hprod, hcomp]
+
+/-- A bound paid for by comparison weights and a residual has a ratio ceiling. -/
+theorem transfer_certificate_ceiling {R t r D q : ℝ} (hR : 1 ≤ R) (hr : 0 ≤ r)
+    (hq : 0 ≤ q) (hD : 0 < D) (hfirst : 1 ≤ R * t + r) (hbudget : t + r ≤ D) :
+    q / D ≤ q * R := by
+  apply (div_le_iff₀ hD).2
+  have hprod := mul_nonneg (sub_nonneg.mpr hR) hr
+  have hR0 : 0 ≤ R := by linarith
+  have htotal := mul_le_mul_of_nonneg_left hbudget hR0
+  have hfloor : 1 ≤ R * D := by nlinarith only [hfirst, hprod, htotal]
+  calc
+    q = q * 1 := by ring
+    _ ≤ q * (R * D) := mul_le_mul_of_nonneg_left hfloor hq
+    _ = q * R * D := by ring
+
 end Lemmata.GrothendieckLowerBounds
