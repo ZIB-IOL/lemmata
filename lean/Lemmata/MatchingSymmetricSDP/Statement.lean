@@ -126,6 +126,70 @@ def DerivationsLiteral : Prop :=
     derivations S d = Submodule.span ℝ {f | ∃ q p,
       (p ∈ quadConstraints S ∨ p ∈ linConstraints S) ∧ (q * p).totalDegree ≤ d ∧ f = q * p}
 
+/-! ### The main theorem -/
+
+/-- **Juntas are polynomials of low degree.** A junta of size less than `k` on the perfect
+matchings is the restriction of a polynomial of degree at most `k - 1` in the edge variables. -/
+def JuntaPolynomial : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (k : ℕ)
+    (h : {μ : V → V // IsPerfectMatching μ} → ℝ), IsJunta k h →
+    ∃ H : MvPolynomial (Edge V) ℝ, H.totalDegree ≤ k - 1 ∧
+      ∀ M : {μ : V → V // IsPerfectMatching μ}, MvPolynomial.eval (edgeIndicator M.1) H = h M
+
+/-- **From a small symmetric SDP to a refutation for odd cliques.** Let `n ≥ 10` be even, let
+`2 ≤ k` with `4k ≤ n`, and let the perfect matching problem on `n` vertices with the guarantee
+`max f + ε / 2`, `ε < 1`, have a symmetric SDP formulation of size `d` for the alternating group
+with `(d + 1 choose 2) < C(n, k)`. Then for every odd `m` with `2m ≤ n` there are polynomials
+`G_1, …, G_N` in the edge variables of the complete graph on `m` vertices and a constant `c > 0`
+such that `c + ∑ G_i²` has a derivation of degree `4k - 5` from the matching constraints of this
+graph. -/
+def SymmetricSDPRefutation : Prop :=
+  ∀ {V : Type u} {F : Type v} {κ : Type w} [Fintype V] [DecidableEq V] [AddCommGroup F]
+    [Module ℝ F] [Fintype κ] [MulAction (alternatingGroup V) κ] (ε : ℝ) (k m : ℕ)
+    (L : AffineSubspace ℝ F) (P : F →ᵃ[ℝ] Matrix κ κ ℝ)
+    (p : {μ : V → V // IsPerfectMatching μ} → F)
+    (w : {U : Finset V // Odd U.card} → F →ᵃ[ℝ] ℝ) (ρ : alternatingGroup V →* (F ≃ᵃ[ℝ] F)),
+    ε < 1 → 10 ≤ Fintype.card V → Even (Fintype.card V) → Odd m → 2 * m ≤ Fintype.card V →
+    2 ≤ k → 4 * k ≤ Fintype.card V →
+    (Fintype.card κ + 1).choose 2 < (Fintype.card V).choose k →
+    IsSymmetricMatchingSDP ε L P p w ρ →
+      ∃ (N : ℕ) (G : Fin N → MvPolynomial (Edge (Fin m)) ℝ) (c : ℝ), 0 < c ∧
+        MvPolynomial.C c + ∑ i, G i ^ 2 ∈ derivations (Finset.univ : Finset (Fin m)) (4 * k - 5)
+
+/-- **The matching problem has no small symmetric SDP, given a degree bound for odd cliques.**
+Assume that every sum of squares refutation of the matching constraints of the odd clique on `m`
+vertices has degree at least `lb m`. Let `n ≥ 10` be even, `m` odd with `2m ≤ n`, and `2 ≤ k`
+with `4k ≤ n` and `4k - 5 < lb m`. Then every symmetric SDP formulation, for the alternating
+group, of the perfect matching problem on `n` vertices with the guarantee `max f + ε / 2`,
+`ε < 1`, has a size `d` with `C(n, k) ≤ (d + 1 choose 2)`. -/
+def SymmetricSDPBound : Prop :=
+  ∀ (lb : ℕ → ℕ), OddCliqueDegreeBound lb →
+    ∀ {V : Type u} {F : Type v} {κ : Type w} [Fintype V] [DecidableEq V] [AddCommGroup F]
+      [Module ℝ F] [Fintype κ] [MulAction (alternatingGroup V) κ] (ε : ℝ) (k m : ℕ)
+      (L : AffineSubspace ℝ F) (P : F →ᵃ[ℝ] Matrix κ κ ℝ)
+      (p : {μ : V → V // IsPerfectMatching μ} → F)
+      (w : {U : Finset V // Odd U.card} → F →ᵃ[ℝ] ℝ) (ρ : alternatingGroup V →* (F ≃ᵃ[ℝ] F)),
+      ε < 1 → 10 ≤ Fintype.card V → Even (Fintype.card V) → Odd m →
+      2 * m ≤ Fintype.card V → 2 ≤ k → 4 * k ≤ Fintype.card V → 4 * k - 5 < lb m →
+      IsSymmetricMatchingSDP ε L P p w ρ →
+        (Fintype.card V).choose k ≤ (Fintype.card κ + 1).choose 2
+
+/-- **Exponential size.** Assume that every sum of squares refutation of the matching constraints
+of the odd clique on `m` vertices has degree at least `m / t`, for a fixed `t ≥ 1`. Then for
+even `n ≥ max (10, 8t + 2)`, every symmetric SDP formulation, for the alternating group, of the
+perfect matching problem on `n` vertices with the guarantee `max f + ε / 2`, `ε < 1`, has a size
+`d` with `2 ^ (n / (8t)) ≤ (d + 1)²`. -/
+def SymmetricSDPExponential : Prop :=
+  ∀ (t : ℕ), 1 ≤ t → OddCliqueDegreeBound (fun m => m / t) →
+    ∀ {V : Type u} {F : Type v} {κ : Type w} [Fintype V] [DecidableEq V] [AddCommGroup F]
+      [Module ℝ F] [Fintype κ] [MulAction (alternatingGroup V) κ] (ε : ℝ)
+      (L : AffineSubspace ℝ F) (P : F →ᵃ[ℝ] Matrix κ κ ℝ)
+      (p : {μ : V → V // IsPerfectMatching μ} → F)
+      (w : {U : Finset V // Odd U.card} → F →ᵃ[ℝ] ℝ) (ρ : alternatingGroup V →* (F ≃ᵃ[ℝ] F)),
+      ε < 1 → 10 ≤ Fintype.card V → Even (Fintype.card V) → 8 * t + 2 ≤ Fintype.card V →
+      IsSymmetricMatchingSDP ε L P p w ρ →
+        2 ^ (Fintype.card V / (8 * t)) ≤ (Fintype.card κ + 1) ^ 2
+
 /-! ### The tour polynomials and derivations -/
 
 /-- **Derivations vanish at the tours.** A polynomial with a derivation from the tour constraints
@@ -196,68 +260,83 @@ def TourDerivationsLiteral : Prop :=
     tourDerivations S T d = Submodule.span ℝ {f | ∃ q p,
       (p ∈ tourQuad S T ∨ p ∈ tourLin S T) ∧ (q * p).totalDegree ≤ d ∧ f = q * p}
 
-/-! ### The main theorem -/
+/-! ### The traveling salesperson problem -/
 
-/-- **Juntas are polynomials of low degree.** A junta of size less than `k` on the perfect
-matchings is the restriction of a polynomial of degree at most `k - 1` in the edge variables. -/
-def JuntaPolynomial : Prop :=
-  ∀ {V : Type u} [Fintype V] [DecidableEq V] (k : ℕ)
-    (h : {μ : V → V // IsPerfectMatching μ} → ℝ), IsJunta k h →
-    ∃ H : MvPolynomial (Edge V) ℝ, H.totalDegree ≤ k - 1 ∧
-      ∀ M : {μ : V → V // IsPerfectMatching μ}, MvPolynomial.eval (edgeIndicator M.1) H = h M
+/-- **The optimum.** The optimum of the distances `d` is at most the value of every tour, and it
+is the value of a tour if there is a tour. -/
+def TourOptSpec : Prop :=
+  ∀ {V : Type u} (n : ℕ) (d : V → V → ℝ),
+    (∀ σ : V ≃ Fin n, tourOpt n d ≤ tourValue d σ) ∧
+    (Nonempty (V ≃ Fin n) → ∃ σ : V ≃ Fin n, tourValue d σ = tourOpt n d)
 
-/-- **From a small symmetric SDP to a refutation for odd cliques.** Let `n ≥ 10` be even, let
-`2 ≤ k` with `4k ≤ n`, and let the perfect matching problem on `n` vertices with the guarantee
-`max f + ε / 2`, `ε < 1`, have a symmetric SDP formulation of size `d` for the alternating group
-with `(d + 1 choose 2) < C(n, k)`. Then for every odd `m` with `2m ≤ n` there are polynomials
-`G_1, …, G_N` in the edge variables of the complete graph on `m` vertices and a constant `c > 0`
-such that `c + ∑ G_i²` has a derivation of degree `4k - 5` from the matching constraints of this
-graph. -/
-def SymmetricSDPRefutation : Prop :=
+/-- **Symmetric functions on tours are juntas.** Let `H` be a set of fewer than `C(N, k)` real
+functions on the tours of `N ≥ 10` vertices, where `4k ≤ N`, that is invariant under the
+alternating group of the vertices: with `h` it contains `σ ↦ h (σ ∘ g)` for every even
+permutation `g`. Then every function of `H` depends only on the positions of fewer than `k`
+vertices and on the parity of the tour. -/
+def TourJuntas : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (n k : ℕ) (H : Set ((V ≃ Fin n) → ℝ)),
+    10 ≤ Fintype.card V → 4 * k ≤ Fintype.card V → H.Finite →
+    H.ncard < (Fintype.card V).choose k →
+    (∀ g : alternatingGroup V, ∀ h ∈ H, (fun σ => h ((g : Perm V).trans σ)) ∈ H) →
+      ∀ h ∈ H, IsTourJunta k h
+
+/-- **Tours of the doubled instance.** Let `d` be a metric instance. The doubled instance is
+metric; the map from the tours to the doubled tours is injective; the doubled tour has the value
+of the tour; every tour of the doubled instance is at least as long as some doubled tour; and
+any two doubled tours differ by an even permutation of the vertices. -/
+def EvenTours : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (n : ℕ) (d : V → V → ℝ), IsMetric d →
+    IsMetric (doubleMetric d) ∧
+    Function.Injective (doubleTour (V := V) (n := n)) ∧
+    (∀ σ : V ≃ Fin n, tourValue (doubleMetric d) (doubleTour σ) = tourValue d σ) ∧
+    (∀ τ : V × Fin 2 ≃ Fin (n * 2), ∃ σ : V ≃ Fin n,
+      tourValue (doubleMetric d) (doubleTour σ) ≤ tourValue (doubleMetric d) τ) ∧
+    ∀ σ₁ σ₂ : V ≃ Fin n, Perm.sign ((doubleTour σ₁).trans (doubleTour σ₂).symm) = 1
+
+/-- **The doubled instance has the same optimum.** -/
+def TourOptDouble : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (n : ℕ) (d : V → V → ℝ), IsMetric d →
+    tourOpt (n * 2) (doubleMetric d) = tourOpt n d
+
+/-- **The polynomial of the value.** At the point of a tour, the polynomial
+`∑ d(u, v) x_{u,i} x_{v,i+1}` is the value of the tour. -/
+def TourPolyValue : Prop :=
+  ∀ {V : Type u} [Fintype V] (n : ℕ) (d : V → V → ℝ) (σ : V ≃ Fin n),
+    MvPolynomial.eval (tourPoint σ) (tourPoly n d) = tourValue d σ
+
+/-- **Bounds from the sum of squares relaxation are valid.** If the sum of squares relaxation of
+some level proves the lower bound `c` for the distances `d`, then every tour has value at least
+`c`. -/
+def LasserreBoundSound : Prop :=
+  ∀ {V : Type u} [Fintype V] (n D : ℕ) (d : V → V → ℝ) (c : ℝ),
+    IsLasserreBound n D d c → ∀ σ : V ≃ Fin n, c ≤ tourValue d σ
+
+/-- **Functions of the positions of few vertices are polynomials of low degree.** A function on
+the tours that takes the same value on any two tours in which the vertices of `W` have the same
+positions is the restriction of a polynomial of degree at most `|W|` in the variables
+`x_{u,i}`. -/
+def PositionsPolynomial : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (n : ℕ) (W : Finset V) (g : (V ≃ Fin n) → ℝ),
+    (∀ σ₁ σ₂ : V ≃ Fin n, (∀ w ∈ W, σ₁ w = σ₂ w) → g σ₁ = g σ₂) →
+    ∃ Q : MvPolynomial (V × Fin n) ℝ, Q.totalDegree ≤ W.card ∧
+      ∀ σ : V ≃ Fin n, MvPolynomial.eval (tourPoint σ) Q = g σ
+
+/-- **Sum of squares relaxations are optimal among symmetric SDPs.** Let `V` be a set of `n ≥ 5`
+vertices and `2 ≤ k` with `2k ≤ n`. Suppose that the traveling salesperson problem on the `2n`
+vertices `V × {0, 1}` has a symmetric SDP formulation within the factor `ρ`, for the alternating
+group, of size `r` with `(r + 1 choose 2) < C(2n, k)`. Then for every metric instance `d` on
+`V` the sum of squares relaxation of level `4k - 5` proves the lower bound `min / ρ`: it is
+within the factor `ρ` on `n` vertices. -/
+def LasserreOptimal : Prop :=
   ∀ {V : Type u} {F : Type v} {κ : Type w} [Fintype V] [DecidableEq V] [AddCommGroup F]
-    [Module ℝ F] [Fintype κ] [MulAction (alternatingGroup V) κ] (ε : ℝ) (k m : ℕ)
-    (L : AffineSubspace ℝ F) (P : F →ᵃ[ℝ] Matrix κ κ ℝ)
-    (p : {μ : V → V // IsPerfectMatching μ} → F)
-    (w : {U : Finset V // Odd U.card} → F →ᵃ[ℝ] ℝ) (ρ : alternatingGroup V →* (F ≃ᵃ[ℝ] F)),
-    ε < 1 → 10 ≤ Fintype.card V → Even (Fintype.card V) → Odd m → 2 * m ≤ Fintype.card V →
-    2 ≤ k → 4 * k ≤ Fintype.card V →
-    (Fintype.card κ + 1).choose 2 < (Fintype.card V).choose k →
-    IsSymmetricMatchingSDP ε L P p w ρ →
-      ∃ (N : ℕ) (G : Fin N → MvPolynomial (Edge (Fin m)) ℝ) (c : ℝ), 0 < c ∧
-        MvPolynomial.C c + ∑ i, G i ^ 2 ∈ derivations (Finset.univ : Finset (Fin m)) (4 * k - 5)
-
-/-- **The matching problem has no small symmetric SDP, given a degree bound for odd cliques.**
-Assume that every sum of squares refutation of the matching constraints of the odd clique on `m`
-vertices has degree at least `lb m`. Let `n ≥ 10` be even, `m` odd with `2m ≤ n`, and `2 ≤ k`
-with `4k ≤ n` and `4k - 5 < lb m`. Then every symmetric SDP formulation, for the alternating
-group, of the perfect matching problem on `n` vertices with the guarantee `max f + ε / 2`,
-`ε < 1`, has a size `d` with `C(n, k) ≤ (d + 1 choose 2)`. -/
-def SymmetricSDPBound : Prop :=
-  ∀ (lb : ℕ → ℕ), OddCliqueDegreeBound lb →
-    ∀ {V : Type u} {F : Type v} {κ : Type w} [Fintype V] [DecidableEq V] [AddCommGroup F]
-      [Module ℝ F] [Fintype κ] [MulAction (alternatingGroup V) κ] (ε : ℝ) (k m : ℕ)
-      (L : AffineSubspace ℝ F) (P : F →ᵃ[ℝ] Matrix κ κ ℝ)
-      (p : {μ : V → V // IsPerfectMatching μ} → F)
-      (w : {U : Finset V // Odd U.card} → F →ᵃ[ℝ] ℝ) (ρ : alternatingGroup V →* (F ≃ᵃ[ℝ] F)),
-      ε < 1 → 10 ≤ Fintype.card V → Even (Fintype.card V) → Odd m →
-      2 * m ≤ Fintype.card V → 2 ≤ k → 4 * k ≤ Fintype.card V → 4 * k - 5 < lb m →
-      IsSymmetricMatchingSDP ε L P p w ρ →
-        (Fintype.card V).choose k ≤ (Fintype.card κ + 1).choose 2
-
-/-- **Exponential size.** Assume that every sum of squares refutation of the matching constraints
-of the odd clique on `m` vertices has degree at least `m / t`, for a fixed `t ≥ 1`. Then for
-even `n ≥ max (10, 8t + 2)`, every symmetric SDP formulation, for the alternating group, of the
-perfect matching problem on `n` vertices with the guarantee `max f + ε / 2`, `ε < 1`, has a size
-`d` with `2 ^ (n / (8t)) ≤ (d + 1)²`. -/
-def SymmetricSDPExponential : Prop :=
-  ∀ (t : ℕ), 1 ≤ t → OddCliqueDegreeBound (fun m => m / t) →
-    ∀ {V : Type u} {F : Type v} {κ : Type w} [Fintype V] [DecidableEq V] [AddCommGroup F]
-      [Module ℝ F] [Fintype κ] [MulAction (alternatingGroup V) κ] (ε : ℝ)
-      (L : AffineSubspace ℝ F) (P : F →ᵃ[ℝ] Matrix κ κ ℝ)
-      (p : {μ : V → V // IsPerfectMatching μ} → F)
-      (w : {U : Finset V // Odd U.card} → F →ᵃ[ℝ] ℝ) (ρ : alternatingGroup V →* (F ≃ᵃ[ℝ] F)),
-      ε < 1 → 10 ≤ Fintype.card V → Even (Fintype.card V) → 8 * t + 2 ≤ Fintype.card V →
-      IsSymmetricMatchingSDP ε L P p w ρ →
-        2 ^ (Fintype.card V / (8 * t)) ≤ (Fintype.card κ + 1) ^ 2
+    [Module ℝ F] [Fintype κ] [MulAction (alternatingGroup (V × Fin 2)) κ] (n k : ℕ) (ρ : ℝ)
+    (L : AffineSubspace ℝ F) (P : F →ᵃ[ℝ] Matrix κ κ ℝ) (p : (V × Fin 2 ≃ Fin (n * 2)) → F)
+    (w : {d : V × Fin 2 → V × Fin 2 → ℝ // IsMetric d} → F →ᵃ[ℝ] ℝ)
+    (r : alternatingGroup (V × Fin 2) →* (F ≃ᵃ[ℝ] F)),
+    Fintype.card V = n → 5 ≤ n → 2 ≤ k → 2 * k ≤ n →
+    (Fintype.card κ + 1).choose 2 < (n * 2).choose k →
+    IsSymmetricTourSDP (n * 2) ρ L P p w r →
+    ∀ d : V → V → ℝ, IsMetric d → IsLasserreBound n (4 * k - 5) d (tourOpt n d / ρ)
 
 end Lemmata.MatchingSymmetricSDP

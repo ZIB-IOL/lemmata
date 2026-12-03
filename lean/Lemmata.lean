@@ -1044,6 +1044,7 @@ public import Lemmata.MatchingSymmetricSDP.Main
 public import Lemmata.MatchingSymmetricSDP.Proof.DerivationTheorem
 public import Lemmata.MatchingSymmetricSDP.Proof.Derivations
 public import Lemmata.MatchingSymmetricSDP.Proof.EvenPermutation
+public import Lemmata.MatchingSymmetricSDP.Proof.EvenTours
 public import Lemmata.MatchingSymmetricSDP.Proof.Junta
 public import Lemmata.MatchingSymmetricSDP.Proof.JuntaPoly
 public import Lemmata.MatchingSymmetricSDP.Proof.Literal
@@ -1058,11 +1059,14 @@ public import Lemmata.MatchingSymmetricSDP.Proof.SumOfSquares
 public import Lemmata.MatchingSymmetricSDP.Proof.Symmetrization
 public import Lemmata.MatchingSymmetricSDP.Proof.TourDerivationTheorem
 public import Lemmata.MatchingSymmetricSDP.Proof.TourDerivations
+public import Lemmata.MatchingSymmetricSDP.Proof.TourJunta
 public import Lemmata.MatchingSymmetricSDP.Proof.TourLiteral
+public import Lemmata.MatchingSymmetricSDP.Proof.TourMain
 public import Lemmata.MatchingSymmetricSDP.Proof.TourPolynomials
 public import Lemmata.MatchingSymmetricSDP.Proof.TourReduction
 public import Lemmata.MatchingSymmetricSDP.Proof.TourRestriction
 public import Lemmata.MatchingSymmetricSDP.Proof.TourSymmetrization
+public import Lemmata.MatchingSymmetricSDP.Proof.Tours
 public import Lemmata.MatchingSymmetricSDP.Proof.Transposition
 public import Lemmata.MatchingSymmetricSDP.Statement
 public import Lemmata.ModifiedE8Bell.Compute

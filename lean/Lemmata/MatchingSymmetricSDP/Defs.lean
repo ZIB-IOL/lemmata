@@ -11,6 +11,9 @@ public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Algebra.MvPolynomial.Supported
 public import Mathlib.Data.Sym.Sym2
 public import Mathlib.GroupTheory.Perm.Support
+public import Mathlib.GroupTheory.Perm.Sign
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 @[expose] public section
 
@@ -206,6 +209,96 @@ noncomputable def tourSymm [DecidableEq U] (S : Finset U) :
 
 end Tours
 
+/-! ### The traveling salesperson problem -/
+
+section TSP
+
+variable {V : Type*} {n : ℕ}
+
+/-- The **next position** on the cycle of the `n` positions: `i + 1`, and `0` after the last
+position. -/
+def nextPos (i : Fin n) : Fin n := ⟨(i.1 + 1) % n, Nat.mod_lt _ i.pos⟩
+
+/-- The distances `d` form a **metric instance** of the traveling salesperson problem: they are
+nonnegative, zero from a vertex to itself, and satisfy the triangle inequality. They need not be
+symmetric. -/
+def IsMetric (d : V → V → ℝ) : Prop :=
+  (∀ u v, 0 ≤ d u v) ∧ (∀ u, d u u = 0) ∧ ∀ u v w, d u w ≤ d u v + d v w
+
+/-- The **value of a tour**. A tour of the vertices is a bijection `σ` from the vertices to the
+`n` positions, the vertex `u` being the one at the position `σ u`. Its value is the sum of the
+distances from the vertex at each position to the vertex at the next position. -/
+noncomputable def tourValue (d : V → V → ℝ) (σ : V ≃ Fin n) : ℝ :=
+  ∑ i : Fin n, d (σ.symm i) (σ.symm (nextPos i))
+
+/-- The **optimum** of the distances `d`: the least value of a tour. -/
+noncomputable def tourOpt (n : ℕ) (d : V → V → ℝ) : ℝ := ⨅ σ : V ≃ Fin n, tourValue d σ
+
+/-- A function on the tours is a **junta of size less than** `k`: there is a set `W` of fewer
+than `k` vertices such that the function takes the same value on any two tours of the same
+parity in which every vertex of `W` has the same position. Two tours `σ₁`, `σ₂` have the same
+parity if the permutation `σ₂⁻¹ ∘ σ₁` of the vertices is even. -/
+def IsTourJunta [Fintype V] [DecidableEq V] (k : ℕ) (h : (V ≃ Fin n) → ℝ) : Prop :=
+  ∃ W : Finset V, W.card < k ∧ ∀ σ₁ σ₂ : V ≃ Fin n, (∀ w ∈ W, σ₁ w = σ₂ w) →
+    Perm.sign (σ₁.trans σ₂.symm) = 1 → h σ₁ = h σ₂
+
+/-- The **doubled instance**: every vertex `v` becomes two vertices `(v, 0)` and `(v, 1)`, at
+distance zero from each other, and the distance from a copy of `u` to a copy of `v` is the
+distance from `u` to `v`. -/
+def doubleMetric (d : V → V → ℝ) : V × Fin 2 → V × Fin 2 → ℝ := fun x y => d x.1 y.1
+
+/-- The **doubled tour**: the two copies of the vertex at the position `i` are at the positions
+`2 i` and `2 i + 1`. -/
+def doubleTour (σ : V ≃ Fin n) : V × Fin 2 ≃ Fin (n * 2) :=
+  (σ.prodCongr (Equiv.refl (Fin 2))).trans finProdFinEquiv
+
+/-- The **action of the permutations of the vertices on the tours**: in the tour `g • σ` the
+vertex `g v` has the position of `v` in `σ`, that is `(g • σ) v = σ (g⁻¹ v)`. It is not an
+instance, since for vertices that are themselves the positions it would compete with the
+multiplication of permutations. -/
+@[reducible] def tourAction : MulAction (Perm V) (V ≃ Fin n) where
+  smul g σ := (g⁻¹ : Perm V).trans σ
+  one_smul σ := by
+    change ((1 : Perm V)⁻¹).trans σ = σ
+    rw [inv_one]
+    rfl
+  mul_smul g h σ := by
+    change ((g * h)⁻¹ : Perm V).trans σ = (g⁻¹ : Perm V).trans ((h⁻¹ : Perm V).trans σ)
+    rw [mul_inv_rev]
+    rfl
+
+/-- The **action of the permutations of the vertices on the metric instances**: the distance
+from `g u` to `g v` in `g • d` is the distance from `u` to `v` in `d`. -/
+instance metricAction : MulAction (Perm V) {d : V → V → ℝ // IsMetric d} where
+  smul g d := ⟨fun u v => d.1 (g⁻¹ u) (g⁻¹ v), fun _ _ => d.2.1 _ _, fun _ => d.2.2.1 _,
+    fun _ _ _ => d.2.2.2 _ _ _⟩
+  one_smul d := Subtype.ext (by
+    change (fun u v => d.1 ((1 : Perm V)⁻¹ u) ((1 : Perm V)⁻¹ v)) = d.1
+    rw [inv_one]
+    rfl)
+  mul_smul g h d := Subtype.ext (by
+    change (fun u v => d.1 ((g * h)⁻¹ u) ((g * h)⁻¹ v)) =
+      fun u v => d.1 (h⁻¹ (g⁻¹ u)) (h⁻¹ (g⁻¹ v))
+    rw [mul_inv_rev]
+    rfl)
+
+/-- The **polynomial of the value of a tour**: the sum over the positions `i` and the vertices
+`u`, `v` of `d(u, v) x_{u,i} x_{v,i+1}`. At the point of a tour it is the value of the tour. -/
+noncomputable def tourPoly [Fintype V] (n : ℕ) (d : V → V → ℝ) : MvPolynomial (V × Fin n) ℝ :=
+  ∑ i : Fin n, ∑ u : V, ∑ v : V,
+    MvPolynomial.C (d u v) * (MvPolynomial.X (u, i) * MvPolynomial.X (v, nextPos i))
+
+/-- **The sum of squares relaxation of level `D` proves the lower bound `c`** for the distances
+`d`: the polynomial of the value of a tour minus `c` is congruent to a sum of squares of
+polynomials of degree at most `D / 2`, by a derivation of degree `D` from the tour constraints.
+This is feasibility of `c` in the dual of the Lasserre relaxation of level `D`. -/
+def IsLasserreBound [Fintype V] (n D : ℕ) (d : V → V → ℝ) (c : ℝ) : Prop :=
+  ∃ (N : ℕ) (G : Fin N → MvPolynomial (V × Fin n) ℝ), (∀ i, 2 * (G i).totalDegree ≤ D) ∧
+    tourPoly n d - MvPolynomial.C c - ∑ i, G i ^ 2 ∈
+      tourDerivations Finset.univ Finset.univ D
+
+end TSP
+
 variable [Fintype V] [DecidableEq V]
 
 /-- A **symmetric SDP formulation of the perfect matching problem** with the guarantee
@@ -223,5 +316,22 @@ def IsSymmetricMatchingSDP {F κ : Type*} [AddCommGroup F] [Module ℝ F] [Finty
     (fun (U : {U : Finset V // Odd U.card}) (M : {μ : V → V // IsPerfectMatching μ}) =>
       insideEdges M.1 U.1)
     (fun U => ((U.1.card : ℝ) - 1 + ε) / 2) (fun U => ((U.1.card : ℝ) - 1) / 2) L P p w ρ
+
+/-- A **symmetric SDP formulation of the traveling salesperson problem within the factor** `ρ`,
+for the alternating group of the vertices: a symmetric SDP formulation, in the sense of the entry
+`extended-formulations-core`, of the minimization problem whose solutions are the tours of the
+vertices through `n` positions, whose instances are the metric instances with the value of a
+tour, with the completeness guarantee `min / ρ` and the soundness guarantee `min`. The
+alternating group acts on the tours and on the instances by renaming the vertices, and on the
+index set `κ` of the matrices. -/
+def IsSymmetricTourSDP {F κ : Type*} [AddCommGroup F] [Module ℝ F] [Fintype κ]
+    [MulAction (alternatingGroup V) κ] (n : ℕ) (ρ : ℝ) (L : AffineSubspace ℝ F)
+    (P : F →ᵃ[ℝ] Matrix κ κ ℝ) (p : (V ≃ Fin n) → F)
+    (w : {d : V → V → ℝ // IsMetric d} → F →ᵃ[ℝ] ℝ)
+    (r : alternatingGroup V →* (F ≃ᵃ[ℝ] F)) : Prop :=
+  letI : MulAction (Perm V) (V ≃ Fin n) := tourAction
+  IsSymmetricSDPFormulationOf (alternatingGroup V) (-1)
+    (fun (d : {d : V → V → ℝ // IsMetric d}) (σ : V ≃ Fin n) => tourValue d.1 σ)
+    (fun d => tourOpt n d.1 / ρ) (fun d => tourOpt n d.1) L P p w r
 
 end Lemmata.MatchingSymmetricSDP
