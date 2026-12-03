@@ -1046,6 +1046,21 @@ $$
 has degree at most $2k - 2$ and vanishes at all tours, so by the theorem on low-degree
 derivations it lies in $D_{4k - 5}$.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **The problem and the formulations.** The lower bounds are for the perfect matching problem
+  with the objective functions of the complete graphs on the sets of odd size only, and for
+  symmetric SDP formulations in the general form of the core. A formulation of the problem of
+  the paper, in the form of the paper, restricts to one of these, so in this respect the
+  statements are stronger ([](#thm-matching-symmetric-sdp-main)). In other respects they are
+  weaker: the theorem of Grigoriev is a hypothesis, and the degree of the refutation and the
+  range of $k$ are those described below and in the errata.
+- **Theorem 4.4.** The theorem holds for all polynomials that vanish on the tours
+  ([](#thm-matching-symmetric-sdp-tour-derivation)); the paper states it for multilinear
+  polynomials whose monomials are partial matchings.
+:::
+
 :::{note}
 **Differences from the paper.** The objective functions here are those of the complete graphs
 on the sets of odd size, not all functions $f_F$. A symmetric SDP formulation of the problem of

@@ -387,6 +387,15 @@ constant of the instance, and the sum is an LP factorization with a term for eve
 of vertices. So the restriction $\varepsilon \gt 0$ in the theorem is needed; see the erratum
 above.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Theorem 5.1.** The lower bound is for the matching problem whose instances are the induced
+  subgraphs only ([](#thm-strong-reductions-extended-formulations-matching)); the paper takes
+  all subgraphs. The induced subgraphs are a subfamily, so the lower bound is the stronger
+  statement.
+:::
+
 :::{note}
 **Differences from the paper.**
 - Soundness of an instance is the inequality
@@ -396,8 +405,8 @@ above.
   affine inequalities, or with an affine map into the symmetric matrices that has to be positive
   semidefinite. Equations are free.
 - In the matching problem the instances are the induced subgraphs, given by their vertex sets,
-  where the paper takes all subgraphs. The induced subgraphs are a subfamily, so the lower bound
-  is the stronger statement, and the reduction of the paper only produces induced subgraphs. A
+  where the paper takes all subgraphs; the reduction of the paper only produces induced
+  subgraphs. A
   perfect matching is an involution without fixed points that maps every vertex to a neighbour,
   as in the matching entry. Theorem 5.1 has the explicit form $2^{c(2m+2)} - 1$ and the range
   $0 \lt \varepsilon \le 1$ of the erratum above.

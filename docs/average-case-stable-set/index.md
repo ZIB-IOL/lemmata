@@ -702,6 +702,27 @@ $2^n \exp(-\tfrac{9}{10}\, 2^n) \le 2^{-2^n}$ for $n \ge 6$. So with probability
 $1 - 2^{-2^n}$ the family contains a good graph on every set that contains $F$, and the
 proposition applies.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Main Theorem 3.1 and Corollary 3.3.** The statements hold for $n \ge 6$, where the paper
+  has $n \ge 40$, with the explicit bound $2^{(n - \lceil n/4 \rceil)/(8 (1 + \rho) s)} - 1$ for
+  every $\rho \ge 0$ and every natural number $s$ with $4 n^2 \le 2^s$
+  ([](#thm-average-case-stable-set-uniform-model-exact),
+  [](#cor-average-case-stable-set-uniform-model)). The paper has $2^{\Omega(n / \log n)}$ and,
+  for $\rho \le n^{1 - \varepsilon} / \log n$, $2^{\Omega(n^{\varepsilon})}$.
+- **Lemma 3.2.** The lemma holds for $n \ge 4$ ([](#lem-average-case-stable-set-stability-half));
+  the paper has $n \ge 10$.
+- **Lemma 4.3.** The lemma holds for all $0 \lt p \lt 1$
+  ([](#lem-average-case-stable-set-second-moment)); the paper assumes $p \le 1/2$.
+- **Main Theorem 4.4.** In part (i) the constant in front of the square root is any
+  $c \lt \sqrt{2}$ ([](#thm-average-case-stable-set-random-dense)); the paper has
+  $c \lt 2/\sqrt{3}$. Part (iii) does not need $p \gt 1/n$
+  ([](#thm-average-case-stable-set-random-sparse)).
+- **Theorem 4.6.** The theorem holds for all $p$, with explicit constants
+  ([](#thm-average-case-stable-set-upper-bound)); the paper assumes $p \le 1/2$.
+:::
+
 :::{note}
 **Differences from the paper.** The stable set problem is the independent set problem of the
 core for the factor one; its instances are sets of vertices, which stand for the induced

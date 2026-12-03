@@ -298,6 +298,22 @@ point of $S \subseteq Q(n)$ by at most $\rho - 1$ in the $\ell_1$-norm changes t
 each inequality of $Q(n)$ by at most $\rho - 1$, and $S^{\rho - 1} \subseteq \rho\, Q(n)$. Then
 $K$ lies between $\operatorname{COR}(n)$ and $\rho\, Q(n)$.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Theorems 5, 6, 8 and 10.** The bounds are $2^{n/(8\rho)}$ for the nonnegative rank and
+  $2^{n/(8\rho)} - 1$ for the pairs, for every $\rho \ge 1$
+  ([](#thm-approximation-limits-linear-programs-clique),
+  [](#thm-approximation-limits-linear-programs-sdp)). They are those of the later paper of
+  Braun and Pokutta, formalized in the entry
+  [Common information and unique disjointness](../common-information-unique-disjointness/index.md).
+  The paper has $2^{\Omega(n)}$ for constant $\rho$ and
+  $2^{\Omega(n^{1 - 2\beta})}$ for $\rho = O(n^\beta)$ with $\beta \lt 1/2$.
+- **Proposition 3.** The bound is explicit, $(3/2)^{n-2} - 1$, and holds for every $\rho \ge 0$
+  ([](#prop-approximation-limits-linear-programs-cut)); the paper has $2^{\Omega(n)}$ for
+  $\rho \ge 1$.
+:::
+
 :::{note}
 **Differences from the paper.**
 - The nonnegative rank of the shifts of the unique disjointness matrix is bounded by
@@ -305,8 +321,7 @@ $K$ lies between $\operatorname{COR}(n)$ and $\rho\, Q(n)$.
   proves $2^{\Omega(n)}$ for constant $\rho$ and $2^{\Omega(n^{1 - 2\beta})}$ for
   $\rho = O(n^\beta)$ with $\beta \lt 1/2$ (Theorem 5), through its extension of Razborov's
   lemma (Lemma 4), which is not formalized. Theorems 5 and 6 of the paper are, with the better
-  bound, Theorems 4.4 and 4.5 of that entry and are not repeated here. Theorems 8 and 10 have
-  the bound $2^{n/(8\rho)} - 1$ in place of the asymptotic bounds of the paper.
+  bound, Theorems 4.4 and 4.5 of that entry and are not repeated here.
 - A $\rho$-approximate extended formulation is taken to be a polyhedron between $P$ and
   $\rho\, Q$. The paper defines it by the optimal values of the objective functions and notes
   that the two are equivalent; this equivalence is not formalized.

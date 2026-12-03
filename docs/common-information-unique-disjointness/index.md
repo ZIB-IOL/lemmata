@@ -1254,6 +1254,42 @@ Corollary 6.3 applies as stated. The fooling set is the one above, with the coor
 place of $0$, and $\delta_- = \delta_+ = 2$. The condition of Corollary 6.3 becomes
 $\rho - 1 \le 1 / (2 (2n - 1)^2)$.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Section 5, arbitrary submatrices.** A nonnegative matrix on arbitrary families
+  $\mathcal{A}$ of rows and $\mathcal{B}$ of columns with the shifted pattern of unique
+  disjointness has nonnegative rank at least $p(\mathcal{A}, \mathcal{B}) \cdot 2^{n/(8\rho)}$
+  ([](#thm-common-information-unique-disjointness-nonneg-rank-submatrix)). The paper has no
+  statement for arbitrary submatrices. The corollaries of Section 5 on the removal of rows and
+  columns are derived from this one here.
+- **Corollary 5.7.** The removal of an $\alpha$-fraction of the rows and a $\beta$-fraction of
+  the columns of every size costs the factor $1 - \alpha - \beta$
+  ([](#thm-common-information-unique-disjointness-removal-homogeneous)) and nothing in the
+  exponent. The paper has the factor $2^{-(\alpha + \beta) n} / 3$; its bound follows.
+- **Corollary 5.10**, which is quoted as Theorem 2.13 in [@braun2016average]. For rows and
+  columns of a fixed size the removal costs the same factor $1 - \alpha - \beta$
+  ([](#cor-common-information-unique-disjointness-removal-fixed-size)). The paper has the
+  factor $2^{-(\alpha + \beta) H[1/4] n}$, a loss in the exponent.
+- **Corollaries 5.12 and 5.13.** The bounds for the pairs of polytopes have the factor
+  $1 - \alpha - \beta$ as well, in place of the two factors of the paper
+  ([](#cor-common-information-unique-disjointness-xc-cor-removal),
+  [](#cor-common-information-unique-disjointness-xc-cor-removal-fixed-size)). They are bounds on
+  the extension complexity plus one; see the erratum on Theorem 4.5.
+- **Lemma 5.8 and Corollaries 5.10, 5.11 and 5.13.** The statements for sets of a fixed size
+  $k$ hold for every $k \le n/2$, with the explicit error term
+  $(4k - n)^2/n + \ln((n + 1)(2k + 1))$ nats
+  ([](#lem-common-information-unique-disjointness-near-quarter)). For
+  $k = n/4 + O(n^{1 - \epsilon})$ this is $O(n^{1 - 2\epsilon} + \log n)$, where the paper has
+  $O(n^{1 - \epsilon})$.
+- **Corollary 6.3.** The bound holds when the rows are shifted by different amounts between $0$
+  and $\rho - 1$ ([](#cor-common-information-unique-disjointness-fooling-row-shift)). The paper
+  shifts all entries by $\rho - 1$.
+- **Corollary 6.4.** For the cube $[0, 1]^n$ the bound holds for all
+  $\rho - 1 \le 1/(4(2n-1)^2)$ ([](#cor-common-information-unique-disjointness-unit-cube)). The
+  paper states it for $\rho - 1 = (4n)^{-2}$.
+:::
+
 :::{note}
 **Differences from the paper.**
 - Entropies are in nats, so the bounds of Lemma 2.4 and Theorem 4.1 carry the factor $\ln 2$.
@@ -1278,10 +1314,7 @@ $\rho - 1 \le 1 / (2 (2n - 1)^2)$.
   common element.
 - The paper derives Corollaries 5.7 and 5.10 from a general theorem on the removal of rows and
   columns (Theorem 5.6) and Corollary 5.3 from a general theorem on random submatrices
-  (Theorem 5.2). Here all three follow from the bound for submatrices, with better constants:
-  the removal of an $\alpha$-fraction of the rows and a $\beta$-fraction of the columns costs
-  the factor $1 - \alpha - \beta$ instead of the factor $2^{-(\alpha + \beta) n}/3$ of
-  Corollary 5.7 or $2^{-(\alpha + \beta) H[1/4] n}$ of Corollary 5.10. Corollary 5.7 is also
+  (Theorem 5.2). Here all three follow from the bound for submatrices. Corollary 5.7 is also
   formalized with the bound as printed.
 - Theorems 5.2 and 5.6 are formalized with weights instead of probabilities: both sides are
   multiplied by the total weight, so the statements contain no division and include the case
@@ -1300,8 +1333,7 @@ $\rho - 1 \le 1 / (2 (2n - 1)^2)$.
   $O(n^{1 - \epsilon})$ for $k = n/4 + O(n^{1 - \epsilon})$. The formal statements come in two
   forms, both for every $k \le n/2$: with the probability
   $\binom{n}{k}\binom{n-k}{k} 2^{-(n+2k)}$ that both sets have $k$ elements, and with the lower
-  bound $e^{-(4k - n)^2/n} / ((n + 1)(2k + 1))$ for it. The second form gives the error term
-  $O(n^{1 - 2\epsilon} + \log n)$ in the range of the paper. The lower bound for binomial
+  bound $e^{-(4k - n)^2/n} / ((n + 1)(2k + 1))$ for it. The lower bound for binomial
   coefficients behind it is proved here from the largest term of a binomial expansion, without
   Stirling's formula; its formal statement includes $n = 0$, where the quotient $(2m - n)^2/n$
   is read as zero.
@@ -1311,8 +1343,8 @@ $\rho - 1 \le 1 / (2 (2n - 1)^2)$.
   would include the entries of the fooling set themselves.
 - Corollary 6.4 is formalized for the cube $[0, 1]^n$ of its title, with the form of Corollary
   6.3 for shifts by rows; see the erratum above. The range $\rho - 1 \le 1/(4(2n-1)^2)$ is the
-  one in the proof of the paper and contains the value $(4n)^{-2}$ of the statement. The entry
-  also has the cube $[-1, 1]^n$, to which Corollary 6.3 applies as stated.
+  one in the proof of the paper. The entry also has the cube $[-1, 1]^n$, to which Corollary 6.3
+  applies as stated.
 :::
 
 ## Coverage

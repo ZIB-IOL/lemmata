@@ -274,8 +274,21 @@ $n = 2$, $N = 2d$ and $\Delta = 4 d^2$ gives a bound below $2^d$. For linear ext
 formulations the corresponding bound $\Omega(\sqrt{d / \log d})$ is due to
 @fiorini2012polygons.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Theorem 7.** There is a 0/1 polytope of semidefinite extension complexity at least $r$
+  whenever $64\, n\, r^4 \lt 2^n$, a bound of the order $2^{n/4} / n^{1/4}$
+  ([](#thm-semidefinite-extension-complexity-01-polytopes-zero-one-polytopes)). The paper has
+  $\Omega(2^{n/4} / (n \log n)^{1/4})$. The factor $(\log n)^{1/4}$ is saved because the rows
+  of the matrix are separating functions with values at most $n$.
+- **Theorems 7 and 8.** Both bounds have explicit constants and hold for every $n \ge 1$ and
+  every $d$ ([](#thm-semidefinite-extension-complexity-01-polytopes-integral-polygons)); the
+  paper states them with $\Omega$.
+:::
+
 :::{note}
-**Differences from the paper.** The theorems are those of the paper; the proofs differ.
+**Differences from the paper.** The proofs differ from those of the paper.
 
 - The paper rescales PSD factorizations to factors of operator norm at most $\sqrt{r \Delta}$
   (Theorem 6), with John's theorem (Theorem 5) and the derivative of the largest eigenvalue
@@ -293,9 +306,6 @@ formulations the corresponding bound $\Omega(\sqrt{d / \log d})$ is due to
   the constant of the affine function, so the system has up to $n + 1 + r^2$ rows, and the
   empty set needs no separate treatment. The matrices of the rows are rounded entry by entry;
   the rounded matrices need not be positive semidefinite.
-- The bounds have explicit constants. For 0/1 polytopes the bound is of the order
-  $2^{n/4} / n^{1/4}$, without the factor $(\log n)^{1/4}$ of the paper, because the slacks are
-  at most $n$.
 - The semidefinite extension complexity is that of the core, defined with spectrahedra in
   affine subspaces; it counts the size of the matrices, as in Definition 1 of the paper.
 :::
