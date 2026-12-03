@@ -1686,6 +1686,36 @@ bounds the nonnegative rank of $S^{+\varepsilon}$ from below, and the entries on
 [symmetric semidefinite programs for matching](../matching-symmetric-sdp/index.md) use the
 problem or the matrix.
 
+Some arguments remove vertices. For them the perfect matchings of all subsets of the vertices
+are maps on the same set.
+
+```{prf:definition} Perfect matchings of a set of vertices
+:label: def-extended-formulations-core-perfect-matching-on
+:nonumber:
+
+A *perfect matching of the complete graph on a set $S$* of vertices is, as a map on all
+vertices, an involution that maps $S$ to itself without fixed points and fixes the vertices
+outside $S$.
+```
+
+```{prf:proposition} Perfect matchings of all vertices
+:label: prop-extended-formulations-core-perfect-matching-on-univ
+:nonumber:
+
+The perfect matchings of the set of all vertices are the perfect matchings of the complete
+graph.
+```
+
+```{prf:proposition} Perfect matchings of a set: existence, a new edge, parity
+:label: prop-extended-formulations-core-perfect-matching-on-spec
+:nonumber:
+
+A set $S$ with an even number of vertices has a perfect matching. A perfect matching of $S$ and
+two further vertices $a \ne b$ form a perfect matching of $S \cup \{a, b\}$ in which $a$ and $b$
+are partners. A perfect matching of $S$ crosses a subset $U \subseteq S$ an odd number of times
+if and only if $|U|$ is odd.
+```
+
 ```{prf:proposition} Relabelling
 :label: prop-extended-formulations-core-matching-relabel
 :nonumber:

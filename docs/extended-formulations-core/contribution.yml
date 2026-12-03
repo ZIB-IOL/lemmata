@@ -150,6 +150,10 @@ exports:
     kind: definition
     page: index.md
     label: def-extended-formulations-core-fc-matching-odd-sets
+  - name: Lemmata.ExtendedFormulations.IsPerfectMatchingOn
+    kind: definition
+    page: index.md
+    label: def-extended-formulations-core-perfect-matching-on
   - name: Lemmata.ExtendedFormulations.IsVertexCover
     kind: definition
     page: index.md
@@ -594,6 +598,14 @@ exports:
     kind: theorem
     page: index.md
     label: prop-extended-formulations-core-matching-problem-slack
+  - name: Lemmata.ExtendedFormulations.perfectMatchingOn_spec
+    kind: theorem
+    page: index.md
+    label: prop-extended-formulations-core-perfect-matching-on-spec
+  - name: Lemmata.ExtendedFormulations.perfectMatchingOn_univ
+    kind: theorem
+    page: index.md
+    label: prop-extended-formulations-core-perfect-matching-on-univ
   - name: Lemmata.ExtendedFormulations.vertexCover_compl
     kind: theorem
     page: index.md

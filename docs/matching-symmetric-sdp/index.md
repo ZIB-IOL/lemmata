@@ -278,7 +278,8 @@ edges. The value of a polynomial at $M$ is its value at this point.
 ```
 
 All cliques live in the same polynomial ring. This is convenient for the induction below, which
-removes vertices.
+removes vertices. The perfect matchings of a clique, as maps on all vertices, are those of the
+entry [Extended formulations: the core](../extended-formulations-core/index.md#def-extended-formulations-core-perfect-matching-on).
 
 ```{prf:definition} Perfect matchings of a clique
 :label: def-matching-symmetric-sdp-perfect-matching-on

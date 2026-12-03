@@ -1,6 +1,7 @@
 module
 
 public import Lemmata.MatchingSymmetricSDP.Defs
+public import Lemmata.MatchingSymmetricSDP.PerfectMatchingOn
 public import Mathlib.LinearAlgebra.Span.Defs
 public import Mathlib.Data.Set.Card
 
