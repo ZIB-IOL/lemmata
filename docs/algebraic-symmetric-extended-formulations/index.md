@@ -10,10 +10,11 @@ numbering:
 :::{note}
 This entry formalizes results of the paper *An algebraic approach to symmetric extended
 formulations* by Gábor Braun and Sebastian Pokutta [@braun2012algebraic], with the conference
-version [@braun2012symmetric]: the description of the orbits of the inequalities of a small
+version [@braun2012symmetric]: the lower bound for symmetric extensions of the matching polytope
+(Theorem 5.3), the description of the orbits of the inequalities of a small
 symmetric extension (Theorem 6.1), the quadratic lower bound for symmetric extensions
 (Theorem 6.2), its applications to the permutahedron, the cardinality indicating polytope, the
-spanning tree polytope and the Birkhoff polytope (Corollaries 6.5 to 6.8), and the polytope of
+spanning tree polytope and the Birkhoff polytope (Corollaries 6.5 to 6.8), the polytope of
 Section 4 with its symmetric extension of linear size (Theorem 4.1, Lemmas 4.2 and 4.3 and
 Corollary 4.4), and the semidefinite version of the lower bound through affine combinations
 (Theorem 7.3). The framework of the
@@ -44,6 +45,18 @@ $|x_i| \le \frac{1}{2}$ and the equation $\sum_i |x_i| = \frac{n-1}{2}$. It is t
 $\sum_i |x_i| \le \frac{n-1}{2}$: the centre of the cube lies in $\mathbb{A}_n$. The lifted
 polytope $L_n$, with the equation $\sum_i (y_i + z_i) = \frac{n-1}{2}$, is correct as printed,
 and its projection is the set with the inequality.
+
+**Proof of Theorem 5.3.** With $k = \lfloor (\ell - 1)/2 \rfloor$, the proof chooses numbers
+$b_i$ with $\sum_i b_i f(i) = f(0)$ for all polynomials $f$ of degree at most $k$ (display
+(15)), where $i$ runs over the set $\mathcal{I}$ of the odd numbers up to $2k + 1$, and
+concludes the equations (6) to (8). Equation (8), $\sum_i b_i\, i = 0$, is the case
+$f(i) = i$ and needs $k \ge 1$. For $k = 0$, that is, for $\ell \le 2$, no choice works: every
+matching supported on $V_* \cup V^*$ has exactly one edge between $V_*$ and $V^*$, so no affine
+combination of these matchings violates the inequality. In this case the theorem says that an
+extension has at least one facet, which holds for $1 \le \ell \le n/2$ because the polytope has
+more than one point, and this is how the case is proved here. The proof also says
+$|\mathcal{I}| \le k + 1$; the choice of the $b_i$ needs $|\mathcal{I}| \ge k + 1$, and the set
+has exactly $k + 1$ elements.
 
 **Theorem 6.1.** The theorem has no condition on $n$, but its proof applies Lemma 2.8, which
 needs $n \ge 10$, and the theorem fails for small $n$. The group $A_5$ acts transitively on its
@@ -81,7 +94,8 @@ behind these results in terms of group actions. Two statements carry them: a low
 affine combinations of the vertices whose coefficients sum to a nonnegative number over every
 orbit of a stabilizer (Theorem 5.1), and a lower bound of order $n^2$ for polytopes with a chain
 of faces that the symmetry breaks in a controlled way (Theorem 6.2). The first is proved in the
-core; this entry is about the second.
+core; this entry has its application to the matching polytope (Theorem 5.3), and the second
+with its applications.
 
 ## Symmetric extensions
 
@@ -181,6 +195,171 @@ The $n 2^{n-1}$ vectors with one coordinate $\frac{1}{2}$ and the other coordina
 lie in $\mathbb{A}_n$, and two of them differ in the set of the tight inequalities among
 $x_i \ge 0$ and $x_i \le 1$. So the symmetric and the general extension complexity of
 $\mathbb{A}_n$ are both of order $n$ (Lemma 4.3 and Corollary 4.4 of the paper).
+
+## The matching polytope
+
+The lower bound of the core through affine combinations (Theorem 5.1 of the paper,
+[](../extended-formulations-core/index.md#thm-extended-formulations-core-symmetric-certificate))
+is Yannakakis' argument in a form that can be applied directly: give coefficients $c_v$ on the
+vertices with sum one, whose sums over the blocks of certain partitions are nonnegative, such
+that $\sum_v c_v v$ violates an inequality that is valid for the polytope. The paper applies it
+to the matching polytope and obtains the bound of Kaibel, Pashkovich and Theis
+[@kaibel2012symmetry], with the alternating group in place of the symmetric group.
+
+```{prf:definition} Matchings with $\ell$ edges
+:label: def-algebraic-symmetric-extended-formulations-matching-of-size
+:nonumber:
+
+A *matching with $\ell$ edges* of the complete graph on a finite set $V$ of vertices is given by
+the map $\mu \colon V \to V$ that exchanges the two ends of every edge and fixes the other
+vertices: a map with $\mu(\mu(v)) = v$ for all $v$ and with exactly $2\ell$ vertices
+$v$ such that $\mu(v) \ne v$.
+```
+
+```{prf:definition} Incidence vectors of matchings
+:label: def-algebraic-symmetric-extended-formulations-matching-vector
+:nonumber:
+
+The *incidence vector* $\chi(\mu) \in \mathbb{R}^{\binom{V}{2}}$ of a matching $\mu$ has the
+entry $1$ at the pairs $\{u, v\}$ with $u \ne v$ and $\mu(u) = v$, and $0$ at the other pairs.
+```
+
+```{prf:definition} The $\ell$-matching polytope
+:label: def-algebraic-symmetric-extended-formulations-matching-polytope
+:nonumber:
+
+The *$\ell$-matching polytope* $P^{\ell}_{\mathrm{match}}(n)$ is the convex hull of the incidence
+vectors of the matchings with exactly $\ell$ edges of the complete graph on $n$ vertices.
+```
+
+A permutation $\sigma$ of the vertices maps the matching $\mu$ to
+$\sigma \mu \sigma^{-1}$ and permutes the coordinates of the incidence vectors, by the action
+on the pairs of points of [](#def-algebraic-symmetric-extended-formulations-tree-action). So
+the polytope is invariant under the symmetric group. The theorem asks for less symmetry and
+takes the alternating group.
+
+```{prf:theorem} Symmetric extensions of the matching polytope
+:label: thm-algebraic-symmetric-extended-formulations-matching-bound
+:enumerator: 5.3
+
+Let $n \ge 10$ and $1 \le \ell \le n/2$. Every symmetric extension of the $\ell$-matching
+polytope $P^{\ell}_{\mathrm{match}}(n)$ for the alternating group $A_n$ has at least
+
+$$
+\binom{n}{\lfloor (\ell - 1)/2 \rfloor}
+$$
+
+inequalities.
+```
+
+For $\ell$ of order $\log n$ the bound is superpolynomial in $n$, and for $\ell = \lfloor n/2
+\rfloor$ it is exponential. The proof needs two facts on perfect matchings of a set $U$ of
+vertices, that is, matchings in which the vertices of $U$ are matched among themselves and the
+other vertices are fixed
+([](../extended-formulations-core/index.md#def-extended-formulations-core-perfect-matching-on)).
+
+```{prf:lemma} Even permutations between perfect matchings of a set
+:label: lem-algebraic-symmetric-extended-formulations-matching-even-permutation
+:nonumber:
+
+Let $\mu_1$ and $\mu_2$ be perfect matchings of a set $U$ of vertices in which every vertex of
+a set $W$ has the same partner, and let $2|W| \lt |U|$. Then there is an even permutation
+$\sigma$ of the vertices that fixes $W$ pointwise, with $\sigma \mu_1 \sigma^{-1} = \mu_2$.
+```
+
+This is the lemma on even permutations of the entry on symmetric semidefinite programs for
+matching ([](../matching-symmetric-sdp/index.md#lem-matching-symmetric-sdp-even-permutation)),
+applied to the vertices of $U$ and extended by the identity. A permutation with the two
+properties exists, as the two matchings have the same number of edges that do not meet $W$; if
+it is odd, it is composed with the transposition of the two ends of an edge of $\mu_2$ that
+does not meet $W$.
+
+For disjoint sets $A$ and $B$ of vertices let $N_i$ be the number of the perfect matchings of
+$A \cup B$ with exactly $i$ edges between $A$ and $B$.
+
+```{prf:lemma} Perfect matchings with prescribed partners
+:label: lem-algebraic-symmetric-extended-formulations-prescribed-partners
+:nonumber:
+
+Let $A$ and $B$ be disjoint sets of vertices, let $W$ be a set of vertices, and let a vertex
+$\varphi(w)$ be given for every $w \in W$. Let $N_i^{\varphi}$ be the number of the perfect
+matchings $\mu$ of $A \cup B$ with exactly $i$ edges between $A$ and $B$ and with
+$\mu(w) = \varphi(w)$ for all $w \in W$. Then there are a number $K \gt 0$ and a polynomial $f$
+of degree at most $|W|$ with $f(0) \ge 0$ such that
+
+$$
+K \cdot N_i^{\varphi} = f(i) \cdot N_i \qquad \text{for all } i .
+$$
+```
+
+The paper computes both numbers by the orbit-stabilizer theorem, for the group of the
+permutations of $A$ and of $B$ (displays (9) and (13)), and reads off the quotient (display
+(14)). The formal proof is an induction on $|W|$ that needs no closed formulas. Let $w \in W$
+have the prescribed partner $b$. The perfect matchings of $A \cup B$ with the edge $\{w, b\}$
+correspond to the perfect matchings of the two sets without $w$ and $b$, with one edge between
+the two sets less if the edge joins $A$ and $B$. Counting the pairs of a matching and one of
+its edges in two ways gives, for $a \in A$ and $b \in B$ in the first equation and for
+different $a, b \in A$ in the second,
+
+$$
+\begin{aligned}
+|A|\,|B| \cdot N_i(A \setminus \{a\}, B \setminus \{b\}) &= (i + 1) \cdot N_{i+1}(A, B), \\
+|A|\,(|A| - 1) \cdot N_i(A \setminus \{a, b\}, B) &= (|A| - i) \cdot N_i(A, B) .
+\end{aligned}
+$$
+
+So prescribing one partner multiplies the quotient by a polynomial of degree one in $i$, namely
+$i$ or $|A| - i$ or $|B| - i$ up to a positive constant, and the value of the product at
+$i = 0$ stays nonnegative.
+
+**The proof of the theorem.** Let $k = \lfloor (\ell - 1)/2 \rfloor$, and suppose that there are
+fewer than $\binom{n}{k}$ inequalities. If $k = 0$, there is no inequality, and the extension
+is an affine subspace; its image contains the line through two incidence vectors, which leaves
+the unit cube. Let $k \ge 1$. The stabilizer of an inequality $j$ has index less than
+$\binom{n}{k}$, and $4k \le n$. By the theorem on subgroups of small index
+([](../small-index-subgroups/index.md#cor-small-index-subgroups-alternating)) there is a set
+$W_j$ of fewer than $k$ vertices such that the stabilizer contains all even permutations that
+fix $W_j$ pointwise.
+
+Choose disjoint sets $A$ and $B$ of vertices with $|A| = 2k + 1$ and $|A| + |B| = 2\ell$; both
+have odd size, and $|B| \ge 2k + 1$. Let $\mathcal{M}$ be the set of the perfect matchings of
+$A \cup B$. They are matchings with $\ell$ edges. Conversely, a matching with $\ell$ edges
+without an edge at a vertex outside $A \cup B$ is a perfect matching of $A \cup B$, and as
+$|A|$ is odd, one of its edges joins $A$ and $B$. So
+
+$$
+\sum_{a \in A} \sum_{b \in B} x_{ab} + \sum_{u \notin A \cup B} \sum_{v} x_{uv} \ge 1
+$$
+
+is valid for the polytope, and at a matching $M \in \mathcal{M}$ the left-hand side is the
+number $i(M)$ of its edges between $A$ and $B$. There are numbers $b_1, b_3, \dots, b_{2k+1}$
+with
+
+$$
+\sum_{i} b_i\, f(i) = f(0) \qquad \text{for all polynomials } f \text{ of degree at most } k ,
+$$
+
+the values at $0$ of the Lagrange polynomials for the $k + 1$ nodes $1, 3, \dots, 2k+1$. The
+numbers $N_i$ of these nodes are positive. Let $c_M = b_{i(M)} / N_{i(M)}$ for
+$M \in \mathcal{M}$, and $c_M = 0$ for the other matchings with $\ell$ edges. Then
+$\sum_M c_M = \sum_i b_i = 1$ and, as $k \ge 1$,
+
+$$
+\sum_M c_M\, i(M) = \sum_i b_i\, i = 0 .
+$$
+
+For an inequality $j$, divide the matchings into blocks: the matchings outside $\mathcal{M}$
+form blocks of their own, and two matchings of $\mathcal{M}$ lie in the same block if every
+vertex of $W_j$ has the same partner in both. By the lemma on even permutations a block lies in
+an orbit of the stabilizer of $j$. The sum of the coefficients over the block of the matchings
+with the partners $\varphi$ on $W_j$ is, by the lemma on prescribed partners,
+
+$$
+\sum_i b_i\, \frac{N_i^{\varphi}}{N_i} = \frac{1}{K} \sum_i b_i\, f(i) = \frac{f(0)}{K} \ge 0 ,
+$$
+
+as the degree of $f$ is at most $|W_j| \lt k$. So $\sum_M c_M \chi(M)$ is a point of the
+polytope by Theorem 5.1, but the left-hand side of the valid inequality is $0$ at this point.
 
 ## Orbits of the inequalities
 
@@ -523,7 +702,17 @@ $x \in Q$ and $p(x) = \sum_v c_v v \in P$.
 **Differences from the paper.** The paper works with polytopes and counts facets. Here a
 symmetric extension is a polyhedron given by inequalities, with an action of the group on the
 inequalities as part of the data, and the size is the number of inequalities; an extension by a
-polytope with the action on its facets is a special case. Theorem 6.1 is stated for every action
+polytope with the action on its facets is a special case. Theorem 5.3 does not state the range
+of $\ell$ in the paper. For $2\ell \gt n$ the polytope is empty, and for $\ell = 0$ it is a
+point and the bound of the paper is $\binom{n}{-1} = 0$; the formal statement has
+$1 \le \ell \le n/2$. A matching is given by the map that exchanges the ends of its edges. In
+the proof, the paper takes the partition of all matchings with $\ell$ edges by their edges at
+$V_j$, and argues on the face of the matchings supported on $V_* \cup V^*$; here the matchings
+that are not supported on this set form blocks of their own, and one inequality that is valid
+for the whole polytope replaces the face. The two numbers of matchings are not computed, see the
+remarks after [](#lem-algebraic-symmetric-extended-formulations-prescribed-partners). The set
+$W_j$ has fewer than $k$ elements, as Lemma 2.8 gives, where the paper says at most $k$.
+Theorem 6.1 is stated for every action
 of $A_n$ on a small set, and says in addition that the stabilizer is $A_n$ or the stabilizer of
 a point, which is what "a copy of the $n$ points" means. In Theorem 6.2 the faces are convex
 extreme subsets, the points $v_j$ need not be vertices, and the set $P$ need not be a polytope.
@@ -544,13 +733,14 @@ positive semidefinite matrices in an affine subspace, the case in which $G$ is t
 ## Coverage
 
 This entry covers Section 4 of the paper (Theorem 4.1, Lemmas 4.2 and 4.3 and Corollary 4.4),
+the lower bound for the matching polytope (Theorem 5.3, for $1 \le \ell \le n/2$),
 Theorems 6.1 and 6.2 and Corollaries 6.5 to 6.8, for $n \ge 10$ and with the bound
 $n(n-2)/2$ in Corollary 6.7, and Theorem 7.3. The
 framework of Section 2 and Theorem 5.1 are in the core: symmetric extensions (Definitions 2.1
 and 2.2), equivariant sections (Definition 2.4 and Lemma 2.5, the second part), the bound on
 the index of a stabilizer (Lemma 2.6 and Observation 2.7), and the lower bound through affine
 combinations of the vertices (Theorem 5.1). Lemma 2.8 is the entry on subgroups of small index.
-Not yet covered are the lower bound for the matching polytope (Theorem 5.3), the version of
+Not yet covered are the version of
 Theorem 6.2 for matroids (Corollary 6.10), the description of $\mathbb{A}_n$ as the convex hull
 of the vectors with one coordinate $\frac{1}{2}$, and weakly symmetric extensions
 (Proposition 2.10).

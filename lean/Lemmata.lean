@@ -21,6 +21,12 @@ public import Lemmata.AlgebraicSymmetricEF.Proof.Birkhoff
 public import Lemmata.AlgebraicSymmetricEF.Proof.Canonical
 public import Lemmata.AlgebraicSymmetricEF.Proof.Cardinality
 public import Lemmata.AlgebraicSymmetricEF.Proof.Count
+public import Lemmata.AlgebraicSymmetricEF.Proof.MatchingBound
+public import Lemmata.AlgebraicSymmetricEF.Proof.MatchingCertificate
+public import Lemmata.AlgebraicSymmetricEF.Proof.MatchingCount
+public import Lemmata.AlgebraicSymmetricEF.Proof.MatchingPolynomial
+public import Lemmata.AlgebraicSymmetricEF.Proof.MatchingRecurrence
+public import Lemmata.AlgebraicSymmetricEF.Proof.MatchingVectors
 public import Lemmata.AlgebraicSymmetricEF.Proof.Orbits
 public import Lemmata.AlgebraicSymmetricEF.Proof.Permutahedron
 public import Lemmata.AlgebraicSymmetricEF.Proof.PolytopeA

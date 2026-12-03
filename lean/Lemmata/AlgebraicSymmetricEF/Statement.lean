@@ -1,6 +1,9 @@
 module
 
 public import Lemmata.AlgebraicSymmetricEF.Defs
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+public import Mathlib.SetTheory.Cardinal.Finite
 
 @[expose] public section
 
@@ -10,8 +13,9 @@ public import Lemmata.AlgebraicSymmetricEF.Defs
 The orbits of the inequalities of a small symmetric extension, the quadratic lower bound, and
 its applications to the permutahedron, the cardinality indicating polytope, the spanning tree
 polytope and the Birkhoff polytope. The polytope of Section 4, with its symmetric extension and
-the logarithmic lower bound. The semidefinite version of the lower bound through affine
-combinations.
+the logarithmic lower bound. The lower bound for symmetric extensions of the matching polytope,
+with the two lemmas on perfect matchings behind it. The semidefinite version of the lower bound
+through affine combinations.
 -/
 
 namespace Lemmata.AlgebraicSymmetricEF
@@ -163,6 +167,46 @@ with `r` inequalities has `n 2^(n-1) ≤ 2^r`, that is, `r ≥ n - 1 + log₂ n`
 def PolytopeABounds : Prop :=
   ∀ n : ℕ, xc (polytopeA n) ≤ (3 * n : ℕ) ∧
     ∀ r : ℕ, xc (polytopeA n) ≤ r → n * 2 ^ (n - 1) ≤ 2 ^ r
+
+/-! ### The matching polytope -/
+
+/-- **Even permutations between perfect matchings of a set.** Let `μ₁` and `μ₂` be perfect
+matchings of a set `U` of vertices in which every vertex of a set `W` has the same partner,
+where `2 |W| < |U|`. Then an even permutation of the vertices that fixes `W` pointwise maps
+`μ₁` to `μ₂`. -/
+def MatchingEvenPermutation : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (U W : Finset V) (μ₁ μ₂ : V → V),
+    IsPerfectMatchingOn U μ₁ → IsPerfectMatchingOn U μ₂ → 2 * W.card < U.card →
+    (∀ w ∈ W, μ₁ w = μ₂ w) →
+      ∃ σ : Perm V, Perm.sign σ = 1 ∧ (∀ w ∈ W, σ w = w) ∧ ∀ x, σ (μ₁ (σ.symm x)) = μ₂ x
+
+/-- **Perfect matchings with prescribed partners.** Let `A` and `B` be disjoint sets of
+vertices, and prescribe the partner `φ w` for every vertex `w` of a set `W`. There are a
+constant `K > 0` and a polynomial `P` of degree at most `|W|` with `P(0) ≥ 0` such that for all
+`i`, `K` times the number of perfect matchings of `A ∪ B` with `i` edges between `A` and `B` and
+the prescribed partners is `P(i)` times the number of all perfect matchings of `A ∪ B` with `i`
+edges between `A` and `B`. -/
+def PrescribedPartners : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (A B W : Finset V) (φ : V → V), Disjoint A B →
+    ∃ K : ℝ, 0 < K ∧ ∃ P : Polynomial ℝ, P.natDegree ≤ W.card ∧ 0 ≤ P.eval 0 ∧
+      ∀ i : ℕ,
+        (Nat.card {μ : V → V // IsPerfectMatchingOn (A ∪ B) μ ∧ crossing μ A = i ∧
+          ∀ w ∈ W, μ w = φ w} : ℝ) * K =
+          (Nat.card {μ : V → V // IsPerfectMatchingOn (A ∪ B) μ ∧ crossing μ A = i} : ℝ) *
+            P.eval (i : ℝ)
+
+/-- **The matching polytope.** For `n ≥ 10` and `1 ≤ ℓ ≤ n / 2`, every symmetric extension, for
+the alternating group, of the polytope of the matchings with `ℓ` edges of the complete graph on
+`n` vertices has at least `C(n, ⌊(ℓ - 1) / 2⌋)` inequalities. -/
+def MatchingBound : Prop :=
+  ∀ {n : ℕ} {F : Type u} {κ : Type v} [AddCommGroup F] [Module ℝ F] [Fintype κ]
+    [MulAction (alternatingGroup (Fin n)) κ] (ℓ : ℕ) (L : AffineSubspace ℝ F)
+    (s : κ → F →ᵃ[ℝ] ℝ) (π : F →ᵃ[ℝ] (Sym2 (Fin n) → ℝ))
+    (ρ : alternatingGroup (Fin n) →* (F ≃ᵃ[ℝ] F)),
+    10 ≤ n → 1 ≤ ℓ → 2 * ℓ ≤ n →
+    IsSymmetricExtension (alternatingGroup (Fin n)) (matchingPolytope n ℓ) L s π ρ
+      (treeAction n) →
+    n.choose ((ℓ - 1) / 2) ≤ Fintype.card κ
 
 /-! ### The semidefinite version -/
 
