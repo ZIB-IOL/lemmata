@@ -6,42 +6,45 @@ cross_lists: [cs.CC, math.GR]
 topics: [extended-formulations, permutation-groups]
 arxiv: "1206.6318"
 note: >-
-  Formalizes the description of the orbits of the inequalities of a small symmetric extension
-  (Theorem 6.1), the quadratic lower bound for symmetric extensions (Theorem 6.2) and its
-  applications to the permutahedron, the cardinality indicating polytope, the spanning tree polytope
-  and the Birkhoff polytope (Corollaries 6.5 to 6.8), for degree at least 10, Section 4 on a
-  polytope with a symmetric extension of linear size, and Theorem 7.3 of @braun2012algebraic, on top
-  of the shared entry on extended formulations and the entry on subgroups of small index. Numbers
-  refer to the arXiv version.
+  Formalizes the lower bound for symmetric extensions of the matching polytope (Theorem 5.3), the
+  description of the orbits of the inequalities of a small symmetric extension (Theorem 6.1), the
+  quadratic lower bound for symmetric extensions (Theorem 6.2) and its applications to the
+  permutahedron, the cardinality indicating polytope, the spanning tree polytope and the Birkhoff
+  polytope (Corollaries 6.5 to 6.8), for degree at least 10, Section 4 on a polytope with a
+  symmetric extension of linear size, and Theorem 7.3 of @braun2012algebraic, on top of the shared
+  entry on extended formulations and the entry on subgroups of small index. Numbers refer to the
+  arXiv version.
 abstract: >-
   Braun and Pokutta recast Yannakakis' technique for lower bounds on symmetric extended formulations
   in terms of group actions. An extension of a polytope $P$ is symmetric for a group $G$ of
   symmetries of $P$ if $G$ also acts on the extension, permuting its inequalities, and the
-  projection is compatible with the two actions. This entry formalizes the quadratic lower bounds of
-  the paper, for the alternating group $A_n$ with $n \ge 10$, and its example of a polytope for
-  which symmetry costs nothing; the general framework and the lower bound through affine
-  combinations of vertices are in the shared entry on extended formulations. If a symmetric
-  extension has fewer than $n(n-1)/2$ inequalities, the stabilizer in $A_n$ of every inequality is
-  $A_n$ or the stabilizer of a point, by the theorem on subgroups of small index. Let $J \subseteq
-  \{1, \dots, n-1\}$ have $k$ elements, and for every $j \in J$ let there be a face $F_j$ of $P$
-  that is invariant under a subgroup with the orbits $\{1, \dots, j\}$ and $\{j+1, \dots, n\}$, an
-  even permutation $\zeta_j$ with $\zeta_j^{-1}(\{1, \dots, j\}) = \{1, \dots, j-1\} \cup \{j+1\}$,
-  and a point $v_j$ of all the faces $F_i$ with $\zeta_j v_j \notin F_j$. Then every symmetric
-  extension of $P$ has at least $nk/2$ inequalities. Hence symmetric extensions of the
-  permutahedron, of the cardinality indicating polytope and of the Birkhoff polytope have at least
+  projection is compatible with the two actions. This entry formalizes the paper's lower bounds for
+  the alternating group $A_n$, $n \ge 10$, and its example of a polytope for which symmetry costs
+  nothing; the framework, with the lower bound through affine combinations, is in the shared entry
+  on extended formulations. Every symmetric extension of the polytope of the matchings with $\ell$
+  edges of the complete graph $K_n$, $1 \le \ell \le n/2$, has at least $\binom{n}{\lfloor
+  (\ell-1)/2 \rfloor}$ inequalities. If a symmetric extension has fewer than $n(n-1)/2$
+  inequalities, the stabilizer of every inequality is $A_n$ or the stabilizer of a point. Let $J
+  \subseteq \{1, \dots, n-1\}$ have $k$ elements, and for every $j \in J$ let there be a face $F_j$
+  of $P$ that is invariant under a subgroup with the orbits $\{1, \dots, j\}$ and $\{j+1, \dots,
+  n\}$, an even permutation $\zeta_j$ with $\zeta_j^{-1}(\{1, \dots, j\}) = \{1, \dots, j-1\} \cup
+  \{j+1\}$, and a point $v_j$ of all the faces $F_i$ with $\zeta_j v_j \notin F_j$. Then every
+  symmetric extension of $P$ has at least $nk/2$ inequalities. Hence symmetric extensions of the
+  permutahedron, the cardinality indicating polytope and the Birkhoff polytope have at least
   $n(n-1)/2$ inequalities, and those of the spanning tree polytope at least $n(n-2)/2$. The paper
-  omits the condition on $n$, without which the first statement fails, and states $n(n-1)/2$ for
-  spanning trees. In contrast, the polytope $\mathbb{A}_n$, the unit cube with its vertices cut off,
-  has a symmetric extension with $3n$ inequalities, and every extension of it has at least $n - 1 +
-  \log_2 n$. The entry also has the semidefinite analogue of the lower bound through affine
-  combinations.
+  omits the condition on $n$, without which the statement on stabilizers fails, and states
+  $n(n-1)/2$ for spanning trees. In contrast, the polytope $\mathbb{A}_n$, the unit cube with its
+  vertices cut off, has a symmetric extension with $3n$ inequalities, and every extension of it has
+  at least $n - 1 + \log_2 n$. The entry also has a semidefinite analogue of the bound through
+  affine combinations.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
 ai_use: >-
   The formalization and this page were developed with Claude (Anthropic) under the author's
   direction and review, on top of the shared entry Extended formulations: the core and the
-  entry Subgroups of small index in the symmetric and alternating groups.
+  entries Subgroups of small index in the symmetric and alternating groups and The matching
+  problem has no small symmetric SDP.
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics
   (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$
@@ -104,6 +107,18 @@ exports:
     kind: definition
     page: index.md
     label: def-algebraic-symmetric-extended-formulations-polytope-a
+  - name: Lemmata.AlgebraicSymmetricEF.IsMatchingOfSize
+    kind: definition
+    page: index.md
+    label: def-algebraic-symmetric-extended-formulations-matching-of-size
+  - name: Lemmata.AlgebraicSymmetricEF.matchingVector
+    kind: definition
+    page: index.md
+    label: def-algebraic-symmetric-extended-formulations-matching-vector
+  - name: Lemmata.AlgebraicSymmetricEF.matchingPolytope
+    kind: definition
+    page: index.md
+    label: def-algebraic-symmetric-extended-formulations-matching-polytope
   - name: Lemmata.AlgebraicSymmetricEF.facet_orbits
     kind: theorem
     page: index.md
@@ -156,3 +171,15 @@ exports:
     kind: theorem
     page: index.md
     label: thm-algebraic-symmetric-extended-formulations-sdp-certificate
+  - name: Lemmata.AlgebraicSymmetricEF.matching_even_permutation
+    kind: theorem
+    page: index.md
+    label: lem-algebraic-symmetric-extended-formulations-matching-even-permutation
+  - name: Lemmata.AlgebraicSymmetricEF.prescribed_partners
+    kind: theorem
+    page: index.md
+    label: lem-algebraic-symmetric-extended-formulations-prescribed-partners
+  - name: Lemmata.AlgebraicSymmetricEF.matching_bound
+    kind: theorem
+    page: index.md
+    label: thm-algebraic-symmetric-extended-formulations-matching-bound

@@ -6,6 +6,7 @@ public import Lemmata.AlgebraicSymmetricEF.Proof.Birkhoff
 public import Lemmata.AlgebraicSymmetricEF.Proof.SpanningTree
 public import Lemmata.AlgebraicSymmetricEF.Proof.PolytopeA
 public import Lemmata.AlgebraicSymmetricEF.Proof.SDPCertificate
+public import Lemmata.AlgebraicSymmetricEF.Proof.MatchingBound
 
 public section
 
@@ -49,6 +50,15 @@ theorem polytopeA_symmetric : PolytopeASymmetric := fun n G _ _ =>
 
 theorem polytopeA_bounds : PolytopeABounds := fun n =>
   ⟨Proof.xc_polytopeA_le n, Proof.polytopeA_lower n⟩
+
+theorem matching_even_permutation : MatchingEvenPermutation := fun _ _ _ _ h₁ h₂ hW hagree =>
+  Proof.matching_even_permutation h₁ h₂ hW hagree
+
+theorem prescribed_partners : PrescribedPartners := fun A B W φ hAB =>
+  Proof.prescribed_partners A B W φ hAB
+
+theorem matching_bound : MatchingBound := fun _ _ _ _ _ hn hℓ hℓn hsym =>
+  Proof.matching_bound hn hℓ hℓn hsym
 
 theorem sdp_certificate : SDPCertificate := fun P L G π sec c blocks hext hsec hc hblocks =>
   Proof.sdp_certificate P L G π hext sec hsec c hc blocks hblocks

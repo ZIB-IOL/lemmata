@@ -13,7 +13,10 @@ public import Mathlib.Algebra.Group.Action.Sum
 The points are `0, …, n - 1`. For `1 ≤ j < n`, the first `j` points are those below `j`. The
 quadratic lower bounds for symmetric extensions use, for every `j`, a subgroup of the alternating
 group whose orbits are the first `j` points and the remaining points, and an even permutation
-that exchanges the last of the first `j` points for the next point.
+that exchanges the last of the first `j` points for the next point. The file also has the
+polytopes of the paper: the permutahedron, the cardinality indicating polytope, the Birkhoff
+polytope, the polytope of Section 4 and the polytope of the matchings with a given number of
+edges.
 -/
 
 namespace Lemmata.AlgebraicSymmetricEF
@@ -106,6 +109,24 @@ of the spanning tree polytope. -/
 def treeAction (n : ℕ) :
     alternatingGroup (Fin n) →* ((Sym2 (Fin n) → ℝ) ≃ᵃ[ℝ] (Sym2 (Fin n) → ℝ)) :=
   (Lemmata.ExtendedFormulations.edgeAction (Fin n)).comp (alternatingGroup (Fin n)).subtype
+
+/-- The map `μ` is a **matching with** `ℓ` **edges** of the complete graph: an involution with
+exactly `2ℓ` points that are not fixed. The edges are the pairs `{v, μ v}` of these points. -/
+def IsMatchingOfSize {V : Type*} [Fintype V] [DecidableEq V] (ℓ : ℕ) (μ : V → V) : Prop :=
+  (∀ v, μ (μ v) = v) ∧ (Finset.univ.filter fun v => μ v ≠ v).card = 2 * ℓ
+
+/-- The **incidence vector of a matching** given by the map `μ`: the entry of the pair `{u, v}`
+is one if `u ≠ v` are partners, and zero otherwise. -/
+def matchingVector {V : Type*} [DecidableEq V] (μ : V → V) : Sym2 V → ℝ :=
+  Sym2.lift ⟨fun u v => if u ≠ v ∧ μ u = v ∧ μ v = u then (1 : ℝ) else 0, fun u v => by
+    have h : (u ≠ v ∧ μ u = v ∧ μ v = u) ↔ (v ≠ u ∧ μ v = u ∧ μ u = v) :=
+      ⟨fun h => ⟨h.1.symm, h.2.2, h.2.1⟩, fun h => ⟨h.1.symm, h.2.2, h.2.1⟩⟩
+    simp only [h]⟩
+
+/-- The `ℓ`**-matching polytope** of the complete graph on `n` vertices: the convex hull of the
+incidence vectors of the matchings with exactly `ℓ` edges. -/
+def matchingPolytope (n ℓ : ℕ) : Set (Sym2 (Fin n) → ℝ) :=
+  convexHull ℝ (matchingVector '' {μ : Fin n → Fin n | IsMatchingOfSize ℓ μ})
 
 /-- The polytope `𝔸_n` of Section 4: the points `x` of the unit cube with
 `∑_{i ∈ S} x i + ∑_{i ∉ S} (1 - x i) ≥ 1/2` for all sets `S` of coordinates. -/
