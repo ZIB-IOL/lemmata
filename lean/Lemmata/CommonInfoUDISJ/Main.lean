@@ -8,6 +8,8 @@ public import Lemmata.CommonInfoUDISJ.Proof.Submatrix
 public import Lemmata.CommonInfoUDISJ.Proof.Mass
 public import Lemmata.CommonInfoUDISJ.Proof.Removal
 public import Lemmata.CommonInfoUDISJ.Proof.Families
+public import Lemmata.CommonInfoUDISJ.Proof.General
+public import Lemmata.CommonInfoUDISJ.Proof.Counterexample
 
 public section
 
@@ -97,6 +99,16 @@ theorem xc_cor_removal_fixedSize : XcCorRemovalFixedSize :=
   fun j 𝒜 ℬ ρ δr δc h𝒜 hℬ hρ hr hc k hk =>
     Proof.xc_cor_families_of_le 𝒜 ℬ ρ hρ
       (udisjMass_ge_of_fixedSize j 𝒜 ℬ h𝒜 hℬ δr δc hr hc) k hk
+
+theorem removal_general : RemovalGeneral := fun M ω R C hM0 hω =>
+  Proof.removal_general M ω R C hM0 hω
+
+theorem removal_printed_fails : RemovalPrintedFails :=
+  ⟨Matrix.diagonal heavyDiagonal, {none}, {none}, Proof.diagonal_nonneg heavyDiagonal_nonneg,
+    (sum_diagonal heavyDiagonal).trans sum_heavyDiagonal, Proof.removal_printed_fails⟩
+
+theorem random_general : RandomGeneral := fun M ω R C c hc hM0 hω hcov =>
+  Proof.random_general M ω R C c hc hM0 hω hcov
 
 theorem entropy_sqrt : EntropySqrt := fun p hp => entropy_le_sum_sqrt p hp
 

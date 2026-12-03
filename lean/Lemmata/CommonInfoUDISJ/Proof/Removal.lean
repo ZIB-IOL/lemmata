@@ -74,11 +74,6 @@ theorem commonInfoGiven_udisj_le_disjoint {k₁ k₂ : ℕ} (h𝒜 : ∀ a ∈ �
 
 end Event
 
-/-- A sum over a finite set as a sum over all elements. -/
-theorem sum_mem_eq_sum_ite {β : Type*} [Fintype β] [DecidableEq β] (s : Finset β) (g : β → ℝ) :
-    ∑ b ∈ s, g b = ∑ b, if b ∈ s then g b else 0 := by
-  rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
-
 namespace Proof
 
 /-- **Lemma 5.8.** The common information of a matrix with the pattern of unique disjointness

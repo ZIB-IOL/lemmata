@@ -16,9 +16,9 @@ pattern of unique disjointness (Theorem 4.1), the nonnegative rank of the shifts
 disjointness matrix (Theorem 4.4), the resulting bound for approximations of the correlation
 polytope (Theorem 4.5), the robustness of these bounds under the removal of rows and columns
 (Section 5: a bound for arbitrary submatrices, from which Lemma 5.8 and Corollaries 5.3, 5.7
-and 5.10 to 5.13 are derived), and the information-theoretic fooling set method with its application
-to shifts and to the cube (Lemma 2.5, Corollaries 6.1, 6.3 and 6.4). Numbers refer to revision 5
-of the full version, ECCC report TR13-056.
+and 5.10 to 5.13 are derived, and Theorems 5.2 and 5.6), and the information-theoretic fooling
+set method with its application to shifts and to the cube (Lemma 2.5, Corollaries 6.1, 6.3 and
+6.4). Numbers refer to revision 5 of the full version, ECCC report TR13-056.
 :::
 
 :::{admonition} Errata
@@ -33,6 +33,50 @@ pair is $[0, 1] \subseteq (-\infty, \rho]$, with extension complexity $1$, which
 $2^{1/(8\rho)}$ for every $\rho \ge 1$. What is proved, and formalized, is
 $\operatorname{xc}(P, \rho Q) \ge 2^{n/(8\rho)} - 1$, and the consequences for CLIQUE in the
 theorem are lower bounds of this form.
+
+**Theorem 5.6.** The theorem states, for a submatrix $S$ of a nonnegative matrix $M$ and a
+condition $Z$ with an event $Z_{\mathrm{event}}$, the inequality (14),
+
+$$
+\begin{aligned}
+P[A, B \in S \mid Z_{\mathrm{event}}]\, C[S \mid Z, I] \ge{} & C[M \mid Z]
+  - P[A \notin S \mid Z_{\mathrm{event}}]\, H[A \mid Z] \\
+  & - P[B \notin S \mid Z_{\mathrm{event}}]\, H[B \mid Z] - \log 3 .
+\end{aligned}
+$$
+
+This is false. Let $M$ be the diagonal matrix with one entry $\frac{3}{4}$ and $2048$ entries
+$\frac{1}{8192}$, let $S$ consist of the entry $\frac{3}{4}$, and let there be no condition.
+Then the left-hand side is $0$, while the right-hand side is
+$H[A] - \frac{1}{4} H[A] - \frac{1}{4} H[B] - \log 3 = \frac{1}{2} H[A] - \log 3$ with
+$H[A] \ge \frac{13}{4}$ bits, which is positive
+([](#prop-common-information-unique-disjointness-removal-printed-fails)). In the proof, the
+information of the glued seed given that the row lies outside $S$ is $H[A \mid Z, A \notin S]$,
+the entropy of the row conditioned on this event, and it is bounded by $H[A \mid Z]$; the
+entropy given an event can be much larger than the entropy. The correct term is
+$P[A \notin S]\, H[A \mid Z, A \notin S]$, which is at most $P[A \notin S]$ times the
+logarithm of the number of the removed rows, and likewise for the columns. This form is
+formalized ([](#thm-common-information-unique-disjointness-removal-general)). Corollaries 5.7
+and 5.10 are not affected: their proofs bound the entropies by $n$ and by
+$\log \binom{n}{k}$, which are bounds for the logarithms of the numbers of rows and columns.
+(The proof of Corollary 5.7 evaluates $H[A \mid D = 0, C]$ as $n$; it is $n/2$.) In this entry
+both corollaries are derived differently, with better constants.
+
+**Theorem 5.2 and Corollary 5.3.** Theorem 5.2 is stated for a condition $Z$ and a random
+submatrix $S$ with $P[S = s]$ proportional to the sum of the entries of $s$. Its proof compares
+$I[A, B; \Pi \mid Z]$ with $I[A, B; \Pi \mid Z, S]$, and the second is the expectation of the
+informations for the distribution of $S$ given the event of $Z$, in which $P[S = s]$ is
+proportional to the weight of $s$ under the condition. For a condition without an event the two
+distributions agree. With an event the printed statement can fail: for the diagonal matrix
+with one entry $\frac{3}{4}$ and eight entries $\frac{1}{32}$, the event that the row is not
+the first one, and the four blocks into which the first row and the first column divide the
+matrix, the expectation for the printed distribution is $\frac{1}{4} \cdot 3$ bits, while
+$C[M \mid Z] + \log \gamma = 3 - 2$ bits. Corollary 5.3 applies the theorem with the condition
+$D = 0, C$, which has an event, and with the printed distribution, so the proof does not
+establish it as stated. Theorem 5.2 is formalized for the distribution given the event
+([](#thm-common-information-unique-disjointness-random-general)), and Corollary 5.3 for the
+uniform average over the family
+([](#cor-common-information-unique-disjointness-random-submatrices)).
 
 **Corollary 6.4.** The corollary is stated for a combinatorial $n$-cube $P$: every
 $\rho$-approximate extended formulation of $P$ with $\rho - 1 = (4n)^{-2}$ has size at least
@@ -774,6 +818,99 @@ $\log \operatorname{xc}(P_k^{\alpha}, \rho Q_k^{\beta}) \ge
 the first and the third for $k = n/4 + O(n^{1 - \epsilon})$. As for Theorem 4.5, what the
 argument gives is a bound on the extension complexity plus one.
 
+## Robustness: submatrices of arbitrary matrices
+
+The paper obtains its statements on unique disjointness from two theorems on the submatrices
+of an arbitrary nonnegative matrix $M$ with a condition $Z$. They are formalized here as
+statements of their own, the second in a corrected form; the corollaries above do not use them.
+A triple $(z, a, b)$ of a value of the condition, a row and a column has the weight
+$\omega_z(a, b)\, M_{ab}$, and the probabilities below are weights divided by the total weight.
+
+```{prf:theorem} Removal of rows and columns
+:label: thm-common-information-unique-disjointness-removal-general
+:enumerator: 5.6
+
+Let $M$ be a nonnegative matrix with a condition $Z$, let $R$ be a set of rows and $C$ a set
+of columns, and let $S$ be the submatrix with the rows $R$ and the columns $C$. Then
+
+$$
+\begin{aligned}
+P[A \in R, B \in C] \cdot C[S \mid Z] \ge{} & C[M \mid Z] - P[A \notin R]\, \ln |R^c| \\
+  & - P[A \in R, B \notin C]\, \ln |C^c| - \ln 3 ,
+\end{aligned}
+$$
+
+where $R^c$ and $C^c$ are the sets of the removed rows and columns.
+```
+
+The paper has the entropies $H[A \mid Z]$ and $H[B \mid Z]$ in place of the two logarithms, and
+$P[B \notin C]$ in place of $P[A \in R, B \notin C]$. In that form the inequality is false.
+
+```{prf:proposition} The printed inequality fails
+:label: prop-common-information-unique-disjointness-removal-printed-fails
+:nonumber:
+
+There are a nonnegative matrix $M$ whose entries sum to one, a set $R$ of rows and a set $C$
+of columns such that, without a condition and for the submatrix $S$ with the rows $R$ and the
+columns $C$,
+
+$$
+P[A \in R, B \in C] \cdot C[S] \lt C[M] - P[A \notin R]\, H[A] - P[B \notin C]\, H[B] - \ln 3 .
+$$
+```
+
+Take the diagonal matrix with one entry $\frac{3}{4}$ and $2048$ entries $\frac{1}{8192}$, and
+let $S$ consist of the entry $\frac{3}{4}$. The common information of a diagonal matrix is the
+entropy $H$ of its diagonal, because the row determines the column, and here
+$H = H[A] = H[B] \ge \frac{1}{4} \ln 8192$. A matrix with one entry has common information
+zero. So the left-hand side is $0$ and the right-hand side is
+$H - \frac{1}{4} H - \frac{1}{4} H - \ln 3 \ge \frac{1}{8} \ln 8192 - \ln 3$, which is positive
+as $3^8 = 6561 \lt 8192$.
+
+```{prf:theorem} Families of submatrices of a matrix
+:label: thm-common-information-unique-disjointness-random-general
+:enumerator: 5.2
+
+Let $M$ be a nonnegative matrix with a condition $Z$, and let $(R_i, C_i)$, $i = 1, \dots, m$,
+be sets of rows and of columns such that every entry of $M$ lies in $R_i \times C_i$ for
+exactly $c \ge 1$ indices $i$. Let $S_i$ be the submatrix with the rows $R_i$ and the columns
+$C_i$, and let $P_i = P[A \in R_i, B \in C_i] / c$. Then
+
+$$
+\sum_{i=1}^{m} P_i \cdot C[S_i \mid Z] \ge C[M \mid Z] + \ln \frac{c}{m} .
+$$
+```
+
+The numbers $P_i$ add up to one, because every entry is counted $c$ times. So the left-hand
+side is the expected common information of a random member of the family, drawn with a
+probability proportional to its weight under the condition. The fraction $c/m$ is the $\gamma$
+of the paper.
+
+Both proofs build a seed of $M$ from seeds of submatrices. Let $M = \sum_i M_i$ with
+nonnegative matrices $M_i$, and let $\Pi$ be the seed of $M$ that is glued from seeds $\Pi_i$
+of the $M_i$: its values are the pairs of an index $i$ and a value of $\Pi_i$. With the total
+weights $W$ of $M$ and $W_i$ of $M_i$,
+
+$$
+W \cdot I[A, B; \Pi \mid Z] = \sum_i W_i \cdot I[A, B; \Pi_i \mid Z] + W \cdot I[A, B; i \mid Z] ,
+$$
+
+where the last term is the information of the row and the column about the index of the part.
+For Theorem 5.6 the parts are the submatrix $S$, the rows outside $R$, and the entries with the
+row in $R$ and the column outside $C$, all extended by zero. Their seeds are a seed of $S$, the
+row $A$, and the column $B$. The index is a function of the row and the column with three
+values, so the last term is at most $W \ln 3$, and the information of the seed "the row $A$" is
+at most the logarithm of the number of its values, the removed rows. For Theorem 5.2 the parts
+are the members of the family, extended by zero and divided by $c$. Given the row, the column
+and the condition, the index is uniform on the $c$ members that contain the entry, so the last
+term is at most $W (\ln m - \ln c)$.
+
+In the formal proofs the information of a seed is multiplied by the total weight and written
+as a combination of sums of $-x \ln x$ over the weights. In this form the sums over the values
+of a glued seed split into the parts, and no conditional distribution has to be formed. The
+formal statements are also multiplied by the total weight, so they contain no division and
+include the case of total weight zero.
+
 ## Approximate fooling sets
 
 A fooling set of a nonnegative matrix $M$ is a set of entries $(a_i, b_i)$ with positive values
@@ -985,6 +1122,11 @@ $\rho - 1 \le 1 / (2 (2n - 1)^2)$.
   the factor $1 - \alpha - \beta$ instead of the factor $2^{-(\alpha + \beta) n}/3$ of
   Corollary 5.7 or $2^{-(\alpha + \beta) H[1/4] n}$ of Corollary 5.10. Corollary 5.7 is also
   formalized with the bound as printed.
+- Theorems 5.2 and 5.6 are formalized with weights instead of probabilities: both sides are
+  multiplied by the total weight, so the statements contain no division and include the case
+  of total weight zero. Theorem 5.6 has the logarithms of the numbers of the removed rows and
+  columns where the paper has entropies; see the erratum above. In Theorem 5.2 the fraction
+  $\gamma$ is $c/m$ for a family of $m$ members that covers every entry exactly $c$ times.
 - Corollary 5.3 is stated in the paper for a random submatrix whose probability is proportional
   to the sum of its entries. The formal statement is for the uniform average over a family of
   submatrices that covers every disjoint pair equally often, or at least a $\gamma$-fraction of
@@ -1017,10 +1159,10 @@ pairs). Not covered so far are the upper bounds of Proposition 4.3 with the seco
 Theorem 4.4 (the case $\rho = 1$, where the entry on exponential lower bounds has the stronger
 bound $(3/2)^n$ for the matrix $(1 - |a \cap b|)^2$), Corollary 6.6 on the bipartite matching
 polytope, which the paper states without proof, and Examples 6.7 and 6.8. Of Section 5 the
-entry has the bound for arbitrary submatrices, which contains inequality (15), Observation
-5.5, Lemma 5.8 and Corollaries 5.3, 5.7 and 5.10 to 5.13 in the forms described above. Not
-covered yet are the two general theorems on submatrices (Theorems 5.2 and 5.6) and Lemma 5.1,
-whose role is taken by the estimate for one element with weights.
+entry has the bound for arbitrary submatrices, which contains inequality (15), Theorems 5.2
+and 5.6, Observation 5.5, Lemma 5.8 and Corollaries 5.3, 5.7 and 5.10 to 5.13, in the forms
+described above. Lemma 5.1 is not formalized as stated; its role is taken by the estimate for
+one element with weights. Remarks 5.4 and 5.9 are not covered.
 
 ## The formal statements at a glance
 

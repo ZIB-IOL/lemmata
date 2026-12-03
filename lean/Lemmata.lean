@@ -367,12 +367,15 @@ public import Lemmata.CocubicCovering.Proof.ZeroKernel
 public import Lemmata.CommonInfoUDISJ.Defs
 public import Lemmata.CommonInfoUDISJ.Main
 public import Lemmata.CommonInfoUDISJ.Proof.Coarsen
+public import Lemmata.CommonInfoUDISJ.Proof.Counterexample
 public import Lemmata.CommonInfoUDISJ.Proof.Cube
 public import Lemmata.CommonInfoUDISJ.Proof.CutPaste
 public import Lemmata.CommonInfoUDISJ.Proof.Extend
 public import Lemmata.CommonInfoUDISJ.Proof.Families
 public import Lemmata.CommonInfoUDISJ.Proof.FixedSize
 public import Lemmata.CommonInfoUDISJ.Proof.Fooling
+public import Lemmata.CommonInfoUDISJ.Proof.General
+public import Lemmata.CommonInfoUDISJ.Proof.Glue
 public import Lemmata.CommonInfoUDISJ.Proof.Hellinger
 public import Lemmata.CommonInfoUDISJ.Proof.Lin
 public import Lemmata.CommonInfoUDISJ.Proof.Mass
@@ -380,6 +383,7 @@ public import Lemmata.CommonInfoUDISJ.Proof.Rank
 public import Lemmata.CommonInfoUDISJ.Proof.Reindex
 public import Lemmata.CommonInfoUDISJ.Proof.Removal
 public import Lemmata.CommonInfoUDISJ.Proof.Seed
+public import Lemmata.CommonInfoUDISJ.Proof.SeedMass
 public import Lemmata.CommonInfoUDISJ.Proof.Split
 public import Lemmata.CommonInfoUDISJ.Proof.Submatrix
 public import Lemmata.CommonInfoUDISJ.Proof.Uniform

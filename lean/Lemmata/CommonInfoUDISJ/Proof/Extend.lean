@@ -40,6 +40,21 @@ theorem condMutualInfo_comp_injective {P : Ω → ℝ} (hP : ∀ ω, 0 ≤ P ω)
 
 end Injective
 
+/-- A sum over a finite set as a sum over all elements. -/
+theorem sum_mem_eq_sum_ite {β : Type*} [Fintype β] [DecidableEq β] (s : Finset β) (g : β → ℝ) :
+    ∑ b ∈ s, g b = ∑ b, if b ∈ s then g b else 0 := by
+  rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
+
+/-- A sum over the complement of a finite set as a sum over all elements. -/
+theorem sum_compl_eq_sum_ite {β : Type*} [Fintype β] [DecidableEq β] (s : Finset β)
+    (g : β → ℝ) : ∑ b ∈ sᶜ, g b = ∑ b, if b ∈ s then 0 else g b := by
+  rw [← Finset.sum_add_sum_compl s fun b => if b ∈ s then 0 else g b]
+  have h1 : ∑ b ∈ s, (if b ∈ s then 0 else g b) = 0 :=
+    Finset.sum_eq_zero fun b hb => ite_eq_left hb
+  have h2 : ∑ b ∈ sᶜ, (if b ∈ s then 0 else g b) = ∑ b ∈ sᶜ, g b :=
+    Finset.sum_congr rfl fun b hb => ite_eq_right (Finset.mem_compl.mp hb)
+  rw [h1, h2, zero_add]
+
 variable {Λ I J I' J' K : Type*}
 
 /-- The extension of a matrix by zero rows, along a map of the rows. -/
