@@ -7,6 +7,7 @@ public import Lemmata.CommonInfoUDISJ.Proof.Cube
 public import Lemmata.CommonInfoUDISJ.Proof.Submatrix
 public import Lemmata.CommonInfoUDISJ.Proof.Mass
 public import Lemmata.CommonInfoUDISJ.Proof.Removal
+public import Lemmata.CommonInfoUDISJ.Proof.Families
 
 public section
 
@@ -80,6 +81,22 @@ theorem random_submatrices : RandomSubmatrices := fun 𝒜 ℬ M ρ γ r hρ hM0
   Proof.random_submatrices 𝒜 ℬ M ρ γ r hρ hM0 h0 h1 hγ hr
 
 theorem no_disjoint_pairs : NoDisjointPairs := fun 𝒜 ℬ h => Proof.no_disjoint_pairs 𝒜 ℬ h
+
+theorem corOn_univ : CorOnUniv := corOn_univ_aux
+
+theorem xc_cor_families : XcCorFamilies := fun 𝒜 ℬ ρ hρ k hk =>
+  Proof.xc_cor_families 𝒜 ℬ ρ hρ k hk
+
+theorem xc_cor_removal : XcCorRemoval := fun 𝒜 ℬ ρ δr δc hρ hr hc k hk =>
+  Proof.xc_cor_families_of_le 𝒜 ℬ ρ hρ (udisjMass_ge_of_homogeneous 𝒜 ℬ δr δc hr hc) k hk
+
+theorem xc_cor_fixedSize : XcCorFixedSize := fun j ρ hρ k hk =>
+  Proof.xc_cor_families_of_le _ _ ρ hρ (udisjMass_powersetCard j).ge k hk
+
+theorem xc_cor_removal_fixedSize : XcCorRemovalFixedSize :=
+  fun j 𝒜 ℬ ρ δr δc h𝒜 hℬ hρ hr hc k hk =>
+    Proof.xc_cor_families_of_le 𝒜 ℬ ρ hρ
+      (udisjMass_ge_of_fixedSize j 𝒜 ℬ h𝒜 hℬ δr δc hr hc) k hk
 
 theorem entropy_sqrt : EntropySqrt := fun p hp => entropy_le_sum_sqrt p hp
 
