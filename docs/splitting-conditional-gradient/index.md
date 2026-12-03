@@ -479,6 +479,15 @@ nonnegative, the gaps are small infinitely often. By Lemma 3.5,
 $\lambda_t \operatorname{dist}_D^2(x_t) \le G_t + \beta \sum_{i \in I} \omega_i R_i$, so the limits
 lie on the diagonal, and $\langle \nabla f(Ax_t), Ax_t - w \rangle \le G_t$ passes to the limit.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Setting.** The statements hold in every real inner product space; the paper works in a
+  real Hilbert space, and completeness is not needed.
+- **Proposition 2.15.** The penalty parameters need not be monotone; $\lambda_t \to \infty$
+  suffices ([](#prop-splitting-conditional-gradient-values)).
+:::
+
 :::{note}
 **Differences from the paper.**
 

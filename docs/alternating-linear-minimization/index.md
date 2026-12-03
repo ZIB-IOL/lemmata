@@ -301,6 +301,20 @@ answers so far. A common point of the two hulls is then found by a linear feasib
 weights. If $P$ and $Q$ meet, Proposition 4.1 makes $\|x_t - y_t\| < \varepsilon$ after
 $O((D_P + D_Q)^2/\varepsilon^2)$ rounds.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Proposition 4.1 and Corollaries 4.3 and 4.4.** For the step size $2/(t + 2)$ all bounds have
+  the constant $(D_P + D_Q)^2$ ([](#prop-alternating-linear-minimization-rate),
+  [](#prop-alternating-linear-minimization-gap)), where the paper has
+  $(1 + 2\sqrt{2})(D_P^2 + D_Q^2)$. Since $(D_P + D_Q)^2 \le 2 (D_P^2 + D_Q^2)$, the bounds of
+  the paper follow.
+- **Hypotheses.** The results on ALM hold for bounded convex sets, and the rate of alternating
+  projections in Proposition 2.1 for convex sets with a pair of minimal distance
+  ([](#prop-alternating-linear-minimization-pocs-rate)), in every real inner product space.
+  The paper assumes compact convex sets in $\mathbb{R}^n$.
+:::
+
 :::{note}
 **Differences from the paper.**
 - The setting is a real inner product space. Proposition 2.1 needs convexity for the rate and

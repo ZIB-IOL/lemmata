@@ -408,6 +408,19 @@ $\min\{g/2, g^2/(2L\|v - x\|^2)\}$. Proposition 2.19 bounds $\|v - x\|^q$ by $g/
 by $g c/(\alpha \sqrt{h})$ under gradient domination, and $g \ge h$ by convexity; this gives
 $h_{t+1} \le h_t (1 - \min\{1/2, c_2 h_t^{a}\})$, and Lemma 2.21 or 2.22 gives the rates.
 
+:::{admonition} Stronger than the book
+:class: tip
+
+- **Theorem 2.8.** The face need only contain all minimizers
+  ([](#thm-conditional-gradient-basics-wolfe)). The book asks that the minimizers lie in the
+  relative interior of a face of dimension at least $1$.
+- **Theorems 2.20 and 2.24.** The run may start at any point of $C$
+  ([](#thm-conditional-gradient-basics-uc-linear),
+  [](#thm-conditional-gradient-basics-gradient-dominated)); the book starts at a Frank–Wolfe
+  vertex. Uniform convexity is needed for unit directions only, which is less than
+  Definition 2.18 asks.
+:::
+
 :::{note}
 **Differences from the book.** The starting point can be any point of $C$; the book starts at a
 Frank–Wolfe vertex, which the proofs do not use. The first regime is stated for $t < t_0$, as in

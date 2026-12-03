@@ -200,6 +200,17 @@ run that satisfies them. Both rates come from one lemma: any sequence with
 $G_t \le (1 - \gamma_t) G_{t-1} - \gamma_t f'(x_t)(v_t - x_t) - f(x_t) + f(x_t + \gamma_t (v_t - x_t))$
 and $G_0 \le \frac{L}{2}D^2$ whose steps follow the three rules satisfies $G_t \le 2LD^2/(t+2)$.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Proposition 4.1.** For the primal-dual short step and for line search on the primal-dual
+  gap the rate is $G_t \le 2LD^2/(t + 2)$, for Frank–Wolfe and for the heavy-ball variant
+  ([](#prop-frank-wolfe-beyond-short-steps-rate),
+  [](#prop-frank-wolfe-beyond-short-steps-hb-rate)). The paper has $4LD^2/(t + 2)$. The rule
+  may change from one iteration to the next, and the open-loop step $2/(t + 2)$ is allowed as
+  a third rule.
+:::
+
 ## Not yet covered
 
 The optimistic Frank–Wolfe algorithm (Theorem 3.1) and primal-dual short steps for gradient

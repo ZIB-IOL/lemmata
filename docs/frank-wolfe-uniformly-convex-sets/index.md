@@ -321,6 +321,20 @@ Lemma D.2.
 The closed Euclidean unit disk is not $(1, 2)$-uniformly convex.
 ```
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Corollary 2.8.** The corollary assumes only that $-\nabla f(x^\star)$ lies in the normal
+  cone of $\Gamma$ at $x^\star$ ([](#cor-frank-wolfe-uniformly-convex-sets-superset)). The
+  paper also assumes $N_\Gamma(x^\star) \subseteq N_{\mathcal{C}}(x^\star)$ and that $\Gamma$ is
+  compact.
+- **Lemma 2.9.** The lemma does not need strict convexity of $f$
+  ([](#lem-frank-wolfe-uniformly-convex-sets-heb-scaling)).
+- **Lemma 3.2.** Only one of the two functionals has to be nonzero
+  ([](#lem-frank-wolfe-uniformly-convex-sets-stability)).
+- **Setting.** The statements hold in real normed spaces; the paper works in $\mathbb{R}^d$.
+:::
+
 :::{note}
 **Differences from the paper.**
 - The statements hold in real normed spaces; the paper works in $\mathbb{R}^d$.

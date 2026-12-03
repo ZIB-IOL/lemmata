@@ -200,6 +200,16 @@ $\|x - x^\star\|_2^2 = n^{1-2/p} \sum_j \mu_j^2$, the power mean inequality give
 $\|y\|_2^2 \le n^{1-2/p}\|y\|_p^2$, and $\sum_j \mu_j^2 = \sum_j \lambda_j^2 - 1/n \ge 1/|S| - 1/n$
 by the Cauchy–Schwarz inequality.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Theorem 8.1.** The lower bound holds for every Hadamard matrix
+  ([](#thm-frank-wolfe-approximate-caratheodory-lower-bound)); the paper uses Sylvester's
+  construction.
+- **Corollaries 5.1 to 7.2.** The cardinality bounds have explicit constants; the paper states
+  them in $O$-notation.
+:::
+
 :::{note}
 **Differences from the paper.**
 - Theorem 8.1 is stated for every Hadamard matrix, with the barycenter of the normalized columns.
