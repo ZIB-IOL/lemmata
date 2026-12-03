@@ -6,7 +6,7 @@ cross_lists: [cs.CC, cs.IT]
 topics: [extended-formulations, nonnegative-rank, common-information]
 note: >-
   Formalizes Lemmas 2.4, 2.5 and 3.5, Theorems 4.1, 4.4 (first claim) and 4.5, a bound for arbitrary
-  submatrices of unique disjointness with Lemma 5.8 and Corollaries 5.3, 5.7 and 5.10 as
+  submatrices of unique disjointness with Lemma 5.8 and Corollaries 5.3, 5.7 and 5.10 to 5.13 as
   consequences, and Corollaries 6.1, 6.3 and 6.4 of @braun2013common, on top of the framework of
   common information in the shared entry on extended formulations. Numbers refer to revision 5 of
   the full version, ECCC report TR13-056.
@@ -72,6 +72,14 @@ exports:
     kind: definition
     page: index.md
     label: def-common-information-unique-disjointness-disjoint-condition
+  - name: Lemmata.CommonInfoUDISJ.corPolytopeOn
+    kind: definition
+    page: index.md
+    label: def-common-information-unique-disjointness-cor-polytope-on
+  - name: Lemmata.CommonInfoUDISJ.corRelaxationOn
+    kind: definition
+    page: index.md
+    label: def-common-information-unique-disjointness-cor-relaxation-on
   - name: Lemmata.CommonInfoUDISJ.lin_inequality
     kind: theorem
     page: index.md
@@ -180,3 +188,23 @@ exports:
     kind: theorem
     page: index.md
     label: prop-common-information-unique-disjointness-no-disjoint-pairs
+  - name: Lemmata.CommonInfoUDISJ.corOn_univ
+    kind: theorem
+    page: index.md
+    label: prop-common-information-unique-disjointness-cor-on-univ
+  - name: Lemmata.CommonInfoUDISJ.xc_cor_families
+    kind: theorem
+    page: index.md
+    label: thm-common-information-unique-disjointness-xc-cor-families
+  - name: Lemmata.CommonInfoUDISJ.xc_cor_fixedSize
+    kind: theorem
+    page: index.md
+    label: cor-common-information-unique-disjointness-xc-cor-fixed-size
+  - name: Lemmata.CommonInfoUDISJ.xc_cor_removal
+    kind: theorem
+    page: index.md
+    label: cor-common-information-unique-disjointness-xc-cor-removal
+  - name: Lemmata.CommonInfoUDISJ.xc_cor_removal_fixedSize
+    kind: theorem
+    page: index.md
+    label: cor-common-information-unique-disjointness-xc-cor-removal-fixed-size

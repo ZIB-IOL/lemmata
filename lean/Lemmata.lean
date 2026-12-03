@@ -370,6 +370,7 @@ public import Lemmata.CommonInfoUDISJ.Proof.Coarsen
 public import Lemmata.CommonInfoUDISJ.Proof.Cube
 public import Lemmata.CommonInfoUDISJ.Proof.CutPaste
 public import Lemmata.CommonInfoUDISJ.Proof.Extend
+public import Lemmata.CommonInfoUDISJ.Proof.Families
 public import Lemmata.CommonInfoUDISJ.Proof.FixedSize
 public import Lemmata.CommonInfoUDISJ.Proof.Fooling
 public import Lemmata.CommonInfoUDISJ.Proof.Hellinger

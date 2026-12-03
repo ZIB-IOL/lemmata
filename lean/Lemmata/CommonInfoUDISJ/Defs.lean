@@ -42,6 +42,16 @@ noncomputable def udisjMass {α : Type*} [Fintype α] [DecidableEq α] (𝒜 ℬ
   ∑ a ∈ 𝒜, ∑ b ∈ ℬ,
     if Disjoint a b then (1 / 2 : ℝ) ^ (Fintype.card α + a.card + b.card) else 0
 
+/-- The **correlation polytope of a family** `ℬ` of sets: the convex hull of the vertices
+`b bᵀ` of the correlation polytope for the sets `b` of the family. -/
+def corPolytopeOn {α : Type*} [DecidableEq α] (ℬ : Finset (Finset α)) : Set (Matrix α α ℝ) :=
+  convexHull ℝ (Lemmata.ExtendedFormulations.corPoint '' (ℬ : Set (Finset α)))
+
+/-- The **relaxation of the correlation polytope by a family** `𝒜` of sets: the matrices that
+satisfy the inequalities `⟨2 diag(a) - a aᵀ, x⟩ ≤ 1` of the sets `a` of the family. -/
+def corRelaxationOn {α : Type*} [DecidableEq α] (𝒜 : Finset (Finset α)) : Set (Matrix α α ℝ) :=
+  {x | ∀ a ∈ 𝒜, 2 * ∑ i ∈ a, x i i - ∑ i ∈ a, ∑ j ∈ a, x i j ≤ 1}
+
 /-- The **cube** `[-1, 1]^n`. -/
 def cube (n : ℕ) : Set (Fin n → ℝ) :=
   {x | ∀ i, |x i| ≤ 1}

@@ -15,8 +15,8 @@ factorizations (Lemma 3.5), the lower bound on the common information of the mat
 pattern of unique disjointness (Theorem 4.1), the nonnegative rank of the shifts of the unique
 disjointness matrix (Theorem 4.4), the resulting bound for approximations of the correlation
 polytope (Theorem 4.5), the robustness of these bounds under the removal of rows and columns
-(Section 5: a bound for arbitrary submatrices, from which Corollaries 5.3, 5.7 and 5.10 and
-Lemma 5.8 are derived), and the information-theoretic fooling set method with its application
+(Section 5: a bound for arbitrary submatrices, from which Lemma 5.8 and Corollaries 5.3, 5.7
+and 5.10 to 5.13 are derived), and the information-theoretic fooling set method with its application
 to shifts and to the cube (Lemma 2.5, Corollaries 6.1, 6.3 and 6.4). Numbers refer to revision 5
 of the full version, ECCC report TR13-056.
 :::
@@ -676,6 +676,104 @@ for $k = n/4 + O(n^{1 - \epsilon})$, where $H[1/4]$ is the binary entropy of $1/
 removal costs the factor $1 - \alpha - \beta$ and nothing in the exponent, and for $n = 4k$ the
 bound is at least $(1 - \alpha - \beta)\, 2^{n/(8\rho)} / ((n + 1)(n/2 + 1))$.
 
+## Robustness: approximations of the correlation polytope
+
+The paper applies these bounds to the pair of Theorem 4.5, with vertices of the correlation
+polytope and inequalities of its relaxation removed.
+
+```{prf:definition} The correlation polytope of a family
+:label: def-common-information-unique-disjointness-cor-polytope-on
+:nonumber:
+
+For a family $\mathcal{B}$ of subsets of $[n]$, the polytope $P_{\mathcal{B}}$ is the convex
+hull of the matrices $b b^\top$ for the indicator vectors $b$ of the sets of $\mathcal{B}$.
+```
+
+```{prf:definition} The relaxation by a family
+:label: def-common-information-unique-disjointness-cor-relaxation-on
+:nonumber:
+
+For a family $\mathcal{A}$ of subsets of $[n]$, the polyhedron $Q_{\mathcal{A}}$ consists of the
+matrices $x$ with $\langle 2 \operatorname{diag}(a) - a a^\top, x \rangle \le 1$ for the
+indicator vectors $a$ of the sets of $\mathcal{A}$.
+```
+
+```{prf:proposition} All subsets
+:label: prop-common-information-unique-disjointness-cor-on-univ
+:nonumber:
+
+For the family of all subsets of $[n]$ these are the correlation polytope
+$\operatorname{COR}(n)$ and its relaxation $Q(n)$.
+```
+
+```{prf:theorem} Approximations of the correlation polytope for families
+:label: thm-common-information-unique-disjointness-xc-cor-families
+:nonumber:
+
+For $\rho \ge 1$ and families $\mathcal{A}$ and $\mathcal{B}$ of subsets of $[n]$,
+
+$$
+\operatorname{xc}\bigl(P_{\mathcal{B}}, \rho\, Q_{\mathcal{A}}\bigr)
+  \ge p(\mathcal{A}, \mathcal{B}) \cdot 2^{n / (8\rho)} - 1 .
+$$
+```
+
+The slack of the vertex $b b^\top$ in the inequality of $a$ of the dilate is
+$(1 - |a \cap b|)^2 + \rho - 1$, as for Theorem 4.5. So the slack matrix of the pair is a matrix
+on $\mathcal{A} \times \mathcal{B}$ with the shifted pattern of unique disjointness, the
+extension complexity of the pair is its LP rank, and the LP rank is at least the nonnegative
+rank minus one. With the estimates of the mass from the last section this gives the three
+corollaries of the paper.
+
+```{prf:corollary} Vertices and inequalities of a fixed size
+:label: cor-common-information-unique-disjointness-xc-cor-fixed-size
+:enumerator: 5.11
+
+Let $\rho \ge 1$ and let $\mathcal{K}$ be the family of the subsets of $[n]$ with $k$ elements.
+Then
+
+$$
+\operatorname{xc}\bigl(P_{\mathcal{K}}, \rho\, Q_{\mathcal{K}}\bigr)
+  \ge \binom{n}{k} \binom{n-k}{k}\, 2^{-(n + 2k)} \cdot 2^{n / (8\rho)} - 1 .
+$$
+```
+
+```{prf:corollary} Removal of vertices and inequalities
+:label: cor-common-information-unique-disjointness-xc-cor-removal
+:enumerator: 5.12
+
+Let $\rho \ge 1$, and for every $k$ let at most an $\alpha$-fraction of the sets with $k$
+elements be missing in $\mathcal{B}$ and at most a $\beta$-fraction in $\mathcal{A}$. Then
+
+$$
+\operatorname{xc}\bigl(P_{\mathcal{B}}, \rho\, Q_{\mathcal{A}}\bigr)
+  \ge (1 - \alpha - \beta) \cdot 2^{n / (8\rho)} - 1 .
+$$
+```
+
+```{prf:corollary} Removal of vertices and inequalities of a fixed size
+:label: cor-common-information-unique-disjointness-xc-cor-removal-fixed-size
+:enumerator: 5.13
+
+Let $\rho \ge 1$, and let $\mathcal{A}$ and $\mathcal{B}$ be families of subsets of $[n]$ with
+$k$ elements in which at most a $\beta$-fraction and an $\alpha$-fraction of all such sets are
+missing. Then
+
+$$
+\operatorname{xc}\bigl(P_{\mathcal{B}}, \rho\, Q_{\mathcal{A}}\bigr)
+  \ge (1 - \alpha - \beta)\, \binom{n}{k} \binom{n-k}{k}\, 2^{-(n + 2k)} \cdot 2^{n / (8\rho)} - 1 .
+$$
+```
+
+In the paper the three statements read
+$\log \operatorname{xc}(P_k, \rho Q_k) \ge n/(8\rho) - O(n^{1 - \epsilon})$,
+$\log \operatorname{xc}(P^{\alpha}, \rho Q^{\beta}) \ge (1/(8\rho) - (\alpha + \beta))\, n - \log 3$
+and
+$\log \operatorname{xc}(P_k^{\alpha}, \rho Q_k^{\beta}) \ge
+(1/(8\rho) - (\alpha + \beta) H[1/4])\, n - O(n^{1 - \epsilon})$,
+the first and the third for $k = n/4 + O(n^{1 - \epsilon})$. As for Theorem 4.5, what the
+argument gives is a bound on the extension complexity plus one.
+
 ## Approximate fooling sets
 
 A fooling set of a nonnegative matrix $M$ is a set of entries $(a_i, b_i)$ with positive values
@@ -891,6 +989,9 @@ $\rho - 1 \le 1 / (2 (2n - 1)^2)$.
   to the sum of its entries. The formal statement is for the uniform average over a family of
   submatrices that covers every disjoint pair equally often, or at least a $\gamma$-fraction of
   the time.
+- Corollaries 5.11 to 5.13 are formalized for arbitrary families of vertices and of
+  inequalities, with the constants of the statements on the nonnegative rank and with the loss
+  of one of the factorization theorem for pairs, as in Theorem 4.5 (see the erratum above).
 - Lemma 5.8 and Corollary 5.10 are stated in the paper with error terms $O(n^{1 - \epsilon})$
   for $k = n/4 + O(n^{1 - \epsilon})$. The formal statements hold for every $k \le n/2$ and
   contain the probability $\binom{n}{k}\binom{n-k}{k} 2^{-(n+2k)}$ that both sets have $k$
@@ -917,10 +1018,9 @@ Theorem 4.4 (the case $\rho = 1$, where the entry on exponential lower bounds ha
 bound $(3/2)^n$ for the matrix $(1 - |a \cap b|)^2$), Corollary 6.6 on the bipartite matching
 polytope, which the paper states without proof, and Examples 6.7 and 6.8. Of Section 5 the
 entry has the bound for arbitrary submatrices, which contains inequality (15), Observation
-5.5, Lemma 5.8 and Corollaries 5.3, 5.7 and 5.10 in the forms described above. Not covered yet
-are the two general theorems on submatrices (Theorems 5.2 and 5.6), Lemma 5.1, whose role is
-taken by the estimate for one element with weights, and the applications to extended
-formulations (Corollaries 5.11 to 5.13).
+5.5, Lemma 5.8 and Corollaries 5.3, 5.7 and 5.10 to 5.13 in the forms described above. Not
+covered yet are the two general theorems on submatrices (Theorems 5.2 and 5.6) and Lemma 5.1,
+whose role is taken by the estimate for one element with weights.
 
 ## The formal statements at a glance
 

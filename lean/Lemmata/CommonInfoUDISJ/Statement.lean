@@ -272,6 +272,65 @@ def NoDisjointPairs : Prop :=
   ∀ {α : Type u} [Fintype α] [DecidableEq α] (𝒜 ℬ : Finset (Finset α)),
     (∀ a ∈ 𝒜, ∀ b ∈ ℬ, ¬Disjoint a b) → 4 * (𝒜.card * ℬ.card) ≤ 4 ^ Fintype.card α
 
+/-- **The correlation polytope and its relaxation for families.** For the family of all
+subsets, the correlation polytope of the family is the correlation polytope and the relaxation
+by the family is its relaxation. -/
+def CorOnUniv : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α],
+    corPolytopeOn (Finset.univ : Finset (Finset α)) = corPolytope α ∧
+      corRelaxationOn (Finset.univ : Finset (Finset α)) = corRelaxation α
+
+/-- **Approximations of the correlation polytope for families.** Let `ℬ` be a family of subsets
+of an `n`-element set, for the vertices, and `𝒜` a family, for the inequalities, with mass `p`.
+For `ρ ≥ 1`, every polyhedron between the correlation polytope of `ℬ` and the dilate by `ρ` of
+the relaxation by `𝒜` has extension complexity at least `p · 2 ^ (n / (8 ρ)) - 1`. -/
+def XcCorFamilies : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (𝒜 ℬ : Finset (Finset α)) (ρ : ℝ), 1 ≤ ρ →
+    ∀ k : ℕ, (k : ℝ) + 1 < udisjMass 𝒜 ℬ * 2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) →
+      (k : ℕ∞) < xcPair (corPolytopeOn ℬ) (ρ • corRelaxationOn 𝒜)
+
+/-- **Approximations of the correlation polytope after the removal of vertices and
+inequalities.** If at most a `δr`-fraction of the inequalities of the sets of every size is
+missing in `𝒜` and at most a `δc`-fraction of the vertices of the sets of every size is missing
+in `ℬ`, the extension complexity of the pair is at least
+`(1 - δr - δc) · 2 ^ (n / (8 ρ)) - 1`. -/
+def XcCorRemoval : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (𝒜 ℬ : Finset (Finset α)) (ρ δr δc : ℝ), 1 ≤ ρ →
+    (∀ k, ((Finset.univ.filter fun s : Finset α => s ∉ 𝒜 ∧ s.card = k).card : ℝ) ≤
+      δr * (Fintype.card α).choose k) →
+    (∀ k, ((Finset.univ.filter fun s : Finset α => s ∉ ℬ ∧ s.card = k).card : ℝ) ≤
+      δc * (Fintype.card α).choose k) →
+      ∀ k : ℕ, (k : ℝ) + 1 < (1 - δr - δc) * 2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) →
+        (k : ℕ∞) < xcPair (corPolytopeOn ℬ) (ρ • corRelaxationOn 𝒜)
+
+/-- **Approximations of the correlation polytope for the sets of a fixed size.** For the
+vertices and the inequalities of the sets with `j` elements and `ρ ≥ 1`, the extension
+complexity of the pair is at least `C(n, j) · C(n - j, j) / 2^(n + 2j) · 2 ^ (n / (8 ρ)) - 1`. -/
+def XcCorFixedSize : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (j : ℕ) (ρ : ℝ), 1 ≤ ρ →
+    ∀ k : ℕ, (k : ℝ) + 1 < (Fintype.card α).choose j * ((Fintype.card α - j).choose j *
+        (1 / 2) ^ (Fintype.card α + j + j)) * 2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) →
+      (k : ℕ∞) < xcPair (corPolytopeOn (Finset.powersetCard j (Finset.univ : Finset α)))
+        (ρ • corRelaxationOn (Finset.powersetCard j (Finset.univ : Finset α)))
+
+/-- **Approximations of the correlation polytope after the removal of vertices and
+inequalities of a fixed size.** Let `𝒜` and `ℬ` be families of sets with `j` elements in which
+at most a `δr`-fraction and a `δc`-fraction of all such sets are missing. Then the extension
+complexity of the pair is at least
+`(1 - δr - δc) · C(n, j) · C(n - j, j) / 2^(n + 2j) · 2 ^ (n / (8 ρ)) - 1`. -/
+def XcCorRemovalFixedSize : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (j : ℕ) (𝒜 ℬ : Finset (Finset α))
+    (ρ δr δc : ℝ), 𝒜 ⊆ Finset.powersetCard j Finset.univ →
+    ℬ ⊆ Finset.powersetCard j Finset.univ → 1 ≤ ρ →
+    ((Finset.powersetCard j (Finset.univ : Finset α) \ 𝒜).card : ℝ) ≤
+      δr * (Fintype.card α).choose j →
+    ((Finset.powersetCard j (Finset.univ : Finset α) \ ℬ).card : ℝ) ≤
+      δc * (Fintype.card α).choose j →
+      ∀ k : ℕ, (k : ℝ) + 1 < (1 - δr - δc) * ((Fintype.card α).choose j *
+          ((Fintype.card α - j).choose j * (1 / 2) ^ (Fintype.card α + j + j))) *
+            2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) →
+        (k : ℕ∞) < xcPair (corPolytopeOn ℬ) (ρ • corRelaxationOn 𝒜)
+
 /-! ### Approximate fooling sets -/
 
 /-- **Entropy and square roots.** The entropy of a distribution `p` on a finite set is at most
