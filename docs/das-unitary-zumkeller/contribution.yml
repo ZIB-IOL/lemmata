@@ -1,0 +1,24 @@
+schema_version: 1
+id: das-unitary-zumkeller
+lean_namespace: Lemmata.DasUnitaryZumkeller
+subject: math.NT
+license: CC-BY-4.0
+abstract: >-
+  The even integer 492011520 refutes Bhabesh Das’s Conjecture 3.1.
+  Its unitary divisors split into two parts of equal sum, while
+  a residue obstruction prevents such a split for its proper unitary divisors.
+ai_use: >-
+  OpenAI ChatGPT found the counterexample, independently checked the arithmetic,
+  drafted the exposition and implemented the Lean formalization.
+  Nikita Sergeev coordinated and authorized the submission.
+pages:
+  - index.md
+exports:
+  - name: Lemmata.DasUnitaryZumkeller.counterexampleValue
+    kind: theorem
+    page: index.md
+    label: thm-das-unitary-zumkeller
+  - name: Lemmata.DasUnitaryZumkeller.counterexample
+    kind: theorem
+    page: index.md
+    label: thm-das-unitary-zumkeller-refutation
