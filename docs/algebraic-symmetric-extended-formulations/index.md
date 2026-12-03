@@ -806,6 +806,24 @@ As the coefficients sum to one, $x = \sum_v c_v s_v$ lies in $L$, and
 $G(x) = \sum_v c_v G(s_v)$ is the sum of the positive semidefinite matrices of the blocks. So
 $x \in Q$ and $p(x) = \sum_v c_v v \in P$.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Symmetric extensions.** The lower bounds are for symmetric extensions by polyhedra given by
+  inequalities, with an action of the group on the inequalities, and they count inequalities.
+  An extension by a polytope with the action on its facets, as in the paper, is a special case.
+- **Theorem 6.2.** The set $P$ need not be a polytope, the faces are convex extreme subsets and
+  the points $v_j$ need not be vertices
+  ([](#thm-algebraic-symmetric-extended-formulations-quadratic)).
+- **Corollary 6.10.** The paper assumes that the group preserves the independent sets of the
+  matroid and that the sets $F_j$ are flats. The formal statement has neither condition, and
+  the ground set may be infinite ([](#cor-algebraic-symmetric-extended-formulations-matroid)).
+- **Theorem 7.3.** The paper states the theorem for symmetric SDP extensions and for blocks that
+  refine the orbit partitions of the stabilizers of the facets. The formal statement is for an
+  arbitrary PSD extension and an arbitrary partition
+  ([](#thm-algebraic-symmetric-extended-formulations-sdp-certificate)).
+:::
+
 :::{note}
 **Differences from the paper.** The paper works with polytopes and counts facets. Here a
 symmetric extension is a polyhedron given by inequalities, with an action of the group on the

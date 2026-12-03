@@ -794,12 +794,23 @@ a rectangle in the support contains at most $2^n$ of them. The Sherali–Adams r
 level $k$ has $O(n^k)$ inequalities, so for constant $k$ the bound is tight up to a constant
 factor; this upper bound is not formalized.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Theorem 5.3, Corollaries 6.4, 6.6 and 6.8 and Theorem 6.11.** The reductions are proved as
+  inequalities between formulation complexities for all completeness and soundness guarantees
+  $\tau$ and $\sigma$, for LPs and for SDPs
+  ([](#thm-affine-reductions-lp-sdp-vertex-cover), [](#cor-affine-reductions-lp-sdp-binary)).
+  The paper states their consequences for the guarantees of Theorem 4.5 and Conjecture 4.6.
+- **Corollary 4.4.** In its corrected form the corollary holds for two problems of either kind,
+  where the paper lets the first be a maximization problem, and for arbitrary soundness
+  guarantees ([](#cor-affine-reductions-lp-sdp-simple)).
+:::
+
 :::{note}
 **Differences from the paper.**
-- Corollary 4.4 has the factor $\nu$ of the sizes as a parameter; see the erratum above. It is
-  stated for two problems of either kind, where the paper lets the first be a maximization
-  problem, and in its first form for arbitrary soundness guarantees. The sizes need not be
-  nonnegative.
+- Corollary 4.4 has the factor $\nu$ of the sizes as a parameter; see the erratum above. The
+  sizes need not be nonnegative.
 - Instances have weights $0$ and $1$: they are sets of constraints. The paper defines constraint
   satisfaction problems with nonnegative weights, restricts to weights $0$ and $1$ after
   Definition 2.2 and uses general weights in the proof of Theorem 6.11. A problem with weights
@@ -817,8 +828,6 @@ factor; this upper bound is not formalized.
 - Vertex covers and independent sets are those of the core. A vertex of the
   conflict graph is a pair $i \lt j$ with a bit, the value of $x_i$. The degree bound of an
   instance $W$ counts the neighbours inside $W$.
-- The results are inequalities between formulation complexities for all $\tau$ and $\sigma$.
-  The paper states their consequences for the guarantees of Theorem 4.5 and Conjecture 4.6.
 :::
 
 ## Coverage

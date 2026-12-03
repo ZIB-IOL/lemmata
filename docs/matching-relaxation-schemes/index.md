@@ -612,6 +612,17 @@ $$
 where $|R|$ and $2 |R_1|$ are the numbers of allowed pairs of a block for the two values of the
 coin, and division by $|R| + 2 |R_1|$ gives the constant $c_{q, \varepsilon}$.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Theorem 3.1.** The lower bounds hold for $0 \le \varepsilon \lt 1$
+  ([](#thm-matching-relaxation-schemes-rank),
+  [](#thm-matching-relaxation-schemes-odd-sets-lower)); the paper states the theorem for
+  $0 \lt \varepsilon \lt 1$. The case $\varepsilon = 0$ contains the theorem of
+  @rothvoss2013matching on the perfect matching polytope
+  ([](#thm-matching-relaxation-schemes-polytope)), which is therefore machine-checked as well.
+:::
+
 :::{note}
 **Differences from the paper.**
 - The theorem on the nonnegative rank includes $\varepsilon = 0$, the case of Rothvoß. It is

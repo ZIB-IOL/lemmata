@@ -667,14 +667,25 @@ expectation. It rests on the correspondence between such protocols and nonnegati
 factorizations of @faenza2015extended, which is not formalized here; in terms of ranks, the
 separation is Corollary 19 above.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Theorems 1, 7, 10 and 12.** The bounds are explicit. Theorem 1 and Theorem 7 have the base
+  $3/2$ of @kaibel2015short, that is, the bound $(3/2)^n$
+  ([](#thm-exponential-lower-bounds-polytopes-rectangle-cover),
+  [](#thm-exponential-lower-bounds-polytopes-cor)), where the paper has $2^{\Omega(n)}$ and
+  $2^{Cn}$. Theorems 10 and 12 have the bounds $(3/2)^{\lfloor \sqrt{n/2} \rfloor}$ for all
+  $n \ge 2$ and $(3/2)^{\lfloor \sqrt{n/39} \rfloor}$ for all $n \ge 39$
+  ([](#thm-exponential-lower-bounds-polytopes-stab),
+  [](#thm-exponential-lower-bounds-polytopes-tsp)), where the paper has $2^{\Omega(\sqrt{n})}$.
+- **Lemma 9.** The lemma holds for arbitrary sets and affine slices
+  ([](#lem-exponential-lower-bounds-polytopes-face-extension)); the set need not be a polytope
+  and the slice need not be a face.
+:::
+
 :::{note}
 **Differences from the paper.**
-- Theorem 1 and Theorem 7 are proved with the explicit base $3/2$ of @kaibel2015short in place
-  of $2^{\Omega(n)}$ and $2^{Cn}$, and Theorems 10 and 12 with the explicit bounds
-  $(3/2)^{\lfloor \sqrt{n/2} \rfloor}$ for all $n \ge 2$ and
-  $(3/2)^{\lfloor \sqrt{n/39} \rfloor}$ for all $n \ge 39$ in place of $2^{\Omega(\sqrt{n})}$.
-- Lemma 9 is stated for arbitrary sets and affine slices; the set need not be a polytope and
-  the slice need not be a face.
+- Theorem 1 and Theorem 7 are proved by the counting argument of @kaibel2015short.
 - A tour is a cyclic permutation of the vertices; a permutation and its inverse are the same
   tour.
 - In Lemma 11 the formula has the variables $y_{ij}$ only for $i \lt j$ and three clauses for
@@ -686,8 +697,8 @@ separation is Corollary 19 above.
   complexity of $\operatorname{TSP}(n)$ in $n$, which is proved by contracting an edge.
 - Equations are free: a polyhedron is cut out of an affine subspace by inequalities, and the
   size of an extension is the number of its inequalities, as in the core.
-- Corollary 17 is proved with the bound $\dim(P) + 1$ in place of $\dim(P) + 2$, for any
-  description of the polytope by inequalities with 0/1 slacks.
+- Corollary 17 is proved with the bound $\dim(P) + 1$, which the paper mentions in a remark, in
+  place of $\dim(P) + 2$, for any description of the polytope by inequalities with 0/1 slacks.
 - Theorem 16 is stated for the PSD rank and for protocols. The paper adds that the messages can
   be pure states; this is not part of the formal statement.
 - In Theorem 14 the matrix has finitely many rows, and the outcomes of a measurement form a

@@ -181,6 +181,17 @@ polytope with $(3n^2 + n)/2$ items and extension complexity at least
 $\operatorname{xc}(\operatorname{COR}(n)) \ge (3/2)^n$, and the remaining items are added with
 weight $1$.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Corollaries 3.6 and 3.8.** The bound is explicit, $(3/2)^{\lfloor \sqrt{N/2} \rfloor}$ for
+  knapsack polytopes in every dimension $N \ge 2$
+  ([](#cor-knapsack-extension-complexity-knapsack),
+  [](#cor-knapsack-extension-complexity-unbounded)). The construction of the paper needs
+  $18 n^2$ variables for the correlation polytope $\operatorname{COR}(n)$, which gives the
+  exponent $\sqrt{N/18}$; the equations used here need $(3n^2 + n)/2$ variables.
+:::
+
 :::{note}
 **Differences from the paper.**
 - The paper encodes the vertices of the correlation polytope by a 3SAT formula with four clauses
@@ -190,8 +201,6 @@ weight $1$.
   are needed only in the unbounded case.
 - The weights are powers of one transcendental number. Only the absence of integer relations
   between the weights is used.
-- The corollaries have the explicit bound $(3/2)^{\lfloor \sqrt{N/2} \rfloor}$ for every
-  $N \ge 2$, in place of the asymptotic bound of the paper.
 - The unbounded knapsack polytope is the convex hull of the feasible vectors of nonnegative
   integers.
 :::
