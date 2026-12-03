@@ -1614,9 +1614,51 @@ size.
 
 These are the odd set inequalities of Edmonds: the objective function of the complete graph on
 an odd set $U$ has the value $|E[U] \cap M|$, at most $(|U| - 1)/2$, and its slack
-$\tfrac{1}{2}(|\delta(U) \cap M| - 1)$ depends on the crossing edges only. The entry
+$\tfrac{1}{2}(|\delta(U) \cap M| - 1)$ depends on the crossing edges only.
+
+```{prf:definition} The slack matrix of the matching problem
+:label: def-extended-formulations-core-matching-slack
+:nonumber:
+
+For a real number $\varepsilon$, the matrix $S^{+\varepsilon}$ has a row for every perfect
+matching $M$ of the complete graph on $V$, a column for every set $U \subseteq V$ of odd size,
+and the entries $\tfrac{1}{2}\bigl(|\delta(U) \cap M| - 1 + \varepsilon\bigr)$.
+```
+
+```{prf:definition} The matching problem on odd sets
+:label: def-extended-formulations-core-fc-matching-odd-sets
+:nonumber:
+
+The approximation problem $\mathrm{Matching}^*_\varepsilon$ has the perfect matchings of the
+complete graph on $V$ as feasible solutions and an objective function
+$f_U(M) = |E[U] \cap M|$ for every set $U$ of odd size, with the completeness guarantee
+$(|U| - 1 + \varepsilon)/2$ and the soundness guarantee $(|U| - 1)/2$. Its
+[formulation complexity](#def-extended-formulations-core-fc-lp) is denoted by
+$\operatorname{fc}(\mathrm{Matching}^*_\varepsilon)$.
+```
+
+```{prf:proposition} The slack matrix of the matching problem
+:label: prop-extended-formulations-core-matching-problem-slack
+:nonumber:
+
+The slack of the objective function of an odd set $U$ at a perfect matching $M$ is the entry
+$S^{+\varepsilon}_{M, U}$, and
+
+$$
+\operatorname{rank}_+ S^{+\varepsilon} \le \operatorname{fc}(\mathrm{Matching}^*_\varepsilon) + 1 .
+$$
+```
+
+The slack matrix of the problem is the transpose of $S^{+\varepsilon}$, its LP rank is the
+formulation complexity by the
+[factorization theorem](#thm-extended-formulations-core-problem-factorization), and the
+nonnegative rank is at most the LP rank plus one. The entry
 [The matching polytope does not admit fully-polynomial size relaxation schemes](../matching-relaxation-schemes/index.md)
-bounds the nonnegative rank of this slack matrix.
+bounds the nonnegative rank of $S^{+\varepsilon}$ from below, and the entries on
+[strong reductions](../strong-reductions-extended-formulations/index.md),
+[LP hardness in P](../lp-hardness-in-p/index.md) and
+[symmetric semidefinite programs for matching](../matching-symmetric-sdp/index.md) use the
+problem or the matrix.
 
 ```{prf:proposition} Relabelling
 :label: prop-extended-formulations-core-matching-relabel

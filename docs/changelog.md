@@ -12,6 +12,7 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-03
 
+- **Updated entries:** The slack matrix of the matching problem and the matching problem on odd sets moved from [the matching polytope entry](matching-relaxation-schemes/index.md) into [Extended formulations: the core](extended-formulations-core/index.md), together with the relation between the two: the nonnegative rank of the slack matrix is at most the formulation complexity plus one. The entries on strong reductions, LP hardness in P and symmetric semidefinite programs for matching now take these objects from the core. No exported statement changed.
 - **Updated entry:** [Average case polyhedral complexity of the maximum stable set problem](average-case-stable-set/index.md) now contains the uniform model of the paper: Lemma 3.2, Main Theorem 3.1 and Corollary 3.3, for a random family of graphs on the subsets of an n-element set. With probability at least 1 - 2^(-2^n) every problem of the uniform model with relative error ρ has formulation complexity at least 2^((n - k)/(8 (1 + ρ) s)) - 1, where k is n/4 rounded up and 4 n^2 ≤ 2^s. The proof does not use the robustness theorem for unique disjointness that the paper quotes. An erratum for the proof of Corollary 3.3 was added.
 
 ## 2026-12-02

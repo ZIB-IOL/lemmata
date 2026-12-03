@@ -20,7 +20,7 @@ theorem twoIntersecting_triples : TwoIntersectingTriples := fun hk F h3 h2 =>
 theorem crossing_parity : CrossingParity := fun _ hμ U => odd_crossing_iff hμ U
 
 theorem matchingSlack_entries : MatchingSlackEntries := fun ε μ hμ U hU =>
-  ⟨insideEdges_le hμ hU, slack_eq ε μ U⟩
+  ⟨insideEdges_le hμ hU, matching_slack_eq ε μ U⟩
 
 theorem matchingSlack_rank : MatchingSlackRank := fun _ hε0 hε1 => by
   obtain ⟨c, hc, n₀, h⟩ := nonnegRank_matchingSlack_ge hε0 hε1
