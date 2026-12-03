@@ -6,6 +6,7 @@ public import Lemmata.CommonInfoUDISJ.Proof.Rank
 public import Lemmata.CommonInfoUDISJ.Proof.Cube
 public import Lemmata.CommonInfoUDISJ.Proof.Submatrix
 public import Lemmata.CommonInfoUDISJ.Proof.Mass
+public import Lemmata.CommonInfoUDISJ.Proof.Removal
 
 public section
 
@@ -42,6 +43,43 @@ theorem commonInfo_submatrix_udisj : CommonInfoSubmatrixUDISJ := fun 𝒜 ℬ M 
 
 theorem nonnegRank_submatrix_udisj : NonnegRankSubmatrixUDISJ := fun 𝒜 ℬ M ρ hρ hM0 h0 h1 =>
   natCast_lt_of_forall_le fun r hr => Proof.nonnegRank_submatrix 𝒜 ℬ M ρ hρ hM0 h0 h1 r hr
+
+theorem mass_homogeneous : MassHomogeneous := fun 𝒜 ℬ δr δc hr hc =>
+  udisjMass_ge_of_homogeneous 𝒜 ℬ δr δc hr hc
+
+theorem removal_homogeneous : RemovalHomogeneous := fun 𝒜 ℬ M ρ δr δc hρ hM0 h0 h1 hr hc =>
+  natCast_lt_of_forall_le fun r hrank =>
+    Proof.removal_homogeneous 𝒜 ℬ M ρ δr δc hρ hM0 h0 h1 hr hc r hrank
+
+theorem removal_homogeneous_printed : RemovalHomogeneousPrinted :=
+  fun 𝒜 ℬ M ρ δr δc hρ hr0 hr1 hc0 hc1 hM0 h0 h1 hr hc =>
+    natCast_lt_of_forall_le fun r hrank =>
+      Proof.removal_homogeneous_printed 𝒜 ℬ M ρ δr δc hρ hr0 hr1 hc0 hc1 hM0 h0 h1 hr hc r
+        hrank
+
+theorem mass_fixedSize : MassFixedSize := fun k =>
+  ⟨udisjMass_powersetCard k, fun 𝒜 ℬ δr δc h𝒜 hℬ hr hc =>
+    udisjMass_ge_of_fixedSize k 𝒜 ℬ h𝒜 hℬ δr δc hr hc, one_le_mul_udisjMass_quarter k⟩
+
+theorem commonInfo_forget : CommonInfoForget := fun _ ω hM0 hω =>
+  le_commonInfoGiven hM0 fun _ T U h =>
+    (commonInfoGiven_le hω h).trans (seedInfo_le_sum_condition ω hω T U h.1 h.2.1)
+
+theorem commonInfo_fixedSize : CommonInfoFixedSize := fun k M ε hk hε hM0 h0 h1 =>
+  Proof.commonInfo_fixedSize k hk M ε hε hM0 h0 h1
+
+theorem commonInfo_quarter : CommonInfoQuarter := fun k M ε hn hε hM0 h0 h1 =>
+  Proof.commonInfo_quarter k hn M ε hε hM0 h0 h1
+
+theorem removal_fixedSize : RemovalFixedSize :=
+  fun k 𝒜 ℬ M ρ δr δc h𝒜 hℬ hρ hM0 h0 h1 hr hc =>
+    natCast_lt_of_forall_le fun r hrank =>
+      Proof.removal_fixedSize k 𝒜 ℬ h𝒜 hℬ M ρ δr δc hρ hM0 h0 h1 hr hc r hrank
+
+theorem random_submatrices : RandomSubmatrices := fun 𝒜 ℬ M ρ γ r hρ hM0 h0 h1 hγ hr =>
+  Proof.random_submatrices 𝒜 ℬ M ρ γ r hρ hM0 h0 h1 hγ hr
+
+theorem no_disjoint_pairs : NoDisjointPairs := fun 𝒜 ℬ h => Proof.no_disjoint_pairs 𝒜 ℬ h
 
 theorem entropy_sqrt : EntropySqrt := fun p hp => entropy_le_sum_sqrt p hp
 
