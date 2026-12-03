@@ -1,6 +1,7 @@
 module
 
 public import Lemmata.GrothendieckLowerBounds.Statement
+public import Lemmata.GrothendieckLowerBounds.ChargedSplit
 public import Lemmata.GrothendieckLowerBounds.Rotation
 public import Lemmata.GrothendieckLowerBounds.Sphere
 public import Lemmata.GrothendieckLowerBounds.Witness3
@@ -250,6 +251,35 @@ theorem order_five_six (hC : ClassicalUpper m5 919782264) :
 theorem classical_attained :
     (∃ a, IsSign a ∧ score m3 a = 320975296) ∧ (∃ a, IsSign a ∧ score m5 a = 919782264) :=
   ⟨score_attained m3Z s3Z s3_signs _ attained3, score_attained m5Z s5Z s5_signs _ attained5⟩
+
+namespace ChargedSplit
+
+/-- The deposited column signing attains the full split score. -/
+theorem attained : ∃ b, IsSign b ∧ score (fun j i => matrix i j) b = 3851709641415792 :=
+  score_attained (fun j i => matrixZ i j) signed signed_signs _ signed_score
+
+/-- The envelope bound is established by the parent's low-region Gram budgets and the
+    new high-region integer search in the archive. -/
+theorem order_three_split
+    (hC : ∀ b, IsSign b → 2 * envelope parentZ perturbZ b ≤ 3851709641415792) :
+    GrothendieckLowerBound 3 (14406341981605324897358640445 / 10 ^ 28) := by
+  have ht : ClassicalUpper (fun j i => matrix i j) 3851709641415792 := by
+    intro b hb
+    change score (fun j i => (splitZ parentZ perturbZ i j : ℝ)) b ≤ _
+    rw [score_split]
+    exact hC b hb
+  have ha := ball_scaled_den u (10 ^ 60) (by norm_num) u_ball
+  have hv := ball_scaled_den v (10 ^ 60) (by norm_num) v_ball
+  simp only [Int.cast_pow, Int.cast_ofNat] at ha hv
+  obtain ⟨x, y, hx, hy, hge⟩ := exists_unit_ge (by norm_num) matrix _ _ ha hv
+  refine ⟨601 + 601, 321, matrix, 3851709641415792, by norm_num,
+    classicalUpper_of_transpose matrix _ ht, x, y, hx, hy, lt_of_lt_of_le ?_ hge⟩
+  have hobj := vectorObj_scaled matrixZ u v (10 ^ 60) (by norm_num)
+  rw [show matrix = fun i j => (matrixZ i j : ℝ) from rfl, hobj, objective]
+  norm_num
+
+end ChargedSplit
+
 -- DOCS_END_MAIN
 
 end Lemmata.GrothendieckLowerBounds

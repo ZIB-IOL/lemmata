@@ -1,0 +1,29 @@
+All five native Lean tables match the proof archive.
+Exhaustive joint check passed for 20 tables and 20480 outer sign pairs.
+records 117877 accepted 69036 floor 641279692
+records 117877 accepted 171194 floor 641329244
+records 117877 accepted 182191 floor 641337808
+records 117877 accepted 19027 floor 640611292
+records 117877 accepted 17394 floor 640611292
+thresholds [641279692, 641329244, 641337808, 640611292, 640611292] unique patterns [63716, 63354, 63358, 51463, 46832] distinct bounds 264306 nondominated 23
+Recomputed the joint payoff bounds.
+Distinct reference records 983450
+Independent exhaustive comparisons passed for 75 small regional maxima.
+Eligible reference sign pairs 126520920188
+records 983450 nodes 1853090880 pruned 5150053 root_pruned 178077 bound 1925854820707896 stride 1
+witness 0 1919850381312 3670016 422212465067505 4539641927704772608 0
+Complement integer upper 1925854820568250 attained classical value 1925854820707896
+Fixed-matrix ratio interval width 7.307340434517343e-29
+Verified K_G(3) > 1.4406340078179913
+Odd rows 310 classical 3851709641415792
+Exact rank-three witness exceeds 1.4406340078179913524989483132
+Gain over the original unrestricted vector upper 1.0447969608369818e-20
+Passed exhaustive small-game split and deletion checks.
+All row allowances and all 60 signed payoff symmetries passed.
+records 983450 nodes 1853118677 pruned 5142118 root_pruned 178163 bound 3851709641415792 stride 1
+witness 0 1919850381312 3670016 422212465067505 4539641927704772608 0
+Doubled complementary integer upper 3851709641136501
+Verified K_G(3) > 1.4406341981605249420415132234
+Unrestricted ratio ceiling for this parent and all allowed row displacements 1.44063562996047335677
+Unrestricted fixed-matrix gap 7.203308508678295e-35
+Verified optimized K_G(3) > 1.4406341981605324897358640445

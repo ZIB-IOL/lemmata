@@ -5,13 +5,16 @@ subject: math.OC
 cross_lists: [math.FA, quant-ph]
 topics: [bell-inequalities]
 abstract: >-
-  An explicit $301\times321$ integer matrix gives $K_G(3)>1.4397098471655953$.
+  An explicit $1202\times321$ integer matrix gives
+  $K_G(3)>1.4406341981605324897358640445$. It stacks $M+V$ on $M-V$ for a
+  $601\times321$ matrix $M$ and bounded row displacements $V$.
   Averaging rotations of the published 406-direction local model of Designolle et al.
   gives $K_G(3)<1.451263576$. The rotation argument uses the published finite-model
   result and exact rational bounds. Lean checks the lower witness vectors and their
   objective and proves the uniform numerical upper estimate from the model and geometric
-  hypotheses. Transposing an exhaustive sign list certifies the classical value of
-  the 301-row matrix. New vectors
+  hypotheses. An exhaustive sign search above a reference cutoff and a rational bound
+  on its complement certify the classical value of the 1202-row matrix. An independent
+  program reproduced the search above the cutoff. New vectors
   on the matrix of Márton et al. give $K_G(5),K_G(6)>1.49936483533988$.
 contributors:
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
@@ -23,6 +26,14 @@ ai_use: >-
   developed the 141-row extension, its numerical checks and Lean update, and the rotation
   argument and arithmetic checker for the global upper bound. For the 301-row extension,
   OpenAI Codex developed the search, integer certificates, independent replays and Lean proofs.
+  For the 1202-row witness, OpenAI Codex developed the joint comparison and row-splitting
+  arguments, the matrix search, the integer certificates and the Lean proofs. A second AI
+  agent (Claude, Anthropic) wrote an independent verifier in Rust that shares no code with
+  the search. It reproduced both high-region maxima on the supplied records and both
+  exact vector payoffs for the 601-row parent and the 1202-row split. It did not check
+  the completeness of the record list or the bound on the complement, which rest on
+  the primary certificate alone.
+  The second agent also drafted the section on the 1202-row witness.
 acknowledgements: >-
   Research reported in this paper was partially supported by the Berlin Mathematics
   Research Center MATH$^+$ (EXC-2046/2, project ID 390685689), funded by the Deutsche
@@ -33,6 +44,22 @@ native_computation: true
 pages:
   - index.md
 exports:
+  - name: Lemmata.GrothendieckLowerBounds.ChargedSplit.order_three_split
+    kind: theorem
+    page: index.md
+    label: thm-grothendieck-lower-bounds-order-three-charged
+  - name: Lemmata.GrothendieckLowerBounds.ChargedSplit.attained
+    kind: theorem
+    page: index.md
+    label: prop-grothendieck-lower-bounds-charged-attained
+  - name: Lemmata.GrothendieckLowerBounds.ChargedSplit.score_split
+    kind: theorem
+    page: index.md
+    label: lem-grothendieck-lower-bounds-charged-split
+  - name: Lemmata.GrothendieckLowerBounds.ChargedSplit.gram_tangent
+    kind: theorem
+    page: index.md
+    label: lem-grothendieck-lower-bounds-charged-tangent
   - name: Lemmata.GrothendieckLowerBounds.order_three_orbit
     kind: theorem
     page: index.md
