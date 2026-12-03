@@ -75,8 +75,8 @@ $C[M \mid Z] + \log \gamma = 3 - 2$ bits. Corollary 5.3 applies the theorem with
 $D = 0, C$, which has an event, and with the printed distribution, so the proof does not
 establish it as stated. Theorem 5.2 is formalized for the distribution given the event
 ([](#thm-common-information-unique-disjointness-random-general)), and Corollary 5.3 for the
-uniform average over the family
-([](#cor-common-information-unique-disjointness-random-submatrices)).
+uniform distribution
+([](#cor-common-information-unique-disjointness-random-submatrices-uniform)).
 
 **Lemma 5.8 and Corollaries 5.10, 5.11 and 5.13.** The four statements are for
 $0 \lt \epsilon \le 1$ and sets of size $k = n/4 + O(n^{1 - \epsilon})$, with an error term
@@ -608,11 +608,33 @@ $$
 
 The masses $p(\mathcal{A}_i, \mathcal{B}_i)$ add up to at least $\gamma m$, since every
 disjoint pair is counted at least $\gamma m$ times and the probabilities of all pairs add up to
-one. If the pairs are all submatrices with $2^{(1 - \alpha) n}$ rows and $2^{(1 - \beta) n}$
-columns, then $\gamma = 2^{-(\alpha + \beta) n}$, and the average nonnegative rank of such a
-submatrix is at least $2^{(1/(8\rho) - \alpha - \beta) n}$, the bound of Corollary 5.3; this
-special case is not a formal statement of the entry. In the formal statement the ranks are
-bounded by natural numbers $r_i$ and the sum of the $r_i$ is estimated.
+one. In the formal statement the ranks are bounded by natural numbers $r_i$ and the sum of the
+$r_i$ is estimated. The case of the paper is the family of all submatrices with given numbers
+of rows and columns.
+
+```{prf:corollary} Random submatrices, uniform distribution
+:label: cor-common-information-unique-disjointness-random-submatrices-uniform
+:enumerator: 5.3
+
+Let $\rho \ge 1$ and let $M$ be a nonnegative matrix whose rows and columns are the subsets of
+$[n]$, with entries $\rho$ at disjoint pairs and $\rho - 1$ at pairs with exactly one common
+element. Let $S$ be a submatrix of $M$ with $R$ rows and $C$ columns, chosen uniformly at
+random among the $\binom{2^n}{R} \binom{2^n}{C}$ such submatrices. Then
+
+$$
+\mathbb{E}\bigl[ \operatorname{rank}_+ S \bigr] \ge \frac{R}{2^n} \cdot \frac{C}{2^n} \cdot
+  2^{n / (8\rho)} .
+$$
+```
+
+A set $a$ lies in $\binom{2^n - 1}{R - 1}$ of the families of $R$ row sets, which is the
+fraction $R / 2^n$ of all of them, so every pair $(a, b)$ lies in the fraction
+$\gamma = (R/2^n)(C/2^n)$ of the submatrices. For $R = 2^{(1 - \alpha) n}$ and
+$C = 2^{(1 - \beta) n}$ this is $\gamma = 2^{-(\alpha + \beta) n}$, and the bound is
+$2^{(1/(8\rho) - \alpha - \beta) n}$, the bound of Corollary 5.3. The distribution is the
+uniform one, not the one of the paper; see the erratum on Theorem 5.2 and Corollary 5.3. In
+the formal statement the numbers $R$ and $C$ are arbitrary, and the expectation is written as
+a sum over all pairs of a family of $R$ row sets and a family of $C$ column sets.
 
 The paper also notes how large a submatrix without any disjoint pair can be.
 
@@ -1267,9 +1289,10 @@ $\rho - 1 \le 1 / (2 (2n - 1)^2)$.
   columns where the paper has entropies; see the erratum above. In Theorem 5.2 the fraction
   $\gamma$ is $c/m$ for a family of $m$ members that covers every entry exactly $c$ times.
 - Corollary 5.3 is stated in the paper for a random submatrix whose probability is proportional
-  to the sum of its entries. The formal statement is for the uniform average over a family of
-  submatrices that covers every disjoint pair equally often, or at least a $\gamma$-fraction of
-  the time.
+  to the sum of its entries. The formal statements are for the uniform distribution: one for
+  the average over a family of submatrices that covers every disjoint pair at least a
+  $\gamma$-fraction of the time, and one for all submatrices with $R$ rows and $C$ columns,
+  where $R$ and $C$ are arbitrary numbers and not only powers of two.
 - Corollaries 5.11 to 5.13 are formalized for arbitrary families of vertices and of
   inequalities, with the constants of the statements on the nonnegative rank and with the loss
   of one of the factorization theorem for pairs, as in Theorem 4.5 (see the erratum above).

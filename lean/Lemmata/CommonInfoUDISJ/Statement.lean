@@ -266,6 +266,26 @@ def RandomSubmatrices : Prop :=
     (∀ i, nonnegRank (M i) ≤ r i) →
       γ * Fintype.card ι * 2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) ≤ ∑ i, (r i : ℝ)
 
+/-- **Random submatrices, uniform distribution.** Let `M` be a nonnegative matrix whose rows
+and columns are the subsets of an `n`-element set, with entries `ρ ≥ 1` on disjoint pairs and
+`ρ - 1` on pairs with exactly one common element. For every family `𝒜` of `R` row sets and
+every family `ℬ` of `C` column sets let `r 𝒜 ℬ` be a natural number that is at least the
+nonnegative rank of the submatrix of `M` with these rows and columns. Then the sum of the
+numbers `r 𝒜 ℬ` is at least `(R / 2^n) (C / 2^n) · 2 ^ (n / (8 ρ))` times the number
+`C(2^n, R) · C(2^n, C)` of these submatrices. -/
+def RandomSubmatricesUniform : Prop :=
+  ∀ {α : Type u} [Fintype α] [DecidableEq α] (M : Matrix (Finset α) (Finset α) ℝ) (ρ : ℝ)
+    (R C : ℕ) (r : Finset (Finset α) → Finset (Finset α) → ℕ),
+    1 ≤ ρ → (∀ a b, 0 ≤ M a b) → (∀ a b, Disjoint a b → M a b = ρ) →
+    (∀ a b, (a ∩ b).card = 1 → M a b = ρ - 1) →
+    (∀ 𝒜 ℬ : Finset (Finset α), 𝒜.card = R → ℬ.card = C →
+      nonnegRank (M.submatrix (Subtype.val : 𝒜 → Finset α) (Subtype.val : ℬ → Finset α)) ≤
+        r 𝒜 ℬ) →
+      (R : ℝ) * C / 4 ^ Fintype.card α * 2 ^ ((Fintype.card α : ℝ) / (8 * ρ)) *
+          (((2 ^ Fintype.card α).choose R : ℝ) * ((2 ^ Fintype.card α).choose C : ℝ)) ≤
+        ∑ 𝒜 ∈ Finset.powersetCard R (Finset.univ : Finset (Finset α)),
+          ∑ ℬ ∈ Finset.powersetCard C (Finset.univ : Finset (Finset α)), (r 𝒜 ℬ : ℝ)
+
 /-- **Submatrices without disjoint pairs.** If no row set of `𝒜` is disjoint from a column set
 of `ℬ`, then `|𝒜| · |ℬ| ≤ 4^(n - 1)`. -/
 def NoDisjointPairs : Prop :=

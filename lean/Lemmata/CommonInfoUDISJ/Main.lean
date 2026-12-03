@@ -7,6 +7,7 @@ public import Lemmata.CommonInfoUDISJ.Proof.Cube
 public import Lemmata.CommonInfoUDISJ.Proof.Submatrix
 public import Lemmata.CommonInfoUDISJ.Proof.Mass
 public import Lemmata.CommonInfoUDISJ.Proof.Removal
+public import Lemmata.CommonInfoUDISJ.Proof.UniformSubmatrix
 public import Lemmata.CommonInfoUDISJ.Proof.Families
 public import Lemmata.CommonInfoUDISJ.Proof.NearQuarter
 public import Lemmata.CommonInfoUDISJ.Proof.General
@@ -82,6 +83,9 @@ theorem removal_fixedSize : RemovalFixedSize :=
 
 theorem random_submatrices : RandomSubmatrices := fun 𝒜 ℬ M ρ γ r hρ hM0 h0 h1 hγ hr =>
   Proof.random_submatrices 𝒜 ℬ M ρ γ r hρ hM0 h0 h1 hγ hr
+
+theorem random_submatrices_uniform : RandomSubmatricesUniform :=
+  fun M ρ R C r hρ hM0 h0 h1 hr => Proof.random_submatrices_uniform M ρ R C r hρ hM0 h0 h1 hr
 
 theorem no_disjoint_pairs : NoDisjointPairs := fun 𝒜 ℬ h => Proof.no_disjoint_pairs 𝒜 ℬ h
 

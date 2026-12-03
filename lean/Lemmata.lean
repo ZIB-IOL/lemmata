@@ -389,6 +389,7 @@ public import Lemmata.CommonInfoUDISJ.Proof.SeedMass
 public import Lemmata.CommonInfoUDISJ.Proof.Split
 public import Lemmata.CommonInfoUDISJ.Proof.Submatrix
 public import Lemmata.CommonInfoUDISJ.Proof.Uniform
+public import Lemmata.CommonInfoUDISJ.Proof.UniformSubmatrix
 public import Lemmata.CommonInfoUDISJ.Proof.Weighted
 public import Lemmata.CommonInfoUDISJ.Statement
 public import Lemmata.CommonInformationHsb.Blocks
