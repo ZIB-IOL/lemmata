@@ -1,12 +1,12 @@
 module
 
-public import Lemmata.SpanningTreeMinSplit.Main
+public import Lemmata.ExtendedFormulations.Main
 
 @[expose] public section
 
 namespace Lemmata.LPHardnessInP.CostTransfer
 
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 
 /-- The approximation slack of the costs `a i * q i j + b i`, when the
 minimum in row `i` is `a i + b i`. The asserted minimum is a separate

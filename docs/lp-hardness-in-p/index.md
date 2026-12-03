@@ -70,8 +70,10 @@ families have rational entries of polynomial encoding length.
 
 Write $r_+(S)$ for the nonnegative rank of a real matrix $S$: the least
 number of nonnegative rank-one summands, or $\infty$ if no finite
-factorization exists. The Lean definition is shared with the
-[spanning-tree contribution](../spanning-tree-min-split/index.md).
+factorization exists. The Lean definition is the nonnegative rank of
+[Extended formulations: the core](../extended-formulations-core/index.md), and the
+factorizations are given in its
+[bundled form](../extended-formulations-core/index.md#prop-extended-formulations-core-bundled-rank).
 
 For even $n$, let $\mathcal U_n$ be the odd subsets of $[n]$ and let
 $\mathcal M_n$ be the perfect matchings of $K_n$. Set

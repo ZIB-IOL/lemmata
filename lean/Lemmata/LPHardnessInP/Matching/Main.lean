@@ -8,7 +8,7 @@ public import Lemmata.LPHardnessInP.Formulation.Main
 
 namespace Lemmata.LPHardnessInP.Matching
 
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 open Lemmata.LPHardnessInP.RankReduction
 open Lemmata.LPHardnessInP.CostTransfer
 open Lemmata.LPHardnessInP.Formulation

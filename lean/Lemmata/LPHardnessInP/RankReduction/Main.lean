@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Ring
 
 namespace Lemmata.LPHardnessInP.RankReduction
 
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 open scoped BigOperators
 
 variable {I J I' J' : Type*}

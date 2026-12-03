@@ -10,7 +10,7 @@ public import Lemmata.LPHardnessInP.ObjectiveReversal.Main
 namespace Lemmata.LPHardnessInP.Formulation
 
 open scoped BigOperators
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 open Lemmata.LPHardnessInP.RankReduction
 
 variable {I J V : Type*} [AddCommGroup V] [Module ℝ V]

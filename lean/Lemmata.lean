@@ -443,6 +443,7 @@ public import Lemmata.EnergyShellCrossings.BalancedCrossing
 public import Lemmata.EnergyShellCrossings.EnergyShellCrossing
 public import Lemmata.EnergyShellCrossings.Main
 public import Lemmata.EnergyShellCrossings.Statement
+public import Lemmata.ExtendedFormulations.Defs.Bundled
 public import Lemmata.ExtendedFormulations.Defs.CommonInformation
 public import Lemmata.ExtendedFormulations.Defs.Correlation
 public import Lemmata.ExtendedFormulations.Defs.Cover
@@ -461,6 +462,7 @@ public import Lemmata.ExtendedFormulations.Defs.Symmetric
 public import Lemmata.ExtendedFormulations.Defs.SymmetricSDP
 public import Lemmata.ExtendedFormulations.Main
 public import Lemmata.ExtendedFormulations.Proof.Binomial
+public import Lemmata.ExtendedFormulations.Proof.Bundled
 public import Lemmata.ExtendedFormulations.Proof.Calculus
 public import Lemmata.ExtendedFormulations.Proof.CommonInformation
 public import Lemmata.ExtendedFormulations.Proof.Conditioning

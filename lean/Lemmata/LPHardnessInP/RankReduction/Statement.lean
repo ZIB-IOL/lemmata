@@ -1,12 +1,12 @@
 module
 
-public import Lemmata.SpanningTreeMinSplit.Main
+public import Lemmata.ExtendedFormulations.Main
 
 @[expose] public section
 
 namespace Lemmata.LPHardnessInP.RankReduction
 
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 
 variable {I J I' J' : Type*}
 

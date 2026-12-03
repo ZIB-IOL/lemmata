@@ -8,7 +8,7 @@ public import Lemmata.LPHardnessInP.ParityExtension.Witness
 namespace Lemmata.LPHardnessInP.ParityExtension
 
 open scoped BigOperators
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 
 /-- The precise finite hypotheses used from the JSY partition framework
 for one rectangle. The new good-triple charge is not a field.

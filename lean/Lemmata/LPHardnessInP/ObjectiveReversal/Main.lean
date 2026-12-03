@@ -10,7 +10,7 @@ public import Mathlib.Tactic.Ring
 
 namespace Lemmata.LPHardnessInP.ObjectiveReversal
 
-open Lemmata.SpanningTreeMinSplit Lemmata.LPHardnessInP.RankReduction
+open Lemmata.ExtendedFormulations Lemmata.LPHardnessInP.RankReduction
 
 -- DOCS_BEGIN_MAIN
 /-- An instance-independent completion transfers the maximum exactly to the

@@ -76,8 +76,9 @@ arbitrary probability marginals. The resulting seed has cost at most its entropy
 which is at most $\log_2 k$. Finite nonnegative matrices admit a factorization,
 and the least feasible integer factor count is attained. Applying the construction
 to that least count proves the claim; an infimum inequality in the opposite
-direction would not suffice. The nonnegative-rank definition is reused from the
-[spanning-tree factorization entry](../spanning-tree-min-split/index.md).
+direction would not suffice. The nonnegative rank and the bundled form of a
+factorization are those of
+[Extended formulations: the core](../extended-formulations-core/index.md#prop-extended-formulations-core-bundled-rank).
 ```
 
 ```{prf:proposition} Common information through product seeds

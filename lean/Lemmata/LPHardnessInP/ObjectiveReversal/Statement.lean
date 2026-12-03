@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.SpanningTreeMinSplit.Main
+public import Lemmata.ExtendedFormulations.Main
 
 @[expose] public section
 

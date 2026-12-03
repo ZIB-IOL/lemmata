@@ -10,6 +10,8 @@ public import Mathlib.Tactic.Positivity
 namespace Lemmata.SpanningTreeMinSplit
 
 open scoped BigOperators Classical
+open Lemmata.ExtendedFormulations (NonnegativeFactorization nonnegativeRank nonnegativeRank_le
+  le_nonnegativeRank)
 noncomputable section
 
 /-- Proper subtour rows of size at least two. -/

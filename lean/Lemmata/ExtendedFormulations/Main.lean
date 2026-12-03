@@ -24,6 +24,7 @@ public import Lemmata.ExtendedFormulations.Proof.SeedFormula
 public import Lemmata.ExtendedFormulations.Proof.SpanningTree
 public import Lemmata.ExtendedFormulations.Proof.Binomial
 public import Lemmata.ExtendedFormulations.Proof.GraphProblems
+public import Lemmata.ExtendedFormulations.Proof.Bundled
 
 @[expose] public section
 
@@ -76,6 +77,11 @@ theorem lpRank_eq_nonnegRank : LPRankEqNonnegRank := fun M _ _ _ hsum ⟨_, _, h
 /-- Neither rank increases when rows and columns are selected. -/
 theorem rank_submatrix : RankSubmatrix := fun M f g =>
   ⟨Proof.nonnegRank_submatrix_le M f g, Proof.lpRank_submatrix_le M f g⟩
+
+/-- The nonnegative rank through bundled factorizations. -/
+theorem bundled_rank : BundledRank := fun _ =>
+  ⟨fun _ => nonnegativeRank_le_iff, fun _ h => le_nonnegativeRank h,
+    fun _ F => exists_minimal_factorization F⟩
 
 /-- An LP formulation of a matrix gives an LP factorization of the same size. -/
 theorem formulation_factorization : FormulationFactorization := fun M L s p w h =>

@@ -6,6 +6,9 @@ public section
 
 namespace Lemmata.SpanningTreeMinSplit
 
+open Lemmata.ExtendedFormulations (NonnegativeFactorization nonnegativeRank nonnegativeRank_le
+  le_nonnegativeRank)
+
 -- DOCS_BEGIN_MAIN
 /-- The full standard spanning-tree slack matrix has an explicit nonnegative
 factorization with n(n-1)(2n-1)/6 factors, including all nonnegativity rows. -/

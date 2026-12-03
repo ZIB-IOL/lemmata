@@ -224,6 +224,32 @@ $\langle u, x \rangle$ is not constant on the inner polytope, for example of an 
 that is a box; then the extension complexity of the pair is the nonnegative rank of the slack
 matrix ([](#thm-extended-formulations-core-sandwich)).
 
+A nonnegative factorization of size $k$ writes $M$ as a sum of $k$ nonnegative matrices of rank
+one: $M_{ij} = \sum_{l=1}^{k} a_l(i)\, b_l(j)$ with nonnegative functions $a_l$ on the rows and
+$b_l$ on the columns, the columns of $T$ and the rows of $U$. Several entries construct their
+factorizations summand by summand. For them the Lean development has this *bundled form*: the
+structure `NonnegativeFactorization M k` carries the functions $a_l$ and $b_l$, their
+nonnegativity and the equation, for a matrix $M$ that is given as a function of a row and a
+column.
+
+```{prf:proposition} The rank through bundled factorizations
+:label: prop-extended-formulations-core-bundled-rank
+:nonumber:
+
+Let $M$ be a real matrix and $k$ a natural number. Then $\operatorname{rank}_+ M \le k$ if and
+only if there are $k$ pairs of a nonnegative function on the rows and a nonnegative function on
+the columns whose products add up to $M$. A bound that holds for the number of summands of every
+such decomposition is a lower bound on $\operatorname{rank}_+ M$. If a decomposition exists,
+then $\operatorname{rank}_+ M$ is finite and there is a decomposition with
+$\operatorname{rank}_+ M$ summands.
+```
+
+The bundled form is used by the entries
+[Nonnegative rank of the spanning-tree slack matrix](../spanning-tree-min-split/index.md),
+[LP hardness of approximation for polynomial-time solvable problems](../lp-hardness-in-p/index.md)
+and
+[Common information and hyperplane separation are incomparable](../common-information-hsb/index.md).
+
 ## The algebra of the two ranks
 
 ```{prf:proposition} Rank
@@ -3001,13 +3027,13 @@ The entries on papers about extended formulations import the core.
 Several entries of the archive predate this core and defined what they needed themselves. They
 now use the notions of this page.
 [Nonnegative rank of the spanning-tree slack matrix](../spanning-tree-min-split/index.md) states
-its bound for the nonnegative rank defined here and keeps a bundled form of nonnegative
-factorizations, a family of rank-one summands, in which the entries that build on it construct
-their factorizations.
+its bound for the nonnegative rank defined here and constructs its factorization in the
+[bundled form](#prop-extended-formulations-core-bundled-rank), a family of rank-one summands.
 [LP hardness of approximation for polynomial-time solvable problems](../lp-hardness-in-p/index.md)
-works with linear programs that carry dual certificates as data, for the slack matrix of a
-minimization problem. It proves with the affine form of Farkas' lemma above that such
-certificates always exist, and takes its rank bound for the matching matrix from
+constructs its factorizations in the bundled form as well and works with linear programs that
+carry dual certificates as data, for the slack matrix of a minimization problem. It proves with
+the affine form of Farkas' lemma above that such certificates always exist, and takes its rank
+bound for the matching matrix from
 [The matching polytope does not admit fully-polynomial size relaxation schemes](../matching-relaxation-schemes/index.md).
 [Common information and hyperplane separation are incomparable](../common-information-hsb/index.md)
 defines the hyperplane separation bound as a number, normalized by the largest entry. Its

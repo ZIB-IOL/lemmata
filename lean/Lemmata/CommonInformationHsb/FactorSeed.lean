@@ -1,7 +1,7 @@
 module
 
 public import Lemmata.CommonInformationHsb.Seeds
-public import Lemmata.SpanningTreeMinSplit.Main
+public import Lemmata.ExtendedFormulations.Main
 public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
@@ -17,7 +17,7 @@ mass as weight.
 namespace Lemmata.CommonInformationHsb
 
 open scoped BigOperators
-open Lemmata.SpanningTreeMinSplit
+open Lemmata.ExtendedFormulations
 
 variable {I J : Type*} [Fintype I] [Fintype J]
 
