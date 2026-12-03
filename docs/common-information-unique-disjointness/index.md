@@ -718,7 +718,12 @@ $$
 The paper has the bound $2^{(1/(8\rho) - (\alpha + \beta) H[1/4]) n - O(n^{1 - \epsilon})}$
 for $k = n/4 + O(n^{1 - \epsilon})$, where $H[1/4]$ is the binary entropy of $1/4$. Here the
 removal costs the factor $1 - \alpha - \beta$ and nothing in the exponent, and for $n = 4k$ the
-bound is at least $(1 - \alpha - \beta)\, 2^{n/(8\rho)} / ((n + 1)(n/2 + 1))$.
+bound is at least $(1 - \alpha - \beta)\, 2^{n/(8\rho)} / ((n + 1)(n/2 + 1))$. The corollary is
+quoted as Theorem 2.13 in the paper of Braun, Fiorini and Pokutta on the average case
+complexity of the stable set problem [@braun2016average], for the matrix with the entries
+$\rho + 1$ and $\rho$; the entry
+[Average case polyhedral complexity of the maximum stable set problem](../average-case-stable-set/index.md)
+proves the results of that paper without it.
 
 ## Robustness: approximations of the correlation polytope
 
