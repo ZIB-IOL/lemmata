@@ -2,18 +2,43 @@ schema_version: 1
 id: das-unitary-zumkeller
 lean_namespace: Lemmata.DasUnitaryZumkeller
 subject: math.NT
+note: >-
+  Refutes Conjecture 3.1 of @das2024unitary.
 license: CC-BY-4.0
+contributors:
+  - Nikita Sergeev
 abstract: >-
   The even integer 492011520 refutes Bhabesh Das’s Conjecture 3.1.
   Its unitary divisors split into two parts of equal sum, while
   a residue obstruction prevents such a split for its proper unitary divisors.
+  The obstruction is general: if $m$ is odd and $2^k$ exceeds the sum of the unitary
+  divisors of $m$, then the proper unitary divisors of $2^k m$ have no such split, and the
+  unitary divisors of $2^k m$ have one exactly if those of $m$ do. Hence $2^k \cdot 15015$
+  is a counterexample for every $k \ge 15$, and for no smaller $k \ge 1$. A computer search,
+  which is not one of the formal statements, shows that 492011520 is the smallest
+  counterexample.
 ai_use: >-
   OpenAI ChatGPT found the counterexample, independently checked the arithmetic,
   drafted the exposition and implemented the Lean formalization.
   Nikita Sergeev coordinated and authorized the submission.
+  The general statements, the statements on the powers of two and the search for the
+  smallest counterexample were added by the maintainers when the entry was merged, with
+  Claude (Anthropic).
 pages:
   - index.md
 exports:
+  - name: Lemmata.DasUnitaryZumkeller.unitary
+    kind: definition
+    page: index.md
+    label: def-das-unitary-zumkeller-unitary
+  - name: Lemmata.DasUnitaryZumkeller.Balanced
+    kind: definition
+    page: index.md
+    label: def-das-unitary-zumkeller-balanced
+  - name: Lemmata.DasUnitaryZumkeller.DasConjecture
+    kind: definition
+    page: index.md
+    label: def-das-unitary-zumkeller-conjecture
   - name: Lemmata.DasUnitaryZumkeller.counterexampleValue
     kind: theorem
     page: index.md
@@ -22,3 +47,27 @@ exports:
     kind: theorem
     page: index.md
     label: thm-das-unitary-zumkeller-refutation
+  - name: Lemmata.DasUnitaryZumkeller.unitary_two_pow_mul
+    kind: theorem
+    page: index.md
+    label: lem-das-unitary-zumkeller-two-pow-mul
+  - name: Lemmata.DasUnitaryZumkeller.not_half_zumkeller
+    kind: theorem
+    page: index.md
+    label: thm-das-unitary-zumkeller-not-half
+  - name: Lemmata.DasUnitaryZumkeller.zumkeller_iff
+    kind: theorem
+    page: index.md
+    label: prop-das-unitary-zumkeller-iff
+  - name: Lemmata.DasUnitaryZumkeller.counterexample_family
+    kind: theorem
+    page: index.md
+    label: thm-das-unitary-zumkeller-family
+  - name: Lemmata.DasUnitaryZumkeller.counterexample_powers
+    kind: theorem
+    page: index.md
+    label: cor-das-unitary-zumkeller-powers
+  - name: Lemmata.DasUnitaryZumkeller.smaller_powers_half
+    kind: theorem
+    page: index.md
+    label: prop-das-unitary-zumkeller-smaller-powers
