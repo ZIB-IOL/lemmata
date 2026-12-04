@@ -410,6 +410,7 @@ public import Lemmata.CommonInformationHsb.Units
 public import Lemmata.CompleteGraphTensorRank.Main
 public import Lemmata.CompleteGraphTensorRank.Restriction
 public import Lemmata.CompleteGraphTensorRank.Statement
+public import Lemmata.DasUnitaryZumkeller.General
 public import Lemmata.DasUnitaryZumkeller.Main
 public import Lemmata.DasUnitaryZumkeller.Statement
 public import Lemmata.DistributionalLowerBounds.Main
