@@ -10,6 +10,10 @@ entry shows its own last change and links to the exact commit.
 
 Newest first. Add an item in the same pull request as the change it describes.
 
+## 2026-12-05
+
+- [Facet hitting in matroid base polytopes and pyramids](aprile-facet-hitting/index.md) gives explicit grid, diamond-chain and cographic constructions, and a 0/1 pyramid separation.
+
 ## 2026-12-04
 
 - **Updated entry:** [A counterexample to Das’s unitary Zumkeller conjecture](das-unitary-zumkeller/index.md), with additions made by the maintainers on merging: the obstruction in general (if m is odd and 2^k exceeds the sum of the unitary divisors of m, then 2^k m is not unitary half-Zumkeller, and it is unitary Zumkeller exactly if m is), the resulting family of counterexamples, among them 2^k times 15015 for every k from 15 on and for no smaller k, and a computer search showing that 492,011,520 is the smallest counterexample. The page now shows the definitions behind the formal statements.
