@@ -5,33 +5,49 @@ title: Nine colors are necessary for Euclidean three-space
 ```{include} ../_generated/provenance/three-space-nine.md
 ```
 
-How many colors does it take to color every point of $\mathbb R^3$ so that
-points at distance one have different colors? Write $\chi$ for the least
-number of colors in such a coloring and $\chi_m$ for the least number when
-each color class must be Lebesgue measurable. The bounds
-$8\leq\chi(\mathbb R^3)\leq15$ were proved in [](#thm-three-space-coloring-ordinary).
-The theorem below raises the lower bound to nine even for arbitrary color classes.
+The unit-distance graph on $\mathbb R^3$ joins two points when their Euclidean
+distance is one. The earlier entry showed that eight colors are necessary
+and fifteen suffice. Here we exclude a proper eight-coloring. Together
+with the fifteen-color construction in [](#thm-three-space-coloring-ordinary),
+this gives
+
+$$
+9 \leq \chi(\mathbb R^3) \leq 15.
+$$ (eq-three-space-nine-range)
+
+## The chromatic lower bound
+
+Write $\chi$ for the ordinary chromatic number and $\chi_m$ for the chromatic
+number when every color class must be Lebesgue measurable. A set is
+*independent* if it contains no two points at distance one. On the unit sphere
+$S^2$ we use Euclidean chord distance. A *rainbow circle* is a plane section
+of $S^2$ that contains a point of every class.
 
 ```{prf:theorem} Nine colors are necessary
 :label: thm-three-space-nine
 
 Every proper coloring of the unit-distance graph of $\mathbb R^3$ uses at
-least nine colors. Thus $\chi(\mathbb R^3)\geq9$ and $\chi_m(\mathbb R^3)\geq9$.
+least nine colors. In particular,
+
+$$
+\chi(\mathbb R^3)\geq 9
+\qquad\text{and}\qquad
+\chi_m(\mathbb R^3)\geq 9.
+$$
 ```
 
 ```{prf:proof} of [](#thm-three-space-nine)
 :nonumber:
 
-Suppose eight colors suffice. The transfer to Borel sets gives eight disjoint
-classes covering almost all of three-space, each avoiding distance one.
-By [](#thm-three-space-nine-rainbow-reduction), these yield five classes
-covering almost all of the unit sphere, each avoiding unit chords, for which
-every plane circle misses a class. But [](#thm-three-space-nine-rainbow-circle)
-gives a plane circle meeting all five. The transfer applies to arbitrary
-proper colorings as well as measurable ones by [](#lem-three-space-nine-borel-reduction).
+By [](#lem-three-space-nine-borel-reduction), it suffices to exclude eight
+disjoint independent Borel sets covering almost all of $\mathbb R^3$.
+Such sets would give five disjoint independent Borel sets covering almost
+all of $S^2$, with no rainbow circle, by [](#thm-three-space-nine-rainbow-reduction).
+Yet [](#thm-three-space-nine-rainbow-circle) gives a rainbow circle for
+these same five sets.
 ```
 
-## From eight spatial colors to five spherical classes
+## Spatial densities and spherical traces
 
 ```{prf:lemma} Reduction to a Borel partition
 :label: lem-three-space-nine-borel-reduction
@@ -51,13 +67,18 @@ eight-coloring gives such sets by the three-dimensional transfer theorem
 [@koshelev2026ordinary]. Both possibilities contradict the hypothesis.
 ```
 
+For the spatial reduction, let $A_1,\ldots,A_8$ be disjoint independent
+Borel sets covering almost all of $\mathbb R^3$. Two averages enter the
+argument. The first is the volume fraction $p_i^r(x)$ of $A_i$ in the ball
+$B(x,r)$. The second is the surface fraction $g_i(x)$ of $A_i$ on the unit
+sphere centered at $x$. We let $r$ tend to zero while the sphere keeps
+radius one.
+
 ```{prf:theorem} Four-color overlap
 :label: thm-three-space-nine-fourfold
 
-Let eight disjoint Borel sets $A_i$ cover almost all of three-space, and
-suppose each avoids distance one. Write $p_i^r(x)$ for the fraction of the
-radius-$r$ ball about $x$ occupied by $A_i$. For every compact $K$ and every
-set $I$ of four labels,
+For such a partition, every compact $K\subset\mathbb R^3$ and every set
+$I$ of four labels satisfy
 $$
   \int_K \prod_{i\in I} p_i^r(x)\,dx = o(r^2) \qquad (r\downarrow 0).
 $$
@@ -66,8 +87,7 @@ $$
 ```{prf:proof} of [](#thm-three-space-nine-fourfold)
 :nonumber:
 
-Write $g_i(x)$ for the fraction of the unit sphere about $x$ occupied by
-$A_i$. There is an $\eta>0$ such that at almost every center some
+There is an $\eta>0$ such that at almost every center some
 $i\in I$ has $g_i(x)\ge\eta$. Otherwise we could take a sequence of
 proper spherical partitions in which all four masses tend to zero.
 A weak $L^2$ limit would be supported on the remaining four colors.
@@ -76,8 +96,9 @@ the sphere, contradicting the four-color obstruction.
 
 Since all ball fractions lie in $[0,1]$, we have
 $\eta^2\prod_{i\in I}p_i^r\le\sum_{i\in I}p_i^r g_i^2$ almost everywhere.
-The spherical translation estimate gives $\int_K p_i^r g_i^2=o(r^2)$
-for each label. Summing proves the claim.
+The spherical translation estimate, in the finite-palette form of
+[](#thm-three-space-coloring-translation), gives $\int_K p_i^r g_i^2=o(r^2)$
+for each label. Summing over the four labels proves the bound.
 ```
 
 ```{prf:theorem} At most three active colors in a direction
@@ -176,6 +197,13 @@ inequality. Intersecting with the independent Borel representatives gives
 the stated sets.
 ```
 
+## Cover multiplicity and persistent faces
+
+The fourfold overlap bound limits the faces that can persist as $r$ tends
+to zero. A covering bound on the cube will force one of the resulting
+complexes to contain a sphere map that cannot be filled. We also give the
+spherical covering bound used later in [](#thm-three-space-nine-sphere-approximation).
+
 ```{prf:theorem} Multiplicity of a cube cover
 :label: thm-three-space-nine-cube
 
@@ -198,10 +226,6 @@ If the cover had multiplicity at most $n$, each average would lie in the
 affine span of at most $n$ vertices. Finitely many such spans have volume
 zero and cannot contain the interior of the cube.
 ```
-
-The cubical fixed-point proof was adapted from
-[harfe's Lean formalization](https://github.com/harfe/fixed-point-theorems-lean4/tree/93a3eed3364281a9dbf9652bb52356a8db65057c).
-Its three adapted modules carry the [original MIT license](CUBICAL-LICENSE.txt).
 
 ```{prf:theorem} Multiplicity of a sphere cover
 :label: thm-three-space-nine-sphere-cover
@@ -278,6 +302,13 @@ Their components give an open cover of multiplicity at most three, and none
 can reach opposite faces of the cube. This contradicts [](#thm-three-space-nine-cube).
 ```
 
+## The five triangle templates
+
+At a center where a boundary map fails to extend, consider the triangles
+of the persistent complex. Removing a triangle along an edge it alone
+contains preserves the obstruction. The triangles that survive impose
+one of two conditions on the unit sphere.
+
 ```{prf:theorem} Two sphere configurations forced by eight spatial colors
 :label: thm-three-space-nine-alternatives
 
@@ -308,21 +339,20 @@ all triangles, the image would lie in a graph. Coning each graph edge to
 a fixed simplex vertex would fill the boundary map in the two-skeleton.
 Hence a nonempty family survives, with each edge in at least two triangles.
 
-Start from one surviving triangle. For each chosen edge, a second triangle
-must use one of the five other labels. Branching on these possibilities,
-up to permutations, gives five templates. Two have disjointness graphs of
-minimal missing faces of size at most three that are four-colorable.
-Either would give a measurable four-coloring of the sphere. The triangular
-bipyramid and octahedral boundary each give five groups covering the eight
-labels, so [](#thm-three-space-nine-groups) applies. For the remaining
-template, the triangles can be labeled $014,015,023$. Its missing-face
-states map to $K_2 \vee C_5$ preserving disjointness. The measurable choice
-of states takes almost every unit chord to a disjoint pair by
-[](#thm-three-space-nine-traces). The finite certificate records ten branching
-steps. At each step it chooses an edge of a known triangle and supplies a
-relabeling for each of the five possible third vertices of its second triangle.
-Each relabeling exhibits either one of the five templates or a configuration
-already handled by an earlier step.
+Start from one surviving triangle and choose an edge. A second triangle on
+that edge must use one of the five remaining labels. The finite certificate
+has ten rows. Each row specifies an edge and, for each possible third label,
+a permutation exhibiting one of five templates or a configuration from an
+earlier row. Thus every surviving family contains a template.
+
+For two templates, the disjointness graph on minimal missing faces of size
+at most three is four-colorable. Either would give a measurable four-coloring
+of the sphere. The triangular bipyramid and the octahedral boundary each
+give five groups covering the eight labels, so [](#thm-three-space-nine-groups)
+applies. In the last template the triangles can be labeled $014,015,023$.
+Its missing-face states map to $K_2\vee C_5$ preserving disjointness. By
+[](#thm-three-space-nine-traces), the measurable choice of states takes
+almost every unit chord to a disjoint pair.
 ```
 
 ```{prf:theorem} A monochromatic unit equilateral triangle
@@ -379,11 +409,12 @@ which all three chords map to edges, a contradiction.
 
 ## Persistent pairs on the sphere
 
-It remains to show that some plane circle meets all five spherical classes.
-The bridge from surface area to circles is [](#cor-three-space-nine-avoiding-frame).
-Where two colors occur sufficiently often near one another, a nearby
-unit-neighbor circle can carry zero arclength of one color and arbitrarily
-little of the other.
+Now fix five disjoint independent Borel classes covering almost all of
+$S^2$. For a point $p$ of the sphere, its unit neighbors form the circle
+$\{u\in S^2:\langle p,u\rangle=1/2\}$. How much of each color does this
+circle see? If two colors persist as a pair at $p$, we can find poles
+arbitrarily near $p$ whose unit-neighbor circles carry zero arclength of
+one color and arbitrarily little of the other.
 
 ```{prf:theorem} Mean variation of the neighbor-circle average
 :label: thm-three-space-nine-pair-energy
@@ -420,10 +451,11 @@ the chord estimate gives the claim.
 ```{prf:corollary} Circles avoiding a persistent pair of colors
 :label: cor-three-space-nine-avoiding-frame
 
-In a finite independent Borel partition of almost all of the sphere, let
-$i,j$ be labels. Suppose that in every open ball about $p$ the measure of
-ordered pairs $(y,z)$ in the ball with colors $i,j$ and distance below
-$h$ fails to be $o(h^3)$. Arbitrarily near $p$ there are centers whose
+In a finite independent Borel partition of almost all of the sphere, call
+a pair of labels $i,j$ *persistent at $p$* if in every open ball about $p$
+the measure of ordered pairs $(y,z)$ in the ball with colors $i,j$ and
+distance below $h$ fails to be $o(h^3)$ as $h\downarrow0$.
+For each persistent pair there are centers arbitrarily near $p$ whose
 unit-neighbor circle has zero $i$-mass and arbitrarily small $j$-mass.
 The parametrizing frames can be chosen in any prescribed conull set.
 ```
@@ -442,10 +474,14 @@ by independence.
 
 ## Limiting circles at a pole
 
-Choose a frame at a pole $p$ and parametrize its circle of unit neighbors by
-longitude. An angular trace is a joint weak $L^2$ limit of color indicators
-on circles whose frames and heights tend to this frame and to $1/2$.
-Each approximating circle must be covered almost everywhere by the classes.
+Choose a frame in which $p$ is the north pole. Its unit neighbors
+have height $1/2$ and horizontal radius $\sqrt{3}/2$. Two such points with
+longitude difference $\delta$ have inner product $(1+3\cos\delta)/4$,
+so a unit chord changes longitude by $\pm\theta$, where
+$\theta=\arccos(1/3)$. An *angular trace* is a joint weak $L^2$ limit of
+color indicators on circles whose frames tend to the chosen frame and
+whose heights tend to $1/2$. The classes must cover almost every point
+of each approximating circle.
 
 ```{prf:theorem} Compatibility across two limiting circles
 :label: thm-three-space-nine-angular-compatibility
@@ -531,7 +567,14 @@ Any two sets within either group intersect. The groups would again
 alternate, which the irrational double step excludes.
 ```
 
-## Lines through a projected center
+## Pencils of projected lines
+
+Stereographic projection from a point $q$ sends the circles through $q$
+to lines. If $q$ has the fifth color and there is no rainbow circle,
+every such line misses at least one of the other four colors. To use the
+same argument at a point in the essential support of the fifth class, we
+first pass to a limit. A pencil is the family of lines through one point
+in the projection plane.
 
 ```{prf:theorem} Four colors on projected lines
 :label: thm-three-space-nine-projected-lines
@@ -630,6 +673,13 @@ of the window. The positive area of $j$ forces one half to have label $j$
 almost everywhere. Almost every line through the limiting center then
 carries $j$, contradicting the occurrence of a different star edge.
 ```
+
+## From persistent pairs to a four-cycle
+
+At each point of the sphere, form the graph on the five labels whose edges
+are the persistent pairs. The pencil argument rules out accumulation of
+points where this graph contains a cycle. The spherical covering bound
+then forces a four-cycle at one of the remaining points.
 
 ```{prf:theorem} Finitely many cyclic centers
 :label: thm-three-space-nine-cycle-finiteness
@@ -848,7 +898,9 @@ $4$ almost everywhere on a neighborhood of the original direction. This
 excludes that direction from the essential support of the diagonal.
 ```
 
-For the next two statements choose an angular origin. Call an open interval
+### Unit chords between diagonal sectors
+
+Choose an angular origin. Call an open interval
 *pure* for a diagonal if that diagonal occurs almost everywhere on it.
 Write $D,E$ for the two diagonals, in either order, and
 $\theta=\arccos(1/3)$ for the angular unit step.
@@ -903,10 +955,6 @@ $2/3$ at $u=0$ and increases up to the chosen $u$. Thus $G(u,b,d)$ changes
 sign. Its interior zero gives two locally full points of color $4$ at unit
 distance as in [](#prop-three-space-nine-one-sided-chords).
 ```
-
-The graph realization and disk extension proofs adapt
-[OpenAI's plane-coloring formalization](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/PlaneColoring)
-under the [Apache License 2.0](LICENSE.txt).
 
 ```{prf:proposition} Width of a diagonal sector
 :label: prop-three-space-nine-short-layout
@@ -998,6 +1046,22 @@ there is an open interval of starting points for which three successive
 steps start on this arc. Almost every such start gives four states in
 strict order, which is impossible with three states.
 ```
+
+## Formalization and sources
+
+The two conjuncts of the main declaration record the two coloring
+conventions. The first excludes a Lebesgue measurable proper coloring with
+values in `Fin 8`. The second bounds Mathlib's chromatic number of the
+unit-distance graph, which allows arbitrary color classes. The transfer
+from an arbitrary coloring to independent Borel sets comes from the
+[earlier three-space entry](../three-space-coloring/index.md).
+
+The cubical fixed-point argument uses three modules adapted from
+[harfe's Lean formalization](https://github.com/harfe/fixed-point-theorems-lean4/tree/93a3eed3364281a9dbf9652bb52356a8db65057c).
+They carry the [original MIT license](CUBICAL-LICENSE.txt).
+The graph realizations, disk extensions and limits of continua adapt
+[OpenAI's plane-coloring formalization](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/PlaneColoring)
+under the [Apache License 2.0](LICENSE.txt).
 
 ```{literalinclude} ../../lean/Lemmata/ThreeSpaceNine/Main.lean
 :language: lean

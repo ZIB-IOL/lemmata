@@ -6,11 +6,11 @@ cross_lists: [math.MG]
 contributors:
   - {name: Nico Pelleriti, orcid: 0009-0000-5193-184X}
 abstract: >-
-  Every proper coloring of the unit-distance graph of Euclidean three-space
-  uses at least nine colors. This gives nine as a lower bound for both the
-  ordinary and the measurable chromatic numbers. The proof shows that a plane
-  circle meets all five classes of any independent Borel partition covering
-  almost all of the unit sphere.
+  The ordinary and measurable unit-distance chromatic numbers of Euclidean
+  three-space are at least nine. If five disjoint Borel sets cover almost all
+  of the unit sphere and each avoids unit chords, some plane circle meets all
+  five. A proper eight-coloring of three-space would produce a partition
+  violating this conclusion.
 license: Apache-2.0
 ai_use: >-
   The Lean formalization and exposition were prepared with Codex.
