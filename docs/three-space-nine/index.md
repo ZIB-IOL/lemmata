@@ -1,5 +1,5 @@
 ---
-title: Nine colors are necessary for Euclidean three-space
+title: The unit-distance graph of Euclidean three-space requires at least nine colors
 ---
 
 ```{include} ../_generated/provenance/three-space-nine.md
