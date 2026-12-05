@@ -106,9 +106,10 @@ for each label. Summing over the four labels proves the bound.
 
 Fix a center $x$ and a countable family of traces from the same spatial
 partition. Each trace is a joint weak $L^2$ limit of the eight color
-indicators on unit spheres with centers tending to $x$. Call a color active
-at $u$ if its coordinate is positive in at least one trace. Almost every
-unit direction has at most three active colors.
+indicators on unit spheres with centers tending to $x$. On each sampled
+sphere the classes cover almost every direction. Call a color active at
+$u$ if its coordinate is positive in at least one trace. Almost every unit
+direction has at most three active colors.
 ```
 
 ```{prf:proof} of [](#thm-three-space-nine-directional)
@@ -513,9 +514,10 @@ a period.
 ```{prf:theorem} At most two active angular colors
 :label: thm-three-space-nine-angular-size
 
-For five independent Borel classes covering almost all of the sphere,
-fix a countable family of traces at one frame. At almost every longitude
-at most two colors have positive mass in any member of the family.
+Fix a partition of almost all of the unit sphere into five independent Borel
+classes and a countable family of its angular traces at one frame. For almost
+every longitude $t$, at most two labels have positive mass at $t$ in at least
+one trace of the family.
 ```
 
 ```{prf:proof} of [](#thm-three-space-nine-angular-size)
@@ -536,14 +538,15 @@ the double step.
 ```{prf:theorem} Persistent triangles are impossible
 :label: thm-three-space-nine-angular-triangle
 
-For five independent spherical classes, the pairs persistent at any
-one pole form a triangle-free graph.
+In a partition of almost all of the unit sphere into five independent Borel
+classes, the pairs persistent at any one pole form a triangle-free graph.
 ```
 
 ```{prf:theorem} The fifth color at a persistent four-cycle
 :label: thm-three-space-nine-angular-square
 
-If four colors form a persistent cycle at a pole, some neighborhood
+In a partition of almost all of the unit sphere into five independent Borel
+classes, if four colors form a persistent cycle at a pole, some neighborhood
 of the pole has zero area in the remaining color.
 ```
 
