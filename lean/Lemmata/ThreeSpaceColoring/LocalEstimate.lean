@@ -55,8 +55,11 @@ theorem sphereAverage_localize {A K : Set Space} {x h : Space} (hx : x ∈ K) (h
 
 /-- A positive spherical average vanishes on the color. Thus on the color its
 forward shift is bounded by the centered second difference of the truncated average. -/
-theorem spherical_translation_estimate : SphericalTranslationEstimate := by
-  intro C i K hK δ hδ
+theorem ColorClasses.spherical_translation_estimate {k : ℕ} (C : ColorClasses k)
+    (i : Fin k) (K : Set Space) (hK : IsCompact K) (δ : ℝ) (hδ : 0 < δ) :
+    ∀ᶠ r in 𝓝[>] (0 : ℝ), ∀ h : Space, ‖h‖ ≤ 2*r →
+      (∫ x in K, (C.carrier i).indicator (fun _ => (1 : ℝ)) x *
+        sphereAverage (C.carrier i) (x+h)^2) ≤ δ*r^2 := by
   let A := C.carrier i
   let B := A ∩ cthickening 2 K
   let f := B.indicator (fun _ => (1 : ℂ))
@@ -103,6 +106,10 @@ theorem spherical_translation_estimate : SphericalTranslationEstimate := by
     _ ≤ _ := (secondDifference_energy_le hm h1 h2 hg hr hh).trans (by
       rw [mul_comm δ]
       exact mul_le_mul_of_nonneg_left hbound.le (sq_nonneg _))
+
+/-- The translation estimate for a seven-class palette. -/
+theorem spherical_translation_estimate : SphericalTranslationEstimate :=
+  fun C => C.spherical_translation_estimate
 
 /-- The remaining spherical obstruction suffices for the measurable lower bound. -/
 theorem measurableLowerBound_of_uniformSphereExclusion (hs : UniformSphereExclusion) :

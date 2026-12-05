@@ -1,0 +1,143 @@
+schema_version: 1
+id: three-space-nine
+lean_namespace: Lemmata.ThreeSpaceNine
+subject: math.CO
+cross_lists: [math.MG]
+contributors:
+  - {name: Nico Pelleriti, orcid: 0009-0000-5193-184X}
+abstract: >-
+  Every proper coloring of the unit-distance graph of Euclidean three-space
+  uses at least nine colors. This gives nine as a lower bound for both the
+  ordinary and the measurable chromatic numbers. The proof shows that a plane
+  circle meets all five classes of any independent Borel partition covering
+  almost all of the unit sphere.
+license: Apache-2.0
+ai_use: >-
+  The Lean formalization and exposition were prepared with Codex.
+pages:
+  - index.md
+exports:
+  - name: Lemmata.ThreeSpaceNine.three_space_chromatic_lower_bounds
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine
+  - name: Lemmata.ThreeSpaceNine.nine_of_no_eight_cores
+    kind: theorem
+    page: index.md
+    label: lem-three-space-nine-borel-reduction
+  - name: Lemmata.ThreeSpaceNine.fourfold_overlap_littleO
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-fourfold
+  - name: Lemmata.ThreeSpaceNine.directionalPalette_card_le_three
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-directional
+  - name: Lemmata.ThreeSpaceNine.IsTraceAt.cross_compatible
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-traces
+  - name: Lemmata.ThreeSpaceNine.sphere_partition_of_five_groups
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-groups
+  - name: Lemmata.ThreeSpaceNine.cube_cover_multiplicity
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-cube
+  - name: Lemmata.ThreeSpaceNine.sphere_cover_multiplicity
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-sphere-cover
+  - name: Lemmata.ThreeSpaceNine.exists_nonfillable_persistent_complex
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-persistent
+  - name: Lemmata.ThreeSpaceNine.sphere_alternatives_of_eight
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-alternatives
+  - name: Lemmata.ThreeSpaceNine.five_classes_rainbow_circle
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-rainbow-circle
+  - name: Lemmata.ThreeSpaceNine.monochromatic_unit_triangle
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-triangle
+  - name: Lemmata.ThreeSpaceNine.sphere_without_rainbow_of_eight
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-rainbow-reduction
+  - name: Lemmata.ThreeSpaceNine.closePairEnergy_littleO
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-pair-energy
+  - name: Lemmata.ThreeSpaceNine.PersistentPairAt.exists_avoiding_frame
+    kind: theorem
+    page: index.md
+    label: cor-three-space-nine-avoiding-frame
+  - name: Lemmata.ThreeSpaceNine.IsAngularTraceAt.cross_compatible
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-angular-compatibility
+  - name: Lemmata.ThreeSpaceNine.angularPalette_card_le_two
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-angular-size
+  - name: Lemmata.ThreeSpaceNine.persistent_triangle_impossible
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-angular-triangle
+  - name: Lemmata.ThreeSpaceNine.persistent_square_missing
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-angular-square
+  - name: Lemmata.ThreeSpaceNine.NoRainbowCircle.ae_line_exclusion
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-projected-lines
+  - name: Lemmata.ThreeSpaceNine.accumulating_pencils_star
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-pencil-star
+  - name: Lemmata.ThreeSpaceNine.accumulating_pencils_three_interactions
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-pencil-isolation
+  - name: Lemmata.ThreeSpaceNine.finite_nonforest_centers
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-cycle-finiteness
+  - name: Lemmata.ThreeSpaceNine.sphere_small_total_radius
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-sphere-packing
+  - name: Lemmata.ThreeSpaceNine.sphere_no_graph_approximations
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-sphere-approximation
+  - name: Lemmata.ThreeSpaceNine.exists_square_continua
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-square-continua
+  - name: Lemmata.ThreeSpaceNine.exists_angular_square
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-diagonal-states
+  - name: Lemmata.ThreeSpaceNine.diagonal_support_no_contact
+    kind: theorem
+    page: index.md
+    label: thm-three-space-nine-diagonal-contact
+  - name: Lemmata.ThreeSpaceNine.SquareTraces.no_three_pure_arcs
+    kind: theorem
+    page: index.md
+    label: prop-three-space-nine-one-sided-chords
+  - name: Lemmata.ThreeSpaceNine.SquareTraces.no_cross_pure_arcs
+    kind: theorem
+    page: index.md
+    label: prop-three-space-nine-cross-chords
+  - name: Lemmata.ThreeSpaceNine.SquareStrips.exists_short_layout
+    kind: theorem
+    page: index.md
+    label: prop-three-space-nine-short-layout
