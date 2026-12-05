@@ -1,0 +1,95 @@
+schema_version: 1
+id: aprile-facet-hitting
+lean_namespace: Lemmata.AprileFacetHitting
+subject: math.CO
+cross_lists: [math.OC, cs.CC]
+topics: [extended-formulations]
+note: >-
+  Follow-up to the questions on facet hitting in Sections 4 and 5 of @aprile2021extended.
+abstract: >-
+  The spanning-tree polytope of the square grid has integral and fractional facet hitting numbers
+  exponential in its area. Diamond chains show unbounded violations of subadditivity for graphic
+  3-sums. A cubic expansion of a six-row toroidal grid gives complete cographic matroids of rank
+  $36m+49$ with hitting number at least $2^m$. In the opposite direction, 0/1 pyramids have hitting
+  number two and can have exponential LP extension complexity. The formal statements cover all three
+  explicit families of subtour rows, their packing, the chain's binary cycle-space gluing, rank-row duality, and
+  the geometric pyramid separation. The graphical flacet and maximality arguments are given in prose.
+contributors:
+  - Sebastian Pokutta
+ai_use: >-
+  OpenAI Codex reconstructed the constructions from research discussions with Sebastian Pokutta
+  and wrote the proofs and Lean sources for this draft.
+pages: [index.md]
+exports:
+  - name: Lemmata.AprileFacetHitting.incompatible_of_cut
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-cut
+  - name: Lemmata.AprileFacetHitting.fractional_packing
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-packing
+  - name: Lemmata.AprileFacetHitting.square_tree_bounds
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-square
+  - name: Lemmata.AprileFacetHitting.strip_fractional
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-strip
+  - name: Lemmata.AprileFacetHitting.triangle_gluing
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-triangles
+  - name: Lemmata.AprileFacetHitting.piece_size
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-piece
+  - name: Lemmata.AprileFacetHitting.chain_fractional
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-chain
+  - name: Lemmata.AprileFacetHitting.unbounded_step
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-step
+  - name: Lemmata.AprileFacetHitting.torus_counts
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-counts
+  - name: Lemmata.AprileFacetHitting.port_fractional
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-ports
+  - name: Lemmata.AprileFacetHitting.dual_tight
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-dual
+  - name: Lemmata.AprileFacetHitting.pyramid_two
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-two
+  - name: Lemmata.AprileFacetHitting.hard_pyramids
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-pyramid
+  - name: Lemmata.AprileFacetHitting.pyramid_fractional
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-fractional-pyramid
+  - name: Lemmata.AprileFacetHitting.segment_cycles
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-cycles
+  - name: Lemmata.AprileFacetHitting.triangle_no_cut
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-cocircuit
+  - name: Lemmata.AprileFacetHitting.chain_shore_cycle
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-shore-cycle
+  - name: Lemmata.AprileFacetHitting.chain_complement_connected
+    kind: theorem
+    page: index.md
+    label: res-aprile-facet-hitting-shore-complement

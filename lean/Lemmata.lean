@@ -49,6 +49,15 @@ public import Lemmata.ApproxLimitsLP.Proof.Cut
 public import Lemmata.ApproxLimitsLP.Proof.Dilate
 public import Lemmata.ApproxLimitsLP.Proof.SDP
 public import Lemmata.ApproxLimitsLP.Statement
+public import Lemmata.AprileFacetHitting.Chain
+public import Lemmata.AprileFacetHitting.ChainShore
+public import Lemmata.AprileFacetHitting.CycleGluing
+public import Lemmata.AprileFacetHitting.FractionalPyramid
+public import Lemmata.AprileFacetHitting.Grid
+public import Lemmata.AprileFacetHitting.Incidence
+public import Lemmata.AprileFacetHitting.Main
+public import Lemmata.AprileFacetHitting.Pyramid
+public import Lemmata.AprileFacetHitting.Torus
 public import Lemmata.AverageCaseSTAB.Defs
 public import Lemmata.AverageCaseSTAB.Main
 public import Lemmata.AverageCaseSTAB.Proof.AverageDegree
