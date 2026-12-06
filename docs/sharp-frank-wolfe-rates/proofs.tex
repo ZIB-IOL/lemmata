@@ -885,6 +885,12 @@ For active sets the formal results include the projection profiles, axial short-
 
 \paragraph{Reproduction and dependencies.}
 The Lean modules are in \path{lean/Lemmata/FWSharpRates}. From the Lemmata repository root, run \texttt{tools/check.sh --entry sharp-frank-wolfe-rates --no-docs} to compile the modules, replay their declarations and check the axiom dependencies of the results bound in the manifest. The repository pins Lean 4.35.0 and mathlib. From \path{docs/sharp-frank-wolfe-rates}, run \texttt{python3 check\_entry.py} for both canonical prefixes and \texttt{python3 check\_rectangles.py} for the rational estimates used in the two invariant rectangles. Both scripts use Python's standard library. The optional numerical experiments in \texttt{check\_numerics.py} use mpmath.
+\paragraph{AI use.}
+The author used OpenAI Codex to develop the mathematical arguments, write the Lean proofs and exact-arithmetic certificates, and prepare the manuscript and the archive entry.
+
+\paragraph{Acknowledgements.}
+This research was conducted in the context of the Agentic AI in Mathematics (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH\({}^+\) (EXC-2046/2, project ID 390685689), funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under Germany's Excellence Strategy.
+
 \begin{thebibliography}{9}
 \bibitem{HRP} J. Halbey, C. Roux and S. Pokutta. \emph{Curvature-Dependent Lower Bounds for Frank--Wolfe}, arXiv:2605.10595v2, 2026, \S\S2--4. \url{https://arxiv.org/html/2605.10595v2}
 \bibitem{KDP} T. Kerdreux, A. d'Aspremont and S. Pokutta. \emph{Projection-Free Optimization on Uniformly Convex Sets}, AISTATS, PMLR 130 (2021), 19--27, Theorem 2.9. \url{https://proceedings.mlr.press/v130/kerdreux21a.html}

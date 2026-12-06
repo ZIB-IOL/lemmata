@@ -10,6 +10,10 @@ entry shows its own last change and links to the exact commit.
 
 Newest first. Add an item in the same pull request as the change it describes.
 
+## 2026-12-06
+
+- [Sharp Frank–Wolfe rates on uniformly convex balls](sharp-frank-wolfe-rates/index.md) now presents the lower bounds, the harmonic and log-adaptive equivalents, and the weak-growth upper bound on one page, with a table of rates and their hypotheses.
+
 ## 2026-12-05
 
 - [Facet hitting in matroid base polytopes and pyramids](aprile-facet-hitting/index.md) gives explicit grid, diamond-chain and cographic constructions, and a 0/1 pyramid separation.
