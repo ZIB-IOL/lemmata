@@ -1,0 +1,6 @@
+The machine model, Cook–Levin emitter and polynomial-time emitter compiler
+are adapted from RBarish-UTokyo/NPCompleteness-Lean4, revision
+3e603e795b44fedcf7d6dd65b7d1e30547ead925, under the Apache License 2.0.
+The adapted Lean files retain their attribution. Changes consist of module
+and namespace prefixes and import visibility. The original source hashes
+are recorded in lean/Lemmata/MinimumSOSBasis/Dependency/SOURCE_SHA256SUMS.
