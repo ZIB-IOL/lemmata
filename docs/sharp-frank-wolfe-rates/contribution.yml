@@ -1,0 +1,76 @@
+schema_version: 1
+id: sharp-frank-wolfe-rates
+lean_namespace: Lemmata.FWSharpRates
+subject: math.OC
+topics:
+- frank-wolfe
+note: Extends @halbey2026curvature and uses the growth conditions and step schedules of @wirth2023accelerated and @wirth2025adaptive.
+abstract: The original quadratic leading term extends to the repelling curvature range. Anisotropic objectives attain sharp
+  Hölder error-bound rates. Canonical harmonic and log-adaptive trajectories separate the two schedules on a single quartic-ball
+  quadratic. A sharper threshold estimate bounds the log-adaptive primal error. The manuscript also gives a two-atom finite-horizon
+  obstruction for maintained active sets.
+ai_use: AI assisted with the mathematical derivations, Lean proofs, certificate programs and explanatory text.
+pages:
+- index.md
+- quadratic.md
+- holder.md
+- open-loop.md
+- log-adaptive.md
+- active-sets.md
+exports:
+- name: Lemmata.FWSharpRates.planar_quadratic_witness
+  kind: theorem
+  page: quadratic.md
+  label: thm-sharp-frank-wolfe-rates-quadratic
+- name: Lemmata.FWSharpRates.anisotropic_heb
+  kind: theorem
+  page: holder.md
+  label: thm-sharp-frank-wolfe-rates-heb
+- name: Lemmata.FWSharpRates.hebRoot_uniform
+  kind: theorem
+  page: holder.md
+  label: thm-sharp-frank-wolfe-rates-root
+- name: Lemmata.FWSharpRates.anisotropic_attracting_lower
+  kind: theorem
+  page: holder.md
+  label: thm-sharp-frank-wolfe-rates-attracting
+- name: Lemmata.FWSharpRates.sharp_heb_frank_wolfe
+  kind: theorem
+  page: holder.md
+  label: thm-sharp-frank-wolfe-rates-sharp-heb
+- name: Lemmata.FWSharpRates.concrete_heb_upper
+  kind: theorem
+  page: holder.md
+  label: thm-sharp-frank-wolfe-rates-upstream-upper
+- name: Lemmata.FWSharpRates.inverse_prescribed_run
+  kind: theorem
+  page: open-loop.md
+  label: thm-sharp-frank-wolfe-rates-inverse
+- name: Lemmata.FWSharpRates.IntervalCert.quartic_first_step_enclosure
+  kind: theorem
+  page: open-loop.md
+  label: thm-sharp-frank-wolfe-rates-first
+- name: Lemmata.FWSharpRates.inverse_rate_from_nodes
+  kind: theorem
+  page: open-loop.md
+  label: thm-sharp-frank-wolfe-rates-node-rate
+- name: Lemmata.FWSharpRates.fw_log_weak_upper
+  kind: theorem
+  page: log-adaptive.md
+  label: thm-sharp-frank-wolfe-rates-log
+- name: Lemmata.FWSharpRates.fw_geometric_critical_on
+  kind: theorem
+  page: log-adaptive.md
+  label: thm-sharp-frank-wolfe-rates-critical
+- name: Lemmata.FWSharpRates.axial_short_limit
+  kind: theorem
+  page: active-sets.md
+  label: thm-sharp-frank-wolfe-rates-axial
+- name: Lemmata.FWSharpRates.chord_transfer_budget
+  kind: theorem
+  page: active-sets.md
+  label: thm-sharp-frank-wolfe-rates-budget
+- name: Lemmata.FWSharpRates.curved_active_step
+  kind: theorem
+  page: active-sets.md
+  label: thm-sharp-frank-wolfe-rates-representation
