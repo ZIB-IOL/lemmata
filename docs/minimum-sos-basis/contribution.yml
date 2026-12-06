@@ -1,0 +1,70 @@
+schema_version: 1
+id: minimum-sos-basis
+lean_namespace: Lemmata.MinimumSOSBasis
+subject: cs.CC
+cross_lists: [math.OC, math.CO]
+contributors:
+  - name: Nico Pelleriti
+    orcid: 0009-0000-5193-184X
+abstract: >-
+  Finding a smallest monomial basis for a sum-of-squares polynomial is NP-hard,
+  even for homogeneous quartics supplied with a rational SOS decomposition.
+  For an SOS polynomial $p$ of degree at most four, the minimum basis size equals the
+  fewest nonzero diagonal entries in a positive semidefinite Gram matrix $Q$
+  representing $p=z^\top Qz$, where $z$ lists all monomials of degree at most two.
+  The reduction produces graph quartics whose nonzero coefficients are $1$ or $2$. Their
+  minimum basis size equals the number of vertices plus the fewest edges whose
+  deletion leaves a disjoint union of cliques.
+ai_use: >-
+  The Lean formalization and this entry were developed with OpenAI Codex.
+acknowledgements: >-
+  The Cook–Levin and Turing-machine formalizations build on
+  [NPCompleteness-Lean4](https://github.com/RBarish-UTokyo/NPCompleteness-Lean4/tree/3e603e795b44fedcf7d6dd65b7d1e30547ead925).
+license: CC-BY-4.0
+pages:
+  - index.md
+exports:
+  - name: Lemmata.MinimumSOSBasis.HasSOSBasis
+    kind: definition
+    page: index.md
+    label: def-minimum-sos-basis-global
+  - name: Lemmata.MinimumSOSBasis.globalSOSBasis_np_hard
+    kind: theorem
+    page: index.md
+    label: thm-minimum-sos-basis
+  - name: Lemmata.MinimumSOSBasis.graph_quartic_sos
+    kind: theorem
+    page: index.md
+    label: prop-minimum-sos-basis-sos
+  - name: Lemmata.MinimumSOSBasis.graph_global_basis_iff
+    kind: theorem
+    page: index.md
+    label: thm-minimum-sos-basis-global-identity
+  - name: Lemmata.MinimumSOSBasis.graphQuartic_globalSOSBasis_np_hard
+    kind: theorem
+    page: index.md
+    label: thm-minimum-sos-basis-global-restricted
+  - name: Lemmata.MinimumSOSBasis.globalSOSBasis_explicit_hardness
+    kind: theorem
+    page: index.md
+    label: thm-minimum-sos-basis-explicit
+  - name: Lemmata.MinimumSOSBasis.Hardness.SparseGramLanguage
+    kind: definition
+    page: index.md
+    label: def-minimum-sos-basis-language
+  - name: Lemmata.MinimumSOSBasis.hasSOSBasis_iff_gram
+    kind: theorem
+    page: index.md
+    label: thm-minimum-sos-basis-equivalence
+  - name: Lemmata.MinimumSOSBasis.graph_quartic_optimum_identity
+    kind: theorem
+    page: index.md
+    label: thm-minimum-sos-basis-gram-identity
+  - name: Lemmata.MinimumSOSBasis.sparseGram_np_hard
+    kind: theorem
+    page: index.md
+    label: thm-minimum-sos-basis-gram
+  - name: Lemmata.MinimumSOSBasis.graphQuartic_sparseGram_np_hard
+    kind: theorem
+    page: index.md
+    label: thm-minimum-sos-basis-gram-restricted
