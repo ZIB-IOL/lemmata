@@ -1911,6 +1911,7 @@ public import Lemmata.TensorRank.Statement
 public import Lemmata.ThreeSpaceColorBounds.Approximation
 public import Lemmata.ThreeSpaceColorBounds.ChromaticNumbers
 public import Lemmata.ThreeSpaceColorBounds.Clique
+public import Lemmata.ThreeSpaceColorBounds.ContactCubes
 public import Lemmata.ThreeSpaceColorBounds.Contacts
 public import Lemmata.ThreeSpaceColorBounds.Grid
 public import Lemmata.ThreeSpaceColorBounds.LocalMarker

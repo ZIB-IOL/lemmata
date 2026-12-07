@@ -7,7 +7,7 @@ topics: [unit-distance-graphs]
 contributors:
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
 abstract: >-
-  The ordinary unit-distance chromatic number of Euclidean three-space is at least three more than the measurable unit-chord chromatic number of its unit sphere. Every proper coloring constant on the cell interiors of a locally finite, full-dimensional closed convex tiling requires at least ten colors. Every open neighborhood of a unit sphere contains a finite unit-distance graph requiring at least six colors. A weighted drawing criterion also gives a sufficient finite condition for ten ordinary colors in unrestricted three-space.
+  The ordinary unit-distance chromatic number of Euclidean three-space is at least three more than the measurable unit-chord chromatic number of its unit sphere. Nine proper Borel colors on the closed unit neighborhood of a unit cube force positive-length contact on a circle of common unit neighbors. Colorings by countable unions of polytopes require ten colors already on a cube of side three. Every proper coloring constant on the cell interiors of a locally finite, full-dimensional closed convex tiling requires at least ten colors. Every open neighborhood of a unit sphere contains a finite unit-distance graph requiring at least six colors. A weighted drawing criterion also gives a sufficient finite condition for ten ordinary colors in unrestricted three-space.
 license: Apache-2.0
 ai_use: >-
   The mathematical arguments, Lean formalization and exposition were developed with OpenAI Codex.
@@ -32,10 +32,34 @@ exports:
     kind: theorem
     page: index.md
     label: thm-three-space-color-bounds-overlap
+  - name: Lemmata.ThreeSpaceColorBounds.Contacts.positive_circle_contact_in_unit_cube
+    kind: theorem
+    page: index.md
+    label: thm-three-space-color-bounds-circle-contact
+  - name: Lemmata.ThreeSpaceColorBounds.Contacts.ten_le_of_null_contacts_in_unit_cube
+    kind: theorem
+    page: index.md
+    label: cor-three-space-color-bounds-circle-ten
+  - name: Lemmata.ThreeSpaceColorBounds.Contacts.eventually_diameter_le_of_one_lt
+    kind: theorem
+    page: index.md
+    label: lem-three-space-color-bounds-component-diameter
+  - name: Lemmata.ThreeSpaceColorBounds.Contacts.four_spatial_closures_in_cube
+    kind: theorem
+    page: index.md
+    label: thm-three-space-color-bounds-cube-closures
   - name: Lemmata.ThreeSpaceColorBounds.Contacts.uncountable_contact_of_nine
     kind: theorem
     page: index.md
     label: thm-three-space-color-bounds-contact
+  - name: Lemmata.ThreeSpaceColorBounds.Contacts.ten_for_countable_convex_pieces
+    kind: theorem
+    page: index.md
+    label: thm-three-space-color-bounds-convex-pieces
+  - name: Lemmata.ThreeSpaceColorBounds.Contacts.ten_for_polytopes_on_cube
+    kind: theorem
+    page: index.md
+    label: cor-three-space-color-bounds-polytopal-cube
   - name: Lemmata.ThreeSpaceColorBounds.Contacts.ten_for_convex_tiling
     kind: theorem
     page: index.md

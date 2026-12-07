@@ -4,7 +4,7 @@ public import Lemmata.ThreeSpaceColorBounds.Contacts
 public import Mathlib.Analysis.Convex.Strict.Extreme
 public import Mathlib.Analysis.Convex.Topology
 
-/-! # Ten colors for colorings subordinate to locally finite polytopes -/
+/-! # Ten colors for countable convex pieces and locally finite tilings -/
 @[expose] public section
 namespace Lemmata.ThreeSpaceColorBounds.Contacts
 open Lemmata.ThreeSpaceColoring Metric Set Filter
@@ -79,6 +79,100 @@ theorem finite_cell_contact (v : Finset Space) (x : Space)
     apply inter_extremePoints_subset_extremePoints_of_subset (𝕜 := ℝ) hin
     exact ⟨hz.1, (StrictConvexSpace.extremePoints_closedBall_eq_sphere (x := x) (r := (1:ℝ))).symm ▸ hz.2⟩
   · exact (exterior_contact_subsingleton (convex_convexHull ℝ _) x hout).finite
+
+/-- A connected monochromatic piece stays on one side of the unit sphere
+about any point of its color closure, including a limit of different pieces. -/
+private theorem piece_side_of_mem_closure {A P : Set Space} (hP : IsPreconnected P) (hPA : P ⊆ A)
+    (hind : ∀ x ∈ A, ∀ y ∈ A, dist x y ≠ 1) {x : Space} (hx : x ∈ closure A) :
+    P ⊆ closedBall x 1 ∨ ∀ z ∈ P, 1 ≤ dist z x := by
+  let inside : Set Space := ⋂ z ∈ P, {w | dist z w ≤ 1}
+  let outside : Set Space := ⋂ z ∈ P, {w | 1 ≤ dist z w}
+  have cl₁ : IsClosed inside := isClosed_biInter fun _ _ =>
+    isClosed_le (continuous_const.dist continuous_id) continuous_const
+  have cl₂ : IsClosed outside := isClosed_biInter fun _ _ =>
+    isClosed_le continuous_const (continuous_const.dist continuous_id)
+  have sub : A ⊆ inside ∪ outside := by
+    intro w hw
+    by_cases h : ∀ z ∈ P, dist z w ≤ 1
+    · exact Or.inl (mem_iInter₂.mpr h)
+    · push Not at h
+      obtain ⟨v, hv, hfar⟩ := h
+      right
+      apply mem_iInter₂.mpr
+      intro u hu
+      change 1 ≤ dist u w
+      by_contra! hnear
+      obtain ⟨z, hz, he⟩ := hP.intermediate_value hu hv (f := fun z => dist z w)
+        (by fun_prop) ⟨hnear.le, hfar.le⟩
+      exact hind z (hPA hz) w hw he
+  rcases closure_minimal sub (cl₁.union cl₂) hx with h | h
+  · left
+    change x ∈ ⋂ z ∈ P, {w | dist z w ≤ 1} at h
+    simpa only [mem_iInter, mem_ofPred_eq, subset_def, mem_closedBall] using h
+  · right
+    change x ∈ ⋂ z ∈ P, {w | 1 ≤ dist z w} at h
+    simpa only [mem_iInter, mem_ofPred_eq] using h
+
+/-- Ten colors are necessary on the closed unit neighborhood of a unit cube
+when each Borel class is a countable union of convex pieces, each with
+countably many extreme points. The pieces may accumulate. -/
+theorem ten_for_countable_convex_pieces {k : ℕ} (a : Space) (A : Fin k → Set Space)
+    (hm : ∀ i, MeasurableSet (A i)) (hd : Pairwise (Function.onFun Disjoint A))
+    (hi : ∀ i, ∀ x ∈ A i, ∀ y ∈ A i, dist x y ≠ 1)
+    (cover : ∀ z ∈ cthickening 1 (closedUnitCube a), ∃ i, z ∈ A i)
+    (P : Fin k → ℕ → Set Space) (pieces : ∀ i, A i = ⋃ n, P i n)
+    (cv : ∀ i n, Convex ℝ (P i n)) (ext : ∀ i n, ((P i n).extremePoints ℝ).Countable) :
+    10 ≤ k := by
+  have countable (i) (z : Space) (hz : z ∈ closure (A i)) : (A i ∩ sphere z 1).Countable := by
+    rw [pieces i, iUnion_inter]
+    apply countable_iUnion
+    intro n
+    have hsub : P i n ⊆ A i := pieces i ▸ subset_iUnion (P i) n
+    exact countable_cell_contact (cv i n) (ext i n) z
+      (piece_side_of_mem_closure (cv i n).isPreconnected hsub (hi i) hz)
+  apply ten_le_of_null_contacts_in_unit_cube a A hm hd hi cover
+  intro x _ U i hcl
+  rcases hcl with hx | hy
+  · exact null_trace_of_countable_contacts (fun t => (contactCircle_distances x U t).1) (countable i _ hx)
+  · exact null_trace_of_countable_contacts (fun t => (contactCircle_distances x U t).2) (countable i _ hy)
+
+/-- In particular, countable unions of polytopes need ten labels on this bounded region.
+Measurability follows from the polytopal representation. -/
+theorem ten_for_countable_polytopes {k : ℕ} (a : Space) (A : Fin k → Set Space)
+    (hd : Pairwise (Function.onFun Disjoint A))
+    (hi : ∀ i, ∀ x ∈ A i, ∀ y ∈ A i, dist x y ≠ 1)
+    (cover : ∀ z ∈ cthickening 1 (closedUnitCube a), ∃ i, z ∈ A i)
+    (pieces : ∀ i, ∃ v : ℕ → Finset Space, A i = ⋃ n, convexHull ℝ (v n : Set Space)) :
+    10 ≤ k := by
+  choose v hv using pieces
+  have hm (i) : MeasurableSet (A i) := by
+    rw [hv i]
+    exact MeasurableSet.iUnion fun n => ((v i n).finite_toSet.isCompact_convexHull ℝ).isClosed.measurableSet
+  exact ten_for_countable_convex_pieces a A hm hd hi cover _ hv (fun _ _ => convex_convexHull ℝ _)
+    (fun i n => (v i n).finite_toSet.countable.mono (extremePoints_convexHull_subset (𝕜 := ℝ)))
+
+/-- On a closed cube of side three, a proper coloring by countable unions of
+polytopes requires at least ten colors. -/
+theorem ten_for_polytopes_on_cube {k : ℕ} (a : Space) (A : Fin k → Set Space)
+    (hd : Pairwise (Function.onFun Disjoint A))
+    (hi : ∀ i, ∀ x ∈ A i, ∀ y ∈ A i, dist x y ≠ 1)
+    (cover : ∀ z : Space, (∀ j, z j ∈ Icc (a j - 1) (a j + 2)) → ∃ i, z ∈ A i)
+    (pieces : ∀ i, ∃ v : ℕ → Finset Space, A i = ⋃ n, convexHull ℝ (v n : Set Space)) :
+    10 ≤ k := by
+  apply ten_for_countable_polytopes a A hd hi _ pieces
+  intro z hz
+  have cl : IsClosed (closedUnitCube a) := by
+    change IsClosed {u : Space | ∀ j, u j ∈ Icc (a j) (a j + 1)}
+    simp only [ofPred_forall]
+    exact isClosed_iInter fun j => isClosed_Icc.preimage (PiLp.continuous_apply 2 _ j)
+  rw [cl.cthickening_eq_biUnion_closedBall (by norm_num : (0 : ℝ) ≤ 1)] at hz
+  obtain ⟨x, hx, hr⟩ := mem_iUnion₂.mp hz
+  apply cover z
+  intro j
+  have h := (PiLp.dist_apply_le z x j).trans (show dist z x ≤ 1 from hr)
+  rw [Real.dist_eq, abs_le] at h
+  have hcoord := hx j
+  exact ⟨by linarith [h.1, hcoord.1], by linarith [h.2, hcoord.2]⟩
 
 /-- A Borel coloring respecting the labels of its incident cells needs ten colors
 if every cell has only countably many extreme points. -/
