@@ -1,7 +1,7 @@
 module
 
 public import Lemmata.GF128Rank.ProjectedRank14
-public import Lemmata.GF128Rank.ProjectedRank13Compute
+public import Lemmata.GF128Rank.NativePlanes
 public import Lemmata.GF128Rank.Rank13Full
 public import Lemmata.GF128Rank.Rank13StarSpec
 

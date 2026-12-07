@@ -1,7 +1,7 @@
 module
 
 public import Lemmata.GF128Rank.ProjectedRank13
-public import Lemmata.GF128Rank.ClosedChecks.PlanesCompute
+public import Lemmata.GF128Rank.NativePlanes
 
 @[expose] public section
 

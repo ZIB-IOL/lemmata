@@ -2,9 +2,9 @@ module
 
 public import Lemmata.GF128Rank.CodeColumnSemantics
 public import Lemmata.GF128Rank.AxisResidual
-public import Lemmata.GF128Rank.FinalCutCompute
+public import Lemmata.GF128Rank.NativeCuts
 public import Lemmata.GF128Rank.RankThreeFactors
-public import Lemmata.GF128Rank.ParityOrbitCompute
+
 public import Lemmata.GF128Rank.PackedCodes
 public import Lemmata.GF128Rank.ParityKernel
 public import Lemmata.GF128Rank.LowerReduction

@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.RankOneCensusCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.OperatorWords
 public import Lemmata.GF128Rank.Rank14Intersection
 

@@ -1,10 +1,10 @@
 module
 
-public import Lemmata.GF128Rank.SmallMatrixCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Std.Tactic.BVDecide
 public meta import Std.Tactic.BVDecide.Reflect
 public import Lemmata.GF128Rank.ProjectionPrune
-public import Lemmata.GF128Rank.FieldWordOps
+
 public meta import Std.Tactic.BVDecide
 
 /-! SmallMatrixBits -/
@@ -51,20 +51,80 @@ theorem matrixWord_ofMatrixWord (w : UInt64) :
   simp [matrixWord, Nat.toUInt64]
 
 private theorem matrixRow_bound (w i : UInt64) : (matrixRow w i).toBitVec < 128 := by
-  unfold matrixRow
-  bv_decide
+  change ((w >>> (7 * i)) &&& 127).toNat < 128
+  exact Nat.lt_of_le_of_lt (UInt64.and_le_right (a := w >>> (7 * i)) (b := 127)) (by decide)
 
 theorem matrixRow_eq (w : UInt64) (i : Fin 7) :
     (matrixRow w i.val.toUInt64).toBitVec =
       (packedRows (m := 7) (n := 7) (ofMatrixWord w) i).zeroExtend 64 := by
-  revert i
-  apply allFin7 <;> simp [matrixRow, packedRows, ofMatrixWord, Nat.toUInt64, UInt64.toBitVec_ofNat'] <;> bv_decide
+  apply BitVec.eq_of_getLsbD_eq
+  intro j hj
+  have hi := i.isLt
+  have hm := Nat.testBit_two_pow_sub_one 7 j
+  change Nat.testBit 127 j = decide (j < 7) at hm
+  have he : (matrixRow w i.val.toUInt64).toBitVec.getLsbD j =
+      (w.toBitVec.getLsbD (7 * i.val + j) && decide (j < 7)) := by
+    change (matrixRow w i.val.toUInt64).toNat.testBit j =
+      (w.toNat.testBit (7 * i.val + j) && decide (j < 7))
+    simp [matrixRow, hm, Nat.mod_eq_of_lt (by omega : 7 * i.val < 64), Nat.add_comm]
+  rw [he]
+  by_cases hk : j < 7
+  · have hs : i.val * 7 + j < 49 := by omega
+    simp [packedRows, ofMatrixWord, BitVec.getLsbD_extractLsb', hj, hk, hs, Nat.mul_comm]
+  · simp [packedRows, BitVec.getLsbD_extractLsb', hk]
+
+/-- Each packed transpose term moves one diagonal. Determine the source index
+of each output bit before seeing the input word. -/
+private def transposeMoves : List (BitVec 64 × Nat × Nat) :=
+  [(0x40000000000, 36, 0), (0x80800000000, 30, 0), (0x101010000000, 24, 0),
+    (0x202020200000, 18, 0), (0x404040404000, 12, 0), (0x808080808080, 6, 0),
+    (0x1010101010101, 0, 0), (0x20202020202, 0, 6), (0x404040404, 0, 12),
+    (0x8080808, 0, 18), (0x101010, 0, 24), (0x2020, 0, 30), (0x40, 0, 36)]
+
+private def transposeMove (w : BitVec 64) (p : BitVec 64 × Nat × Nat) : BitVec 64 :=
+  (((w &&& p.1) >>> p.2.1) <<< p.2.2)
+
+private def transposeSource (i : Nat) (p : BitVec 64 × Nat × Nat) : Option Nat :=
+  let j := i - p.2.2 + p.2.1
+  if p.2.2 ≤ i && p.1.getLsbD j then some j else none
+
+private theorem transposeMoves_eq (w : UInt64) :
+    (matrixTranspose w).toBitVec = transposeMoves.foldr (fun p t => transposeMove w.toBitVec p ||| t) 0 := by
+  simp [matrixTranspose, transposeMoves, transposeMove, UInt64.toBitVec_ofNat,
+    BitVec.or_assoc, BitVec.shiftLeft_eq', BitVec.ushiftRight_eq']
+
+private theorem transposeMove_get (w : BitVec 64) (p : BitVec 64 × Nat × Nat)
+    (i : Nat) (hi : i < 64) :
+    (transposeMove w p).getLsbD i = ((transposeSource i p).map w.getLsbD).getD false := by
+  simp only [transposeMove, BitVec.getLsbD_shiftLeft, BitVec.getLsbD_ushiftRight,
+    BitVec.getLsbD_and, transposeSource, hi, decide_true, Bool.true_and]
+  by_cases hl : p.2.2 ≤ i
+  · rw [Nat.add_comm p.2.1]
+    cases hm : p.1.getLsbD (i - p.2.2 + p.2.1) <;> simp [hl, Nat.not_lt.mpr hl, hm]
+  · simp [hl]
+
+private theorem transposeMoves_get (w : BitVec 64) (ps : List (BitVec 64 × Nat × Nat))
+    (i : Nat) (hi : i < 64) :
+    (ps.foldr (fun p t => transposeMove w p ||| t) 0).getLsbD i =
+      (ps.filterMap (transposeSource i)).any w.getLsbD := by
+  induction ps with
+  | nil => simp
+  | cons p ps ih =>
+    simp only [List.foldr_cons, BitVec.getLsbD_or, transposeMove_get w p i hi, ih, List.filterMap_cons]
+    cases transposeSource i p <;> rfl
+
+private theorem transposeIndices :
+    ∀ i j : Fin 7, transposeMoves.filterMap (transposeSource (7 * i.val + j.val)) =
+      [7 * j.val + i.val] := by decide +kernel
 
 theorem transposeBit (w : UInt64) (i j : Fin 7) :
     (ofMatrixWord (matrixTranspose w)).getLsbD (7 * i.val + j.val) =
       (ofMatrixWord w).getLsbD (7 * j.val + i.val) := by
-  revert i j
-  apply allFin7 <;> apply allFin7 <;> simp [ofMatrixWord, matrixTranspose, Fin.val_ofNat] <;> bv_decide
+  have hi : 7 * i.val + j.val < 49 := by have := i.isLt; have := j.isLt; omega
+  have hj : 7 * j.val + i.val < 49 := by have := i.isLt; have := j.isLt; omega
+  simp only [ofMatrixWord, BitVec.getLsbD_setWidth, hi, hj, decide_true, Bool.true_and,
+    transposeMoves_eq, transposeMoves_get _ _ _ (by omega : 7 * i.val + j.val < 64),
+    transposeIndices, List.any_cons, List.any_nil, Bool.or_false]
 
 theorem matrixRowSum_bound (w selector : UInt64) :
     (matrixRowSum w selector).toBitVec < 128 := by

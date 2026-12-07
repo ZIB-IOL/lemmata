@@ -1,8 +1,8 @@
 module
 
-public import Lemmata.GF128Rank.FastAtomCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.OperatorWords
-public meta import Lemmata.GF128Rank.FastAtomCompute
+public meta import Lemmata.GF128Rank.NativeWords
 
 @[expose] public section
 

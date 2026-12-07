@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.KernelFormsCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.RankOneCensus
 
 @[expose] public section

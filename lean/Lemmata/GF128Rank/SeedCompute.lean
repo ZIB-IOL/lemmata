@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.PackedOperators
+public import Lemmata.GF128Rank.NativeWords
 
 @[expose] public section
 

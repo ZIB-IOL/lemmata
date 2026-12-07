@@ -1,7 +1,7 @@
 module
 
 public import Lemmata.GF128Rank.AnchorAgenda
-public import Lemmata.GF128Rank.AnchorAgendaDataCompute
+public import Lemmata.GF128Rank.NativePlanes
 
 @[expose] public section
 

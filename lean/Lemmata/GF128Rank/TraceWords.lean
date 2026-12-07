@@ -3,7 +3,7 @@ module
 public import Lemmata.GF128Rank.OrbitTransport
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.RingTheory.Trace.Defs
-public import Lemmata.GF128Rank.TraceWordsCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.PackedCodes
 public import Lemmata.GF128Rank.OperatorWords
 

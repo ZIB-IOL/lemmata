@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.ParityOrbitCompute
+public import Lemmata.GF128Rank.NativeCuts
 
 @[expose] public section
 

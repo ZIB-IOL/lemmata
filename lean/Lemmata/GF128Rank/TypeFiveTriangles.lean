@@ -1,15 +1,15 @@
 module
 
 public import Lemmata.GF128Rank.DirectEdges
-public import Lemmata.GF128Rank.DirectEdgesFastCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.FastAtom
 public import Lemmata.GF128Rank.RankDropGeometry
 public import Lemmata.GF128Rank.SmallMatrix
 public meta import Std.Tactic.BVDecide
-public import Lemmata.GF128Rank.NearRankTwoCompute
+public import Lemmata.GF128Rank.NativePlanes
 public import Lemmata.GF128Rank.MatrixRankNative
 public import Lemmata.GF128Rank.TraceWords
-public import Lemmata.GF128Rank.TypeFiveTrianglesQuickCompute
+
 public import Std.Data.HashSet.Lemmas
 public import Lemmata.GF128Rank.TypeFiveReindex
 public import Lemmata.GF128Rank.FastRankTwo
@@ -162,9 +162,64 @@ private theorem directFormMask_complete (P : BitVec 49) (a b f : BitVec 7)
       simpa only [show (b == a) = false from beq_eq_false_iff_ne.mpr hab.symm,
       show (b == a ^^^ b) = false from beq_eq_false_iff_ne.mpr hbs,Bool.false_or] using hh x b (generatedActionTable_sound P x b hx) (by simp)
 
+private theorem mem_maskFormsWord_of_bit (word : UInt64) (offset n i : Nat)
+    (hi : i < 8 * n) (hb : word.toNat.testBit i = true) :
+    BitVec.ofNat 7 (offset + i) ∈ maskFormsWord word offset n := by
+  induction n generalizing word offset i with
+  | zero => omega
+  | succ n ih =>
+    have hn : word ≠ 0 := by
+      intro hz
+      subst word
+      simp at hb
+    simp only [maskFormsWord, beq_iff_eq, hn, if_false]
+    by_cases h : i < 8
+    · apply List.mem_append_left
+      let k := (word &&& 255).toNat
+      have hk : k < 256 := by
+        unfold k
+        rw [UInt64.toNat_and]
+        exact Nat.lt_of_le_of_lt Nat.and_le_right (by decide)
+      have hbit : k.testBit i = true := by
+        unfold k
+        rw [UInt64.toNat_and, Nat.testBit_and, hb]
+        change (255 : Nat).testBit i = true
+        rw [show (255 : Nat) = 2 ^ 8 - 1 by decide, Nat.testBit_two_pow_sub_one]
+        exact decide_eq_true h
+      rw [show byteBitIndices[k]! = bitsetIndices 3 k by
+        simp [byteBitIndices, getElem!_pos, hk]]
+      exact List.mem_map.mpr ⟨i, mem_bitsetIndices.mpr ⟨h,hbit⟩, rfl⟩
+    · apply List.mem_append_right
+      have hbit : (word >>> 8).toNat.testBit (i - 8) = true := by
+        rw [UInt64.toNat_shiftRight, Nat.testBit_shiftRight]
+        simpa [show 8 + (i - 8) = i by omega] using hb
+      have hm := ih (word >>> 8) (offset + 8) (i - 8) (by omega) hbit
+      rwa [show offset + 8 + (i - 8) = offset + i by omega] at hm
+
 private theorem mem_maskForms_of_bit (mask : BitVec 128) (f : BitVec 7)
-    (h : mask.getLsbD f.toNat = true) : f ∈ maskForms mask :=
-  List.mem_map.mpr ⟨f.toNat,mem_bitsetIndices.mpr ⟨f.toFin.isLt,h⟩,by simp⟩
+    (h : mask.getLsbD f.toNat = true) : f ∈ maskForms mask := by
+  let i := f.toNat
+  have hi : i < 128 := f.isLt
+  have hb : mask.toNat.testBit i = true := h
+  unfold maskForms
+  by_cases hlo : i < 64
+  · apply List.mem_append_left
+    have hh : mask.toNat.toUInt64.toNat.testBit i = true := by
+      rw [Nat.toUInt64, UInt64.toNat_ofNat', Nat.testBit_mod_two_pow, decide_eq_true hlo, Bool.true_and]
+      exact hb
+    exact (by simp [i] : BitVec.ofNat 7 (0 + i) = f) ▸
+      mem_maskFormsWord_of_bit _ 0 8 i hlo hh
+  · apply List.mem_append_right
+    have hu : mask.toNat >>> 64 < 2 ^ 64 := by
+      rw [Nat.shiftRight_eq_div_pow, Nat.div_lt_iff_lt_mul (by decide)]
+      exact mask.isLt
+    have hh : (mask.toNat >>> 64).toUInt64.toNat.testBit (i - 64) = true := by
+      rw [UInt64.toNat_ofNat_of_lt' hu, Nat.testBit_shiftRight,
+        show 64 + (i - 64) = i by omega]
+      exact hb
+    exact (by rw [show 64 + (i - 64) = i by omega]; simp [i] :
+      BitVec.ofNat 7 (64 + (i - 64)) = f) ▸
+      mem_maskFormsWord_of_bit _ 64 8 (i - 64) (by omega) hh
 
 private def canonicalPair (x y : BitVec 7) : BitVec 7 × BitVec 7 :=
   let z := x ^^^ y
@@ -676,13 +731,11 @@ private theorem remainingEdges_complete (q r d : BitVec 49)
   simp only [beq_iff_eq, matrixRankNative_eq, packedRankRows_eq, packedExactRank_operator]
   split
   · rename_i hfour
-    apply (mem_distinctEdges_iff _ _).mpr
     apply mem_rankTwoEdgesFast_complete _ _ _ hd _ (by simp)
     rw [DirectOperatorSummand, operator_sub_eq_add, hfour, hd, hq']
   · rename_i hnot
     split
     · rename_i hfour
-      apply (mem_distinctEdges_iff _ _).mpr
       apply mem_rankTwoEdgesFast_complete _ _ _ hd _ (by simp)
       rw [DirectOperatorSummand, operator_sub_eq_add, hfour, hd, hr']
     · exact rankThreeTwoSplits_complete q d (by omega) hd hq'
@@ -742,7 +795,7 @@ private theorem typeFiveFirstEdges_complete (p q w : BitVec 49)
     (hq : finrank F₂ (range (packedOperator (q ^^^ w))) ≤ 4) :
     w ∈ typeFiveFirstEdges p q := by
   apply List.mem_filter.mpr
-  exact ⟨(mem_distinctEdges_iff _ _).mpr (typeFiveNeighbor_complete _ _ _ hr hd hq),
+  exact ⟨typeFiveNeighbor_complete _ _ _ hr hd hq,
     decide_eq_true (by rwa [matrixRankNative_eq, packedRankRows_eq, packedExactRank_operator])⟩
 
 /-- The finite triangle search contains the grouped matrices of every

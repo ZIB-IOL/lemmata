@@ -240,7 +240,7 @@ theorem packedColumn_xor (x y : BitVec 49) (j : Fin 7) :
 
 theorem mem_packedImage_iff (w : BitVec 49) (a : BitVec 7) :
     a ∈ packedImage w ↔ powerBasis.equivFun.symm (rowVector a) ∈ LinearMap.range (packedOperator w) := by
-  rw [packedImage, List.mem_eraseDups, mem_spanWords_iff]
+  rw [packedImage, mem_spanWords_iff, (buildEchelon_spec _).2]
   have hspan : rowSpan (List.ofFn (packedColumn w)) =
       (LinearMap.range (packedOperator w)).map powerBasis.equivFun.toLinearMap := by
     have hr : span F₂ (Set.range (packedOperator w ∘ powerBasis)) =

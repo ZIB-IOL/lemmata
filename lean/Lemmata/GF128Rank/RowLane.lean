@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.RowLaneCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.RowBatchRank
 public import Lemmata.GF128Rank.RowBatchFast
 public meta import Std.Tactic.BVDecide
@@ -31,7 +31,15 @@ private theorem repeatByte_low (a : UInt64) : lowBytes (repeatByte a) := by
 private theorem lowBytes_xor (a b : UInt64) (ha : lowBytes a) (hb : lowBytes b) :
     lowBytes (a ^^^ b) := by
   unfold lowBytes at *
-  bv_decide
+  apply UInt64.toBitVec_inj.mp
+  apply BitVec.eq_of_getLsbD_eq
+  intro i _
+  have ea := congrArg (fun x : UInt64 => x.toBitVec.getLsbD i) ha
+  have eb := congrArg (fun x : UInt64 => x.toBitVec.getLsbD i) hb
+  simp only [UInt64.toBitVec_and, BitVec.getLsbD_and, UInt64.toBitVec_zero, BitVec.getLsbD_zero] at ea eb
+  simp only [UInt64.toBitVec_and, UInt64.toBitVec_xor, BitVec.getLsbD_and,
+    BitVec.getLsbD_xor, Bool.and_xor_distrib_right, ea, eb, UInt64.toBitVec_zero, BitVec.getLsbD_zero]
+  rfl
 
 private theorem repeatByte_lane (w : UInt64) (i : Fin 8) :
     lane (repeatByte w) i = w.toBitVec.setWidth 7 := by
@@ -61,7 +69,9 @@ private theorem packRowLanes_data (choices : List UInt64) (i : Fin 8) (word : UI
 
 private theorem topWordRow_xor (a b : UInt64) (r : Fin 7) :
     topWordRow (a ^^^ b) r = topWordRow a r ^^^ topWordRow b r := by
-  fin_cases r <;> simp [topWordRow,matrixRow,Fin.val_ofNat,Nat.toUInt64] <;> bv_decide
+  apply BitVec.eq_of_getLsbD_eq
+  intro j hj
+  simp [topWordRow, matrixRow, UInt64.shiftRight_xor, hj, Bool.and_xor_distrib_right]
 
 private theorem bottomRows_zero (w : UInt64) (h : w >>> 21 = 0) :
     bottomRowBasis w = [] := by

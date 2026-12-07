@@ -1,12 +1,12 @@
 module
 
 public import Lemmata.GF128Rank.RelationMaskSemantics
-public import Lemmata.GF128Rank.Rank13LineGraphCompute
+public import Lemmata.GF128Rank.NativePlanes
 public import Lemmata.GF128Rank.WordTrieSpec
 public import Lemmata.GF128Rank.Rank13PlaneTerminal
 public import Lemmata.GF128Rank.RankThreeFactors
-public import Lemmata.GF128Rank.Rank13CensusCompute
-public meta import Lemmata.GF128Rank.Rank13CensusCompute
+
+public meta import Lemmata.GF128Rank.NativePlanes
 public import Mathlib.LinearAlgebra.Projection
 public import Lemmata.GF128Rank.GroupedLowRank
 public import Mathlib.Data.List.Sublists

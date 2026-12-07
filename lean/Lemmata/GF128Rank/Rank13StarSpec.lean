@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.Rank13StarCompute
+public import Lemmata.GF128Rank.NativePlanes
 public import Lemmata.GF128Rank.WordTrieSpec
 public import Lemmata.GF128Rank.EdgeEnumeration
 

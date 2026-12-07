@@ -1,15 +1,15 @@
 module
 
-public import Lemmata.GF128Rank.WordLogCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Init.Data.Nat.Bitwise.Lemmas
-public import Lemmata.GF128Rank.MatrixRankNativeCompute
+
 public import Lemmata.GF128Rank.SmallMatrix
 public import Lemmata.GF128Rank.FastAtom
 public import Lemmata.GF128Rank.SmallRank
 public import Lemmata.GF128Rank.FastRankTwo
 public meta import Std.Tactic.BVDecide
-public meta import Lemmata.GF128Rank.MatrixRankNativeCompute
-public meta import Lemmata.GF128Rank.FastAtomCompute
+public meta import Lemmata.GF128Rank.NativeWords
+
 
 /-! WordLog -/
 

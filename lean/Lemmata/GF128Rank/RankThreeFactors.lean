@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.RankThreeFactorsCompute
+public import Lemmata.GF128Rank.NativePlanes
 public import Lemmata.GF128Rank.RankTwoFactors
 public import Lemmata.GF128Rank.OperatorWords
 public import Mathlib.Data.Fin.VecNotation

@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.GroupedZeroCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.GroupedRank13Zero
 public import Lemmata.GF128Rank.KernelForms
 public import Lemmata.GF128Rank.ProjectedAtoms

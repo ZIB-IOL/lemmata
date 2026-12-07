@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.GroupedLowRankCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.GroupedZero
 public import Lemmata.GF128Rank.SmallRank
 public import Lemmata.GF128Rank.LowRankCover

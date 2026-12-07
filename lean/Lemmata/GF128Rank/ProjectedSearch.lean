@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.ProjectedSearchCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.SmallMatrix
 public import Lemmata.GF128Rank.FastRankTwo
 public import Lemmata.GF128Rank.GroupExclusion
@@ -345,7 +345,7 @@ theorem projectedHits_complete (budget : Nat) (groups : SplitBox) (shifts : List
     (hv : WordChoices (groups.map groupContributions) values)
     (hr : searchSmallRank budget (f ^^^ sumPackedWords values) = true) :
     ⟨f ^^^ sumPackedWords values, f, values⟩ ∈ projectedHits budget groups shifts := by
-  unfold projectedHits
+  unfold projectedHits projectedHitsWith
   apply List.mem_flatMap.mpr
   refine ⟨f,hf,?_⟩
   simp only [beq_iff_eq, hn, ite_false]

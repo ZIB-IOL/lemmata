@@ -2,12 +2,12 @@ module
 
 public import Lemmata.GF128Rank.TypeFiveNormalize
 public import Lemmata.GF128Rank.TraceConjugation
-public import Lemmata.GF128Rank.TypeFiveTraceCompute
-public import Lemmata.GF128Rank.TypeFiveLowerCompute
+public import Lemmata.GF128Rank.NativePlanes
+
 public import Lemmata.GF128Rank.TypeFiveReindex
 public import Lemmata.GF128Rank.TypeFiveTriangles
 public import Lemmata.GF128Rank.MatrixRankNative
-public import Lemmata.GF128Rank.TypeFivePlaneFeasibleCompute
+
 public import Lemmata.GF128Rank.ListReindex
 
 /-! TypeFiveMinimal -/
