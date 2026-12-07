@@ -206,6 +206,9 @@ tools/check.sh --changed                  # your entry, and every entry that imp
 that imports it; it checks everything by itself when you change something every entry
 depends on (the Lake configuration, the toolchain, `checker/`, `tools/`). `tools/check.sh`
 without options checks every entry, as the cluster does, and takes much longer.
+It also prints each entry's compile time and warns above 4 hours, added up over its modules
+(about 30 minutes on 8 cores): talk to a maintainer before such an entry is merged.
+`--timing` compiles the covered entries afresh, so all of their modules count.
 
 If the repository gets large, clone it partially: `git clone --filter=blob:none …` fetches
 older versions of files only when they are needed, and every local check works as in a full

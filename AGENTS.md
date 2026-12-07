@@ -438,6 +438,13 @@ verified"). When you change something every entry depends on (`lean/lakefile.tom
 toolchain, `checker/`, `tools/`), it checks everything by itself. `tools/check.sh` without
 options checks every entry, as the cluster does; `--entry <id>` checks a given entry.
 
+**Compile time.** After the build, `tools/check.sh` prints how long each entry's modules took
+to compile in that run, added up, and warns above 4 hours (about 30 minutes on 8 cores): such
+an entry costs the cluster hours whenever it compiles. It is a warning, not an error; if your
+entry gets it, say so in the pull request, with the time, and a maintainer decides whether to
+merge it. Modules compiled before the run do not count, so for a new entry run
+`tools/check.sh --entry <id> --timing --no-docs` once: it compiles the entry's modules afresh.
+
 `tools/check.sh` runs, in order and stopping at the first failure:
 
 | Step | Fails when |
