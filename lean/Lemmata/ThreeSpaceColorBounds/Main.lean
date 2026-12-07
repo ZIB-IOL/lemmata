@@ -9,6 +9,9 @@ public import Lemmata.ThreeSpaceColorBounds.Grid
 public import Lemmata.ThreeSpaceColorBounds.Clique
 public import Lemmata.ThreeSpaceColorBounds.ChromaticNumbers
 public import Lemmata.ThreeSpaceColorBounds.NineObstructions
+public import Lemmata.ThreeSpaceColorBounds.Spheres.Consequences
+public import Lemmata.ThreeSpaceColorBounds.Spheres.Iteration
+public import Lemmata.ThreeSpaceColorBounds.Spheres.Transfer
 
 /-! # The spatial and spherical unit-distance chromatic numbers -/
 

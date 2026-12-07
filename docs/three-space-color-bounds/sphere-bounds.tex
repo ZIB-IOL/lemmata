@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,booktabs,array,xcolor,fancyhdr,enumitem}
+\usepackage[a4paper,margin=25mm,top=23mm,bottom=22mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Unit-distance colorings of spheres in arbitrary dimension},pdfauthor={Sebastian Pokutta}]{hyperref}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{213342}\definecolor{accent}{HTML}{17665F}\definecolor{dim}{HTML}{56636B}
+\titleformat{\section}{\Large\bfseries\color{ink}}{}{0pt}{}\titlespacing*{\section}{0pt}{4pt}{7pt}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{}{0pt}{}\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{dim}Unit-distance colorings of spheres}\fancyhead[R]{\small\sffamily\color{dim}Sebastian Pokutta}\fancyfoot[R]{\small\sffamily\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 0.6pt minus 0.4pt}\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\R}{\mathbb R}\newcommand{\Ss}{\mathbb S}\newcommand{\cl}[1]{\overline{#1}}\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\ts}{\textstyle}
+\begin{document}
+\thispagestyle{plain}
+{\fontsize{25}{29}\selectfont\bfseries\color{ink} Unit-distance colorings of spheres\\in arbitrary dimension\par}
+\vspace{3pt}
+{\sffamily Sebastian Pokutta\enspace$\cdot$\enspace\href{https://orcid.org/0000-0001-7365-3000}{ORCID 0000-0001-7365-3000}\enspace$\cdot$\enspace Research draft, 7 December 2026\par}
+\vspace{6pt}
+Distances on a sphere are Euclidean chord distances. A proper coloring gives different colors to every pair at distance one. Write $\Ss^{d-1}$ for the unit sphere in $\R^d$ and $\chi_{\rm m}$ for the least size of an everywhere proper coloring measurable for completed surface measure.
+
+\subsection*{The unrestricted comparison}
+For every $d\ge3$, the ordinary chromatic number of space and the measurable chromatic number of its unit sphere satisfy
+\[
+  \boxed{\ \chi(\R^d)\ \ge\ d+\chi_{\rm m}(\Ss^{d-1})\ }.
+\]
+On a round $m$-sphere of radius $r>1/\sqrt2$ and intrinsic dimension $m\ge3$, the unit neighbors of any point form an $(m-1)$-sphere of radius $r'=\sqrt{1-1/(4r^2)}$. The measurable chromatic numbers satisfy
+\[
+  \chi_{\rm m}(\Ss^m(r))\ \ge\ m+\chi_{\rm m}(\Ss^{m-1}(r')).
+\]
+Iteration gives $\chi_{\rm m}(\Ss^{d-1})\ge\binom d2+2$. In particular the written argument gives $\boldsymbol{\chi_{\rm m}(\Ss^3)\ge8}$ and $\boldsymbol{\chi(\R^4)\ge12}$. Pages 5--9 give the analytic proof. The Lean deduction of twelve assumes the two palette reductions and the five-color base case. The local bounds below have unconditional Lean proofs.
+
+\subsection*{Two triangular lower bounds}
+For $d\ge3$, let $Q$ be a closed axis-parallel unit cube in $\R^d$ and $D=Q+\cl B(0,1)$ its closed unit neighborhood.
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.6em,itemsep=3pt,topsep=2pt]
+\item \textbf{On the sphere.} If every color is a countable union of spherical polytopes, a proper coloring of $\Ss^{d-1}$ requires at least $\binom{d+1}{2}$ colors. A spherical polytope here is the spherical convex hull of finitely many unit vectors in a common open hemisphere. Its edges follow great circles.
+\item \textbf{In the ambient space.} If every color is a countable union of Euclidean polytopes, a proper coloring of $D$ requires at least $\binom{d+2}{2}$ colors. This also holds for Borel classes made of countably many convex pieces, each with at most countably many extreme points. In particular a cube of side three already forces this bound, since it contains a translate of $D$.
+\end{enumerate}
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}lrrrr@{}}\toprule
+Ambient dimension $d$ & 3 & 4 & 5 & 6\\\midrule
+Spherical polytopes on $\Ss^{d-1}$ & 6 & 10 & 15 & 21\\
+Euclidean polytopes on $D$ & 10 & 15 & 21 & 28\\\bottomrule
+\end{tabular}\end{center}
+\subsection*{A space-to-sphere inequality}
+In the ambient convex-piece setting above, for every $d\ge2$ the palette size $k$ also satisfies
+\[
+ k\ \ge\ d+1+\chi_{\rm m}(\Ss^{d-1}).
+\]
+The $d+1$ comes from a meeting point of $d+1$ ambient color closures inside the cube. For each of these labels the trace on the unit sphere about that point is countable.
+
+\newpage
+\section*{The common-neighbor circle}
+Let $p_1,\ldots,p_j$ be the vertices of a regular unit simplex, and set $M_j=\bigcap_{i=1}^j \{z:\norm{z-p_i}=1\}$. Subtracting the squared-distance equations shows that $z-\bar p$ is perpendicular to every $p_i-\bar p$, where $\bar p$ is the barycenter. The variance identity gives $\sum_i\norm{p_i-\bar p}^2=(j-1)/2$. The summands are equal, and hence $M_j$ is a round $(d-j)$-sphere of radius
+\[
+ r_j=\sqrt{\frac{j+1}{2j}}. \tag{1}
+\]
+For $p_{j+1}\in M_j$ write $u$ for its unit direction from $\bar p$. The directions in the next section have inner product $h_j=1-1/(2r_j^2)=1/(j+1)$ with $u$. Its radius is $r_j\sqrt{1-h_j^2}=r_{j+1}$. Thus the common neighbors of $d-1$ vertices form a circle of radius $\sqrt{d/(2(d-1))}$. A unit chord on this circle turns through $\theta=\arccos(1/d)$.
+
+\textbf{Terminal obstruction.} For $d\ge3$, the rational cosine $1/d$ lies strictly between $0$ and $1/2$. By Niven's theorem $\theta/\pi$ is irrational. A measurable two-coloring of almost every point on the circle that avoids unit chords would alternate under $t\mapsto t+\theta$ almost everywhere. Each color set would be invariant modulo null sets under the ergodic rotation $t\mapsto t+2\theta$. Its measure would therefore be zero or full, contrary to alternation. At $d=2$, the step is $\pi/3$ and six alternating half-open arcs do give a two-coloring.
+
+\subsection*{The multiplicity lemma}
+Let $M$ be a round $m$-sphere, $m\ge1$, of radius $r>1/\sqrt2$. If finitely many disjoint Borel unit-independent sets cover almost all of $M$, then $m+1$ distinct relative closures meet at one point. The spatial analogue gives $d+1$ closures at a point of the prescribed cube $Q$ when the palette covers $D$ up to a volume-null set.
+
+For the spherical assertion normalize the radius to one and put $b=1/r<\sqrt2$. Smooth each color indicator by averaging a common random rotation in a shrinking neighborhood of the identity. Write $f_{i,n}$ for the resulting fractions. They are continuous, sum to one, and satisfy $f_{i,n}(x)+f_{i,n}(y)\le1$ whenever $\norm{x-y}=b$. Each rotation preserves chord lengths. The common rotation law is absolutely continuous with respect to Haar measure, whose orbit at every point is uniform. On a common subsequence $f_{i,n}\to1_{A_i}$ almost everywhere. For example, take continuous approximate identities on the compact orthogonal group. Translation continuity in $L^1$ gives $L^1$ convergence and the required subsequence. The Lean proof uses differentiation of Haar measure in operator-norm balls.
+
+Choose $0<\alpha<1/k$ and $b<a<\sqrt2$. At all sufficiently late scales each connected component of $\{f_{i,n}>\alpha\}$ has diameter at most $a$. Otherwise choose $u_n,v_n$ in such a component with $\norm{u_n-v_n}>a$, passing to a limit $u_n\to u$. Every neighborhood of $u$ has positive $A_i$-measure by absolute continuity of the orbit law and shrinking support. Choose $z\in A_i$ close enough to $u$ with $f_{i,n}(z)\to1$. Eventually the distances from $z$ to $u_n,v_n$ straddle $b$. Some $q_n$ in the component is exactly $b$ from $z$, contradicting $f_{i,n}(q_n)>\alpha$ and the pair inequality.
+
+\newpage
+\section*{From multiplicity to a positive-length contact}
+The open components at a fixed late scale cover the sphere. Take a finite subcover, a subordinate partition of unity $(w_i)$, and a representative unit vector $v_i$ in each member. The weighted average $h(x)=\sum_i w_i(x)v_i$ satisfies $\ip{h(x)}x>0$ because each active representative is at distance $<\sqrt2$ from $x$. Its radial normalization is homotopic to the identity and hence onto. If at most $m$ members met at every point, its image would lie in a finite union of proper linear subspaces of $\R^{m+1}$, an impossibility. Meeting components have distinct labels since components of one label are disjoint. A convergent sequence of meeting points and a constant subsequence of labels give the stated $m+1$ closures.
+
+For the cube use small translations in place of rotations. On a slightly enlarged cube of side $s>1$, choose $1<a<s$. The same diameter proof applies on this compact cube. The open components cannot meet opposite faces. The Lebesgue covering lemma for the cube therefore gives $d+1$ meeting components. Take $s\downarrow1$ and a convergent subsequence to place the meeting point in $Q$. For $s$ sufficiently close to one, all the averaging balls on the larger cube are contained in $D$.
+
+\textbf{Spatial contact theorem.} Suppose a proper Borel coloring on $D$ uses fewer than $\binom{d+2}{2}$ colors. There exist $d-1$ pairwise unit-separated vertices with $p_1\in Q$, and a class $A$ whose ambient closure contains one of the vertices, such that $A$ has positive arc length on $M_{d-1}$. Countably many uncovered points in $D$ are allowed. On $\Ss^{d-1}$, the corresponding threshold is $\binom{d+1}{2}$. Here $p_1=0$ is an external center, and we require one of $p_2,\ldots,p_{d-1}$ to lie in the relative closure of the detected spherical class.
+
+\textbf{Proof.} Assume all such endpoint contacts have zero length. Select $p_1$ at a common point of $d+1$ spatial color closures. At any earlier stage, fix a regular completion of the chosen vertices to a terminal circle. Rotations within the direction space of $M_j$ fix all earlier vertices and rotate this completion through other valid completions. A uniformly rotated point of the fixed template circle is uniform on $M_j$. Fubini implies that a Borel set with zero length on every rotated template has zero surface measure on $M_j$. This applies to every previously selected endpoint color, and to any holes of zero length on all terminal circles.
+
+Discard the previously selected colors and apply the multiplicity lemma on $M_j$. Its radius (1) is strictly greater than $1/\sqrt2$. At $p_{j+1}$ we obtain $d-j+1$ fresh labels whose relative closures, and hence ambient closures, contain $p_{j+1}$. Continue to the terminal circle. The number of discarded labels is
+\[
+ (d+1)+d+\cdots+3=\binom{d+2}{2}-3.
+\]
+The final circle needs three remaining labels almost everywhere. This contradicts the assumed palette size. Starting on the sphere omits the first $d+1$ labels. All later vertices and the terminal circle lie in the unit sphere about $p_1$, so $D$ suffices for the entire spatial argument.
+
+\newpage
+\section*{Why polytopes eliminate the contact}
+Let $P$ be a connected piece of an independent color $A$ and $x\in\cl A$. For any $y\in A$, the continuous function $p\mapsto\norm{p-y}$ on $P$ avoids one. Thus its values are all below one or all above one. The sets of centers satisfying each weak inequality everywhere on $P$ are closed. Their union contains $\cl A$. Consequently $P$ lies inside the closed unit ball about $x$ or outside its interior.
+
+For a Euclidean convex piece on the inside, every contact point is extreme, by strict convexity of the ball. A piece on the outside has at most one contact point, since the midpoint of two distinct contacts would be inside. Each convex piece with countably many extreme points therefore has countable contact. A countable union retains this property, contrary to positive arc length.
+
+For a spherical polytope write $P=\{v/\norm v:v\in\operatorname{conv} V\}$, where $V$ is a finite set of unit vectors in a common open hemisphere. It is connected. For $x,u\in\Ss^{d-1}$, the cap $\norm{x-u}\le1$ is given by $\ip ux\ge1/2$. If $P$ lies in this cap, every $v\in\operatorname{conv}V$ has $\ip vx\ge1/2$ and $\norm v\le1$. If its direction is a contact, $\ip vx=\norm v/2$, so $\norm v=1$. Strict convexity of the unit ball forces $v\in V$. If $P$ lies on the other side, two distinct contact directions $u,w$ would have a normalized midpoint in $P$ with inner product strictly greater than $1/2$. Indeed $u+w\ne0$ and $\norm{u+w}<2$ while $\ip{u+w}x=1$. This gives the spherical lower bound.
+
+\subsection*{Comparison with the measurable spherical number}
+For the spatial convex-piece palette choose $d+1$ labels meeting at $x\in Q$. Their union has countable trace on the sphere about $x$. The remaining $k-d-1$ independent Borel sets cover it up to that countable set. They extend to an everywhere proper coloring for completed surface measure. To see the completion, prescribe the old labels at their rotation-density-one points, a conull set. For any finite set of test vertices choose a sufficiently small random rotation. With positive probability all prescribed labels on the finite set are preserved, and every vertex avoids the exceptional set almost surely. Pulling back the resulting finite coloring satisfies all edge constraints and prescriptions there. Compactness of the product of finite label spaces realizes every finite condition at once. The result agrees almost everywhere with the original Borel labels.
+
+\subsection*{Formalization and sources}
+The accompanying Lean 4 package proves both polytope bounds, both contact statements, and the convex-piece space-to-sphere comparison. The topological, averaging and completion proofs build on Nico Pelleriti's \href{https://lemmata.iol.berlin/three-space-nine}{three-space result}, the earlier \href{https://github.com/ZIB-IOL/lemmata/tree/c975a8a81ac249b394d7a5b896c6738c38f93533/lean/Lemmata/ThreeSpaceColoring}{spherical and spatial infrastructure}, and Sebastian Pokutta's \href{https://lemmata.iol.berlin/three-space-color-bounds}{local contact and transfer theorems}. Henry Bass contributed the ordinary-coloring transfer used in the three-dimensional work. The higher-dimensional proofs and exposition were developed with OpenAI Codex.
+\newpage
+\section*{An arbitrary spatial coloring gives measurable cores}
+Here is a proof of the unrestricted comparison. It has two parts. First, an arbitrary proper $k$-coloring of $\R^d$ gives $k$ disjoint Borel unit-independent sets covering almost all of $\R^d$. Second, a palette of that kind yields a completed-surface-measurable coloring of $\Ss^{d-1}$ with $k-d$ colors. The first part works for $d\ge2$ and the second for $d\ge3$. In $d\ge4$ the first part also follows from \href{https://arxiv.org/abs/2610.12301}{Davies, Theorem 1.1}, and in $d=3$ from \href{https://arxiv.org/abs/2610.18907}{Koshelev et al.} The proof below gives a single route using planar rigidity.
+
+\textbf{Small translations and continuous vectors.} Let an additive group $G$ with a translation-invariant metric act unitarily by $T$ on a Hilbert space. Write $P$ for the orthogonal projection onto the closed subspace of vectors whose orbit is continuous at zero. For every $v$ and every $\epsilon>0$,
+\[
+ Pv\in C_\epsilon:=\cl{\operatorname{conv}}\{T_h v: |h|<\epsilon\}. \tag{2}
+\]
+To prove this, choose the minimum-norm element $w$ in $C=\bigcap_{\epsilon>0}C_\epsilon$. The intersection contains $v$. Write $m_\epsilon=\inf_{C_\epsilon}\|\cdot\|$. Then $m_\epsilon\uparrow\|w\|$ as $\epsilon\downarrow0$ because bounded minimizers along $\epsilon=1/n$ have weak cluster points in $C$ and the norm is weakly lower semicontinuous. If $|h|<\epsilon/2$, translation sends $C_{\epsilon/2}$ into $C_\epsilon$, so $(w+T_hw)/2\in C_\epsilon$. The parallelogram law gives $\|T_hw-w\|^2\le4(\|w\|^2-m_\epsilon^2)$. Thus $w$ is a continuous vector. For any continuous vector $a$, $\langle a,T_hv\rangle\to\langle a,v\rangle$. Membership in every $C_\epsilon$ implies $\langle a,w\rangle=\langle a,v\rangle$. Hence $w=Pv$. In a Koopman representation, (2) also shows that $P$ preserves the order interval $[0,1]$ in $L^2$ and fixes constants.
+
+\textbf{One plane of rotations.} Let $L=\overline{\mathbb Q}\cap\R$, $E=L+iL$, $B=L^{d-2}$ and $G=E\times B$. Let $K$ be the algebraic complex numbers of modulus one. Restrict the given coloring to $G$. On the compact metrizable space of all proper $k$-colorings of this countable set, take a probability $\mu$ invariant under translations by $G$ and rotations by $K$ of the first factor. Such a probability exists because the discrete semidirect product $G\rtimes K$ is solvable and hence amenable. The actions are homeomorphisms. In $L^2(\mu)$ let $e_i$ be the indicator of color $i$ at the origin. It is rotation-fixed, $\sum_i e_i=1$, and $\langle e_i,T_h e_i\rangle=0$ at every algebraic unit vector.
+
+Let $P_E$ project onto vectors continuous for translations in $E$. Use OpenAI's planar spectral rigidity in its polarized form. For $b$ rotation-fixed and orthogonal to the $E$-continuous vectors, one has $\langle b,T_z Yb\rangle=0$ for $z\ne0$ and any unitary $Y$ commuting with plane translations and rotations. Indeed the diagonal rigidity theorem applies to $b+\lambda Yb$, and polarization gives the displayed assertion. These are precisely the hypotheses of the \href{https://github.com/ZIB-IOL/lemmata/blob/c975a8a81ac249b394d7a5b896c6738c38f93533/lean/Lemmata/ThreeSpaceColoring/Transfer/HN3/Rigidity.lean}{formalized twisted residual theorem}, derived from \href{https://github.com/openai/math/blob/main/lean/OAI/Analysis/PlaneSpectrum/Ergodicity.lean}{OpenAI's planar theorem}.
+
+Write $f_i=P_Ee_i$. The projection commutes with all translations because those operators and their inverses preserve the continuous subspace. Rotations preserve the subspace by covariance and hence fix $e_i-f_i$. Taking $Y=T_y$ for $y\in B$ shows, by the orthogonal decomposition of $e_i$, that $\langle f_i,T_{(z,y)}f_i\rangle=0$ whenever $(z,y)$ is an algebraic unit vector with $z\ne0$.
+
+\newpage
+\section*{Making all the remaining translations continuous}
+Let $P_B$ project onto vectors continuous for the whole additive group $B$, and put $v_i=P_B f_i$. Fix an algebraic unit vector $(z,y)$ with $z\ne0$. For a sufficiently small $b\in B$, put
+\[
+ z_b=\sqrt{\frac{1-\|y+b\|^2}{1-\|y\|^2}}\,z.
+\]
+The real algebraic numbers are closed under positive square roots. Thus $z_b$ is algebraic, $(z_b,y+b)$ is a unit vector, and $z_b\to z$. Fix $f=f_i$. Since $f$ is horizontally continuous and translations commute,
+\[
+ |\langle f,T_{(z,y+b)}f\rangle|
+ \le \|f\|\,\|(T_z-T_{z_b})f\|\longrightarrow 0.
+\]
+Apply (2) in $B$ to the continuous linear functional $w\mapsto\langle f,T_{(z,y)}w\rangle$ (or its conjugate, according to convention). The supremum of its absolute value on the translates $T_bf$ with $|b|<\epsilon$ tends to zero. Consequently $\langle f,T_{(z,y)}P_Bf\rangle=0$. As $T_{(z,y)}P_Bf$ belongs to the $B$-continuous subspace, $\langle v_i,T_{(z,y)}v_i\rangle=0$ as well.
+
+The bounded projection $P_B$ commutes with horizontal translations. Hence $v_i$ is continuous in both coordinate groups, and the triangle inequality gives joint continuity. Each orbit $H_i(x)=T_xv_i$ extends by uniform continuity from $G$ to $\R^d$ as an $L^2(\mu)$-valued map. Positivity, the unit upper bound and $\sum_i H_i(x)=1$ persist by norm closure. At every real unit vector $h$ and every $x\in\R^d$ we have $\langle H_i(x),H_i(x+h)\rangle=0$ by continuity, translation invariance of the inner product, and density of algebraic unit vectors with nonzero planar part (use rational stereographic coordinates).
+
+\textbf{Sampling a single Borel palette.} These fields have jointly measurable representatives $H_i(x,\omega)$. For example, approximate each continuous $L^2$-valued map by countably valued Borel maps with error $2^{-j}$ in $L^2$ at every $x$, choose representatives for the countably many values, and take their pointwise limits wherever they exist. Summability of the $L^1(\mu)$ errors between successive approximations gives an almost-sure limit for each $x$. Select the first positive coordinate, with a default on the exceptional set. For a countable dense family of unit directions, Fubini gives a single $\omega$ at which every direction in that family has zero Lebesgue measure of monochromatic pairs, on every bounded box. If $A$ is a sampled class, translations of $1_A$ are continuous in $L^1_{\rm loc}$. Approximation by dense directions gives $|A\cap(A-h)|=0$ for \emph{every} unit $h$. The density-one points of $A$ form a Borel independent set because two such points differing by $h$ would give density one in that null intersection. The density-one sets remain disjoint and cover almost all of space. This completes the ordinary-to-Borel transfer in arbitrary dimension.
+
+\subsection*{The amount of spatial overlap}
+Suppose now that $A_1,\ldots,A_k$ are such cores, and let $p_i^r(x)$ be their relative volumes in $B(x,r)$. For $d\ge3$ there are a compact box $K_0$, constants $c,\alpha>0$, and $r_j\downarrow0$ with
+\[
+ |K_0\cap\{x:\#\{i:p_i^{r_j}(x)>\alpha\}\ge d\}|\ge c\, r_j^{d-1}. \tag{3}
+\]
+Indeed put a horizontal $(d-1)$-cube of side two at every height in $[0,1]$. The uniform component-diameter proof on page 2 and the cube-cover lemma on each horizontal slice force $d$ colors above $1/(2k)$ at a point in every slice, at every sufficiently late scale. Ball averages vary by at most $C_d |h|/r$ for $|h|\le r$, by the volume of the translated-ball symmetric difference. Each such point supplies a ball of radius $c' r$ with $d$ labels above $1/(4k)$. Use heights spaced $3r$ apart and sum the volumes of the disjoint balls, taking $c'<1$. This proves (3).
+
+\newpage
+\section*{Spherical smoothing and the palette bound}
+Write $\sigma$ for unit-sphere probability. Choose a bounded ball $B_0$ containing $K_0+\cl B(0,2)$ and set $g_i=\sigma*1_{A_i\cap B_0}$. On $K_0$ this is the fraction of $x+\Ss^{d-1}$ in color $i$. It vanishes on all of $A_i$, since the color is unit-independent. With $s=(d-1)/2$, one has $g_i\in H^s(\R^d)$. Indeed $|\widehat\sigma(\xi)|\le C_d(1+|\xi|)^{-s}$ since the spherical integral is a constant times $|\xi|^{1-d/2}J_{d/2-1}(2\pi|\xi|)$ and the Bessel factor is $O(|\xi|^{-1/2})$ at infinity. See the \href{https://dlmf.nist.gov/10.9#E4}{Poisson integral} and \href{https://dlmf.nist.gov/10.17#E3}{large-argument expansion}.
+
+For $g\in H^s$ vanishing on a measurable $A$, its weak derivatives of orders through $m=\lfloor s\rfloor$ vanish almost everywhere on $A$. For a first derivative this follows by absolute continuity on almost every coordinate line and differentiation at density points of the zero set. Iterate this argument through order $m$. The Fourier multiplier of translation through $h$ minus the Taylor polynomial of degree $m$ is $e^{it}-\sum_{a=0}^m(it)^a/a!$, $t=2\pi h\cdot\xi$. It is $O(|t|^s)$ on the real line and $o(|t|^s)$ near zero. Plancherel and dominated convergence, uniformly in the direction of $h$, now give
+\[
+ \sup_{\|h\|\le r}\int_A |g(y+h)|^2\,dy=o(r^{2s}).
+\]
+Averaging this estimate over $h\in B(0,r)$ for $A_i,g_i$ and changing variables yields
+\[
+ \int_{K_0}p_i^r(x)g_i(x)^2\,dx=o(r^{d-1}). \tag{4}
+\]
+\textbf{Compactness on the sphere.} Let $T$ average a function over the directions at unit chord from its argument, which means that the inner product is $t=1/2$. This is a self-adjoint Markov operator on $L^2(\sigma)$. Its square has an integrable zonal density. Indeed after two steps from $u$, the endpoint $w$ has $\ip uw=t^2+(1-t^2)Z$, where $Z$ is a coordinate of a uniform vector on $\Ss^{d-2}$. Its distribution is absolutely continuous for $d\ge3$. The reference spherical height density is positive on $(-1,1)$, and rotational invariance makes the conditional azimuth uniform. Truncating the resulting nonnegative kernel to a constant ceiling gives Hilbert--Schmidt operators. The row and column masses of the tails tend uniformly to zero by invariance, so the truncations converge in operator norm. Thus $T^2$, and hence $T$, is compact.
+
+If $\chi_{\rm m}(\Ss^{d-1})>k-d$, there is $\eta>0$ such that in every almost-everywhere covering independent Borel spherical $k$-palette, each group of $d$ labels contains a class of area at least $\eta$. Otherwise pass to a subsequence with the same $d$ labels tending to zero area and take weak $L^2$ limits $f_i$ of all indicators. They are nonnegative, sum to one, and those $d$ limits vanish. Compactness gives $\langle f_i,T f_i\rangle=0$. Selecting a positive surviving coordinate gives a Borel coloring proper for almost every rotated unit edge. The finite-prescription argument on page 4 gives an everywhere proper completed-measurable representative. Every edge of the finite test set has zero conflict probability under a Haar rotation by transitivity on ordered unit edges. The same holds for rotations conditioned near the identity. This contradicts the assumed spherical lower bound. The case $k\le d$ is already excluded by a spatial regular simplex.
+
+For almost every $x\in K_0$ the translated sphere is covered almost everywhere, by Fubini. Thus at a point counted in (3) at least one of its $d$ large ball colors has $g_i(x)\ge\eta$. On that set $\sum_i p_i^r g_i^2\ge\alpha\eta^2$. Integrating contradicts (4) and (3). Therefore $k\ge d+\chi_{\rm m}(\Ss^{d-1})$. Combined with the ordinary-to-Borel transfer this proves the claimed unrestricted comparison.
+\newpage
+\section*{Iterating the measurable bound inside the sphere}
+Let $M=\Ss^m(r)$, $m\ge3$, $r>1/\sqrt2$. For the unit-neighbor sphere of a point put $r'=\sqrt{1-1/(4r^2)}$. We claim
+\[
+ \chi_{\rm m}(M)\ \ge\ m+\chi_{\rm m}\bigl(\Ss^{m-1}(r')\bigr). \tag{5}
+\]
+After normalization to the unit sphere, the forbidden chord is $b=1/r<\sqrt2$ and the neighbor height is $h=1-b^2/2\in(0,1)$. Write $T_h$ for averaging over this latitude. From an everywhere proper completed-measurable palette take Borel subsets of its classes covering almost all of the sphere. All these subsets are still independent.
+
+\textbf{The lower overlap estimate.} Average the Borel indicators under a common random rotation in $SO(m+1)$ with a smooth probability density $\rho_\epsilon$ supported within distance $C\epsilon$ of the identity. Take a fixed smooth bump in exponential coordinates and rescale it by $\epsilon$, normalizing with Haar volume. Its $L^1$ norm of the gradient is $O(1/\epsilon)$ by the change of variables, so a group translate by distance $a$ changes the density by at most $C a/\epsilon$ in $L^1$. As a plane rotation carrying $u$ to a nearby $v$ can have angle equal to their angular distance, the color fractions $p_i^\epsilon$ are Lipschitz with constant $C'/\epsilon$. They converge to the indicators in $L^1$ and along a common subsequence almost everywhere.
+
+Choose $b<a<\sqrt2$. The component argument on page 2 bounds all same-color positive-threshold components by diameter $a$ on sufficiently late scales of this subsequence. Slice the unit sphere by horizontal hyperplanes at all heights $|z|<\delta$ with $\sqrt2\sqrt{1-\delta^2}>a$. In every resulting $(m-1)$-sphere the open cover by these components has multiplicity at least $m$, by the topological lemma on page 3 after scaling. A component intersected with a slice can be disconnected, which is harmless for that lemma. Distinct overlapping components still have distinct labels. Thicken each meeting point to an angular ball of radius $c\epsilon$, lowering the common threshold from $1/(2k)$ to $1/(4k)$. Pick heights spaced $3\epsilon$ apart and take $c<1$. The disjoint balls each have area bounded below by a constant times $\epsilon^m$. Thus the $m$-label overlap has area $\gtrsim\epsilon^{m-1}$.
+
+\textbf{Smoothing by a latitude.} Put $s=(m-1)/2$. The operator $T_h$ maps $L^2(\Ss^m)$ boundedly into $H^s(\Ss^m)$. On degree-$\ell$ spherical harmonics, its multiplier is the normalized zonal harmonic at height $h$. For a fixed pole $u$, average $(\ip ux+i\ip vx)^\ell$ over unit $v\perp u$. These polynomials are harmonic because $(u+iv)\cdot(u+iv)=0$. Their average is invariant under the pole stabilizer and equals one at the pole. Uniqueness follows because an invariant homogeneous polynomial is a sum of $x_1^{\ell-2j}|x_\perp|^{2j}$, and the Laplace equation determines all coefficients from the leading one. Averaging an arbitrary harmonic over the stabilizer therefore gives its pole value times this zonal harmonic. In particular the multiplier has absolute value at most
+\[
+ C_m\int_0^\pi \exp(-c_h\ell\sin^2\phi)\sin^{m-2}\phi\,d\phi
+ \ \le\ C_{m,h}(1+\ell)^{-(m-1)/2}.
+\]
+Indeed the integrand before taking absolute values is $(h+i\sqrt{1-h^2}\cos\phi)^\ell$ times the angular density. The last bound follows by comparison with a Gaussian on each half interval. The degree-$\ell$ eigenvalue of $-\Delta$ is $\ell(\ell+m-1)$, yielding the asserted Sobolev estimate by orthogonality.
+
+\newpage
+\section*{The unrestricted numerical consequence}
+For a color $A$, $g=T_h1_A$ vanishes on $A$. For rotations $R=\exp(tX)$ near the identity, with $X$ of operator norm at most one, one has
+\[
+ \sup_{\|X\|\le1,\ |t|\le\epsilon}\int_A |g(\exp(tX)u)|^2\,d\sigma(u)=o(\epsilon^{m-1}). \tag{6}
+\]
+To check this, put $p=\lfloor s\rfloor$. The derivatives $D_X^j g$ for $0\le j\le p$ vanish almost everywhere on $A$, by the same zero-set derivative argument in smooth charts. The coefficients in these differential operators are smooth. Subtract the Taylor polynomial through degree $p$ for the rotation action. On degree-$\ell$ harmonics the skew-adjoint infinitesimal rotation has norm at most $\sqrt{\ell(\ell+m-1)}$, because the generating vector field has length at most one and $\|\nabla Y\|_2^2=\ell(\ell+m-1)\|Y\|_2^2$. The scalar exponential remainder bound on page 7 therefore bounds the remainder on each harmonic by $C(\epsilon(1+\ell))^s$. After division by $\epsilon^s$ it tends uniformly to zero on each fixed degree. Sum the squares by dominated convergence using $g\in H^s$. This proves (6).
+
+Averaging (6) over the small rotations and changing variables gives $\int p_i^\epsilon (T_h1_{A_i})^2=o(\epsilon^{m-1})$. For almost every pole the restricted palette covers its neighbor sphere up to a null set, by rotation invariance and Fubini. The unit-edge operator on this smaller sphere is compact because the sphere has dimension at least two and its unit-neighbor latitude is strictly between the poles. The two-step kernel proof on page 7 works at every such height. If $k-m$ colors were insufficient there, its uniform positive-area obstruction would place a fixed positive lower bound on $\sum_i p_i^\epsilon(T_h1_{A_i})^2$ wherever $m$ of the smoothed colors exceed the chosen threshold. The lower overlap estimate contradicts the preceding little-$o$ bound. This proves (5).
+
+\textbf{Numerical bounds.} Apply (5) successively to the unit sphere in $\R^d$, stopping at the $2$-sphere of radius $r_{d-2}$ from (1). Its unit-neighbor circle has a unit-chord angle with cosine $1/d$. Thus its angle divided by $\pi$ is irrational, and $r_{d-2}>1/\sqrt3$. \href{https://arxiv.org/pdf/1412.2091}{Malen (Theorem 1.1)} gives $\chi_{\rm m}(\Ss^2(r_{d-2}))\ge5$. Adding the shifts gives, for $d\ge3$,
+\[
+ \chi_{\rm m}(\Ss^{d-1})\ge 5+\sum_{j=3}^{d-1} j=\binom d2+2,
+ \qquad \chi(\R^d)\ge\binom{d+1}{2}+2.
+\]
+In four dimensions this gives $\chi_{\rm m}(\Ss^3)\ge8$ and $\chi(\R^4)\ge12$. For comparison, \href{https://arxiv.org/pdf/2610.12301}{Table 1 in the paper by James Davies} lists ambient lower bounds $11,24,52$ in dimensions $4,5,6$. Pelleriti's nine-color bound in three dimensions exceeds the numerical value eight obtained by this iteration. For $d=2$ the original space-to-unit-sphere inequality follows by alternating six half-open arcs on the circle and using a four-chromatic Moser spindle in the plane. For $d=1$ the line needs two and its unit $0$-sphere needs one.
+
+\textbf{Verification scope.} The unrestricted analytic comparisons on pages 5--9 are written proofs. Lean verifies the local polytope bounds, positive-length contact in all dimensions, the regular space-to-sphere comparison, the continuous-vector projection lemma (2), its zero-correlation application, and the planar radius correction. The Lemmata entry also proves the numerical iteration and its four-dimensional specialization in Lean, assuming the five-color base case and the stated palette reductions. The analytic overlap and smoothing estimates remain to be formalized.
+
+\end{document}

@@ -1,5 +1,5 @@
 ---
-title: Unit-distance colorings of three-space and its unit spheres
+title: Unit-distance colorings of Euclidean space and its spheres
 ---
 
 ```{include} ../_generated/provenance/three-space-color-bounds.md
@@ -8,6 +8,8 @@ title: Unit-distance colorings of three-space and its unit spheres
 A proper coloring of a set in Euclidean space assigns different colors to every pair of points at distance one. On the unit sphere $S^2$ this is **chord distance**. Write $\chi(\mathbb R^3)$ for the ordinary chromatic number of three-space and $\chi_{\mathrm m}(S^2)$ for the least number of colors in a proper coloring of the entire sphere whose color classes are measurable for the completion of surface measure.
 
 Nico Pelleriti proved that $\chi(\mathbb R^3)\ge 9$ in [](#thm-three-space-nine). We use his spatial overlap estimates, spherical traces and rainbow-circle theorem to compare the two chromatic numbers. The comparison gives a sufficient condition for ten ordinary colors. A local closure argument forces positive-length circle contact for nine Borel colors. It gives ten colors on a cube of side three for color classes made of countably many polytopes, and ten colors in space for convex tilings. Whether arbitrary spatial colorings require ten remains open here.
+
+The [higher-dimensional results](higher-dimensions.md) give $\binom{d+1}{2}$ colors on $S^{d-1}$ for countable unions of spherical polytopes and $\binom{d+2}{2}$ on a spatial cube of side three for countable unions of Euclidean polytopes. At $d=4$ the two bounds are 10 and 15. For unrestricted four-space, the [companion manuscript](sphere-bounds.pdf) gives a written argument for 12 colors. The formal [four-dimensional deduction](#prop-three-space-color-bounds-four-space-conditional) states its palette-reduction hypotheses explicitly.
 
 ## Passing from space to the sphere
 
