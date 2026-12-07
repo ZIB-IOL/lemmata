@@ -15,7 +15,6 @@ acknowledgements: >-
   The proofs extend Nico Pelleriti's Lemmata entries on three-space colorings and Henry Bass's Lean implementation of the Euclidean coloring transfer, building on OpenAI's plane-coloring formalization.
 pages:
   - index.md
-  - higher-dimensions.md
 exports:
   - name: Lemmata.ThreeSpaceColorBounds.sphere_plus_three_le_space
     kind: theorem
@@ -103,53 +102,53 @@ exports:
     label: prop-three-space-color-bounds-clique
   - name: Lemmata.ThreeSpaceColorBounds.Spheres.triangular_for_spherical_polytopes
     kind: theorem
-    page: higher-dimensions.md
+    page: index.md
     label: thm-three-space-color-bounds-spherical-polytopes
   - name: Lemmata.ThreeSpaceColorBounds.Spheres.triangular_for_convex_pieces
     kind: theorem
-    page: higher-dimensions.md
+    page: index.md
     label: thm-three-space-color-bounds-spatial-convex-dimension
   - name: Lemmata.ThreeSpaceColorBounds.Spheres.triangular_for_polytopes_on_cube
     kind: theorem
-    page: higher-dimensions.md
+    page: index.md
     label: cor-three-space-color-bounds-polytopal-cube-dimension
   - name: Lemmata.ThreeSpaceColorBounds.Spheres.positive_contact_of_countable_holes
     kind: theorem
-    page: higher-dimensions.md
+    page: index.md
     label: thm-three-space-color-bounds-spatial-contact-dimension
   - name: Lemmata.ThreeSpaceColorBounds.Spheres.positive_spherical_contact
     kind: theorem
-    page: higher-dimensions.md
+    page: index.md
     label: thm-three-space-color-bounds-spherical-contact-dimension
   - name: Lemmata.ThreeSpaceColorBounds.Spheres.spherical_closures
     kind: theorem
-    page: higher-dimensions.md
+    page: index.md
     label: lem-three-space-color-bounds-round-closures
   - name: Lemmata.ThreeSpaceColorBounds.Spheres.ordinary_simplex_sphere
     kind: theorem
-    page: higher-dimensions.md
+    page: index.md
     label: prop-three-space-color-bounds-simplex-restriction
   - name: Lemmata.ThreeSpaceColorBounds.Spheres.measurable_sphere_of_convex_pieces
     kind: theorem
-    page: higher-dimensions.md
+    page: index.md
     label: thm-three-space-color-bounds-convex-sphere-comparison
   - name: Lemmata.ThreeSpaceColorBounds.Spheres.lower_of_sphere_reductions
     kind: theorem
-    page: higher-dimensions.md
+    page: index.md
     label: prop-three-space-color-bounds-sphere-iteration
   - name: Lemmata.ThreeSpaceColorBounds.Spheres.lower_of_spatial_and_sphere_reductions
     kind: theorem
-    page: higher-dimensions.md
+    page: index.md
     label: cor-three-space-color-bounds-spatial-iteration
   - name: Lemmata.ThreeSpaceColorBounds.Spheres.four_space_of_palette_reductions
     kind: theorem
-    page: higher-dimensions.md
+    page: index.md
     label: prop-three-space-color-bounds-four-space-conditional
   - name: Lemmata.ThreeSpaceColorBounds.Spheres.projection_in_local_hull
     kind: theorem
-    page: higher-dimensions.md
+    page: index.md
     label: lem-three-space-color-bounds-local-projection
   - name: Lemmata.ThreeSpaceColorBounds.Spheres.projected_correlation_zero
     kind: theorem
-    page: higher-dimensions.md
+    page: index.md
     label: cor-three-space-color-bounds-projected-correlation

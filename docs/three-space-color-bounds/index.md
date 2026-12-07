@@ -9,7 +9,7 @@ A proper coloring of a set in Euclidean space assigns different colors to every 
 
 Nico Pelleriti proved that $\chi(\mathbb R^3)\ge 9$ in [](#thm-three-space-nine). We use his spatial overlap estimates, spherical traces and rainbow-circle theorem to compare the two chromatic numbers. The comparison gives a sufficient condition for ten ordinary colors. A local closure argument forces positive-length circle contact for nine Borel colors. It gives ten colors on a cube of side three for color classes made of countably many polytopes, and ten colors in space for convex tilings. Whether arbitrary spatial colorings require ten remains open here.
 
-The [higher-dimensional results](higher-dimensions.md) give $\binom{d+1}{2}$ colors on $S^{d-1}$ for countable unions of spherical polytopes and $\binom{d+2}{2}$ on a spatial cube of side three for countable unions of Euclidean polytopes. At $d=4$ the two bounds are 10 and 15. For unrestricted four-space, the [companion manuscript](sphere-bounds.pdf) gives a written argument for 12 colors. The formal [four-dimensional deduction](#prop-three-space-color-bounds-four-space-conditional) states its palette-reduction hypotheses explicitly.
+The [higher-dimensional results](#sec-three-space-color-bounds-higher-dimensions) give $\binom{d+1}{2}$ colors on $S^{d-1}$ for countable unions of spherical polytopes and $\binom{d+2}{2}$ on a spatial cube of side three for countable unions of Euclidean polytopes. At $d=4$ the two bounds are 10 and 15. For unrestricted four-space, the [four-dimensional deduction](#prop-three-space-color-bounds-four-space-conditional) gives 12 colors from two analytic palette reductions and a five-color bound on a two-sphere. Lean verifies this deduction with the three inputs as hypotheses.
 
 ## Passing from space to the sphere
 
@@ -310,6 +310,222 @@ For ten distinct points in $\mathbb R^3$, give each unordered pair $ij$ a nonneg
 
 A nine-color assignment can make any chosen pair the only monochromatic pair. Hence every weight is at least the minimum conflict weight. Affine dependence among any five or more of the points gives a vertex where the sum of the incident quantities $\min(1,|r^2-1|)$ is at least one. Inductively deleting such a vertex shows that the sum of these quantities over the 45 edges is at least six. Comparing each with $D(r)$ gives a total unweighted cost of at least $\frac92(1-1/\sqrt2)>1$, which proves the weighted inequality.
 ```
+
+(sec-three-space-color-bounds-higher-dimensions)=
+## Unit-distance colorings in arbitrary dimension
+
+Let $S^m(r)$ be the round $m$-sphere of radius $r$ with Euclidean chord distance, and write $S^m=S^m(1)$. Write $\chi_{\mathrm m}$ for the chromatic number with respect to completed surface measure. A coloring must separate **every** pair at distance one. For the spatial results, let $Q=a+[0,1]^d$ and let $D=Q+\overline B(0,1)$ be its closed unit neighborhood.
+
+### Polytope colorings
+
+```{prf:theorem} Spherical polytopes
+:label: thm-three-space-color-bounds-spherical-polytopes
+
+For $d\ge3$, a proper coloring of $S^{d-1}$ in which each color class is a countable union of spherical polytopes needs at least $\binom{d+1}{2}$ colors. A spherical polytope here is the radial projection of the convex hull of finitely many unit vectors in a common open hemisphere.
+```
+
+```{prf:theorem} Spatial convex pieces
+:label: thm-three-space-color-bounds-spatial-convex-dimension
+
+For $d\ge3$, suppose finitely many disjoint Borel unit-distance-independent sets cover $D$. If each is a countable union of convex pieces, each with at most countably many extreme points, then there are at least $\binom{d+2}{2}$ labels.
+```
+
+```{prf:corollary} A cube of side three
+:label: cor-three-space-color-bounds-polytopal-cube-dimension
+
+For $d\ge3$, a proper coloring of $[0,3]^d$ by countable unions of Euclidean polytopes needs at least $\binom{d+2}{2}$ colors. The same holds for any translate.
+```
+
+| Ambient dimension $d$ | 3 | 4 | 5 | 6 |
+| --- | ---: | ---: | ---: | ---: |
+| Spherical polytopes on $S^{d-1}$ | 6 | 10 | 15 | 21 |
+| Euclidean polytopes on $[0,3]^d$ | 10 | 15 | 21 | 28 |
+
+```{prf:proof} of [](#thm-three-space-color-bounds-spherical-polytopes) and [](#thm-three-space-color-bounds-spatial-convex-dimension)
+:nonumber:
+
+Let $x$ belong to the closure of a color $A$, and let $P\subset A$ be a connected piece. For each $y\in A$, all distances from $y$ to $P$ lie on the same side of one. The two sets of centers obtained by imposing either weak inequality on all of $P$ are closed. Their union therefore contains $x$.
+
+A spatial convex piece on the inside can touch the unit sphere about $x$ only at an extreme point. On the outside it can touch at most once, since the midpoint of two distinct contacts lies strictly inside the ball. Countably many such pieces give countable contact.
+
+For a spherical polytope write $P=\{v/\|v\|:v\in\operatorname{conv} V\}$ and take $x\in S^{d-1}$. On the inside of the cap, every generator has inner product at least $1/2$ with $x$. If the direction of $v$ is a contact, then $1/2\le\langle x,v\rangle=\|v\|/2\le1/2$. Strict convexity forces $v$ to be a generator. On the outside, the normalized midpoint of two distinct contacts would lie in $P$ and have inner product strictly greater than $1/2$ with $x$. Thus a spherical piece also has finite contact. In both settings, countable contact contradicts the positive arc length in [](#thm-three-space-color-bounds-spherical-contact-dimension) and [](#thm-three-space-color-bounds-spatial-contact-dimension).
+```
+
+```{prf:proof} of [](#cor-three-space-color-bounds-polytopal-cube-dimension)
+:nonumber:
+
+Take $Q=[1,2]^d$. Any point of $D$ differs by at most one in each coordinate from some point of $Q$, so $D\subset[0,3]^d$. A Euclidean polytope is compact and its extreme points are among its finitely many generating vertices. Apply [](#thm-three-space-color-bounds-spatial-convex-dimension).
+```
+
+### A circle of common unit neighbors
+
+For $j$ mutually unit-separated vertices in $\mathbb R^d$, subtract their squared-distance equations. Their common unit neighbors form a round $(d-j)$-sphere orthogonal to the affine span of the vertices and centered at their barycenter. Its radius is
+
+$$
+r_j=\sqrt{\frac{j+1}{2j}}\qquad(j\ge1).
+$$ (eq-three-space-color-bounds-section-radii)
+
+In particular $d-1$ such vertices have a common-neighbor circle. Two points of that circle a unit apart subtend an angle $\theta$ with $\cos\theta=1/d$. For $d\ge3$ the ratio $\theta/\pi$ is irrational. Otherwise $2\cos\theta$ would be a rational algebraic integer strictly between zero and one. A measurable coloring with two labels covering almost all the circle would alternate under rotation by $\theta$. Invariance under the ergodic double step then rules out such a coloring.
+
+```{prf:theorem} Spatial contact with countably many omissions
+:label: thm-three-space-color-bounds-spatial-contact-dimension
+
+Let $d\ge3$. Suppose $k<\binom{d+2}{2}$ disjoint Borel unit-distance-independent sets cover $D$ except for at most countably many points. There exist $d-1$ mutually unit-separated vertices $p_1,\ldots,p_{d-1}$ with $p_1\in Q$ and a label $i$ such that a vertex belongs to $\overline{A_i}$ and $A_i$ has positive arc length on their common-neighbor circle.
+```
+
+```{prf:theorem} Spherical contact
+:label: thm-three-space-color-bounds-spherical-contact-dimension
+
+Let $d\ge3$. If a proper Borel coloring of $S^{d-1}$ has $k<\binom{d+1}{2}$ labels, there are $d-2$ mutually unit-separated points of the sphere and a color $A_i$ whose relative closure contains one of them. The common unit neighbors of those points and the origin form a circle on which $A_i$ has positive arc length.
+```
+
+```{prf:lemma} Closures on a round sphere
+:label: lem-three-space-color-bounds-round-closures
+
+Let $m\ge1$ and $0<b<\sqrt2$. If finitely many disjoint Borel sets cover almost all of the unit $m$-sphere and each avoids chord length $b$, then $m+1$ distinct color closures meet at some point.
+```
+
+```{prf:proof} of [](#lem-three-space-color-bounds-round-closures)
+:nonumber:
+
+Average every color indicator under the same small random rotation. The fractions are continuous and sum to one. Fractions of the same color at two points separated by $b$ sum to at most one. For a fixed positive threshold, the component-diameter argument of [](#lem-three-space-color-bounds-component-diameter) works with rotations in place of translations. At sufficiently small scales each component has diameter at most any fixed $a$ with $b<a<\sqrt2$.
+
+Choose a threshold below $1/k$ and a finite cover by these open components. A partition of unity averages one representative from each component. The average at $u$ has positive inner product with $u$ because every active representative is within chord distance $a$ of it. Radial normalization gives a map homotopic to the identity and hence onto. If at most $m$ components met at a point, its image would lie in a finite union of proper linear subspaces. The resulting $m+1$ meeting components have distinct labels. Compactness gives a point in the corresponding closures as the smoothing radius tends to zero.
+```
+
+```{prf:proof} of [](#thm-three-space-color-bounds-spatial-contact-dimension) and [](#thm-three-space-color-bounds-spherical-contact-dimension)
+:nonumber:
+
+Suppose all endpoint contacts have zero arc length. In space the cube covering lemma, applied to small translation averages on slightly enlarged copies of $Q$, gives a first vertex in $d+1$ color closures. At any subsequent stage rotate a fixed completion of the simplex inside its current sphere of common neighbors. A point of the rotated terminal circle is uniform on that sphere. Fubini's theorem shows that each endpoint color already selected has zero surface measure there. Countably many omitted points also have zero length on every terminal circle.
+
+Discard those labels. The remaining sets cover almost all of the current sphere, where the normalized forbidden chord is $1/r_j<\sqrt2$. By [](#lem-three-space-color-bounds-round-closures), $d-j+1$ fresh closures meet at the next vertex. The spatial construction thus discards $(d+1)+d+\cdots+3$ labels before reaching a circle that needs at least three more. The total is $\binom{d+2}{2}$. The spherical construction starts with the origin as an external center, omits the first $d+1$ labels, and gives $\binom{d+1}{2}$.
+```
+
+### From a spatial coloring to a measurable spherical coloring
+
+```{prf:proposition} Restriction to common neighbors
+:label: prop-three-space-color-bounds-simplex-restriction
+
+If $\mathbb R^d$ has a proper $k$-coloring, then $S^{d-q}(r_q)$ has a proper $(k-q)$-coloring for each $1\le q\le d$. This holds for arbitrary color classes.
+```
+
+```{prf:proof} of [](#prop-three-space-color-bounds-simplex-restriction)
+:nonumber:
+
+Choose $q$ vertices of a regular unit simplex. Their labels are distinct. Every common unit neighbor misses all $q$ labels, and these neighbors form the claimed sphere by [](#eq-three-space-color-bounds-section-radii).
+```
+
+```{prf:theorem} Deleting the colors at a cube point
+:label: thm-three-space-color-bounds-convex-sphere-comparison
+
+Let $d\ge2$ and let the spatial palette on $D$ satisfy the convex-piece hypotheses of [](#thm-three-space-color-bounds-spatial-convex-dimension). From its $k$ labels one obtains an everywhere proper, completed-surface-measurable coloring of $S^{d-1}$ with $k-d-1$ labels. In particular $k\ge d+1+\chi_{\mathrm m}(S^{d-1})$.
+```
+
+```{prf:proof} of [](#thm-three-space-color-bounds-convex-sphere-comparison)
+:nonumber:
+
+Choose $x\in Q$ in $d+1$ distinct closures by the cube argument above. Each of these colors has countable trace on the unit sphere about $x$. The other colors therefore cover almost all of that sphere. Prescribe their labels on the conull set of rotation-density-one points. For any finite configuration, a sufficiently small random rotation preserves all prescribed labels with positive probability and avoids the uncovered set at all test vertices almost surely. Compactness of the product of the finite label spaces realizes every finite condition at once. The result agrees almost everywhere with the original Borel labels.
+```
+
+### The unrestricted argument and its hypotheses
+
+The [four-dimensional deduction](#prop-three-space-color-bounds-four-space-conditional) uses two palette reductions. Their analytic arguments are given here. Lean checks the iteration and its numerical consequences with the reductions as explicit hypotheses.
+
+$$
+\chi(\mathbb R^d)\ge d+\chi_{\mathrm m}(S^{d-1})\quad(d\ge3),
+\qquad
+\chi_{\mathrm m}(S^m(r))\ge m+\chi_{\mathrm m}\!\left(S^{m-1}\!\left(\sqrt{1-\frac1{4r^2}}\right)\right)
+\quad(m\ge3,\ r>1/\sqrt2).
+$$
+
+**Spatial overlap.** Start with a proper $k$-coloring of $\mathbb R^d$. The ordinary-to-measurable transfer gives disjoint Borel unit-independent sets $A_1,\ldots,A_k$ covering almost all of space. See @koshelev2026ordinary in dimension three and Theorem 1.1 of @davies2026measurable in higher dimensions. Write $p_i^\epsilon(x)$ for the fraction of $B(x,\epsilon)$ in $A_i$. In a fixed box $K$, place a horizontal $(d-1)$-cube of side two at every height in $[0,1]$. At sufficiently small scales along a common sequence, the component-diameter argument of [](#lem-three-space-color-bounds-component-diameter) makes every component of $\{p_i^\epsilon>1/(2k)\}$ too small to meet opposite faces of a slice. The cube covering lemma forces $d$ distinct labels above this threshold somewhere on each slice. Ball fractions have Lipschitz constant $O(1/\epsilon)$ by the translated-ball symmetric-difference estimate. At heights spaced $3\epsilon$ apart, thicken the meeting points to disjoint balls of radius $c\epsilon$. For $\alpha=1/(4k)$ this gives
+$$
+\big|\{x\in K:\#\{i:p_i^\epsilon(x)>\alpha\}\ge d\}\big|\ \gtrsim\ \epsilon^{d-1}.
+$$
+
+**Smoothing at unit distance.** Let $\sigma$ be unit-sphere probability and choose a bounded ball $B_0$ containing the closed two-neighborhood of $K$. Put $g_i=\sigma*1_{A_i\cap B_0}$. It vanishes on $A_i$ by independence. The Fourier transform of $\sigma$ decays as $O((1+|\xi|)^{-s})$ for $s=(d-1)/2$, by the spherical Bessel formula, so $g_i\in H^s(\mathbb R^d)$. For any $g\in H^s$ vanishing on a measurable set $A$, its weak derivatives through order $\lfloor s\rfloor$ vanish almost everywhere on $A$. This follows by absolute continuity on almost every coordinate line, then induction on derivative order. Subtract the Taylor polynomial through $\lfloor s\rfloor$ from translation by $h$. Its Fourier remainder is $O(|h\cdot\xi|^s)$ and is $o(|h\cdot\xi|^s)$ at zero. Plancherel and dominated convergence give $\sup_{|h|\le\epsilon}\int_A|g(y+h)|^2\,dy=o(\epsilon^{2s})$. Averaging over the ball yields
+$$
+\int_K p_i^\epsilon(x)\,g_i(x)^2\,dx=o(\epsilon^{d-1}).
+$$
+
+**A uniform obstruction on the target sphere.** Let $T$ average a function over the unit-chord neighbors on a round sphere of dimension at least two, at normalized height $t\in(-1,1)$. The operator is compact. In two successive steps from $u$ the endpoint height is $t^2+(1-t^2)Z$, where $Z$ is a coordinate of a uniform point on the sphere of tangent directions. This law has a density. Rotation invariance gives an integrable zonal kernel for $T^2$. Truncating it gives Hilbert–Schmidt kernels with uniformly vanishing tail masses in rows and columns. Thus $T^2$, and hence the self-adjoint $T$, is compact.
+
+If $k-q$ measurable colors are insufficient on that sphere and $k\ge q$, there is an $\eta>0$ such that in every almost-everywhere covering independent Borel $k$-palette, each group of $q$ labels contains a class of normalized area at least $\eta$. Otherwise fix the vanishing group along a subsequence and take weak $L^2$ limits $f_i$ of all the indicators. The limits are nonnegative, sum to one and vanish on the discarded labels. Compactness gives $\langle f_i,Tf_i\rangle=0$. Selecting the first positive surviving coordinate gives zero conflict probability on a uniformly rotated unit edge. Prescribe this Borel coloring on its rotation-density-one points. For any finite configuration, a small random rotation preserves the finitely many prescribed labels with positive probability, and gives zero edge conflicts almost surely. Compactness of the product of finite label spaces gives an everywhere proper coloring agreeing with these prescriptions, measurable for the completion. This contradicts the assumed obstruction. For almost every $x\in K$ the palette covers $x+S^{d-1}$ almost everywhere by Fubini. With $q=d$, one of the $d$ large ball colors therefore has $g_i(x)\ge\eta$ on the overlap set. The lower bound on its volume contradicts the summed little-$o$ estimate. A regular unit simplex already gives $k\ge d+1$ in space.
+
+**Reduction within a sphere.** Normalize $S^m(r)$ to unit radius. The forbidden chord becomes $b=1/r<\sqrt2$ and the unit-neighbor height is $h=1-b^2/2$. Take independent Borel cores of a completed-measurable coloring. Average their indicators under the same smooth rotation density supported within $O(\epsilon)$ of the identity. The resulting fractions $p_i^\epsilon$ have Lipschitz constant $O(1/\epsilon)$ by rescaling a smooth bump in exponential coordinates. Along a common subsequence they converge almost everywhere to the indicators. Choose $b<a<\sqrt2$. At late scales the positive-threshold components have diameter at most $a$. Slice an equatorial band by horizontal $(m-1)$-spheres of radii greater than $a/\sqrt2$. On each slice the partition-of-unity argument of [](#lem-three-space-color-bounds-round-closures) gives a meeting of $m$ labels. Thickening points at heights $3\epsilon$ apart gives an $m$-label overlap of area $\gtrsim\epsilon^{m-1}$.
+
+The latitude average $T_h$ gains $s=(m-1)/2$ Sobolev derivatives. Its multiplier on degree-$\ell$ harmonics is the normalized zonal harmonic at $h$. To obtain it, average $(\langle u,x\rangle+i\langle v,x\rangle)^\ell$ over unit $v\perp u$. The polynomial is harmonic and its average is the unique zonal harmonic taking value one at the pole. The multiplier is bounded by
+$$
+C_m\int_0^\pi e^{-c_h\ell\sin^2\phi}\sin^{m-2}\phi\,d\phi
+\ \le\ C_{m,h}(1+\ell)^{-(m-1)/2},
+$$
+using $|h+i\sqrt{1-h^2}\cos\phi|^\ell$ in the integral. For $g_i=T_h1_{A_i}$ the derivatives through $\lfloor s\rfloor$ vanish almost everywhere on $A_i$ in smooth charts. The generator of a unit-speed rotation has norm at most $\sqrt{\ell(\ell+m-1)}$ on degree $\ell$, by the spherical gradient bound. Subtracting the rotation Taylor polynomial and summing the squared remainders over the harmonic degrees gives $\int p_i^\epsilon g_i^2=o(\epsilon^{m-1})$. Indeed, after division by $\epsilon^s$ the remainder tends to zero on every fixed degree and is dominated in $L^2$ by the $H^s$ bound. Almost every pole has an almost-everywhere covered neighbor sphere, of radius $\sqrt{1-1/(4r^2)}$. Its dimension is at least two, and its own unit-chord latitude is nondegenerate. Apply the uniform obstruction there with $q=m$. If $k-m$ colors were insufficient, the summed integral would be bounded below by a positive constant times $\epsilon^{m-1}$ on account of the band overlap. This proves the spherical comparison.
+
+```{prf:proposition} Iteration of measurable palette reductions
+:label: prop-three-space-color-bounds-sphere-iteration
+
+Assume for all $j\ge1$ that $S^2(r_j)$ requires at least five measurable colors. Suppose also that for every $m\ge3$ and $j\ge1$ a measurable $k$-coloring of $S^m(r_j)$ yields a measurable $(k-m)$-coloring of $S^{m-1}(r_{j+1})$. Then every measurable coloring of $S^m(r_j)$ with $m\ge2$ uses at least $\binom{m+1}{2}+2$ colors.
+```
+
+```{prf:corollary} The spatial deduction
+:label: cor-three-space-color-bounds-spatial-iteration
+
+Under the two hypotheses of [](#prop-three-space-color-bounds-sphere-iteration), suppose also that a given proper $k$-coloring of $\mathbb R^d$, $d\ge3$, yields a measurable $(k-d)$-coloring of $S^{d-1}$. Then $k\ge\binom{d+1}{2}+2$.
+```
+
+```{prf:proof} of [](#prop-three-space-color-bounds-sphere-iteration) and [](#cor-three-space-color-bounds-spatial-iteration)
+:nonumber:
+
+Apply the section reduction until reaching dimension two. The palette size is at least $5+3+\cdots+m=\binom{m+1}{2}+2$, with the sum after five empty for $m=2$. In space, add $d$ to the spherical bound for $m=d-1$.
+```
+
+```{prf:proposition} The four-dimensional deduction
+:label: prop-three-space-color-bounds-four-space-conditional
+
+Assume the following three statements.
+
+1. A measurable coloring of $S^2(\sqrt3/2)$ needs at least five colors.
+2. A measurable $k$-coloring of $S^3$ yields a measurable $(k-3)$-coloring of $S^2(\sqrt3/2)$.
+3. An arbitrary proper $k$-coloring of $\mathbb R^4$ yields a measurable $(k-4)$-coloring of $S^3$.
+
+Then $\chi_{\mathrm m}(S^3)\ge8$ and $\chi(\mathbb R^4)\ge12$.
+```
+
+```{prf:proof} of [](#prop-three-space-color-bounds-four-space-conditional)
+:nonumber:
+
+The first two hypotheses force $k-3\ge5$ on $S^3$. Applying the third now gives $k-4\ge8$ in $\mathbb R^4$. The five-color input is the irrational-angle case of @malen2014measurable, Theorem 1.1. Here the unit-chord angle on the last circle has cosine $1/4$. The spatial and spherical overlap arguments above supply hypotheses 2 and 3 on paper. For comparison, Table 1 of @davies2026measurable gives 11 for unrestricted four-space.
+```
+
+### A reusable continuous-vector lemma
+
+```{prf:lemma} Projection from small translates
+:label: lem-three-space-color-bounds-local-projection
+
+Let a seminormed additive commutative group act unitarily on a complex Hilbert space, and let $P$ be the orthogonal projection onto the vectors whose orbit is continuous at zero. For every $v$ and every $\epsilon>0$, $Pv$ lies in the closed convex hull of $\{T_a v:\|a\|<\epsilon\}$.
+```
+
+```{prf:proof} of [](#lem-three-space-color-bounds-local-projection)
+:nonumber:
+
+The closed convex hulls for shrinking balls are nested and contain $v$. Their minimum-norm points converge to a point $w$ in every hull by the parallelogram law. The same law, applied to the midpoint of $w$ and a sufficiently small translate, gives continuity of the orbit of $w$. Against any continuous vector $z$, the pairings $\langle z,T_a v\rangle$ tend to $\langle z,v\rangle$ as $a\to0$. Membership in every hull gives $\langle z,w\rangle=\langle z,v\rangle$, so $w=Pv$.
+```
+
+```{prf:corollary} Preserving a zero correlation
+:label: cor-three-space-color-bounds-projected-correlation
+
+In the preceding setting let $Y$ be a unitary commuting with every $T_a$. If $\langle v,YT_a v\rangle\to0$ as $a\to0$, then $\langle Pv,YPv\rangle=0$.
+```
+
+```{prf:proof} of [](#cor-three-space-color-bounds-projected-correlation)
+:nonumber:
+
+Apply [](#lem-three-space-color-bounds-local-projection) to the continuous functional $w\mapsto\langle v,Yw\rangle$. It vanishes at $Pv$. Since $YPv$ is a continuous vector, its pairing with $v-Pv$ is zero as well.
+```
+
+One application uses the [planar rigidity theorem](https://github.com/openai/math/blob/main/lean/OAI/Analysis/PlaneSpectrum/Ergodicity.lean). Restrict a proper coloring of $\mathbb R^d$ to its real algebraic points and split these as an algebraic plane $E$ and its complement $B$. The discrete group generated by translations and algebraic rotations of $E$ is amenable, so the compact space of proper colorings carries an invariant probability. Let $e_i$ indicate color $i$ at the origin. Project first onto $E$-continuous vectors, writing $f_i=P_E e_i$. Polarizing planar rigidity against translations in $B$ gives $\langle f_i,T_{(z,y)}f_i\rangle=0$ at algebraic unit vectors with $z\ne0$. For a small algebraic displacement $b\in B$, correct the horizontal component to $z_b=z\sqrt{(1-\|y+b\|^2)/(1-\|y\|^2)}$. Horizontal continuity and $z_b\to z$ show $\langle f_i,T_{(z,y+b)}f_i\rangle\to0$. By [](#cor-three-space-color-bounds-projected-correlation) the second projection, onto $B$-continuous vectors, preserves the zero correlation at $(z,y)$.
+
+Both projections preserve the order interval $[0,1]$ by [](#lem-three-space-color-bounds-local-projection) and fix constants. The jointly continuous translated fields therefore extend to $\mathbb R^d$ with nonnegative coordinates summing to one, and their same-color correlations vanish at every unit displacement by density. Take jointly measurable representatives by summable $L^2$ approximation and sample the first positive coordinate. Fubini gives one sample with zero overlap for a countable dense set of unit displacements on every bounded box. Continuity of translations in $L^1_{\mathrm{loc}}$ gives zero overlap for every unit displacement. The density-one points of the sampled classes are disjoint Borel independent sets covering almost all of space. The projection lemma and its zero-correlation consequence above are formalized in Lean.
 
 The spatial and spherical arguments extend [Pelleriti's formalization](../three-space-nine/index.md) and its [predecessor](../three-space-coloring/index.md). The localized transfer uses Henry Bass's Lean implementation. The adapted proofs and this entry are distributed under the [Apache 2.0 license](LICENSE.txt).
 
