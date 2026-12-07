@@ -3,7 +3,7 @@ module
 public import Lemmata.ThreeSpaceColorBounds.Spheres.Frames
 
 /-! Iterating measurable palette reductions on round spheres.
-The two analytic palette reductions in the accompanying manuscript are
+The two analytic palette reductions on the entry page are
 explicit hypotheses here. Distances are ambient chord distances. -/
 
 @[expose] public section
