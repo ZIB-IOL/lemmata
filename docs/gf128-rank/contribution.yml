@@ -1,0 +1,23 @@
+schema_version: 1
+id: gf128-rank
+lean_namespace: Lemmata.GF128Rank
+subject: cs.CC
+cross_lists: [cs.SC]
+topics: [tensor-rank, arithmetic-circuits]
+abstract: >-
+  We prove that multiplication in $\mathrm{GF}(2^7)$ has bilinear complexity $21$. A symmetric decomposition attains this rank, and a computer-assisted argument rules out shorter decompositions.
+  For this multiplication, we also give a straight-line program with 21 AND and 71 XOR gates and an ancilla-free reversible circuit with 21 Toffoli and 82 CNOT gates.
+contributors:
+  - {name: Kirill Khoruzhii, orcid: 0000-0003-4689-3812}
+  - {name: Jakob Moosbauer, orcid: 0000-0002-0634-4854}
+  - {name: Isaac Wood}
+ai_use: The exposition and Lean formalization were developed with OpenAI Codex.
+native_computation: true
+pages:
+  - index.md
+  - gf128-lb21.md
+exports:
+  - name: Lemmata.GF128Rank.multiplication_rank
+    kind: theorem
+    page: index.md
+    label: thm-gf128-rank
