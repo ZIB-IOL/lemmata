@@ -79,13 +79,12 @@ noncomputable def logOrder (p : ℝ) : ℕ → ℝ :=
 /-- Current-iterate primal rates for exact Frank–Wolfe, under an anchored midpoint
 condition and a nonzero derivative at the constrained minimizer. -/
 theorem primal_rates (P : Problem C U f a L κ p) (hp : 2 ≤ p) :
-    let e := fun t => f (x t)-f a
     (∀ ℓ N : ℝ, 0 < ℓ → ℓ ≤ N → IsFWRun C (fderiv ℝ f) x v (harmonic ℓ N) →
-      HasRate e (harmonicOrder p ℓ N)) ∧
-    (IsFWRun C (fderiv ℝ f) x v (etaG logStep) → HasRate e (logOrder p))
+      HasRate (fun t => f (x t) - f a) (harmonicOrder p ℓ N)) ∧
+    (IsFWRun C (fderiv ℝ f) x v (etaG logStep) →
+      HasRate (fun t => f (x t) - f a) (logOrder p))
 -- DOCS_END_MAIN
     := by
-  dsimp only
   have nonneg {g} (run : IsFWRun C (fderiv ℝ f) x v g) (t : ℕ) :
       0 ≤ f (x t)-f a := sub_nonneg.mpr (P.optimum.2 _ (run.mem P.convex t))
   constructor
