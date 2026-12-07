@@ -12,7 +12,7 @@ abstract: >-
   The primal error has order at most $t^{-\ell}$ below the threshold, $t^{-\beta}\log t$ at equality, and $t^{-\beta}$ above it.
   The canonical log-adaptive step has order $\gamma_t^\beta$. A single planar quadratic supplies matching examples, including the leading coefficient $1/2$ for the critical quartic ball.
 ai_use: >-
-  The author used OpenAI Codex to audit the literature, develop and check the mathematical arguments, write the two Lean lemmas, and prepare this entry.
+  The author used OpenAI Codex to audit the literature, develop and check the mathematical arguments, formalize the primal rates, log-adaptive dual bound and critical quartic example in Lean 4.35.0, and prepare this entry.
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics
   (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$
@@ -29,3 +29,15 @@ exports:
     kind: theorem
     page: index.md
     label: lem-nonstationary-open-loop-frank-wolfe-midpoint
+  - name: Lemmata.FWNonstationary.primal_rates
+    kind: theorem
+    page: index.md
+    label: thm-nonstationary-open-loop-frank-wolfe-rates
+  - name: Lemmata.FWNonstationary.log_certificate
+    kind: theorem
+    page: index.md
+    label: cor-nonstationary-open-loop-frank-wolfe-dual
+  - name: Lemmata.FWNonstationary.Quartic.critical_example
+    kind: theorem
+    page: index.md
+    label: thm-nonstationary-open-loop-frank-wolfe-quartic

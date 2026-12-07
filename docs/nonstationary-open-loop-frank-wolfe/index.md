@@ -32,8 +32,10 @@ For $\gamma_t=\ell/(t+N)$ with real $N\ge\ell>0$, the following are upper bounds
 | $p>2$ | $\ell=\beta$ | $O(t^{-\beta}\log t)$ |
 | $p>2$ | $\ell>\beta$ | $O(t^{-\beta})$ |
 
-For the canonical log rule $\gamma_t=g_t/(t+g_t)$, $g_t=2+\log(t+1)$, the bound is $O(\gamma_t^\beta)$ for $p>2$, and $O(P_{1,t})$ for $p=2$. Each order is attained on a fixed planar instance with a horizon-independent start.
+For the canonical log rule $\gamma_t=g_t/(t+g_t)$, $g_t=2+\log(t+1)$, the bound is $O(\gamma_t^\beta)$ for $p>2$, and $O(P_{1,t})$ for $p=2$.
 ```
+
+The [planar construction](#sec-nsfw-sharp) attains each order from a horizon-independent starting point.
 
 (sec-nsfw-anchor)=
 ## The one-step estimate
@@ -103,7 +105,13 @@ $$
 $$
 The stored affine lower bound can only increase, so the same descent estimate holds for $D$ as for $h$.
 
-For $r<1$ the following consequences use only this strong growth inequality. Write $\beta=1/(1-r)$. Young’s inequality bounds $A\gamma^2G^r$ by $\eta\gamma G+K_\eta\gamma^{1+\beta}$ for any $0<\eta<1$. For the log rule the preceding upper-solution argument now gives $D_t=O(\gamma_t^\beta)$ for every finite $\beta$, including $\beta>2$. For harmonic $\ell>\beta$, choose $(1-\eta)\ell>\beta$ and apply the product estimate.
+```{prf:corollary} Log-adaptive dual certificate
+:label: cor-nonstationary-open-loop-frank-wolfe-dual
+
+Under strong growth with $0\le r<1$, put $\beta=1/(1-r)$. The canonical log rule gives $D_t=O(\gamma_t^\beta)$, including $\beta>2$.
+```
+
+Young’s inequality bounds $A\gamma^2G^r$ by $\eta\gamma G+K_\eta\gamma^{1+\beta}$ for $0<\eta<1$. Since $D_t\le G_t$, the same upper solution proves the corollary. For harmonic $\ell>\beta$, choose $(1-\eta)\ell>\beta$ and apply the product estimate.
 
 For $\ell<\beta$, write $G=D+v$ and use $(D+v)^r\le D^r+v^r$ for $0<r<1$ (the case $r=0$ follows directly). Absorb $A\gamma^2 v^r$ against $\gamma v$. After division by $P_{T,t+1}$, $E_t=D_t/P_{T,t}$ satisfies $E_{t+1}\le E_t+a_tE_t^r+b_t$, where $a_t=O(t^{-2+\ell(1-r)})$ and $b_t=O(t^{-1-\beta+\ell})$. Both are summable. Since $E^r\le1+E$, iteration bounds $E_t$, giving the exact $O(t^{-\ell})$ under strong growth alone. At equality $a_t,b_t=O(1/t)$, so concavity bounds the increments of $(1+E_t)^{1-r}$ from above by $O(1/t)$. This argument yields $O(t^{-\beta}(\log t)^\beta)$ there. For $r=1$, the factors $1-\gamma_t+A\gamma_t^2$ give $D_t=O(P_{T,t})$ because $\sum_t\gamma_t^2<\infty$.
 
@@ -137,7 +145,16 @@ For $p=2$ start at $(0,1/2)$. The first atom has first coordinate below one, so 
 
 ### Two schedules from the same point
 
-Take $p=4$ and $x_0=(0,1/2)$. For the harmonic rule set $g_t=2$, and for the log rule set $g_t=2+\log(t+1)$. In both cases $\gamma_t=g_t/(t+g_t)$. For $t\ge1$ put $\sigma_t=g_t/(2t)$, $a_t=|w_t|/\sigma_t^{3/2}$ and $k_t=(1-\gamma_t)(\sigma_t/\sigma_{t+1})^{3/2}$. Put $H_t(a)=(1+\sigma_t^2 a^{4/3})^{-1/4}$. On $J=[1/32,9/8]$ the sign reverses and the update is
+```{prf:theorem} Critical quartic example
+:label: thm-nonstationary-open-loop-frank-wolfe-quartic
+
+On $B_4$, Frank–Wolfe for $f(x)=1-x_1+x_2^2/2$ from $x_0=(0,1/2)$ with $\gamma_t=2/(t+2)$ satisfies
+$$
+ \lim_{t\to\infty}\frac{t^2 h_t}{\log t}=\frac12 .
+$$
+```
+
+For the harmonic rule set $g_t=2$, and for the log rule set $g_t=2+\log(t+1)$. In both cases $\gamma_t=g_t/(t+g_t)$. For $t\ge1$ put $\sigma_t=g_t/(2t)$, $a_t=|w_t|/\sigma_t^{3/2}$ and $k_t=(1-\gamma_t)(\sigma_t/\sigma_{t+1})^{3/2}$. Put $H_t(a)=(1+\sigma_t^2 a^{4/3})^{-1/4}$. On $J=[1/32,9/8]$ the sign reverses and the update is
 $$
  a_{t+1}=k_t\big[2a_t^{1/3}H_t(a_t)-a_t\big].
 $$
@@ -148,13 +165,8 @@ $$
 $$
 The fourth-root factor is at least $2/3$ on $J$. The concave function $4a^{1/3}/3-a$ is at least $5/24$ at both endpoints. The maximum of $F(a)=2a^{1/3}-a$ over $a\ge0$ is $4\sqrt{2/3}/3<9/8$. Thus the bracket is positive and $J$ is invariant. The maps converge uniformly there to $F$. By concavity and its endpoint values, $F(J)\subset(1/2,9/8)$. All late iterates therefore lie in $[1/2,9/8]$, where $F(1)=1$ and $\sup|F'|<1/2$. The contraction estimate with a vanishing error gives $a_t\to1$.
 
-For harmonic steps $1-H(w_t)\sim1/(4t^2)$. Multiply the normal recurrence by $(t+1)(t+2)$ and sum. The increments are $2(t+1)[1-H(w_t)]\sim1/(2t)$ and $w_t^2=O(t^{-3})$. For log steps $1-H(w_t)\sim\gamma_t^2/16$. The averaging argument below gives the two equivalents
-$$
-\begin{aligned}
- \gamma_t=2/(t+2) &: \quad h_t\sim\frac{\log t}{2t^2},\\
- g_t=2+\log(t+1) &: \quad h_t\sim\frac{\gamma_t^2}{16}.
-\end{aligned}
-$$
+For harmonic steps $1-H(w_t)\sim1/(4t^2)$. Multiply the normal recurrence by $(t+1)(t+2)$ and sum. The increments are $2(t+1)[1-H(w_t)]\sim1/(2t)$ and $w_t^2=O(t^{-3})$. For the log rule $1-H(w_t)\sim\gamma_t^2/16$, and averaging gives $h_t\sim\gamma_t^2/16$ from the same start.
+
 The certificates have explicit constants too. Exactly $G_t-h_t=w_t^2/2+(1+|w_t|^q)^{1/q}-1$. Hence $G_t\sim D_t\sim h_t$ for the harmonic rule. For the log rule $G_t-h_t\sim3\gamma_t^2/16$. Its historical minimum has the same equivalent because every term is positive and $\gamma_t$ decreases. Since $D_t=h_t+\min_{j\le t}(G_j-h_j)$, both $D_t$ and $G_t$ are asymptotic to $\gamma_t^2/4$.
 
 ### Every exponent
@@ -179,7 +191,7 @@ Now $1-H(w_t)\sim d_p\gamma_t^\beta$, $d_p=1/(p2^\beta)$, while $w_t^2=O(\gamma_
 - **The canonical log rule.** For strong growth the published Theorem 3.4, equation (3.6), of @wirth2026adaptive gives $D_t=O((\log t)^\beta\gamma_t^\beta)$. The certificate estimate above removes the extra $(\log t)^\beta$. [Lemmata 2612.00020](../sharp-frank-wolfe-rates/index.md) already removes the extra factor for the **primal** weak-growth rate capped at two. Thus it covers the present primal log rate when $\beta\le2$. Its quartic quadratic has $\nabla f(x^\star)=0$ and order $t^{-4/3}$ for the same harmonic rule. The linear normal term in the present example changes that order.
 - **Other step rules and error bounds.** Theorem 2.2 of @kerdreux2021projection obtains the exponent $\beta$ for $p>2$ with short steps or exact line search. Theorem 4 of @halbey2026curvature gives a stationary quadratic lower bound for those rules. Proposition 3.7 of @pokutta2026frank also uses short steps or line search. Its open-loop Theorems 3.10 and 4.2 give $o(1/t)$ under local dual sharpness and a quantitative rate with a local Hölder error bound for $2/(t+2)$.
 
-The Lean declarations below cover the comparator estimate and the midpoint inequality with additive oracle error. The rate comparisons and planar asymptotics are proved on this page.
+The Lean proof builds on the [Frank–Wolfe core](../frank-wolfe-core/index.md), the [affine-invariant gap bounds](../frank-wolfe-affine-invariant-open-loop/index.md) and the [log-adaptive schedule](../frank-wolfe-log-adaptive-open-loop/index.md). The [curvature lower bounds](../frank-wolfe-curvature-lower-bounds/index.md) supply the oracle formula. The [sharp-rates entry](../sharp-frank-wolfe-rates/index.md) supplies the reciprocal-step comparison, first quartic step and radial sum. The five marked statements are kernel-checked. The general matching examples, the other certificate estimates and the accumulated oracle error have proofs above.
 
 ```{literalinclude} ../../lean/Lemmata/FWNonstationary/Main.lean
 :language: lean
