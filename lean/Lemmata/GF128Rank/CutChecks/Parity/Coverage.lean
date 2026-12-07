@@ -2,7 +2,7 @@ module
 
 public import Lemmata.GF128Rank.ParityGenerate
 public import Lemmata.GF128Rank.CutChecks.Parity.Representatives
-public meta import Lemmata.GF128Rank.ParityGenerateCompute
+public meta import Lemmata.GF128Rank.NativeCuts
 public meta import Lemmata.GF128Rank.CutChecks.Parity.Representatives
 
 @[expose] public section

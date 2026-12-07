@@ -2,7 +2,7 @@ module
 
 public import Lemmata.GF128Rank.MatrixRankNative
 
-public import Lemmata.GF128Rank.TypeThreeTrianglesCompute
+public import Lemmata.GF128Rank.NativePlanes
 public import Lemmata.GF128Rank.TypeThreeNormalize
 public import Lemmata.GF128Rank.RankTwoFactors
 public import Lemmata.GF128Rank.FastRankTwo

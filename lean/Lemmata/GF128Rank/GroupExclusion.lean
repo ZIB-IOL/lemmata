@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.GroupExclusionCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.GroupedLowRank
 public import Lemmata.GF128Rank.Rank14SieveBridge
 

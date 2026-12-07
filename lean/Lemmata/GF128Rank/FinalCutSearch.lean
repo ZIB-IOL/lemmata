@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.FinalCutCompute
+public import Lemmata.GF128Rank.NativeCuts
 public import Lemmata.GF128Rank.Residual13
 public import Lemmata.GF128Rank.TwoCutTransfer
 

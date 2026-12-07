@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.ParityGenerateCompute
+public import Lemmata.GF128Rank.NativeCuts
 public import Lemmata.GF128Rank.PackedCodes
 
 @[expose] public section

@@ -2,12 +2,12 @@ module
 
 public import Lemmata.GF128Rank.TypeThreeNormalize
 public import Lemmata.GF128Rank.TypeFiveReindex
-public import Lemmata.GF128Rank.TypeThreeTraceCompute
+public import Lemmata.GF128Rank.NativePlanes
 public import Lemmata.GF128Rank.TraceConjugation
 public import Lemmata.GF128Rank.GroupSplittings
 public import Lemmata.GF128Rank.TypeFiveTriangles
 public import Lemmata.GF128Rank.GroupExclusion
-public import Lemmata.GF128Rank.Rank14EnumerationCompute
+
 public import Lemmata.GF128Rank.AnchorAgenda
 public import Lemmata.GF128Rank.ListReindex
 public import Lemmata.GF128Rank.TypeFivePlaneFeasible

@@ -2,7 +2,7 @@ module
 
 public import Lemmata.GF128Rank.Packing
 public import Lemmata.GF128Rank.Symmetry
-public import Lemmata.GF128Rank.FieldWordOps
+public import Lemmata.GF128Rank.NativeWords
 
 @[expose] public section
 

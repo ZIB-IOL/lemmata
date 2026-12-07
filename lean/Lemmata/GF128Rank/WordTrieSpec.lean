@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.WordTrie
+public import Lemmata.GF128Rank.NativeWords
 public import Mathlib.Data.List.Basic
 
 @[expose] public section

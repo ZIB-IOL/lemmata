@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.AnchorAgendaCompute
+public import Lemmata.GF128Rank.NativePlanes
 public import Lemmata.GF128Rank.Rank13Normalize
 public import Lemmata.GF128Rank.PackedCodes
 

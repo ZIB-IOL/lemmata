@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.PackedCodesCompute
+public import Lemmata.GF128Rank.NativeResidualCodes
 public import Lemmata.GF128Rank.ProjectionBits
 public import Mathlib.Data.List.Sort
 

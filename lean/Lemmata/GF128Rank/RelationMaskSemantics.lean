@@ -1,7 +1,7 @@
 module
 
-public import Lemmata.GF128Rank.RelationMasksCompute
-public meta import Lemmata.GF128Rank.RelationMasksCompute
+public import Lemmata.GF128Rank.NativePlanes
+public meta import Lemmata.GF128Rank.NativePlanes
 public import Lemmata.GF128Rank.FanoRelations
 public import Mathlib.Data.List.Sort
 public import Lemmata.GF128Rank.CodeColumnSemantics

@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.ProjectedAtomsCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.KernelForms
 
 @[expose] public section

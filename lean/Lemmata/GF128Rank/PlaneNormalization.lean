@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.PlaneOrbitCompute
+public import Lemmata.GF128Rank.NativePlanes
 public import Lemmata.GF128Rank.FieldBits
 public import Mathlib.Data.List.Sort
 

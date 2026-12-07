@@ -1,7 +1,7 @@
 module
 
 public import Lemmata.GF128Rank.Field
-public import Lemmata.GF128Rank.PackedOperators
+public import Lemmata.GF128Rank.NativeWords
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 

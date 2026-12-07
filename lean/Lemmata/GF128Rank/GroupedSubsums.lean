@@ -2,7 +2,7 @@ module
 
 public import Lemmata.GF128Rank.RankOneCensus
 public import Lemmata.GF128Rank.WordTrieSpec
-public import Lemmata.GF128Rank.GroupedSubsumsCompute
+public import Lemmata.GF128Rank.NativeWords
 
 @[expose] public section
 

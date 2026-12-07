@@ -1,10 +1,10 @@
 module
 
-public import Lemmata.GF128Rank.TypeFiveTraceCompute
+public import Lemmata.GF128Rank.NativePlanes
 public import Lemmata.GF128Rank.AnchorAgenda
 public import Lemmata.GF128Rank.TypeFiveStructure
 public import Lemmata.GF128Rank.Rank13PlaneTerminal
-public import Lemmata.GF128Rank.TypeFiveCommonCompute
+
 
 /-! ImagePlaneNormalize -/
 

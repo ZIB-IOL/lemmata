@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.RowBatchCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.SmallMatrix
 public import Lemmata.GF128Rank.SmallRank
 public meta import Std.Tactic.BVDecide

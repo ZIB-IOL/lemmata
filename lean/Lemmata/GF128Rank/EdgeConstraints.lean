@@ -1,9 +1,9 @@
 module
 
-public import Lemmata.GF128Rank.FieldWordOps
+public import Lemmata.GF128Rank.NativeWords
 public import Mathlib.Data.Nat.Bitwise
 public import Mathlib.Data.List.Basic
-public import Lemmata.GF128Rank.EdgeCompute
+
 public import Lemmata.GF128Rank.OperatorWords
 public import Lemmata.GF128Rank.CommonSummands
 

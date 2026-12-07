@@ -1,7 +1,7 @@
 module
 
 public import Lemmata.GF128Rank.ProjectedTags
-public import Lemmata.GF128Rank.ProjectedRank14Compute
+public import Lemmata.GF128Rank.NativePlanes
 public import Lemmata.GF128Rank.Rank14Enumeration
 
 @[expose] public section

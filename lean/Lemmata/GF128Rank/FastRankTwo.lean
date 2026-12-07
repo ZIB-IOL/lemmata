@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.FastRankTwoCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.SmallRank
 
 @[expose] public section

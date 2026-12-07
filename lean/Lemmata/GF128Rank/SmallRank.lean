@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.SmallRankCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.SpanEnumeration
 public import Lemmata.GF128Rank.RankTwoFactors
 

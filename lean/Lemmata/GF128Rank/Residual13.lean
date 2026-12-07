@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.Residual13Compute
+public import Lemmata.GF128Rank.NativeResidualCodes
 public import Lemmata.GF128Rank.EdgeConstraints
 public import Lemmata.GF128Rank.PackedCodes
 

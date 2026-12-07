@@ -1,6 +1,6 @@
 module
 
-public import Lemmata.GF128Rank.DirectEdgesCompute
+public import Lemmata.GF128Rank.NativeWords
 public import Lemmata.GF128Rank.RankTwoFactors
 public import Lemmata.GF128Rank.EdgeEnumeration
 

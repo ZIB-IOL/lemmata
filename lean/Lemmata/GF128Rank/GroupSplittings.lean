@@ -1,11 +1,11 @@
 module
 
-public import Lemmata.GF128Rank.FastGroupFactorsCompute
+public import Lemmata.GF128Rank.NativePlanes
 public import Lemmata.GF128Rank.FastAtom
 public import Lemmata.GF128Rank.TypeThreeTriangles
 public import Lemmata.GF128Rank.RankThreeFactors
 public import Lemmata.GF128Rank.GroupedSubsums
-public import Lemmata.GF128Rank.GroupSplittingsCompute
+
 
 /-! FastGroupFactors -/
 
@@ -88,8 +88,7 @@ theorem mem_orderedGroupSplittings_complete (w : BitVec 49) (xs : List (BitVec 4
 private theorem mem_groupImage_iff (w : BitVec 49) (v : BitVec 7) :
     v ∈ (spanWords ((buildEchelon (List.ofFn (packedColumn w))).map Pivot.row)).filter (· != 0) ↔
       v ∈ packedImage w ∧ v ≠ 0 := by
-  simp only [List.mem_filter, bne_iff_ne, packedImage, List.mem_eraseDups, mem_spanWords_iff,
-    (buildEchelon_spec _).2]
+  simp only [List.mem_filter, bne_iff_ne, packedImage]
 
 private theorem cachedFirstFormThree_swap (cols : Array (BitVec 7)) (a b c : BitVec 7) :
     cachedFirstFormThree cols a b c = cachedFirstFormThree cols a c b := by

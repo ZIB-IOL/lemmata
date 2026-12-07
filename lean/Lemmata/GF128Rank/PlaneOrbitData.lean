@@ -1,8 +1,8 @@
 module
 
 public import Lemmata.GF128Rank.PlaneNormalization
-public import Lemmata.GF128Rank.PlaneOrbitDataCompute
-public meta import Lemmata.GF128Rank.PlaneOrbitDataCompute
+public import Lemmata.GF128Rank.NativePlanes
+public meta import Lemmata.GF128Rank.NativePlanes
 
 @[expose] public section
 
