@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "certificate-k3"))
 from leandata import matrix_text, row, table
 
-ARCHIVE_SHA256 = "cbdb454d30c508dd7cc4c26b565a280bb2ce705a86cd21e3302b838e3b7cb4ef"
+ARCHIVE_SHA256 = "3b1cf814b19b6fb5ead2abc4d9ffc3ab03971fae20b3282584931e498dc8ee47"
 
 
 def main():

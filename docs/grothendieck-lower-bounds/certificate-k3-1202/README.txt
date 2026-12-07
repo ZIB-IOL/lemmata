@@ -15,7 +15,7 @@ The file verification.txt records a successful four-thread default replay.
 The default reuses the supplied 983450 records. Both modes check the
 complementary bound of 3851709641136501 and the full high-region maximum.
 For a standalone run, extract proof.zip and run python3 -B check.py --threads 4.
-PROOF.md and ROW_SPLIT.md inside the ZIP explain each region and the split.
+The Lemmata entry explains both regions and the split: https://lemmata.iol.berlin/html/2611.00009.
 
 The independent Rust implementation and its original instructions are in
 kgverify.zip. The updated independent logs for the two final matrices are in
@@ -43,8 +43,8 @@ bound. The Lean theorem takes the classical upper inequality as a hypothesis.
 SHA-256
 
 proof.zip
-34e79a4bf3feae79528e78ccfb43ba60af11ab9084b756fc8cad35c41ac16241
+ca977414c9ae3982300f9d2ce062ba0f5600eb00f296dd24bbc6bbdc175e8f2a
 kgverify.zip
-6a9c0b7e3b025be4f5c430fca8fff2157fe23f174fee1e7a560629cbadb17c02
+1616e5cdd6253e1bf2ef45f6778375f9098b0d90baa4eafe08e0de045b0bb090
 kgverify-addendum-601.zip
-0ac7dbb88674c91c0a40dcfef1bace175243b6cbb1d0457fd3aa872089683399
+4783240095a30024704ed0fdb0bd52c0505b69c88274e77cc4c1e1cbaa742e83

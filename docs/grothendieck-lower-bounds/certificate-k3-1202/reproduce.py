@@ -11,7 +11,7 @@ import zipfile
 
 
 HERE = Path(__file__).resolve().parent
-PROOF_SHA256 = "34e79a4bf3feae79528e78ccfb43ba60af11ab9084b756fc8cad35c41ac16241"
+PROOF_SHA256 = "ca977414c9ae3982300f9d2ce062ba0f5600eb00f296dd24bbc6bbdc175e8f2a"
 TABLES = {
     "parentRows": "witness/matrix.txt",
     "displacementRows": "charged/displacements.txt",
