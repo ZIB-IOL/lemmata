@@ -21,6 +21,6 @@ with the same parser used for the 81-row witness. second/near-signings.txt has
 six unsigned integers per line: the reduced reference score and the five
 little-endian 32-bit words of the row-sign mask (a set bit denotes minus).
 SHA256SUMS.json identifies the numerical inputs and code actually used by
-verify_strongest.py, including the three reconstructed files. proof.txt gives
-the mathematical derivation of the search and the bounds. The section on
-the enlarged second list and the subsequent sections describe this witness.
+verify_strongest.py, including the three reconstructed files.
+The Lemmata entry gives the proof of coverage and the bounds on the split rows:
+https://lemmata.iol.berlin/html/2611.00009#sec-kg-split-coverage

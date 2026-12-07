@@ -1,4 +1,4 @@
-"""Reproduce the finite-precision checks in the manuscript. Python 3 and mpmath."""
+"""Reproduce the finite-precision checks on the entry page. Python 3 and mpmath."""
 import math
 from mpmath import mp
 

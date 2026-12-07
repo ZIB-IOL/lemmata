@@ -13,7 +13,7 @@ abstract: >-
   of orders $t^{-4/3}$ and $(\log t/t)^{4/3}$. Under strong zero-growth and weak $r$-growth, the log-adaptive upper bound is $O((\log t/t)^{\min\{1/(1-r),2\}})$.
 ai_use: >-
   The author used OpenAI Codex to develop the mathematical arguments, write the Lean proofs and
-  exact-arithmetic certificates, and prepare the manuscript and this page.
+  exact-arithmetic certificates, and prepare the exposition.
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics
   (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$

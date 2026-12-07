@@ -226,7 +226,7 @@ checks.
 
 **Reproduction.** The [proof archive](certificate-k3-1202/proof.zip) contains
 the two matrices, the triples, the record list, the decomposition and Gram
-data for the complement, the checkers and written proofs of both regions. In a
+data for the complement, and the checkers for both regions. In a
 repository checkout the [replay script](certificate-k3-1202/reproduce.py) first
 compares the five Lean tables with the archive and then replays the integer
 computations. Run it with Python 3.11 or later and a C++17 compiler with
@@ -238,7 +238,7 @@ python3 -B docs/grothendieck-lower-bounds/certificate-k3-1202/reproduce.py
 
 Add `--from-scratch` to regenerate the 983,450 records from the 81-row base as
 well. The [replay transcript](certificate-k3-1202/verification.txt) records the
-default calculation. The [notes](certificate-k3-1202/README.txt) give the
+default calculation. The [replay instructions](certificate-k3-1202/README.txt) give the
 standalone commands and the commands for the independent verifier.
 
 ### Refitting the displacements on near-maximizing signings
@@ -469,7 +469,7 @@ row transports, the specified perturbation bound, 24 comparison groups and
 value $1/\ln 2$.
 
 **Reproduction.** The [computation archive](certificate-k3-301/computation.zip)
-contains the proof, matrix, triples, sign lists, solver checkpoints and
+contains the matrix, triples, sign lists, solver checkpoints and
 independent checkers. In a repository checkout the
 [replay script](certificate-k3-301/reproduce.py) first compares the Lean
 inputs with the archive, then regenerates both new sign lists and checks
@@ -537,7 +537,7 @@ base signings above $314271488$. Starting from these signings and testing
 the eligible choices of displacement rows gives 4,309 representatives
 covering every signing with $f_K(a)>641519292$. Both matrices respect
 the symmetries used in this reduction. The proof of coverage, including
-the reverse search on the split rows, is in the [certificate derivation](certificate-k3-split/proof.txt).
+the reverse search on the split rows, is given [below](#sec-kg-split-coverage).
 
 For the complementary signings, the checker reconstructs
 $M_*=KW+E+\sum_g H_g$. If $t$ is the maximum absolute row sum of $W$,
@@ -548,6 +548,45 @@ integer rounding error included in their bounds. Adding the bounds gives
 $f_{M_*}(a)\le641951274320921384$ on the complement. On the 4,309
 representatives the exact maximum is $641951276514383746$, and the stored
 signing attains it. This proves the stated value of $C(M_*)$.
+
+(sec-kg-split-coverage)=
+### Coverage of the split rows
+
+**Splitting both orbits.**
+
+The base has 81 rows and 321 columns. Its first 21 rows form a protected set. The remaining two orbits of 30 rows each have integer displacements $d_i$. The endpoint matrix uses rows $r_i+d_i,r_i-d_i$ on these orbits and $2r_i$ on the protected set. Dividing scores by two, a strategy selects either $\pm r_i$ or $\pm d_i$ on each split slot. Write its column sum as $x+e$, with $x$ the sum of its signed original rows and $e$ the sum of the signed displacements on the other slots. Let $C=C(R)$. Every partial original sum has norm at most $C$, by convexity or by filling the missing signs.
+
+The checker verifies each supplied signed row and column permutation on the actual base matrix and each transformed displacement up to sign. A negative displacement sign exchanges the two settings in a pair. The base checker verifies that images of the retained prefixes, together with global sign reversal, cover all normalized prefixes. We may therefore put a full enlarged strategy into a retained prefix **before** filling its missing original rows. Their indices are disjoint from the prefix.
+
+**A bound on the signed displacement in each prefix.**
+
+Fix a retained prefix $P$. In an auxiliary game use $\tau d_i$ for the alternative, with $\tau>1$. Suppose $U(P)$ bounds its reduced classical score in this prefix. Set
+
+$$
+ L(P)=\max\left(0,\left\lceil\frac{U(P)-C}{\tau-1}\right\rceil\right).
+$$
+
+For any endpoint strategy with score above $C$, choose maximizing Bob signs $b$. The same choices and the same $b$ give $(x+e)b+(\tau-1)eb$ in the auxiliary game. It follows that $eb\le L(P)$ and $\|x\|_1>C-L(P)$. This argument only needs an upper bound on a signed contribution in an improving strategy.
+
+To compute $U(P)$, the certificate gives a small weighted subset of rows. The checker verifies that averaging its images under the supplied signed maps gives total weight one to every row. Thus, for any fixed enlarged strategy and any Bob signs, its amplified score equals the average of its signed scores on those weighted images. An upper bound is the average of the maximum norms of the individual weighted blocks. The prefix fixes the signs of every sampled protected row in every image. The variable rows within each image offer the four signed options. The verifier computes the exact block maximum for every local protected sign pattern, with one global sign fixed. It also accounts for rounding the rational block coefficients to integers by adding the sum, over slots, of the larger of the two row-wise one-norm errors. All averaging, ceilings, and error bounds use integers.
+
+The block checker bounds a suffix by its already computed maximum, proceeding from the shortest suffix upwards. Convexity permits the initial lower bound from the next suffix. The triangle inequality justifies pruning a branch when its current norm plus the suffix bound cannot beat the incumbent.
+
+**Exhausting the improving endpoint strategies.**
+
+The base checker proves each proposed suffix bound and enumerates every full base signing above the supplied cutoff in the retained prefixes. The cutoff is at most $C-L(P)$ for each prefix. Starting from the partial sum $x$ of an improving strategy, fill its missing rows in reverse order of the split list, choosing a sign maximizing the one-norm after each addition. Each step preserves or increases the norm, by convexity. This constructs an enumerated base signing in the same prefix.
+
+The second search walks those chains backwards. It tries removals in increasing order and admits a removal if the old sign could have attained the two-sign maximum. The residual norms decrease along the reverse chain. At every ancestor of an improving endpoint, its residual norm plus $L(P)$ exceeds $C$, since the endpoint's signed displacement against its maximizing Bob sign is at most $L(P)$. There is also a triangle-inequality bound on the norm of the available displacements. For this bound the checker tabulates all subsets and signs within blocks of eight displacements, then adds the block maxima. Enlarging a set of available rows cannot lower its maximum norm, by convexity. These two bounds justify the subtree and endpoint pruning rules.
+
+Before trying every sign on the removed slots, the checker uses a sharper endpoint bound. With $b_j=\operatorname{sgn}(x_j)$ and $|e_j|\le s_j$, one has $|x_j+e_j|\le |x_j|+b_j e_j+2(s_j-|x_j|)_+$. Summing the linear parts over independent displacement signs gives at most $\sum_{i\in S}|d_i b|$. The checker may use $|S|\max_i|d_{ij}|$ for $s_j$. All remaining combinations are evaluated exactly. Every retained endpoint signing whose reduced score exceeds $C$ is written to a file. The incumbent in this step stays at $C$, so finding one violation cannot hide another.
+
+**Enlarging the second list to a neighborhood of the classical maximum.**
+
+A second integer endpoint uses the same 81 original rows and a new pair of 30-row displacement orbits. Its recipe combines the preceding integer displacements with the new equivariant direction and rounds the result by an odd nearest-integer map. The verifier reconstructs every row and checks the signed permutations.
+
+Write $b_0=216{,}000$ and let $C=320{,}975{,}646$ as before. For each protected prefix the same 25-row weighted cover bounds the new amplified score by $U(P)$. The gain for a signing above $C-b_0$ in reduced units is at most $\lceil(U(P)-C+b_0)/(\tau-1)\rceil$. The computation uses the slightly looser sum of the original ceiling and $\lceil b_0/(\tau-1)\rceil$. It completes the monotone removal search at this lower threshold, retaining matched as well as opposite-sign strategies. On a tie it fills a missing row with the positive sign. Every original partial can use this deterministic completion. Its reverse chain is among the ones searched.
+
+Denote this second endpoint in the original, doubled units by $K$. The resulting list covers every Alice signing with $\|a^\top K\|_1>2(C-b_0)$, up to the checked signed symmetries. The final perturbations respect the listed symmetries, so a single representative suffices.
 
 The [141-row certificate](certificate-k3-split/README.txt) reads the matrix, vectors
 and attaining signs from the Lean source. The full replay regenerates the list of
@@ -802,7 +841,7 @@ Write $Q$ for the rank-three optimum and $S$ for the mean score of the two
 rounded vector strategies. Haar equivariance makes the mean rotated responses
 scalar multiples of the input directions. Subtracting these means leaves a
 Hilbert-space score bounded by the product of the two residual norms times
-$kC$. The [derivation and exact integrations](rotation-residual/proof.txt)
+$kC$. The [integrals below](#sec-kg-rotated-integrals)
 give the following constants for $k=1.7799$ from @heilman2026primaldual.
 
 ```{prf:theorem} From the averaged scores to the order-three upper endpoint
@@ -832,6 +871,68 @@ following from a checkout for the upper endpoints and both method obstructions.
 ```bash
 python3 -B docs/grothendieck-lower-bounds/rotation-residual/reproduce.py --upper-only
 ```
+
+(sec-kg-rotated-integrals)=
+### Integrals for the randomized responses
+
+**Bounding the contribution of the finite residual.**
+
+Encode a signed vertex by a signed coordinate vector in $\mathbb R^{406}$. Let $s(z)$ be Alice’s code and $c(z)$ Bob’s, both convex combinations of signed coordinate vectors. Let $a'(z)$ and $b'(z)$ be the associated combinations of the actual vertices. Use a common Haar rotation $R$. For arbitrary unit settings $x,y$,
+
+$$
+ v_0\langle a'(Rx),b'(Ry)\rangle=s(Rx)^\top Lc(Ry)+s(Rx)^\top E c(Ry).
+$$
+
+The first term defines a local correlation at every rotation, by linearity in the vertex mixtures. In the second term take $E^\top s(Rx)$ and $c(Ry)$ as vectors in $L^2(SO(3);\mathbb R^{406})$. Let $p_i$ be the probability of choosing the unsigned label $i$ when Alice’s convex combination is sampled, and $p_*\ge\max_i p_i$. Jensen’s inequality gives $\mathbb E\|E^\top s(Rx)\|^2\le\sum_i p_i\|E_{i,:}\|_2^2\le p_*\upsilon$. Put $s_B\ge\mathbb E\|c(Ry)\|^2$. The contribution of the second term to any Bell score is at most $k\sqrt{p_*s_B\upsilon}\,C(M)$ in absolute value, where $k$ is Krivine’s upper bound on the real Grothendieck constant.
+
+For nearest-vertex Alice, the probability $p_i$ is the combined solid angle of the two opposite normal cells, divided by $4\pi$. For a cell at $v$ triangulate its gnomonic image in the plane $v\cdot x=1$ by joining $v$ to adjacent polar vertices $q_F,q_{F'}$. Each such triangle has planar area $|\det(v,q_F,q_{F'})|/2$. This bounds its solid angle above because the radial Jacobian is $\|x\|^{-3}\le1$. The sum gives $p_*\le0.0026922413385$.
+
+Bob keeps the face response from the preceding section. On the modified triangle his weights are $\lambda'_i=(1+t)\lambda_i-tp_i^{F}$, where $p_i^{F}$ are the nonnegative barycentric coordinates of the foot. Put $u=(1-3/200)^2$, the fraction of the area of each face where the modification applies. With respect to uniform planar barycentric measure, the full-triangle mean of $\sum_i\lambda_i^2$ is $1/2$. On the inner triangle its mean is $1/3+u/6$, and the mean of $\sum_i\lambda_i p_i^{F}$ is $1/3$. Since $\sum_i(p_i^{F})^2\le1$, comparison of solid-angle density with planar density, using $1\le\rho^{-3}\le\eta^{-3}$, gives
+
+$$
+ s_B\le\eta^{-3}\left(\frac12+u\left[(2t+t^2)(1/3+u/6)-2t(1+t)/3+t^2\right]\right)
+ \le 0.5091538008714.
+$$
+
+**Interpolating Alice across Voronoi edges.**
+
+Consider a normal-cell triangle $(v,q_F,q_{F'})$ and the vertex $w$ in the neighboring cell across its polar edge. Denote the barycentric coordinate of $v$ in this triangle by $r$. Write $x$ for the point on its plane and $z=x/\|x\|$ for the corresponding sphere direction. Both polar vertices satisfy $(v-w)\cdot q_F=(v-w)\cdot q_{F'}=0$. Consequently $\langle v-w,z\rangle=r(1-v\cdot w)/\|x\|$.
+
+Use the weight $d=(1-r/\zeta)/2$ on $w$ when $0\le r\le\zeta=1/50$, and take $d=0$ elsewhere. The response is $(1-d)v+dw$. Reflection in $(v-w)^\perp$ exchanges the two triangles on that edge, preserves spherical area and preserves $r$. The mass transferred from $v$ to $w$ equals the mass transferred from $w$ to $v$. Hence every marginal label probability $p_i$ stays equal to its nearest-vertex value.
+
+For each cell triangle let $D=|\det(v,q_F,q_{F'})|$ and $e=1-v\cdot w$. Write $H=\sum D e/(4\pi)$ and $H'=\sum D(e-2\varepsilon)/(4\pi)$, summing over all the triangles on both sides of every edge. The checker verifies $e>2\varepsilon$ throughout. The projection lost by mixing the nominal vertices is at most
+
+$$
+ L_1=H(\zeta^2/12-\zeta^3/24).
+$$
+
+Indeed the gap is $der/\|x\|$, and the area density $D\|x\|^{-3}$ is at most $D$. Integrating over the other barycentric coordinate supplies the factor $1-r$. For the corresponding actual vertices $v',w'$, the squared response norm is $1-2d(1-d)(1-v'\cdot w')$. Since $1-v'\cdot w'\ge e-2\varepsilon$ and $\|x\|^{-3}\ge\eta^3$, the mean squared norm decreases by at least
+
+$$
+ L_2=H'\eta^3(\zeta/3-\zeta^2/8).
+$$
+
+These calculations use $\int_0^\zeta (1-r)d(r)r\,dr=\zeta^2/12-\zeta^3/24$ and $\int_0^\zeta (1-r)2d(r)(1-d(r))\,dr=\zeta/3-\zeta^2/8$.
+
+**Returning to the actual model directions.**
+
+Suppose a random signed unit vertex $v$ is chosen at $z$ with mean projection $g=\mathbb E(v\cdot z)>0$. The corresponding $v'$ has $\|v'-v\|\le\varepsilon$. The unit-length identity $v\cdot(v'-v)=-\|v'-v\|^2/2$ bounds the mean loss of projection by
+
+$$
+ \delta(g)=\varepsilon\sqrt{1-g^2}+\varepsilon^2/2.
+$$
+
+To see this, decompose $z$ along $v$ and its orthogonal complement and use $\mathbb E\sqrt{1-(v\cdot z)^2}\le\sqrt{1-g^2}$. The function $g-\delta(g)$ increases on $[0,1]$. Thus $a=(\alpha-L_1)-\delta(\alpha-L_1)$ and $b_0=(\beta+tU)-\delta(\beta+tU)$ are lower bounds on the actual mean projections. The actual Alice residual has mean-square norm at most $1-L_2-a^2$. For Bob, $\|b'-b\|\le\varepsilon$ by using identical barycentric weights on corresponding vertices. Removing the projection onto $z$ is an orthogonal projection in $L^2(S^2;\mathbb R^3)$, so his residual norm is at most $\sqrt{v_b}+\varepsilon$.
+
+Haar equivariance now gives $\mathbb E R^\top a'(Rx)=g_a x$ and $\mathbb E R^\top b'(Ry)=g_b y$. Subtract these means. The two centered functions define a second Hilbert-space score, bounded in absolute value by the product of their norms times $k C(M)$. Applying both estimates to vectors attaining the three-dimensional optimum proves
+
+$$
+ K_G(3)\le \frac{(1+k\sqrt{p_* s_B\upsilon})/v_0
+ + k\sqrt{1-L_2-a^2}\,(\sqrt{v_b}+\varepsilon)}{a b_0}
+ < 1.450259852877.
+$$
+
+The script `check_haar_upper.py` uses rational arithmetic with outward rounding. Keeping Alice on the single nearest vertex throughout gives $1.450260707572$ with the same bound on $s_B$. Putting the separate theorem $K_G(\infty)\le 1.7799$ of @heilman2026primaldual into the same inequality gives $K_G(3)<1.450259749626$. The archive checks both substitutions. It takes the unrestricted bound as a cited theorem in the second calculation.
 
 ## The earlier 81-row order-three witness
 
@@ -1168,10 +1269,51 @@ Use $e\ge4(\lambda-H)/3$ and $(1-\lambda)(s-4H/3)\ge0$, then divide by $\lambda$
 
 For $e=0$ the lower limit is $s/H$. Take $s=w^{-1}$. The finite-strategy
 certificate also gives $w^{-1}>1.437360723682$ for every local visibility
-of the grid. The [full proof and arithmetic](rotation-residual/proof.txt)
-bound $H$ using the support defect and spherical fourth moments, with outward
+of the grid. The [support-defect estimate](#sec-kg-support-defect)
+bounds $H$ using the support defect and spherical fourth moments, with outward
 rounding on 8192 intervals. The supplement checks the separate finite strategy
 at the same $10^{-6}$ tolerance.
+
+(sec-kg-support-defect)=
+### Bounding the support defect
+
+Consider arguments that prove, for every real matrix $A$, a uniform comparison
+$$
+ Q_{P'}(A)\ge\lambda Q_3(A)-e C(A),
+ \qquad 0<\lambda\le1,\quad e\ge0,
+$$
+and then use the finite model to conclude $K_G(3)\le(w^{-1}+e)/\lambda$. With the published shrunk visibility $w_D=v_0/(1+\sqrt{\upsilon})$, every bound obtained in this way from this grid is at least **1.448509982409**. When $e=0$ the floor is **1.448795607796**. These numbers concern the stated method. The proof uses a test game with classical-to-vector ratio $3/4$. The sharper Haar proof above has the additional input $L+E$ from before shrinking the finite visibility.
+
+Take the continuum kernel $A(x,y)=x\cdot y$ on two copies of the uniform probability sphere. Its classical optimum is $1/4$. Indeed $\sup_{|f|\le1}\|\int x f(x)\,d\sigma(x)\|=\mathbb E|x_1|=1/2$. Playing the two unit vectors themselves gives $Q_3(A)\ge1/3$. For the polytope score, Frobenius duality and the identical feasible sets on the two sides give
+$$
+ Q_{P'}(A)=\frac13\left(\sup_{\|B\|_F^2=3}\mathbb E h_{P'}(Bx)\right)^2.
+$$
+In detail, the score for two maps is the Frobenius inner product of their matrices $\int p(x)x^\top\,d\sigma(x)$. The maximum is the square of the maximum Frobenius norm. Dualizing that norm allows one to choose a support-maximizing $p(x)$ pointwise. These three tests also follow as limits of finite Gram matrices with equal empirical weights tending weakly to the uniform sphere. The functions $|u\cdot x|$ and $h_{P'}(Bx)$ are jointly continuous in $x$ and their compact parameter sets, so the finite averages converge uniformly in the optimizations.
+
+Put $E=BB^\top-I$ and $S=\|E\|_F$. For $X=\|Bx\|^2$, spherical fourth moments give $\mathbb E X=1$ and $\operatorname{Var}X=2S^2/15$. Therefore
+$$
+ 1-\mathbb E\sqrt X=\frac12\mathbb E\frac{(X-1)^2}{(1+\sqrt X)^2}.
+$$
+For $S\le1/2$, use $X\le1+S$ in this equation. For $S\ge1/2$, the bound $X\le3$ already gives a uniform deficit of at least $1/[60(1+\sqrt3)^2]$.
+
+Write $g(u)=1-h_{P'}(u)$ and $d'=\mathbb E g$. On the unit sphere, $0\le g\le m=1-\eta+\varepsilon$ and $d'\ge d=1-\alpha-\varepsilon$. Define $T_0=\mathbb E[g(u)uu^\top]/d'$. Its eigenvalues sum to one. For each unit vector $v$, $|v\cdot u|$ is uniform on $[0,1]$. At a fixed mean $d'$, the smallest possible weighted average of $|v\cdot u|^2$ assigns weight $m$ to the initial interval of length $d'/m$. The largest assigns it to the final interval of the same length. With $p=d/m$ this gives
+$$
+ p^2/3\le v^\top T_0v\le1-p+p^2/3.
+$$
+The certified geometry places these eigenvalues in $[1/20,2/3]$. The extreme triples with this restriction and sum one are the permutations of $(2/3,17/60,1/20)$. Thus $\|T_0-I/3\|_F\le9/20$.
+
+For $S\le1/2$, set $A=I+E$ and $D_0=A^{-1}$. The image direction $u=Bx/\|Bx\|$, weighted by $\|Bx\|$, has density $1/(|\det B|(u^\top D_0u)^2)$ relative to the uniform sphere. This follows by the solid-angle change of variables under a linear map. Since $|\det B|\le1$, Jensen’s inequality under the probability density $g/d'$ bounds the integrated support defect from below by $d/(\operatorname{tr}(T_0D_0))^2$. The identity $D_0=I-E+E^2(I+E)^{-1}$ and $\operatorname{tr}E=0$ give
+$$
+ \operatorname{tr}(T_0D_0)\le1+(9/20)S+\frac{2S^2}{3(1-S)}.
+$$
+Here the trace of the last positive semidefinite term is bounded using $\|T_0\|_{\rm op}\le2/3$. Altogether,
+$$
+ 1-\mathbb E h_{P'}(Bx)\ge
+ \frac{S^2}{15(1+\sqrt{1+S})^2}
+ +\frac{d}{[1+(9/20)S+2S^2/(3(1-S))]^2}
+ \qquad(0\le S\le1/2).
+$$
+The checker uses the upper endpoint of Omar’s interval for $\alpha$. On each of 8192 subintervals of $[0,1/2]$ it gives a rational lower bound on this expression. Let $L$ be the minimum of these bounds and the bound derived for $S\ge1/2$, and put $H=(1-L)^2$. The continuum test game forces $\lambda-3e/4\le H$. For $w^{-1}>4/3$ and $\lambda\le1$, the inferred upper bound is at least $w^{-1}+(4/3)(1-H)$. With $e=0$ it is at least $w^{-1}/H$. This proves the two numerical floors above.
 
 ### An eight-coefficient spherical-harmonic family
 
