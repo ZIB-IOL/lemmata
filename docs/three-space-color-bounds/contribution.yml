@@ -7,14 +7,15 @@ topics: [unit-distance-graphs]
 contributors:
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
 abstract: >-
-  The ordinary unit-distance chromatic number of Euclidean three-space is at least three more than the measurable unit-chord chromatic number of its unit sphere. Nine proper Borel colors on the closed unit neighborhood of a unit cube force positive-length contact on a circle of common unit neighbors. Colorings by countable unions of polytopes require ten colors already on a cube of side three. Every proper coloring constant on the cell interiors of a locally finite, full-dimensional closed convex tiling requires at least ten colors. Every open neighborhood of a unit sphere contains a finite unit-distance graph requiring at least six colors. A weighted drawing criterion also gives a sufficient finite condition for ten ordinary colors in unrestricted three-space.
+  The ordinary unit-distance chromatic number of three-space is at least three more than the measurable unit-chord chromatic number of its unit sphere. In every dimension $d\ge3$, countable unions of spherical polytopes require at least $\binom{d+1}{2}$ colors on the unit sphere, and countable unions of Euclidean polytopes require at least $\binom{d+2}{2}$ colors on a cube of side three. Below the corresponding thresholds, Borel colorings force positive-length contact on a circle of common unit neighbors. In three-space, proper colorings constant on the cell interiors of a locally finite, full-dimensional closed convex tiling require at least ten colors, and every open neighborhood of a unit sphere contains a finite unit-distance graph requiring at least six colors. A weighted drawing criterion also gives a sufficient condition for ten ordinary colors in unrestricted three-space.
 license: Apache-2.0
 ai_use: >-
   The mathematical arguments, Lean formalization and exposition were developed with OpenAI Codex.
 acknowledgements: >-
-  The proofs build on Nico Pelleriti's Lemmata entries on three-space colorings and on Henry Bass's Lean implementation of the Euclidean coloring transfer.
+  The proofs extend Nico Pelleriti's Lemmata entries on three-space colorings and Henry Bass's Lean implementation of the Euclidean coloring transfer, building on OpenAI's plane-coloring formalization.
 pages:
   - index.md
+  - higher-dimensions.md
 exports:
   - name: Lemmata.ThreeSpaceColorBounds.sphere_plus_three_le_space
     kind: theorem
@@ -100,3 +101,55 @@ exports:
     kind: theorem
     page: index.md
     label: prop-three-space-color-bounds-clique
+  - name: Lemmata.ThreeSpaceColorBounds.Spheres.triangular_for_spherical_polytopes
+    kind: theorem
+    page: higher-dimensions.md
+    label: thm-three-space-color-bounds-spherical-polytopes
+  - name: Lemmata.ThreeSpaceColorBounds.Spheres.triangular_for_convex_pieces
+    kind: theorem
+    page: higher-dimensions.md
+    label: thm-three-space-color-bounds-spatial-convex-dimension
+  - name: Lemmata.ThreeSpaceColorBounds.Spheres.triangular_for_polytopes_on_cube
+    kind: theorem
+    page: higher-dimensions.md
+    label: cor-three-space-color-bounds-polytopal-cube-dimension
+  - name: Lemmata.ThreeSpaceColorBounds.Spheres.positive_contact_of_countable_holes
+    kind: theorem
+    page: higher-dimensions.md
+    label: thm-three-space-color-bounds-spatial-contact-dimension
+  - name: Lemmata.ThreeSpaceColorBounds.Spheres.positive_spherical_contact
+    kind: theorem
+    page: higher-dimensions.md
+    label: thm-three-space-color-bounds-spherical-contact-dimension
+  - name: Lemmata.ThreeSpaceColorBounds.Spheres.spherical_closures
+    kind: theorem
+    page: higher-dimensions.md
+    label: lem-three-space-color-bounds-round-closures
+  - name: Lemmata.ThreeSpaceColorBounds.Spheres.ordinary_simplex_sphere
+    kind: theorem
+    page: higher-dimensions.md
+    label: prop-three-space-color-bounds-simplex-restriction
+  - name: Lemmata.ThreeSpaceColorBounds.Spheres.measurable_sphere_of_convex_pieces
+    kind: theorem
+    page: higher-dimensions.md
+    label: thm-three-space-color-bounds-convex-sphere-comparison
+  - name: Lemmata.ThreeSpaceColorBounds.Spheres.lower_of_sphere_reductions
+    kind: theorem
+    page: higher-dimensions.md
+    label: prop-three-space-color-bounds-sphere-iteration
+  - name: Lemmata.ThreeSpaceColorBounds.Spheres.lower_of_spatial_and_sphere_reductions
+    kind: theorem
+    page: higher-dimensions.md
+    label: cor-three-space-color-bounds-spatial-iteration
+  - name: Lemmata.ThreeSpaceColorBounds.Spheres.four_space_of_palette_reductions
+    kind: theorem
+    page: higher-dimensions.md
+    label: prop-three-space-color-bounds-four-space-conditional
+  - name: Lemmata.ThreeSpaceColorBounds.Spheres.projection_in_local_hull
+    kind: theorem
+    page: higher-dimensions.md
+    label: lem-three-space-color-bounds-local-projection
+  - name: Lemmata.ThreeSpaceColorBounds.Spheres.projected_correlation_zero
+    kind: theorem
+    page: higher-dimensions.md
+    label: cor-three-space-color-bounds-projected-correlation
