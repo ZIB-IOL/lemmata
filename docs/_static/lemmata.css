@@ -383,3 +383,16 @@ article table a.link + code { font-family: inherit; font-size: 0.8em; font-varia
   background: none; padding: 0; color: #6b7280 !important; white-space: nowrap; font-weight: normal; }
 html.dark article table a.link + code { color: #9ca3af !important; }
 article table a.link + code::before, article table a.link + code::after { content: none; }
+
+.gf128-bound-sources > .myst-admonition-body {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: .35rem .7rem;
+  padding-block: .6rem;
+}
+.gf128-bound-sources > .myst-admonition-body > p { margin: 0; }
+.gf128-bound-sources p:has(+ p[id^="gf128-table-"]) {
+  opacity: .8;
+  font-size: .9em;
+}
