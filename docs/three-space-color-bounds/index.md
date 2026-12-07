@@ -7,7 +7,7 @@ title: Unit-distance colorings of three-space and its unit spheres
 
 A proper coloring of a set in Euclidean space assigns different colors to every pair of points at distance one. On the unit sphere $S^2$ this is **chord distance**. Write $\chi(\mathbb R^3)$ for the ordinary chromatic number of three-space and $\chi_{\mathrm m}(S^2)$ for the least number of colors in a proper coloring of the entire sphere whose color classes are measurable for the completion of surface measure.
 
-Nico Pelleriti proved that $\chi(\mathbb R^3)\ge 9$ in [](#thm-three-space-nine). We use his spatial overlap estimates, spherical traces and rainbow-circle theorem to compare the two chromatic numbers. The comparison gives a sufficient condition for ten ordinary colors. A separate argument using intersections of color closures proves ten colors for convex tilings. Whether arbitrary spatial colorings require ten remains open here.
+Nico Pelleriti proved that $\chi(\mathbb R^3)\ge 9$ in [](#thm-three-space-nine). We use his spatial overlap estimates, spherical traces and rainbow-circle theorem to compare the two chromatic numbers. The comparison gives a sufficient condition for ten ordinary colors. A local closure argument forces positive-length circle contact for nine Borel colors. It gives ten colors on a cube of side three for color classes made of countably many polytopes, and ten colors in space for convex tilings. Whether arbitrary spatial colorings require ten remains open here.
 
 ## Passing from space to the sphere
 
@@ -69,7 +69,77 @@ $$
 Group the five labels of $T$ together and make each of the four other labels a singleton group. If all four-label subsets of $T$ persist, downward closure gives the persistent subsets needed for the five-group construction. Its five-class sphere palette has no rainbow circle, contrary to [](#thm-three-space-nine-rainbow-circle).
 ```
 
-## Ten colors for convex tilings
+## Positive-length contact near every unit cube
+
+Let $Q$ be a closed axis-parallel cube of side one and let $D=\{z:\operatorname{dist}(z,Q)\le 1\}$. For a unit segment $xy$, write $C(x,y)=S(x,1)\cap S(y,1)$. This is a circle of radius $\sqrt{3}/2$. Its angular measure in Lean and its Euclidean arc length differ by the constant factor $\sqrt{3}/2$.
+
+```{prf:theorem} A positive-length contact based in the cube
+:label: thm-three-space-color-bounds-circle-contact
+
+In every proper Borel coloring of $D$ with nine labels, there are $x\in Q$, a unit neighbor $y$, and a color class $A$ such that
+$$
+(x\in\overline A\ \text{or}\ y\in\overline A)
+\qquad\text{and}\qquad
+\operatorname{length}\bigl(A\cap C(x,y)\bigr)>0.
+$$
+The circle and both endpoints lie in $D$. The closure condition may hold at either endpoint. In fact, any $x$ belonging to four distinct color closures can serve as the first endpoint if its unit sphere is covered by the nine classes.
+```
+
+```{prf:corollary} A local ten-color criterion
+:label: cor-three-space-color-bounds-circle-ten
+
+Suppose a finite proper Borel coloring covers $D$. If $A\cap C(x,y)$ has arc length zero for every $x\in Q$, every unit neighbor $y$, and every color class $A$ whose closure contains $x$ or $y$, then the coloring uses at least ten labels.
+```
+
+```{prf:proof} of [](#cor-three-space-color-bounds-circle-ten)
+:nonumber:
+
+Pad any smaller palette with empty classes to obtain nine labels and apply [](#thm-three-space-color-bounds-circle-contact).
+```
+
+```{prf:lemma} The limiting component diameter is at most one
+:label: lem-three-space-color-bounds-component-diameter
+
+Let $A$ be a Borel unit-distance-independent set in three-space. Fix a compact set $K$, a positive density threshold $\alpha$, a number $d>1$, and positive radii $r_n\to 0$. For all sufficiently large $n$, every connected subset of $K$ on which the proportion of $A$ in each radius-$r_n$ ball exceeds $\alpha$ has diameter at most $d$.
+```
+
+```{prf:proof} of [](#lem-three-space-color-bounds-component-diameter)
+:nonumber:
+
+Otherwise, pass to a subsequence of connected sets with endpoints $u_n,v_n$ more than $d$ apart and $u_n\to u$. Every neighborhood of $u$ contains positive volume of $A$, hence a density-one point $z$. Choose $z$ close enough that eventually $\|u_n-z\|<\min(1,d-1)$. Then $\|v_n-z\|>1$. The connected set contains a point $w_n$ at distance exactly one from $z$. Translating the two averaging balls onto each other shows that the densities of $A$ at $w_n$ and $z$ sum to at most one. The first exceeds $\alpha$ and the second tends to one, a contradiction.
+```
+
+```{prf:theorem} Four closures in the closed unit cube
+:label: thm-three-space-color-bounds-cube-closures
+
+If finitely many disjoint Borel unit-distance-independent sets cover almost all of $D$ with respect to volume, then some $x\in Q$ belongs to the closures of four distinct sets.
+```
+
+```{prf:proof} of [](#thm-three-space-color-bounds-cube-closures)
+:nonumber:
+
+Enlarge $Q$ slightly to a cube of side $s>1$ inside the interior of $D$. For $k$ sets, their ball densities sum to one on the enlarged cube for sufficiently small radii. The open sets where a density exceeds $1/(k+1)$ therefore cover the cube. If their multiplicity were at most three, the cube-cover theorem would give a connected subset of one of them meeting opposite faces, at least $s$ apart. Apply [](#lem-three-space-color-bounds-component-diameter) with $1<d<s$. Passing first to zero averaging radius gives four closures meeting in the enlarged cube. Then let $s\downarrow1$. Compactness and the finiteness of the palette keep the same four labels along a subsequence and give a point in the closed cube $Q$.
+```
+
+```{prf:proof} of [](#thm-three-space-color-bounds-circle-contact)
+:nonumber:
+
+Choose $x$ in four color closures by [](#thm-three-space-color-bounds-cube-closures). Suppose every contact at a segment based at this $x$ has zero length. For each of the four colors, average its trace on the common-neighbor circle over rotations about $x$. Fubini's theorem and the uniform surface distribution of each rotated point imply that the color has zero area on $S(x,1)$. The other five colors cover almost all of that sphere. Pelleriti's spherical component estimate and crossing argument give a point $y$ on the sphere in three of those five closures.
+
+On $C(x,y)$ the four colors at $x$ and the three at $y$ all have zero length by assumption. Only two labels remain to cover almost the entire circle. Its unit-chord rotation has angle $\theta$ with $\cos\theta=1/3$ and $\theta/\pi$ irrational. A measurable two-coloring would alternate under that rotation and be invariant under its ergodic double step. This contradicts properness.
+```
+
+```{prf:corollary} Positive-length contact after countably many omissions
+:label: cor-three-space-color-bounds-countable-holes
+
+Let $E\subseteq D$ be countable. Every proper Borel nine-coloring of $D\setminus E$ still has a segment based at $x\in Q$ and a color $A$ as in [](#thm-three-space-color-bounds-circle-contact). Both the closure and the positive-length trace refer to the colored set $A$ itself.
+```
+
+```{prf:proof} of [](#cor-three-space-color-bounds-countable-holes)
+:nonumber:
+
+The proof needs coverage almost everywhere for volume in $D$ and almost everywhere for arc length on every circle based in $Q$. The latter implies surface-almost-everywhere coverage on the sphere about $x$ by the same rotation average applied to the uncovered set. Countably many omitted points have zero volume and zero arc length on every circle, so all three covering steps apply.
+```
 
 ```{prf:theorem} Uncountable same-color contacts
 :label: thm-three-space-color-bounds-contact
@@ -80,7 +150,52 @@ In every proper Borel nine-coloring of three-space, some color class $A$ has a p
 ```{prf:proof} of [](#thm-three-space-color-bounds-contact)
 :nonumber:
 
-Suppose every such intersection is countable. The cube-cover argument gives a point $x$ in four color closures. Those four colors meet $S(x,1)$ in a countable set, so the five remaining colors cover almost all of it. A spherical cover argument gives a point $y$ on that sphere in three of the remaining closures. On the circle $S(x,1)\cap S(y,1)$, the seven colors associated with $x$ and $y$ occupy only countably many points. The other two would give an almost-everywhere measurable two-coloring for the unit chords of this circle. Its unit-chord rotation precludes such a coloring.
+A positive-length subset of the common-neighbor circle is uncountable and belongs to the unit sphere about either endpoint. Take the endpoint in the closure of its color class in [](#thm-three-space-color-bounds-circle-contact).
+```
+
+## Ten colors for convex pieces and tilings
+
+```{prf:theorem} Countably many convex pieces per color
+:label: thm-three-space-color-bounds-convex-pieces
+
+Let finitely many disjoint Borel unit-distance-independent classes cover $D$. Suppose each class is a countable union of convex pieces, each with at most countably many extreme points. Then at least ten classes are needed. The pieces may accumulate and may have any affine dimension.
+```
+
+```{prf:proof} of [](#thm-three-space-color-bounds-convex-pieces)
+:nonumber:
+
+Let $P\subset A$ be one piece. For a point $w\in A$, all distances from $w$ to $P$ lie on the same side of one, since $P$ is connected and $A$ is independent. The sets of centers for which all distances are at most one, or all are at least one, are both closed. Their union therefore contains $\overline A$, even when a sequence approaching the center visits infinitely many pieces.
+
+Fix $w\in\overline A$. If $P$ lies inside the closed unit ball about $w$, every point of $P\cap S(w,1)$ is extreme in $P$ by strict convexity of the ball. If $P$ stays outside the open ball, the midpoint of two distinct contacts would lie in its interior, so there is at most one contact. Taking the countable union over the pieces shows that $A\cap S(w,1)$ is countable. The local ten-color criterion now applies.
+```
+
+```{prf:theorem} The gap left by nine partial colors
+:label: thm-three-space-color-bounds-gap
+
+Let $A_1,\ldots,A_9$ be disjoint independent Borel sets, each a countable union of convex pieces with at most countably many extreme points per piece. Let $H=D\setminus\bigcup_i A_i$ be the set they leave uncovered. Then at least one of the following holds.
+
+- $H$ has positive three-dimensional volume.
+- There is a unit segment $xy$ with $x\in Q$ such that $H\cap C(x,y)$ has positive arc length.
+
+In particular, $H$ is uncountable.
+```
+
+```{prf:proof} of [](#thm-three-space-color-bounds-gap)
+:nonumber:
+
+Suppose $H$ has zero volume and zero length on every circle based in $Q$. Volume coverage gives four closures at some $x\in Q$. The circle hypothesis supplies almost-everywhere coverage of every common-neighbor circle at that $x$ and hence of $S(x,1)$ by rotation averaging. The argument of [](#thm-three-space-color-bounds-circle-contact) forces a positive-length same-color contact. The convex-piece argument in [](#thm-three-space-color-bounds-convex-pieces) makes every such contact countable, a contradiction.
+```
+
+```{prf:corollary} Ten colors on a cube of side three
+:label: cor-three-space-color-bounds-polytopal-cube
+
+A proper coloring of the closed cube $[0,3]^3$ whose color classes are countable unions of polytopes requires at least ten colors. The same holds for any translate. Here a polytope is the convex hull of finitely many points, including lower-dimensional hulls.
+```
+
+```{prf:proof} of [](#cor-three-space-color-bounds-polytopal-cube)
+:nonumber:
+
+Take $Q=[1,2]^3$. Its closed unit neighborhood lies in $[0,3]^3$. Every polytope is compact and its extreme points are among its generating vertices, so each color class is Borel and satisfies [](#thm-three-space-color-bounds-convex-pieces).
 ```
 
 ```{prf:theorem} Convex tilings require ten colors
