@@ -49,3 +49,6 @@
 - id: permutation-groups
   title: Permutation groups
   description: Subgroups of the symmetric groups, their orbits, blocks and indices.
+- id: unit-distance-graphs
+  title: Unit-distance graphs
+  description: Chromatic numbers of graphs whose edges join points at Euclidean distance one.
