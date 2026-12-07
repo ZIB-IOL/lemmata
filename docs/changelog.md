@@ -10,6 +10,10 @@ entry shows its own last change and links to the exact commit.
 
 Newest first. Add an item in the same pull request as the change it describes.
 
+## 2026-12-07
+
+- [Sharp open-loop Frank–Wolfe rates at a nonstationary optimum](nonstationary-open-loop-frank-wolfe/index.md) gives the harmonic phase transition and matching planar examples. Lean checks the primal rates, the log-adaptive dual certificate and the critical quartic coefficient.
+
 ## 2026-12-06
 
 - [Sharp Frank–Wolfe rates on uniformly convex balls](sharp-frank-wolfe-rates/index.md) now presents the lower bounds, the harmonic and log-adaptive equivalents, and the weak-growth upper bound on one page, with a table of rates and their hypotheses.
