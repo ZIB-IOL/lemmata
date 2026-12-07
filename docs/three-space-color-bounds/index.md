@@ -129,6 +129,18 @@ Choose $x$ in four color closures by [](#thm-three-space-color-bounds-cube-closu
 On $C(x,y)$ the four colors at $x$ and the three at $y$ all have zero length by assumption. Only two labels remain to cover almost the entire circle. Its unit-chord rotation has angle $\theta$ with $\cos\theta=1/3$ and $\theta/\pi$ irrational. A measurable two-coloring would alternate under that rotation and be invariant under its ergodic double step. This contradicts properness.
 ```
 
+```{prf:corollary} Positive-length contact after countably many omissions
+:label: cor-three-space-color-bounds-countable-holes
+
+Let $E\subseteq D$ be countable. Every proper Borel nine-coloring of $D\setminus E$ still has a segment based at $x\in Q$ and a color $A$ as in [](#thm-three-space-color-bounds-circle-contact). Both the closure and the positive-length trace refer to the colored set $A$ itself.
+```
+
+```{prf:proof} of [](#cor-three-space-color-bounds-countable-holes)
+:nonumber:
+
+The proof needs coverage almost everywhere for volume in $D$ and almost everywhere for arc length on every circle based in $Q$. The latter implies surface-almost-everywhere coverage on the sphere about $x$ by the same rotation average applied to the uncovered set. Countably many omitted points have zero volume and zero arc length on every circle, so all three covering steps apply.
+```
+
 ```{prf:theorem} Uncountable same-color contacts
 :label: thm-three-space-color-bounds-contact
 
@@ -155,6 +167,23 @@ Let finitely many disjoint Borel unit-distance-independent classes cover $D$. Su
 Let $P\subset A$ be one piece. For a point $w\in A$, all distances from $w$ to $P$ lie on the same side of one, since $P$ is connected and $A$ is independent. The sets of centers for which all distances are at most one, or all are at least one, are both closed. Their union therefore contains $\overline A$, even when a sequence approaching the center visits infinitely many pieces.
 
 Fix $w\in\overline A$. If $P$ lies inside the closed unit ball about $w$, every point of $P\cap S(w,1)$ is extreme in $P$ by strict convexity of the ball. If $P$ stays outside the open ball, the midpoint of two distinct contacts would lie in its interior, so there is at most one contact. Taking the countable union over the pieces shows that $A\cap S(w,1)$ is countable. The local ten-color criterion now applies.
+```
+
+```{prf:theorem} The gap left by nine partial colors
+:label: thm-three-space-color-bounds-gap
+
+Let $A_1,\ldots,A_9$ be disjoint independent Borel sets, each a countable union of convex pieces with at most countably many extreme points per piece. Let $H=D\setminus\bigcup_i A_i$ be the set they leave uncovered. Then at least one of the following holds.
+
+- $H$ has positive three-dimensional volume.
+- There is a unit segment $xy$ with $x\in Q$ such that $H\cap C(x,y)$ has positive arc length.
+
+In particular, $H$ is uncountable.
+```
+
+```{prf:proof} of [](#thm-three-space-color-bounds-gap)
+:nonumber:
+
+Suppose $H$ has zero volume and zero length on every circle based in $Q$. Volume coverage gives four closures at some $x\in Q$. The circle hypothesis supplies almost-everywhere coverage of every common-neighbor circle at that $x$ and hence of $S(x,1)$ by rotation averaging. The argument of [](#thm-three-space-color-bounds-circle-contact) forces a positive-length same-color contact. The convex-piece argument in [](#thm-three-space-color-bounds-convex-pieces) makes every such contact countable, a contradiction.
 ```
 
 ```{prf:corollary} Ten colors on a cube of side three

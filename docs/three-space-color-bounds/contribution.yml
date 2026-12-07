@@ -48,6 +48,10 @@ exports:
     kind: theorem
     page: index.md
     label: thm-three-space-color-bounds-cube-closures
+  - name: Lemmata.ThreeSpaceColorBounds.Contacts.positive_circle_contact_off_countable
+    kind: theorem
+    page: index.md
+    label: cor-three-space-color-bounds-countable-holes
   - name: Lemmata.ThreeSpaceColorBounds.Contacts.uncountable_contact_of_nine
     kind: theorem
     page: index.md
@@ -56,6 +60,10 @@ exports:
     kind: theorem
     page: index.md
     label: thm-three-space-color-bounds-convex-pieces
+  - name: Lemmata.ThreeSpaceColorBounds.Contacts.volume_or_circle_gap_of_convex_pieces
+    kind: theorem
+    page: index.md
+    label: thm-three-space-color-bounds-gap
   - name: Lemmata.ThreeSpaceColorBounds.Contacts.ten_for_polytopes_on_cube
     kind: theorem
     page: index.md

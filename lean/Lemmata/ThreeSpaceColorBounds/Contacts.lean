@@ -121,12 +121,12 @@ theorem range_contactCircle (x : Space) (U : FrameGroup) :
     exact ⟨longitude w, by rw [contactCircle, hlat, hw, he]⟩
 
 /-- Each meeting point of four color closures is the endpoint of a segment
-with a positive-length same-color contact. Coverage is needed only on its unit sphere. -/
-theorem positive_circle_contact_at (A : Fin 9 → Set Space)
+with a positive-length same-color contact. Almost-everywhere coverage of each common-neighbor circle at that point suffices. -/
+theorem positive_circle_contact_at_ae (A : Fin 9 → Set Space)
     (hA : ∀ i, MeasurableSet (A i)) (hdis : Pairwise (Function.onFun Disjoint A))
     (hind : ∀ i, ∀ z ∈ A i, ∀ w ∈ A i, dist z w ≠ 1)
     (x : Space) (I : Finset (Fin 9)) (hI : I.card = 4) (hx : ∀ i ∈ I, x ∈ closure (A i))
-    (hcov : ∀ u : UnitSphere, ∃ i, x + (u : Space) ∈ A i) :
+    (hcov : ∀ U, ∀ᵐ t : AngularCircle ∂volume, ∃ i, contactCircle x U t ∈ A i) :
     ∃ (U : FrameGroup) (i : Fin 9),
       (x ∈ closure (A i) ∨ x + (rotate U northPole : Space) ∈ closure (A i)) ∧
       0 < volume ((contactCircle x U) ⁻¹' A i) := by
@@ -138,6 +138,19 @@ theorem positive_circle_contact_at (A : Fin 9 → Set Space)
     nonpos_iff_eq_zero.mp (not_lt.mp fun hp => hn ⟨U, i, hi, hp⟩)
   let f (u : UnitSphere) : Space := x + (u : Space)
   have hf : Continuous f := continuous_const.add continuous_subtype_val
+  let E := (⋃ i, A i)ᶜ
+  have holes : surface (f ⁻¹' E) = 0 := by
+    apply surface_null_of_rotated_traces volume measurable_neighborCircle
+      ((MeasurableSet.iUnion hA).compl.preimage hf.measurable)
+    apply Eventually.of_forall
+    intro U
+    apply measure_eq_zero_iff_ae_notMem.mpr
+    filter_upwards [hcov U] with t ht
+    obtain ⟨i, hi⟩ := ht
+    exact fun h => h (mem_iUnion.mpr ⟨i, hi⟩)
+  have sphereCover : ∀ᵐ u ∂surface, ∃ i, f u ∈ A i := by
+    filter_upwards [measure_eq_zero_iff_ae_notMem.mp holes] with u hu
+    exact mem_iUnion.mp (not_not.mp hu)
   have hnull (i) (hi : i ∈ I) : surface (f ⁻¹' A i) = 0 := by
     apply surface_null_of_rotated_traces volume measurable_neighborCircle ((hA i).preimage hf.measurable)
     exact .of_forall fun U => null U i (Or.inl (hx i hi))
@@ -153,8 +166,9 @@ theorem positive_circle_contact_at (A : Fin 9 → Set Space)
         rw [dist_add_left]
         exact hd)
       cover := by
-        filter_upwards [ae_all_iff.mpr (fun i : I => measure_eq_zero_iff_ae_notMem.mp (hnull _ i.prop))] with u hu
-        obtain ⟨i, hi⟩ := hcov u
+        filter_upwards [sphereCover, ae_all_iff.mpr (fun i : I =>
+          measure_eq_zero_iff_ae_notMem.mp (hnull _ i.prop))] with u huCov hu
+        obtain ⟨i, hi⟩ := huCov
         have hmem : i ∈ D := Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, fun hI => hu ⟨_, hI⟩ hi⟩
         exact ⟨e.symm ⟨i, hmem⟩, by simpa using hi⟩ }
   obtain ⟨u, s, hs, hy⟩ := three_spherical_closures B
@@ -182,9 +196,9 @@ theorem positive_circle_contact_at (A : Fin 9 → Set Space)
     · exact Or.inl (hx i hi)
     · exact Or.inr (by rw [hU]; exact hJ i hi)
   have cover : ∀ᵐ t ∂volume, t ∈ p ⁻¹' A a ∨ t ∈ p ⁻¹' A b := by
-    filter_upwards [ae_all_iff.mpr (fun i : (I ∪ J : Finset (Fin 9)) =>
-      measure_eq_zero_iff_ae_notMem.mp (almost _ i.prop))] with t ht
-    obtain ⟨i, hi⟩ := hcov (rotate U (neighborCircle t))
+    filter_upwards [hcov U, ae_all_iff.mpr (fun i : (I ∪ J : Finset (Fin 9)) =>
+      measure_eq_zero_iff_ae_notMem.mp (almost _ i.prop))] with t htCov ht
+    obtain ⟨i, hi⟩ := htCov
     have hmem : i ∈ L := Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, fun hIJ => ht ⟨_, hIJ⟩ hi⟩
     rw [hab, Finset.mem_insert, Finset.mem_singleton] at hmem
     rcases hmem with rfl | rfl
@@ -197,6 +211,19 @@ theorem positive_circle_contact_at (A : Fin 9 → Set Space)
     change dist (rotate U (neighborCircle t)) (rotate U (neighborCircle _)) = 1
     rw [dist_rotate, dist_neighbor_step]
   rcases ht with ⟨ht, ht'⟩ | ⟨ht, ht'⟩ <;> exact hind _ _ ht _ ht' unit
+
+/-- Each meeting point of four color closures is the endpoint of a segment
+with a positive-length same-color contact. Coverage is needed only on its unit sphere. -/
+theorem positive_circle_contact_at (A : Fin 9 → Set Space)
+    (hA : ∀ i, MeasurableSet (A i)) (hdis : Pairwise (Function.onFun Disjoint A))
+    (hind : ∀ i, ∀ z ∈ A i, ∀ w ∈ A i, dist z w ≠ 1)
+    (x : Space) (I : Finset (Fin 9)) (hI : I.card = 4) (hx : ∀ i ∈ I, x ∈ closure (A i))
+    (hcov : ∀ u : UnitSphere, ∃ i, x + (u : Space) ∈ A i) :
+    ∃ (U : FrameGroup) (i : Fin 9),
+      (x ∈ closure (A i) ∨ x + (rotate U northPole : Space) ∈ closure (A i)) ∧
+      0 < volume ((contactCircle x U) ⁻¹' A i) := by
+  exact positive_circle_contact_at_ae A hA hdis hind x I hI hx
+    (fun U => .of_forall fun t => hcov (rotate U (neighborCircle t)))
 
 /-- Nine disjoint Borel independent sets covering the closed unit neighborhood
 of a unit cube force a positive-length circle contact based in that cube. -/
@@ -211,6 +238,39 @@ theorem positive_circle_contact_in_unit_cube (a : Space) (A : Fin 9 → Set Spac
   refine ⟨x, hx, positive_circle_contact_at A hm hd hi x I hI hcl (fun u => cover _ ?_)⟩
   apply closedBall_subset_cthickening hx 1
   simp [Metric.mem_closedBall]
+
+/-- Nine independent classes with angularly null same-color contact leave a gap.
+Either it has positive spatial volume, or it occupies positive length on a
+single common-neighbor circle based in the prescribed unit cube. -/
+theorem volume_or_circle_gap_of_nine (a : Space) (A : Fin 9 → Set Space)
+    (hm : ∀ i, MeasurableSet (A i)) (hd : Pairwise (Function.onFun Disjoint A))
+    (hi : ∀ i, ∀ x ∈ A i, ∀ y ∈ A i, dist x y ≠ 1)
+    (thin : ∀ x ∈ closedUnitCube a, ∀ U i,
+      (x ∈ closure (A i) ∨ x + (rotate U northPole : Space) ∈ closure (A i)) →
+      volume ((contactCircle x U) ⁻¹' A i) = 0) :
+    let H := cthickening 1 (closedUnitCube a) \ ⋃ i, A i
+    0 < volume H ∨ ∃ x ∈ closedUnitCube a, ∃ U, 0 < volume ((contactCircle x U) ⁻¹' H) := by
+  classical
+  let H := cthickening 1 (closedUnitCube a) \ ⋃ i, A i
+  change 0 < volume H ∨ _
+  by_cases hv : 0 < volume H
+  · exact Or.inl hv
+  right
+  by_contra hn
+  have hvol : ∀ᵐ z ∂volume, z ∈ cthickening 1 (closedUnitCube a) → ∃ i, z ∈ A i := by
+    filter_upwards [measure_eq_zero_iff_ae_notMem.mp (nonpos_iff_eq_zero.mp (not_lt.mp hv))] with z hz
+    intro hD
+    exact mem_iUnion.mp (by_contra fun h => hz ⟨hD, h⟩)
+  obtain ⟨x, hx, I, hI, hcl⟩ := four_spatial_closures_in_cube a A hm hd hi hvol
+  have hc (U : FrameGroup) : ∀ᵐ t : AngularCircle ∂volume, ∃ i, contactCircle x U t ∈ A i := by
+    have hzero : volume ((contactCircle x U) ⁻¹' H) = 0 :=
+      nonpos_iff_eq_zero.mp (not_lt.mp fun hp => hn ⟨x, hx, U, hp⟩)
+    filter_upwards [measure_eq_zero_iff_ae_notMem.mp hzero] with t ht
+    have hin : contactCircle x U t ∈ cthickening 1 (closedUnitCube a) :=
+      closedBall_subset_cthickening hx 1 (contactCircle_distances x U t).1.le
+    exact mem_iUnion.mp (by_contra fun h => ht ⟨hin, h⟩)
+  obtain ⟨U, i, hcl', hpos⟩ := positive_circle_contact_at_ae A hm hd hi x I hI hcl hc
+  exact hpos.ne' (thin x hx U i hcl')
 
 /-- Even on the closed unit neighborhood of a single unit cube, an angularly
 null contact condition at the segments based in the cube forces ten labels. -/
@@ -298,6 +358,24 @@ theorem null_trace_of_countable_contacts {A : Set Space} {x z : Space} {U : Fram
   apply (hcnt.preimage (contactCircle_injective x U)).mono
   intro t ht
   exact ⟨ht, hz t⟩
+
+/-- Deleting any countable set of points from the domain still forces a
+positive-length contact for nine disjoint Borel independent classes. -/
+theorem positive_circle_contact_off_countable (a : Space) (A : Fin 9 → Set Space)
+    (hm : ∀ i, MeasurableSet (A i)) (hd : Pairwise (Function.onFun Disjoint A))
+    (hi : ∀ i, ∀ x ∈ A i, ∀ y ∈ A i, dist x y ≠ 1)
+    (holes : (cthickening 1 (closedUnitCube a) \ ⋃ i, A i).Countable) :
+    ∃ x ∈ closedUnitCube a, ∃ (U : FrameGroup) (i : Fin 9),
+      (x ∈ closure (A i) ∨ x + (rotate U northPole : Space) ∈ closure (A i)) ∧
+      0 < volume ((contactCircle x U) ⁻¹' A i) := by
+  by_contra hn
+  have thin x (hx : x ∈ closedUnitCube a) U i
+      (hcl : x ∈ closure (A i) ∨ x + (rotate U northPole : Space) ∈ closure (A i)) :
+      volume ((contactCircle x U) ⁻¹' A i) = 0 :=
+    nonpos_iff_eq_zero.mp (not_lt.mp fun hp => hn ⟨x, hx, U, i, hcl, hp⟩)
+  rcases volume_or_circle_gap_of_nine a A hm hd hi thin with hv | ⟨x, _, U, hU⟩
+  · exact hv.ne' (holes.measure_zero volume)
+  · exact hU.ne' (angular_countable_null (holes.preimage (contactCircle_injective x U)))
 
 /-- Nine Borel colors force an uncountable set of same-color contacts with a
 unit sphere whose center lies in that color's closure. -/

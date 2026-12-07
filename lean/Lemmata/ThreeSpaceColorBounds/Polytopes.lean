@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Convex.Topology
 /-! # Ten colors for countable convex pieces and locally finite tilings -/
 @[expose] public section
 namespace Lemmata.ThreeSpaceColorBounds.Contacts
-open Lemmata.ThreeSpaceColoring Metric Set Filter
+open Lemmata.ThreeSpaceColoring Metric Set Filter MeasureTheory
 open scoped Topology Classical
 noncomputable section
 
@@ -113,6 +113,36 @@ private theorem piece_side_of_mem_closure {A P : Set Space} (hP : IsPreconnected
     change x ∈ ⋂ z ∈ P, {w | 1 ≤ dist z w} at h
     simpa only [mem_iInter, mem_ofPred_eq] using h
 
+private theorem null_contact_of_convex_pieces {A : Set Space}
+    (hi : ∀ x ∈ A, ∀ y ∈ A, dist x y ≠ 1) (P : ℕ → Set Space) (pieces : A = ⋃ n, P n)
+    (cv : ∀ n, Convex ℝ (P n)) (ext : ∀ n, ((P n).extremePoints ℝ).Countable)
+    (x : Space) (U : FrameGroup)
+    (hcl : x ∈ closure A ∨ x + (rotate U northPole : Space) ∈ closure A) :
+    volume ((contactCircle x U) ⁻¹' A) = 0 := by
+  have countable (z : Space) (hz : z ∈ closure A) : (A ∩ sphere z 1).Countable := by
+    rw [pieces, iUnion_inter]
+    apply countable_iUnion
+    intro n
+    have hsub : P n ⊆ A := pieces ▸ subset_iUnion P n
+    exact countable_cell_contact (cv n) (ext n) z
+      (piece_side_of_mem_closure (cv n).isPreconnected hsub hi hz)
+  rcases hcl with hx | hy
+  · exact null_trace_of_countable_contacts (fun t => (contactCircle_distances x U t).1) (countable _ hx)
+  · exact null_trace_of_countable_contacts (fun t => (contactCircle_distances x U t).2) (countable _ hy)
+
+/-- For nine partial colors made of countably many convex pieces with countably many
+extreme points, the uncovered set has positive volume or a positive-length trace
+on one circle of common unit neighbors based in the cube. -/
+theorem volume_or_circle_gap_of_convex_pieces (a : Space) (A : Fin 9 → Set Space)
+    (hm : ∀ i, MeasurableSet (A i)) (hd : Pairwise (Function.onFun Disjoint A))
+    (hi : ∀ i, ∀ x ∈ A i, ∀ y ∈ A i, dist x y ≠ 1)
+    (P : Fin 9 → ℕ → Set Space) (pieces : ∀ i, A i = ⋃ n, P i n)
+    (cv : ∀ i n, Convex ℝ (P i n)) (ext : ∀ i n, ((P i n).extremePoints ℝ).Countable) :
+    let H := cthickening 1 (closedUnitCube a) \ ⋃ i, A i
+    0 < volume H ∨ ∃ x ∈ closedUnitCube a, ∃ U, 0 < volume ((contactCircle x U) ⁻¹' H) := by
+  apply volume_or_circle_gap_of_nine a A hm hd hi
+  exact fun x _ U i => null_contact_of_convex_pieces (hi i) (P i) (pieces i) (cv i) (ext i) x U
+
 /-- Ten colors are necessary on the closed unit neighborhood of a unit cube
 when each Borel class is a countable union of convex pieces, each with
 countably many extreme points. The pieces may accumulate. -/
@@ -123,18 +153,8 @@ theorem ten_for_countable_convex_pieces {k : ℕ} (a : Space) (A : Fin k → Set
     (P : Fin k → ℕ → Set Space) (pieces : ∀ i, A i = ⋃ n, P i n)
     (cv : ∀ i n, Convex ℝ (P i n)) (ext : ∀ i n, ((P i n).extremePoints ℝ).Countable) :
     10 ≤ k := by
-  have countable (i) (z : Space) (hz : z ∈ closure (A i)) : (A i ∩ sphere z 1).Countable := by
-    rw [pieces i, iUnion_inter]
-    apply countable_iUnion
-    intro n
-    have hsub : P i n ⊆ A i := pieces i ▸ subset_iUnion (P i) n
-    exact countable_cell_contact (cv i n) (ext i n) z
-      (piece_side_of_mem_closure (cv i n).isPreconnected hsub (hi i) hz)
   apply ten_le_of_null_contacts_in_unit_cube a A hm hd hi cover
-  intro x _ U i hcl
-  rcases hcl with hx | hy
-  · exact null_trace_of_countable_contacts (fun t => (contactCircle_distances x U t).1) (countable i _ hx)
-  · exact null_trace_of_countable_contacts (fun t => (contactCircle_distances x U t).2) (countable i _ hy)
+  exact fun x _ U i => null_contact_of_convex_pieces (hi i) (P i) (pieces i) (cv i) (ext i) x U
 
 /-- In particular, countable unions of polytopes need ten labels on this bounded region.
 Measurability follows from the polytopal representation. -/
