@@ -584,6 +584,7 @@ public import Lemmata.FWLogAdaptive.Product
 public import Lemmata.FWLogAdaptive.Rates
 public import Lemmata.FWLogAdaptive.Statement
 public import Lemmata.FWLogAdaptive.Steps
+public import Lemmata.FWNonstationary.Main
 public import Lemmata.FWOpenLoop.AFW
 public import Lemmata.FWOpenLoop.DIPFW
 public import Lemmata.FWOpenLoop.Face
