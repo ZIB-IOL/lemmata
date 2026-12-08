@@ -119,6 +119,7 @@ public import Lemmata.BlockFW.Rates
 public import Lemmata.BlockFW.Statement
 public import Lemmata.BlockFW.Step
 public import Lemmata.BlockFW.Window
+public import Lemmata.C19GreenSlice.Main
 public import Lemmata.C19IsotropicSymbol.Main
 public import Lemmata.C19IsotropicSymbol.Statement
 public import Lemmata.CGBasics.Approx
