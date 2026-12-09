@@ -6,6 +6,10 @@ public import Lemmata.Riemannian.Proof.Geodesics
 public import Lemmata.Riemannian.Proof.Euclidean
 public import Lemmata.Riemannian.Proof.Comparison
 public import Lemmata.Riemannian.Proof.Moving
+public import Lemmata.Riemannian.Proof.Functions
+public import Lemmata.Riemannian.Proof.Proximal
+public import Lemmata.Riemannian.Proof.Exponential
+public import Lemmata.Riemannian.Proof.Sequences
 
 @[expose] public section
 
@@ -80,6 +84,95 @@ theorem transport_logMap_lipschitz_hadamard : TransportLogMapLipschitzHadamard :
     have h := hH.norm_transport_logMap_sub_le hκ x y p
       (D := max (dist p x) (dist p y)) fun t ht => hL.dist_geodesic_le_max hκ x y p ht
     rwa [dist_comm p x, dist_comm p y] at h
+
+theorem zeta_scaling : ZetaScaling := fun κ _ _ =>
+  ⟨fun hc hr => zeta_mul_le κ hc hr, fun hκ hr => zeta_lt hκ hr⟩
+
+theorem geodesic_intermediate : GeodesicIntermediate := fun x y p _ h0 h1 =>
+  exists_dist_geodesic_eq x y p h0 h1
+
+theorem quadrilateral_inequality : QuadrilateralInequality := fun _ hL hκ a b c d =>
+  hL.quadrilateral hκ a b c d
+
+theorem closedBall_gConvex : ClosedBallGConvex := fun _ hL hκ p r =>
+  hL.gConvexSet_closedBall hκ p r
+
+theorem firstOrder_convex : FirstOrderConvex := fun _ _ _ _ hX hf =>
+  hf.stronglyGeodesicallyConvexOn hX
+
+theorem sqDist_smooth : SqDistSmooth := fun _ hU p D => hU.gSmoothOn_sqDist p D
+
+theorem sqDist_stronglyConvex : SqDistStronglyConvex := fun _ hL p X =>
+  ⟨fun _ hD hπ => hL.stronglyGConvexOn_sqDist p hD hπ,
+    fun hκ => hL.stronglyGConvexOn_sqDist_of_nonpos hκ p X⟩
+
+theorem sum_rules : SumRules := fun _ _ _ _ _ _ _ =>
+  ⟨fun hf hg => hf.add hg, fun hf hg => hf.add hg⟩
+
+theorem scale_rules : ScaleRules := fun _ _ _ _ _ hc =>
+  ⟨fun hf => hf.smul hc, fun hf => hf.smul hc⟩
+
+theorem zero_gradient : ZeroGradient := fun _ _ _ _ _ _ hxs hy hg =>
+  ⟨fun hf => hf.add_le_of_grad_eq_zero hxs hg hy, fun hf => hf.le_of_grad_eq_zero hxs hg hy⟩
+
+theorem gradient_domination : GradientDomination := fun _ _ _ _ hf hμ _ hx _ hy =>
+  hf.sub_le_norm_sq hμ hx hy
+
+theorem firstOrder_optimality : FirstOrderOptimality := fun _ _ _ _ _ hX hf hxs hmin _ hy =>
+  hf.inner_nonneg_of_isMinOn hX hxs hmin hy
+
+theorem quadratic_growth : QuadraticGrowth := fun _ _ _ _ hX hf hxs hmin _ hy =>
+  hf.add_le_of_isMinOn hX hxs hmin hy
+
+theorem gradient_step : GradientStep := fun _ _ _ _ _ _ _ hf hx hx' hstep =>
+  hf.gradient_step hx hx' hstep
+
+theorem gradient_monotone : GradientMonotone := fun _ _ _ _ hf _ hx _ hy =>
+  ⟨hf.mul_sq_dist_le_inner hx hy, hf.mul_dist_le_norm hx hy⟩
+
+theorem lipschitzGrad_smooth : LipschitzGradSmooth := fun _ _ _ _ _ hX hf hg =>
+  hg.gSmoothOn hf hX
+
+theorem gradient_unique : GradientUnique := fun _ _ _ _ _ hc hs _ hx hdir =>
+  grad_eq_of_gConvexOn_of_gSmoothOn hc hs hx hdir
+
+theorem geodesicAverage_jensen : GeodesicAverageJensen := fun _ _ _ _ hX hf hw hx t =>
+  ⟨geodesicAverage_mem hX hw hx t, hf.sum_mul_geodesicAverage_le hX hw hx t⟩
+
+theorem prox_fejer : ProxFejer := fun _ _ _ _ _ _ hη hp hzs hmin => hp.dist_le hη hzs hmin
+
+theorem prox_optimality : ProxOptimality := fun _ hU _ _ _ _ _ _ hX hf hη hp =>
+  hU.isSubgradientOn_of_isProximalPoint hX hf hη hp
+
+theorem prox_of_subgradient : ProxOfSubgradient := fun _ hL _ _ _ _ _ _ _ hη hsub hy hD hπ =>
+  hL.prox_add_le hη hsub hy hD hπ
+
+theorem prox_nonexpansive : ProxNonexpansive := fun _ hL hκ _ _ _ _ _ _ _ hη hpx hpy hx hy =>
+  hL.dist_prox_le hκ hη hpx hpy hx hy
+
+theorem prox_nonexpansive_points : ProxNonexpansivePoints :=
+  fun _ _ hU hL hκ _ _ _ _ _ _ _ hX hf hη hx hy => hx.dist_le_dist hU hL hκ hX hf hη hy
+
+theorem projection_obtuse : ProjectionObtuse := fun _ hU _ _ _ hX hp _ hy =>
+  hU.inner_le_zero_of_isProjection hX hp hy
+
+theorem projection_nonexpansive : ProjectionNonexpansive := fun _ _ hU hL hκ _ _ _ hX hp =>
+  ⟨fun _ hy => ⟨hL.sq_dist_add_sq_dist_le hκ (hU.inner_le_zero_of_isProjection hX hp hy),
+      dist_le_of_isProjection hU hL hκ hX hp hy⟩,
+    fun _ hq => hq.eq hU hL hκ hX hp⟩
+
+theorem expMap_spec : ExpMapSpec := fun x y w _ =>
+  ⟨logMap_expMap x w, expMap_logMap x y, dist_expMap x w, fun ht => geodesic_eq_expMap x y ht⟩
+
+theorem expMap_runs : ExpMapRuns := fun V x₀ => exists_run V x₀
+
+theorem gradient_unique_interior : GradientUniqueInterior := fun _ _ _ _ _ hc hs _ hx =>
+  grad_eq_of_mem_interior hc hs hx
+
+theorem product_bound : ProductBound := fun _ T hc =>
+  ⟨prod_inv_one_sub_inv_sq hc T, prod_inv_one_sub_inv_sq_le hc T⟩
+
+theorem sum_bound : SumBound := sum_inv_add_two_sq_le_one
 -- DOCS_END_MAIN
 
 end Lemmata.Riemannian

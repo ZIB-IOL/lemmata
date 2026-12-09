@@ -14,17 +14,18 @@ abstract: >-
   r\sqrt{\kappa}\cot(r\sqrt{\kappa})$ and three comparison inequalities for the squared distance:
   the upper cosine inequality of Zhang and Sra for a lower curvature bound, the lower cosine
   inequality for an upper curvature bound, and a bound on the transported logarithm that expresses
-  the two bounds on the Hessian of the squared distance. These inequalities are theorems of
-  Riemannian geometry that are not available in Mathlib; here they are named hypotheses of the
-  results that use them, and they are proved for Euclidean space. The entry proves the elementary
-  facts on geodesics and transport, the bounds and monotonicity of the constants, and, for
-  nonpositive upper curvature bounds, that the squared distance is strongly convex along geodesics,
-  that balls are geodesically convex and that the logarithm does not increase distances. From the
-  comparison inequalities it derives the lemmas that move an analysis from one tangent space to the
-  next: the moving hyperplanes lemma, the moving quadratics lemma, and its form for transported
-  vectors with the error term $\frac{\xi - \delta_D}{2} \frac{r}{1-r}\|a\|^2$, by algebra, without
-  integration along the geodesic; and the Lipschitz continuity of the transported logarithm with the
-  constant $\zeta_D$.
+  the bounds on the Hessian of the squared distance. These are theorems of Riemannian geometry that
+  are not available in Mathlib; here they are named hypotheses of the results that use them, and
+  they are proved for Euclidean space. From them the entry derives the lemmas that move an analysis
+  from one tangent space to the next: moving hyperplanes, moving quadratics, and their form for
+  transported vectors, by algebra, without integration along the geodesic. It defines geodesically
+  convex sets, convexity and smoothness of functions through first-order inequalities with a field
+  of (sub)gradients, proximal points, projections and geodesic averages, and proves the shared
+  convex analysis: smoothness and strong convexity of the squared distance, first-order optimality,
+  quadratic growth, gradient domination, that a Lipschitz gradient gives smoothness, Jensen's
+  inequality for geodesic averages, and both directions of the optimality condition of the proximal
+  problem. For nonpositive curvature, balls are geodesically convex, the logarithm and the proximal
+  map do not increase distances, and projections onto convex sets are unique.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -73,6 +74,54 @@ exports:
     kind: definition
     page: index.md
     label: def-riemannian-optimization-core-euclidean
+  - name: Lemmata.Riemannian.GConvexSet
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-gconvex-set
+  - name: Lemmata.Riemannian.GeodesicallyConvexOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-geodesically-convex
+  - name: Lemmata.Riemannian.StronglyGeodesicallyConvexOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-strongly-geodesically-convex
+  - name: Lemmata.Riemannian.IsSubgradientOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-subgradient
+  - name: Lemmata.Riemannian.GConvexOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-gconvex
+  - name: Lemmata.Riemannian.StronglyGConvexOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-strongly-gconvex
+  - name: Lemmata.Riemannian.GSmoothOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-gsmooth
+  - name: Lemmata.Riemannian.GLipschitzGradOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-lipschitz-grad
+  - name: Lemmata.Riemannian.geodesicAverage
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-geodesic-average
+  - name: Lemmata.Riemannian.IsProximalPoint
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-proximal-point
+  - name: Lemmata.Riemannian.IsProjection
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-projection
+  - name: Lemmata.Riemannian.euclideanExp
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-euclidean-exp
   - name: Lemmata.Riemannian.geodesic_endpoints
     kind: theorem
     page: index.md
@@ -157,3 +206,123 @@ exports:
     kind: theorem
     page: index.md
     label: prop-riemannian-optimization-core-transport-logmap-lipschitz-hadamard
+  - name: Lemmata.Riemannian.zeta_scaling
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-zeta-scaling
+  - name: Lemmata.Riemannian.geodesic_intermediate
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-geodesic-intermediate
+  - name: Lemmata.Riemannian.quadrilateral_inequality
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-quadrilateral
+  - name: Lemmata.Riemannian.closedBall_gConvex
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-closed-ball-gconvex
+  - name: Lemmata.Riemannian.firstOrder_convex
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-first-order-convex
+  - name: Lemmata.Riemannian.sqDist_smooth
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-sq-dist-smooth
+  - name: Lemmata.Riemannian.sqDist_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-sq-dist-strongly-convex
+  - name: Lemmata.Riemannian.sum_rules
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-sum-rules
+  - name: Lemmata.Riemannian.scale_rules
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-scale-rules
+  - name: Lemmata.Riemannian.zero_gradient
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-zero-gradient
+  - name: Lemmata.Riemannian.gradient_domination
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-gradient-domination
+  - name: Lemmata.Riemannian.firstOrder_optimality
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-first-order-optimality
+  - name: Lemmata.Riemannian.quadratic_growth
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-quadratic-growth
+  - name: Lemmata.Riemannian.gradient_step
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-gradient-step
+  - name: Lemmata.Riemannian.gradient_monotone
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-gradient-monotone
+  - name: Lemmata.Riemannian.lipschitzGrad_smooth
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-lipschitz-grad-smooth
+  - name: Lemmata.Riemannian.gradient_unique
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-gradient-unique
+  - name: Lemmata.Riemannian.geodesicAverage_jensen
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-geodesic-average-jensen
+  - name: Lemmata.Riemannian.prox_fejer
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-prox-fejer
+  - name: Lemmata.Riemannian.prox_optimality
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-prox-optimality
+  - name: Lemmata.Riemannian.prox_of_subgradient
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-prox-of-subgradient
+  - name: Lemmata.Riemannian.prox_nonexpansive
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-prox-nonexpansive
+  - name: Lemmata.Riemannian.prox_nonexpansive_points
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-prox-nonexpansive-points
+  - name: Lemmata.Riemannian.projection_obtuse
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-projection-obtuse
+  - name: Lemmata.Riemannian.projection_nonexpansive
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-projection-nonexpansive
+  - name: Lemmata.Riemannian.expMap_spec
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-exp-map-spec
+  - name: Lemmata.Riemannian.expMap_runs
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-exp-map-runs
+  - name: Lemmata.Riemannian.gradient_unique_interior
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-gradient-unique-interior
+  - name: Lemmata.Riemannian.product_bound
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-product-bound
+  - name: Lemmata.Riemannian.sum_bound
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-sum-bound

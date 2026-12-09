@@ -15,7 +15,9 @@ $x$ to $y$, they move tangent vectors by parallel transport, and they use a smal
 inequalities for the squared distance in which the curvature appears through two constants. This
 entry fixes this setting once, for the entries of the archive on Riemannian optimization. It
 defines geodesic spaces with tangent spaces, the geometric constants $\zeta$ and $\delta$ and
-three comparison inequalities, and it proves the geometric lemmas that the analyses share.
+three comparison inequalities, and it proves the geometric lemmas that the analyses share. It
+then defines geodesically convex sets, geodesic convexity and smoothness of functions, proximal
+points and projections, and proves the facts of convex analysis that hold in this setting.
 
 What is assumed and what is proved has to be said precisely. Consider a Riemannian manifold in
 which every two points are joined by exactly one geodesic, this geodesic is a shortest path, and
@@ -102,7 +104,17 @@ All three follow from the laws 1 to 4, since a point is determined by its logari
 $y$. For the distances, the point $\gamma_{xy}(s)$ with $s \le t$ lies on the geodesic from $x$
 to $w = \gamma_{xy}(t)$ at the parameter $s/t$, and law 4 for this geodesic gives its distance
 to $w$. In particular a geodesic is a Lipschitz curve, so the distance from a fixed point is
-continuous along it.
+continuous along it, and the intermediate value theorem applies.
+
+```{prf:proposition} Intermediate distances along a geodesic
+:label: prop-riemannian-optimization-core-geodesic-intermediate
+:nonumber:
+
+If $d(x, p) \le \rho \le d(y, p)$, then $d(\gamma_{xy}(s), p) = \rho$ for some $s \in [0, 1]$.
+```
+
+This is how an analysis shows that a step does not leave a ball when its hypotheses hold only
+inside the ball: if the step left the ball, some point of it would lie on the boundary.
 
 ```{prf:proposition} The logarithms at a point of a geodesic
 :label: prop-riemannian-optimization-core-logmap-at-geodesic
@@ -186,12 +198,22 @@ $\zeta_r = 1$ for $\kappa \ge 0$, $\delta_r = 1$ for $\kappa \le 0$, and
 $\zeta_0 = \delta_0 = 1$.
 ```
 
+```{prf:proposition} Scaling of $\zeta$
+:label: prop-riemannian-optimization-core-zeta-scaling
+:nonumber:
+
+For $c \ge 1$ and $r \ge 0$, $\zeta_{c r} \le c\, \zeta_r$. For $\kappa \lt 0$ and $r \gt 0$,
+$\zeta_r \lt 1 + r \sqrt{|\kappa|}$.
+```
+
 The function $x \coth x$ is at least $1$ because $\sinh x \le x \cosh x$, it is at least $x$
 because $\cosh x \ge \sinh x$, it is at most $1 + x$ because
-$x (\cosh x - \sinh x) = x e^{-x} \le \sinh x$, and its derivative
-$(\sinh x \cosh x - x)/\sinh^2 x$ is nonnegative. The function $x \cot x$ is at most $1$ on
-$[0, \pi)$ because $x \cos x \le \sin x$ there, and its derivative $(\sin x \cos x - x)/\sin^2 x$
-is nonpositive. The constant $\delta_r$ is negative for $\pi/2 \lt r \sqrt{\kappa} \lt \pi$.
+$x (\cosh x - \sinh x) = x e^{-x} \le \sinh x$, with strict inequality for $x \gt 0$, and its
+derivative $(\sinh x \cosh x - x)/\sinh^2 x$ is nonnegative. For $c \ge 1$,
+$\coth(c x) \le \coth x$ because $\sinh(c x - x) \ge 0$, which gives the scaling. The function
+$x \cot x$ is at most $1$ on $[0, \pi)$ because $x \cos x \le \sin x$ there, and its derivative
+$(\sin x \cos x - x)/\sin^2 x$ is nonpositive. The constant $\delta_r$ is negative for
+$\pi/2 \lt r \sqrt{\kappa} \lt \pi$.
 
 ## The comparison inequalities
 
@@ -335,12 +357,28 @@ If the lower cosine inequality holds for some $\kappa \le 0$, then
 $\|\log_z x - \log_z y\| \le d(x, y)$ for all $x$, $y$, $z$.
 ```
 
+```{prf:proposition} The quadrilateral inequality
+:label: prop-riemannian-optimization-core-quadrilateral
+:nonumber:
+
+If the lower cosine inequality holds for some $\kappa \le 0$, then for all $a$, $b$, $c$, $d$
+
+$$
+d(a, c)^2 + d(b, d)^2 \le d(a, b)^2 + d(b, c)^2 + d(c, d)^2 + d(d, a)^2 .
+$$
+```
+
 The first inequality says that the angle at $x$ of the triangle $x$, $y$, $p$ is at most the
 angle of the Euclidean triangle with the same side lengths, which is the angle condition for
 nonpositive curvature in the sense of Alexandrov. For the second, let $z = \gamma_{xy}(t)$ and
 add the inequality at $z$ for the points $x$, $p$, with the weight $1 - t$, to the one for $y$,
-$p$, with the weight $t$; the inner products cancel by law 5. For the third, expand
-$\|\log_z x - \log_z y\|^2 = d(z, x)^2 - 2 \langle \log_z x, \log_z y \rangle + d(z, y)^2$.
+$p$, with the weight $t$; the inner products cancel by law 5. The third is Lemma 24 of
+@martinezrubio2024convergence; expand
+$\|\log_z x - \log_z y\|^2 = d(z, x)^2 - 2 \langle \log_z x, \log_z y \rangle + d(z, y)^2$. For
+the quadrilateral inequality, let $m$ be the midpoint of the geodesic from $b$ to $d$. The second
+inequality bounds $d(a, m)^2$ and $d(c, m)^2$, and
+$d(a, c)^2 \le (d(a, m) + d(m, c))^2 \le 2\, d(a, m)^2 + 2\, d(c, m)^2$. In an inner product space
+the difference of the two sides is $\|a - b + c - d\|^2$.
 
 ## Moving hyperplanes and moving quadratics
 
@@ -509,13 +547,533 @@ second is Proposition 18 of @roux2025implicit; it follows from the first because
 $\kappa_{\max} \le 0$ the distance from $p$ along a geodesic is at most its larger value at the
 ends ([](#prop-riemannian-optimization-core-sq-dist-geodesic)).
 
+## Sets and functions
+
+```{prf:definition} Geodesically convex set
+:label: def-riemannian-optimization-core-gconvex-set
+:nonumber:
+
+A set $X \subseteq M$ is *geodesically convex* if $\gamma_{xy}(t) \in X$ for all $x, y \in X$ and
+$t \in [0, 1]$.
+```
+
+```{prf:proposition} Balls are geodesically convex
+:label: prop-riemannian-optimization-core-closed-ball-gconvex
+:nonumber:
+
+If the lower cosine inequality holds for some $\kappa \le 0$, every closed ball is geodesically
+convex.
+```
+
+Convexity of a function has two forms. The first makes sense for every function.
+
+```{prf:definition} Geodesic convexity
+:label: def-riemannian-optimization-core-geodesically-convex
+:nonumber:
+
+A function $f \colon M \to \mathbb{R}$ is *geodesically convex* on $X$ if for all $x, y \in X$
+and $t \in [0, 1]$
+
+$$
+f(\gamma_{xy}(t)) \le (1 - t) f(x) + t f(y) .
+$$
+```
+
+```{prf:definition} Strong geodesic convexity
+:label: def-riemannian-optimization-core-strongly-geodesically-convex
+:nonumber:
+
+A function $f$ is *strongly geodesically convex with modulus $\mu$* on $X$ if for all
+$x, y \in X$ and $t \in [0, 1]$
+
+$$
+f(\gamma_{xy}(t)) \le (1 - t) f(x) + t f(y) - \frac{\mu}{2}\, t (1 - t)\, d(x, y)^2 .
+$$
+```
+
+The second form is the one of the papers for differentiable functions: a first-order inequality
+in the tangent space, for a function together with a field of tangent vectors.
+
+```{prf:definition} Subgradient
+:label: def-riemannian-optimization-core-subgradient
+:nonumber:
+
+A vector $v \in T_x M$ is a *subgradient with modulus $\mu$* of $f$ at $x$ on $X$ if for all
+$y \in X$
+
+$$
+f(x) + \langle v, \log_x y \rangle + \frac{\mu}{2}\, d(x, y)^2 \le f(y) .
+$$
+```
+
+```{prf:definition} Convexity with a gradient
+:label: def-riemannian-optimization-core-gconvex
+:nonumber:
+
+Let $g$ assign to every point $x$ a vector $g(x) \in T_x M$. The function $f$ is *g-convex on $X$
+with the gradient $g$* if $f(x) + \langle g(x), \log_x y \rangle \le f(y)$ for all $x, y \in X$.
+```
+
+```{prf:definition} Strong convexity with a gradient
+:label: def-riemannian-optimization-core-strongly-gconvex
+:nonumber:
+
+The function $f$ is *$\mu$-strongly g-convex on $X$ with the gradient $g$* if for all
+$x, y \in X$
+
+$$
+f(x) + \langle g(x), \log_x y \rangle + \frac{\mu}{2}\, d(x, y)^2 \le f(y) .
+$$
+```
+
+```{prf:definition} Smoothness
+:label: def-riemannian-optimization-core-gsmooth
+:nonumber:
+
+The function $f$ is *$L$-smooth on $X$ with the gradient $g$* if for all $x, y \in X$
+
+$$
+f(y) \le f(x) + \langle g(x), \log_x y \rangle + \frac{L}{2}\, d(x, y)^2 .
+$$
+```
+
+```{prf:definition} Lipschitz gradient
+:label: def-riemannian-optimization-core-lipschitz-grad
+:nonumber:
+
+The field $g$ is *$L$-Lipschitz on $X$* if $\|g(x) - \Gamma_y^x g(y)\| \le L\, d(x, y)$ for all
+$x, y \in X$.
+```
+
+For a differentiable function on a Riemannian manifold and its gradient $g = \nabla f$ these are
+the definitions of the papers. No derivative is defined here: a gradient is a field of vectors
+for which the inequalities hold. The field is given on the whole space, and the inequalities are
+required for points of $X$. For a function that is not differentiable, $g$ is a choice of
+subgradients. For a function that is both convex and smooth, nothing is lost:
+
+```{prf:proposition} The gradient is determined in the interior
+:label: prop-riemannian-optimization-core-gradient-unique
+:nonumber:
+
+Let $f$ be g-convex on $X$ with the gradient $g$ and $L$-smooth on $X$ with the gradient $g'$.
+Let $x \in X$, and let $X$ contain points $y$ with $\log_x y = t\, (g(x) - g'(x))$ for
+arbitrarily small $t \gt 0$. Then $g(x) = g'(x)$.
+```
+
+For such a point $y$ and $v = g(x) - g'(x)$, the two inequalities give
+$t \|v\|^2 \le \tfrac{L}{2} t^2 \|v\|^2$, which fails for small $t$ unless $v = 0$. The condition
+on $X$ holds at every interior point when the space has an exponential map
+([](#prop-riemannian-optimization-core-gradient-unique-interior)).
+
+```{prf:proposition} The first-order inequality gives convexity along geodesics
+:label: prop-riemannian-optimization-core-first-order-convex
+:nonumber:
+
+Let $X$ be geodesically convex. A function that is $\mu$-strongly g-convex on $X$ with some
+gradient is strongly geodesically convex on $X$ with modulus $\mu$.
+```
+
+Let $z = \gamma_{xy}(t)$. The first-order inequalities at $z$ for the points $x$ and $y$, with the
+weights $1 - t$ and $t$, add up to the claim: the inner products cancel by law 5, and
+$d(z, x) = t\, d(x, y)$, $d(z, y) = (1 - t)\, d(x, y)$. The converse needs the derivative of $f$
+along geodesics and is not part of the entry.
+
+```{prf:proposition} The squared distance is smooth
+:label: prop-riemannian-optimization-core-sq-dist-smooth
+:nonumber:
+
+Let the upper cosine inequality hold for $\kappa$. The function $\Phi_p(y) = \tfrac12 d(y, p)^2$
+with the gradient $-\log_y p$ is $\zeta_D$-smooth on the closed ball of radius $D$ around $p$.
+```
+
+```{prf:proposition} The squared distance is strongly convex
+:label: prop-riemannian-optimization-core-sq-dist-strongly-convex
+:nonumber:
+
+Let the lower cosine inequality hold for $\kappa$, and let $D$ bound the distance from $p$ along
+the geodesics between points of $X$, with $D \sqrt{\kappa} \lt \pi$ if $\kappa \gt 0$. Then
+$\Phi_p$ with the gradient $-\log_y p$ is $\delta_D$-strongly g-convex on $X$. For
+$\kappa \le 0$ it is $1$-strongly g-convex on every set.
+```
+
+These are the two cosine inequalities, read as statements about $\Phi_p$. They are the
+conclusion of Lemma 23 of @martinezrubio2024convergence, which derives it from the bounds on the
+Hessian of $\Phi_p$.
+
+```{prf:proposition} Sums
+:label: prop-riemannian-optimization-core-sum-rules
+:nonumber:
+
+If $f_1$ is $\mu_1$-strongly g-convex and $f_2$ is $\mu_2$-strongly g-convex on $X$, with the
+gradients $g_1$ and $g_2$, then $f_1 + f_2$ is $(\mu_1 + \mu_2)$-strongly g-convex with the
+gradient $g_1 + g_2$. If $f_1$ is $L_1$-smooth and $f_2$ is $L_2$-smooth, then $f_1 + f_2$ is
+$(L_1 + L_2)$-smooth with the gradient $g_1 + g_2$.
+```
+
+```{prf:proposition} Multiples
+:label: prop-riemannian-optimization-core-scale-rules
+:nonumber:
+
+Let $c \ge 0$. If $f$ is $\mu$-strongly g-convex on $X$ with the gradient $g$, then $c f$ is
+$c \mu$-strongly g-convex with the gradient $c g$. If $f$ is $L$-smooth, then $c f$ is
+$c L$-smooth with the gradient $c g$.
+```
+
+The moduli may be negative, so the rules also cover a strongly convex function plus a weakly
+convex one. With the two propositions on the squared distance they give the constants of the
+regularized functions $f + \tfrac{1}{2\eta} d(\cdot, z)^2$ of proximal methods: on a ball of
+radius $D$ around $z$, an $L$-smooth function becomes $(L + \zeta_D/\eta)$-smooth, and for
+$\kappa_{\max} \le 0$ a g-convex function becomes $(1/\eta)$-strongly g-convex.
+
+```{prf:proposition} Strong monotonicity of the gradient
+:label: prop-riemannian-optimization-core-gradient-monotone
+:nonumber:
+
+If $f$ is $\mu$-strongly g-convex on $X$ with the gradient $g$, then for all $x, y \in X$
+
+$$
+\mu\, d(x, y)^2 \le \langle \Gamma_y^x g(y) - g(x), \log_x y \rangle
+\qquad \text{and} \qquad \mu\, d(x, y) \le \|\Gamma_y^x g(y) - g(x)\| .
+$$
+```
+
+```{prf:proposition} A Lipschitz gradient gives smoothness
+:label: prop-riemannian-optimization-core-lipschitz-grad-smooth
+:nonumber:
+
+Let $X$ be geodesically convex, let $f$ be $\mu$-strongly g-convex on $X$ with the gradient $g$
+for some $\mu$, which may be negative, and let $g$ be $L$-Lipschitz on $X$. Then $f$ is
+$L$-smooth on $X$ with the gradient $g$.
+```
+
+The first is the sum of the first-order inequalities at $x$ and at $y$, with
+$\langle g(y), \log_y x \rangle = -\langle \Gamma_y^x g(y), \log_x y \rangle$ by the laws 6 and 7;
+it is the second part of Lemma 39 of @martinezrubio2025accelerated. For the second, the usual
+proof integrates the derivative of $f$ along the geodesic. Here the geodesic from $x$ to $y$ is
+cut into $n$ pieces with the points $z_k = \gamma_{xy}(k/n)$. The first-order inequality at
+$z_{k+1}$ for the point $z_k$ bounds $f(z_{k+1}) - f(z_k)$ by
+$\tfrac1n \langle \Gamma_{z_{k+1}}^x g(z_{k+1}), \log_x y \rangle + \tfrac{|\mu|}{2 n^2} d(x, y)^2$,
+because $\log_{z_{k+1}} z_k = -\tfrac1n \Gamma_x^{z_{k+1}} \log_x y$, and the Lipschitz bound
+between $x$ and $z_{k+1}$ replaces the gradient at $z_{k+1}$ by the one at $x$ at the cost
+$\tfrac{k+1}{n^2} L\, d(x, y)^2$. The sum over $k$ is
+
+$$
+f(y) - f(x) \le \langle g(x), \log_x y \rangle
+  + \frac{L}{2} \Bigl( 1 + \frac1n \Bigr) d(x, y)^2 + \frac{|\mu|}{2n}\, d(x, y)^2 ,
+$$
+
+and $n \to \infty$ gives the claim. The lower first-order inequality with any modulus is the
+only regularity of $f$ that the argument uses.
+
+```{prf:proposition} A point with gradient zero
+:label: prop-riemannian-optimization-core-zero-gradient
+:nonumber:
+
+Let $x^\ast \in X$ with $g(x^\ast) = 0$, and let $y \in X$. If $f$ is $\mu$-strongly g-convex on
+$X$ with the gradient $g$, then $f(x^\ast) + \tfrac{\mu}{2} d(x^\ast, y)^2 \le f(y)$. If $f$ is
+$L$-smooth on $X$ with the gradient $g$, then $f(y) \le f(x^\ast) + \tfrac{L}{2} d(x^\ast, y)^2$.
+```
+
+```{prf:proposition} Gradient domination
+:label: prop-riemannian-optimization-core-gradient-domination
+:nonumber:
+
+If $f$ is $\mu$-strongly g-convex on $X$ with the gradient $g$ and $\mu \gt 0$, then
+$f(x) - f(y) \le \|g(x)\|^2 / (2 \mu)$ for all $x, y \in X$.
+```
+
+```{prf:proposition} First-order optimality
+:label: prop-riemannian-optimization-core-first-order-optimality
+:nonumber:
+
+Let $X$ be geodesically convex, let $f$ be $L$-smooth on $X$ with the gradient $g$, and let
+$x^\ast$ minimize $f$ over $X$. Then $\langle g(x^\ast), \log_{x^\ast} y \rangle \ge 0$ for all
+$y \in X$.
+```
+
+```{prf:proposition} Quadratic growth at a minimizer
+:label: prop-riemannian-optimization-core-quadratic-growth
+:nonumber:
+
+Let $X$ be geodesically convex, let $f$ be strongly geodesically convex on $X$ with modulus
+$\mu$, and let $x^\ast$ minimize $f$ over $X$. Then
+$f(x^\ast) + \tfrac{\mu}{2} d(x^\ast, y)^2 \le f(y)$ for all $y \in X$.
+```
+
+For the gradient domination, the first-order inequality and the Cauchy–Schwarz inequality give
+$f(x) - f(y) \le \|g(x)\|\, d - \tfrac{\mu}{2} d^2$ with $d = d(x, y)$, and the right side is at
+most $\|g(x)\|^2/(2\mu)$. The last two statements are proved along the geodesic from $x^\ast$ to
+$y$: for the point $z_t$ at the parameter $t$, minimality gives $f(x^\ast) \le f(z_t)$, the
+hypothesis bounds $f(z_t)$ by an expression that is quadratic in $t$, and dividing by $t$ and
+letting $t$ tend to $0$ gives the claim. First-order optimality is Lemma 25 of
+@martinezrubio2024convergence, where $f$ is differentiable and geodesically convex; here the
+quadratic upper bound of smoothness takes the place of the derivative.
+
+```{prf:proposition} Descent of a gradient step
+:label: prop-riemannian-optimization-core-gradient-step
+:nonumber:
+
+Let $f$ be $L$-smooth on $X$ with the gradient $g$, and let $x, x^+ \in X$ with
+$\log_x x^+ = -\eta\, g(x)$. Then
+
+$$
+f(x^+) \le f(x) - \eta \Bigl( 1 - \frac{L \eta}{2} \Bigr) \|g(x)\|^2 .
+$$
+```
+
+So a gradient step with $0 \le \eta \le 2/L$ does not increase the function value, provided the
+new point lies in the set where $f$ is smooth (Remark 12 of @martinezrubio2024convergence).
+
+## Geodesic averages
+
+In a vector space the average of points is used to turn a bound for the average of function
+values into a bound for one point. On a geodesic space the average is built step by step.
+
+```{prf:definition} Geodesic averages
+:label: def-riemannian-optimization-core-geodesic-average
+:nonumber:
+
+For points $x_0, x_1, \dots$ and weights $w_0, w_1, \dots \gt 0$, the *geodesic averages* are
+$\bar x_0 = x_0$ and
+
+$$
+\bar x_{t+1} = \gamma_{\bar x_t x_{t+1}}\Bigl( \frac{w_{t+1}}{w_0 + \dots + w_{t+1}} \Bigr) .
+$$
+```
+
+```{prf:proposition} Jensen's inequality for geodesic averages
+:label: prop-riemannian-optimization-core-geodesic-average-jensen
+:nonumber:
+
+Let $X$ be geodesically convex, let $f$ be geodesically convex on $X$, and let all $x_i$ lie in
+$X$. Then every $\bar x_t$ lies in $X$, and
+
+$$
+(w_0 + \dots + w_t)\, f(\bar x_t) \le w_0 f(x_0) + \dots + w_t f(x_t) .
+$$
+```
+
+This is Lemma 27 of @martinezrubio2024convergence, and for weights $1$ its Corollary 28: the
+uniform geodesic average satisfies $f(\bar x_t) \le \tfrac{1}{t+1} \sum_{i \le t} f(x_i)$. The
+proof is an induction with the definition of geodesic convexity. The average depends on the
+order of the points.
+
+## Proximal points and projections
+
+```{prf:definition} Proximal point
+:label: def-riemannian-optimization-core-proximal-point
+:nonumber:
+
+Let $\eta \gt 0$. A point $p \in X$ is a *proximal point* of $z$ for $f$ on $X$ if it minimizes
+$y \mapsto f(y) + \tfrac{1}{2\eta} d(y, z)^2$ over $X$.
+```
+
+```{prf:definition} Projection
+:label: def-riemannian-optimization-core-projection
+:nonumber:
+
+A point $p \in X$ is a *projection* of $x$ onto $X$ if $d(p, x) \le d(y, x)$ for all $y \in X$.
+```
+
+Both are relations: the definitions do not claim that such a point exists or that it is unique.
+In the papers the proximal point is written $\operatorname{prox}_{\eta f}(z)$, for the function
+$f$ plus the indicator of $X$, and the projection $P_X(x)$.
+
+```{prf:proposition} A proximal point is not farther than a minimizer
+:label: prop-riemannian-optimization-core-prox-fejer
+:nonumber:
+
+Let $p$ be a proximal point of $z$ and let $z^\ast \in X$ with $f(z^\ast) \le f(p)$. Then
+$d(p, z) \le d(z^\ast, z)$.
+```
+
+This is Lemma 29 of @martinezrubio2024convergence for minimization. It holds in every metric
+space: $f(p) + \tfrac{1}{2\eta} d(p, z)^2 \le f(z^\ast) + \tfrac{1}{2\eta} d(z^\ast, z)^2$ and
+$f(z^\ast) \le f(p)$.
+
+```{prf:proposition} The optimality condition of the proximal problem
+:label: prop-riemannian-optimization-core-prox-optimality
+:nonumber:
+
+Let the upper cosine inequality hold for $\kappa$. Let $X$ be geodesically convex, let $f$ be
+strongly geodesically convex on $X$ with modulus $\mu$, and let $p$ be a proximal point of $z$.
+Then $\tfrac{1}{\eta} \log_p z$ is a subgradient of $f$ at $p$ on $X$ with modulus $\mu$.
+```
+
+```{prf:proposition} The optimality condition gives a proximal point
+:label: prop-riemannian-optimization-core-prox-of-subgradient
+:nonumber:
+
+Let the lower cosine inequality hold for $\kappa$. Let $p, y \in X$, let
+$\tfrac{1}{\eta} \log_p z$ be a subgradient of $f$ at $p$ on $X$, and let $D$ bound the distance
+from $z$ along the geodesic from $p$ to $y$, with $D \sqrt{\kappa} \lt \pi$ if $\kappa \gt 0$.
+Then
+
+$$
+f(p) + \frac{1}{2\eta}\, d(p, z)^2 + \frac{\delta_D}{2\eta}\, d(p, y)^2
+  \le f(y) + \frac{1}{2\eta}\, d(y, z)^2 .
+$$
+```
+
+In a vector space the proximal point is characterized by $(z - p)/\eta \in \partial f(p)$. The
+two propositions are the two directions here, and each uses one of the cosine inequalities. For
+the first, compare $p$ with the points $p_t = \gamma_{py}(t)$: minimality of $p$, the convexity
+of $f$ and the upper cosine inequality for $d(p_t, z)^2$ give an inequality that is quadratic in
+$t$, and $t \to 0$ gives the claim. The second is the subgradient inequality plus the lower
+cosine inequality at $p$. It shows that $p$ is a proximal point of $z$ when $\delta_D \ge 0$,
+which holds for $\kappa \le 0$ and for $D \sqrt{\kappa} \le \pi/2$, and that the proximal problem
+grows quadratically around $p$. An algorithm that computes $p$ from $z$ with
+$\tfrac{1}{\eta} \log_p z \in \partial f(p)$ is an implicit subgradient step from $z$.
+
+```{prf:proposition} The proximal map does not increase distances
+:label: prop-riemannian-optimization-core-prox-nonexpansive
+:nonumber:
+
+Let the lower cosine inequality hold for some $\kappa \le 0$. Let $p_x, p_y \in X$, and let
+$\tfrac{1}{\eta} \log_{p_x} x$ and $\tfrac{1}{\eta} \log_{p_y} y$ be subgradients of $f$ on $X$ at
+$p_x$ and at $p_y$. Then $d(p_x, p_y) \le d(x, y)$.
+```
+
+```{prf:proposition} Proximal points of two points
+:label: prop-riemannian-optimization-core-prox-nonexpansive-points
+:nonumber:
+
+Let the upper cosine inequality hold for $\kappa_{\min}$ and the lower cosine inequality for
+some $\kappa_{\max} \le 0$. Let $X$ be geodesically convex, let $f$ be geodesically convex on
+$X$, and let $p_x$ and $p_y$ be proximal points of $x$ and of $y$. Then
+$d(p_x, p_y) \le d(x, y)$.
+```
+
+The second statement is Lemma 17 of @martinezrubio2024convergence, the nonexpansivity of the
+proximal map on Hadamard manifolds; the paper attributes it to Jost and to Mayer and refers to
+@bacak2014convex for a proof. It follows from the first by the optimality condition
+([](#prop-riemannian-optimization-core-prox-optimality)), and in particular a point has at most
+one proximal point. For the first, the two subgradient inequalities add up to
+$\langle \log_{p_x} x, \log_{p_x} p_y \rangle + \langle \log_{p_y} y, \log_{p_y} p_x \rangle \le 0$.
+The lower cosine inequalities at $p_x$ and at $p_y$ turn this into
+$2\, d(p_x, p_y)^2 + d(x, p_x)^2 + d(y, p_y)^2 \le d(x, p_y)^2 + d(y, p_x)^2$, and the
+quadrilateral inequality ([](#prop-riemannian-optimization-core-quadrilateral)) for $x$, $p_x$,
+$p_y$, $y$ bounds the right side. The proof in the paper transports the subgradients and uses
+that the logarithm does not increase distances.
+
+```{prf:proposition} The projection makes an obtuse angle with the set
+:label: prop-riemannian-optimization-core-projection-obtuse
+:nonumber:
+
+Let the upper cosine inequality hold for $\kappa$, let $X$ be geodesically convex, and let $p$ be
+a projection of $x$ onto $X$. Then $\langle \log_p x, \log_p y \rangle \le 0$ for all $y \in X$.
+```
+
+```{prf:proposition} The projection for nonpositive curvature
+:label: prop-riemannian-optimization-core-projection-nonexpansive
+:nonumber:
+
+Let the upper cosine inequality hold for $\kappa_{\min}$ and the lower cosine inequality for
+some $\kappa_{\max} \le 0$. Let $X$ be geodesically convex and let $p$ be a projection of $x$
+onto $X$. Then for all $y \in X$
+
+$$
+d(p, y)^2 + d(p, x)^2 \le d(x, y)^2 ,
+$$
+
+in particular $d(p, y) \le d(x, y)$, and $p$ is the only projection of $x$ onto $X$.
+```
+
+The first is Corollary 26 of @martinezrubio2024convergence. It is first-order optimality for the
+function $\Phi_x$ on $X$, proved in the same way along the geodesic from $p$ to $y$. The paper
+assumes a bound on the distances from $x$ if $\kappa_{\max} \gt 0$, which it needs for the
+uniqueness of the projection; the inequality holds for every nearest point. The second
+statement follows with the lower cosine inequality at $p$. Its consequence
+$d(p, y) \le d(x, y)$ is the property that defines a metric projection in the papers.
+
+## The exponential map
+
+A geodesic space need not contain a point in every direction: an open hemisphere and a ball of
+a Hadamard manifold are geodesic spaces. A space *has an exponential map* if every tangent
+vector is a logarithm, and then $\exp_x(v)$ denotes the point with $\log_x \exp_x(v) = v$. In
+Lean this is the class `HasExpMap M T`. Hadamard manifolds have an exponential map.
+
+```{prf:definition} The exponential map of Euclidean space
+:label: def-riemannian-optimization-core-euclidean-exp
+:nonumber:
+
+A real inner product space has the exponential map $\exp_x(v) = x + v$.
+```
+
+```{prf:proposition} The exponential map
+:label: prop-riemannian-optimization-core-exp-map-spec
+:nonumber:
+
+In a space with an exponential map, $\log_x \exp_x(v) = v$, $\exp_x(\log_x y) = y$,
+$d(x, \exp_x(v)) = \|v\|$, and $\gamma_{xy}(t) = \exp_x(t \log_x y)$ for $t \in [0, 1]$.
+```
+
+```{prf:proposition} The gradient is unique in the interior
+:label: prop-riemannian-optimization-core-gradient-unique-interior
+:nonumber:
+
+In a space with an exponential map, let $f$ be g-convex on $X$ with the gradient $g$ and
+$L$-smooth on $X$ with the gradient $g'$. Then $g(x) = g'(x)$ for every interior point $x$ of
+$X$.
+```
+
+A small ball around an interior point of $X$ lies in $X$, and it contains the points
+$\exp_x(t v)$ for small $t$, so the condition of
+[](#prop-riemannian-optimization-core-gradient-unique) holds.
+
+```{prf:proposition} Runs exist
+:label: prop-riemannian-optimization-core-exp-map-runs
+:nonumber:
+
+In a space with an exponential map, let $V_t(x) \in T_x M$ be given for all $t$ and $x$. For
+every $x_0$ there is a sequence $x_0, x_1, \dots$ with $\log_{x_t} x_{t+1} = V_t(x_t)$ for all
+$t$.
+```
+
+The entries on algorithms state their results for *runs*: sequences that satisfy the update
+rule, such as $\log_{x_t} x_{t+1} = -\eta\, g(x_t)$ for gradient descent. Such a result needs no
+exponential map, and it applies to every sequence that an implementation may produce. The
+proposition says that on a space with an exponential map the runs of explicit methods exist.
+
+## Two bounds for sequences
+
+Inexact methods allow an error of relative size $(t + c)^{-2}$ in step $t$. Two elementary
+bounds turn this into a constant factor.
+
+```{prf:proposition} A product bound
+:label: prop-riemannian-optimization-core-product-bound
+:nonumber:
+
+For $c \gt 1$ and $T \ge 0$,
+
+$$
+\prod_{t=0}^{T} \frac{1}{1 - (t + c)^{-2}} = \frac{c\, (c + T)}{(c - 1)(c + T + 1)}
+  \le \frac{c}{c - 1} .
+$$
+```
+
+```{prf:proposition} A sum bound
+:label: prop-riemannian-optimization-core-sum-bound
+:nonumber:
+
+For $T \ge 0$, $\sum_{t=0}^{T-1} (t + 2)^{-2} \le 1$.
+```
+
+The first is Proposition 20 of @martinezrubio2024convergence, by induction on $T$. The second
+is Proposition 14 of @roux2025implicit; the proof there uses the value $\pi^2/6$ of the full
+series, and here the partial sums are bounded by $1 - 1/(T + 1)$ through
+$(t + 2)^{-2} \le \tfrac{1}{t+1} - \tfrac{1}{t+2}$.
+
 ## Coverage
 
-This entry contains the setting and the geometric lemmas. The comparison inequalities are
-hypotheses. The only space for which the entry proves them is Euclidean space, where they hold
-with equality; hyperbolic spaces and spheres are not treated. The exponential map on a complete
-space, functions on a geodesic space (geodesic convexity, smoothness, gradients) and the lemmas
-of convex analysis that the entries on single papers share are not part of the entry yet.
+This entry contains the setting, the geometric lemmas and the convex analysis that the entries
+on single papers share. The comparison inequalities are hypotheses. The only space for which
+the entry proves them is Euclidean space, where they hold with equality; hyperbolic spaces and
+spheres are not treated. Functions have no derivative here: gradients are fields of vectors
+that satisfy first-order inequalities, and the equivalence of the two forms of convexity for
+differentiable functions is not proved. The existence of proximal points and of projections is
+not proved; it needs compactness, which is not part of the setting. Products of geodesic spaces
+and functions of two variables, for min-max problems, are not part of the entry yet.
 
 ## The formal statements at a glance
 
