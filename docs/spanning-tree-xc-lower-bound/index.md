@@ -1,0 +1,197 @@
+---
+title: Superquadratic extension complexity of the spanning tree polytope
+---
+
+```{include} ../_generated/provenance/spanning-tree-xc-lower-bound.md
+```
+
+:::{note}
+This entry formalizes the main results of the accompanying manuscript *A Superquadratic Lower
+Bound on the Extension Complexity of the Spanning Tree Polytope* by Nico Pelleriti and Sebastian
+Pokutta: the lower bound on the extension complexity of the spanning tree polytope, the uniform
+cap on positive rectangles of the subtour slack matrix, and the lower bound on the nonnegative rank
+of the full slack matrix. The manuscript has been submitted to arXiv; its arXiv identifier will be
+added here once it is available.
+:::
+
+The spanning tree polytope of the complete graph $K_n$ is described by the subtour inequalities
+of @edmonds1971matroids and has extended formulations with $O(n^3)$ inequalities
+[@martin1991using]. Its extension complexity [](#def-extended-formulations-core-xc) was known to be
+at least quadratic, through the dimension, and for formulations that respect the relabeling of the
+vertices $\binom n3$ inequalities are necessary ([](#cor-spanning-tree-symmetric-ef-exact-lp), see
+@pokutta2026approximate). This entry proves the first superquadratic lower bound for arbitrary
+extended formulations, with explicit constants, and shows at the same time that rectangle covering
+arguments cannot give more.
+
+## Statements
+
+Throughout, $P_n$ is the spanning tree polytope
+[](#def-extended-formulations-core-spanning-tree-polytope) of $K_n$, and the full slack matrix
+$M_n$ [](#def-spanning-tree-min-split-matrix) has a row for every subtour inequality
+$x(E(S))\le|S|-1$ with $2\le|S|\le n-1$ and for every nonnegativity inequality, and a column for
+every spanning tree $T$; the subtour entries are $M_n(S,T)=|S|-1-|E(T)\cap E(S)|$.
+
+```{prf:definition} Explicit bound
+:label: def-spanning-tree-xc-lower-bound-explicit-bound
+
+For a natural number $n$ let
+$$
+\beta(n)\ =\ \Bigl\lfloor\frac1{25}\binom n2\Bigl(\Bigl\lfloor\tfrac14\log_2n\Bigr\rfloor-3\Bigr)\Bigr\rfloor ,
+$$
+where the inner difference is read as $0$ if it is negative. For $n\to\infty$ this is
+$(\tfrac1{200}+o(1))\,n^2\log_2n$.
+```
+
+```{prf:theorem} Superquadratic extension complexity, explicit form
+:label: thm-spanning-tree-xc-lower-bound-explicit
+
+For every $n\ge2^{20}$, every extended formulation of $P_n$ has at least $\beta(n)$ inequalities:
+$\operatorname{xc}(P_n)\ge\beta(n)$.
+```
+
+```{prf:theorem} Superquadratic extension complexity
+:label: thm-spanning-tree-xc-lower-bound
+
+There is an absolute constant $c>0$ such that $\operatorname{xc}(P_n)\ge\lceil c\,n^2\log n\rceil$
+for all sufficiently large $n$.
+```
+
+```{prf:lemma} Nonnegative rank and extension complexity
+:label: lem-spanning-tree-xc-lower-bound-bridge
+
+For $n\ge3$, the nonnegative rank [](#def-extended-formulations-core-nonneg-rank) of $M_n$ is at
+most $\operatorname{xc}(P_n)$.
+```
+
+The rank is bounded with a weighted rectangle argument. A *double broom* with spine $a$–$t$–$b$ is
+a spanning tree in which the *hubs* $a$ and $b$ are adjacent to the *middle vertex* $t$ and every
+other vertex is a leaf of $a$ or of $b$. For $0<p\le\frac1{16}$, the *planted experiment* $\Pi_p$
+chooses an ordered triple $(a,b,t)$ of distinct vertices uniformly at random and gives every other
+vertex independently one of three labels: $\mathsf P$ (leaf of $a$) with probability $\frac12$,
+$\mathsf S$ (leaf of $b$, in the row) with probability $p$, and $\mathsf Q$ (leaf of $b$, not in the
+row) with probability $\frac12-p$. It plants the row $S$ consisting of $a$, $b$ and the vertices
+with label $\mathsf S$ together with the corresponding double broom $T$; the planted entry has
+slack $M_n(S,T)=1$. The *levels* are $p_j=2^{-j}$ for $4\le j\le j_1=\lfloor\frac14\log_2n\rfloor$,
+and the weighting is $\mu=\binom n2\sum_j\Pi_{p_j}$, of total mass $\binom n2(j_1-3)$. A *positive
+rectangle* is a pair of a set $\mathcal A$ of subtour rows and a set $\mathcal B$ of spanning trees
+with $M_n(S,T)>0$ for all $S\in\mathcal A$ and $T\in\mathcal B$.
+
+```{prf:theorem} Uniform rectangle cap
+:label: thm-spanning-tree-xc-lower-bound-cap
+
+For every $n\ge2^{20}$ and every positive rectangle $\mathcal A\times\mathcal B$, the $\mu$-mass of
+the planted entries in $\mathcal A\times\mathcal B$ is less than $25$.
+```
+
+```{prf:corollary} Superquadratic nonnegative rank
+:label: cor-spanning-tree-xc-lower-bound-rank
+
+For every $n\ge2^{20}$, the nonnegative rank of $M_n$ is at least $\beta(n)$.
+```
+
+## Proofs
+
+```{prf:proof} of [](#lem-spanning-tree-xc-lower-bound-bridge)
+:nonumber:
+
+The rows of $M_n$ are the slacks of the affine functions $x\mapsto|S|-1-\sum_{e\in E(S)}x_e$ and
+$x\mapsto x_e$ at the incidence vectors of the spanning trees, so $M_n$ is a slack matrix
+[](#def-extended-formulations-core-slack-matrix) with nonnegative entries. For $n\ge3$ the path
+$0-1-\dots-(n-1)$ and its relabeling by the transposition of $0$ and $1$ are spanning trees with
+different incidence vectors. The lower bound through slack matrices
+[](#thm-extended-formulations-core-slack-lower-bound) applies, and the convex hull of the incidence
+vectors is $P_n$.
+```
+
+```{prf:proof} of [](#thm-spanning-tree-xc-lower-bound-cap)
+:nonumber:
+
+Fix a positive rectangle with row set $\mathcal A$. A planted entry in it must avoid every row of
+$\mathcal A$ that is connected in the planted double broom: rows containing $a$, $b$ and $t$; rows
+through $a$ inside the leaves of $a$ together with $t$; and rows through $b$ inside the *large
+ground* $X$ of all vertices without label $\mathsf P$, with $a$ removed. Apart from $a,b,t$, the
+set $X$ is uniformly random at every level, and the vertices with label $\mathsf S$ form a
+$2p$-random subset of it.
+
+1. *Decoupling.* Given the row and the spine, avoiding the rows on the side of $a$ is a decreasing
+   event in the set of leaves of $a$, and avoiding the rows inside $X$ is an increasing one. By
+   Harris' inequality [@harris1960lower] the two events may be evaluated on two independent copies
+   of the leaf set. This gives a second, independent *small ground* $G$.
+2. *Implications on the large ground.* Let $D_b(X)$ be the set of vertices other than $b$ that lie
+   in every row of $\mathcal A$ through $b$ inside $X$, and $E_b(X)$ the set of vertices of $X$ in
+   no such row. On a captured entry, $a\in D_b(X)\subseteq S$, $t\in E_b(X)$ and
+   $S\cap E_b(X)=\emptyset$. These sets do not depend on the level.
+3. *Links on the small ground.* For a fixed first hub, the rows that pass the test on the side of
+   $a$ form an intersecting family on $G\cap X$. Call the *link density* of a second hub $b$ the
+   probability, for a $q$-random set avoiding $E_b(X)$, of forming such a row together with $b$;
+   here $q\le4p$. Two links are cross-intersecting after projection to a common ground, and
+   cross-intersecting families satisfy $\mu_q(\mathcal P)\mu_q(\mathcal Q)\le(q/(1-q))^2$. Hence at
+   most one hub has link density above $3q$.
+4. *Regular hubs.* Call $b$ regular if $|D_b(X)|\ge2$, or if its link density is at most $3q$. In
+   the first case the second implied label must lie in the row; in the second case the link is
+   sparse. Either way, with $e=|E_b(X)|$ and $x=|X|$, the probability of a capture with a regular
+   hub, given $X$ and $b$, is at most
+   $$
+   \frac{6\cdot2p\cdot e\,(1-2p)^{e-1}}{(x-1)(x-2)} .
+   $$
+   Since $e$ does not depend on the level and $y\,e(1-y)^{e-1}\le2\bigl((1-\tfrac y2)^e-(1-y)^e\bigr)$,
+   the sum over the dyadic levels telescopes to at most $12/((x-1)(x-2))$, whose mean is at most
+   $48/((n-1)(n-2))$.
+5. *Exceptional hubs.* Otherwise $D_b(X)=\{a\}$ and the link of $b$ is dense. The pairs $\{v,w\}$
+   with $D_v(X)=\{w\}$ form a graph on $X$. A row respects $m$ disjoint such implications with
+   probability at most $e^{-7pm/4}$, so a maximum matching of this graph has $O(\log n/p)$ edges or
+   captures are negligible; its endpoints cover all edges. Hence $a$ or $b$ lies in a set of
+   $O(\log n/p)$ vertices, and by step 3 there is at most one exceptional $b$ for each $a$. This
+   contributes $O(\log n/(p^2n^3))$ per level.
+
+Multiplying by $\binom n2$ and summing gives at most
+$24n/(n-2)+50\sqrt n\ln n/(n-2)+o(1)<25$ for $n\ge2^{20}$.
+```
+
+```{prf:proof} of [](#cor-spanning-tree-xc-lower-bound-rank)
+:nonumber:
+
+The supports of the rank-one terms of a nonnegative factorization of $M_n$, restricted to the
+subtour rows, are positive rectangles that cover all planted entries. By
+[](#thm-spanning-tree-xc-lower-bound-cap) each of them carries mass at most $25$, while the total
+mass is $\binom n2(\lfloor\frac14\log_2n\rfloor-3)$; this is the weighted covering bound
+[](#thm-extended-formulations-core-weighted-cover) in the language of factorizations.
+```
+
+```{prf:proof} of [](#thm-spanning-tree-xc-lower-bound-explicit) and [](#thm-spanning-tree-xc-lower-bound)
+:nonumber:
+
+Combine [](#cor-spanning-tree-xc-lower-bound-rank) with
+[](#lem-spanning-tree-xc-lower-bound-bridge).
+```
+
+## Remarks
+
+The support of $M_n$ can be covered by $O(n^2\log n)$ positive rectangles
+[@khoshkhah2018combinatorial], so the rectangle covering number, and the fractional one, are of
+order $n^2\log n$, and every argument based only on the support of the slack matrix stops at this
+order. The levels cannot go below density $n^{-1/2}$: for $m$ disjoint pairs of vertices, the rows
+that contain exactly one pair and no other vertex of the pairs form a positive rectangle that
+captures mass of order $1/(np^2)$ at density $p\approx1/m$.
+
+## Formalization
+
+The statements are in `Statement.lean`, stated with the extension complexity and the spanning tree
+polytope of the core entry and the full slack matrix of the entry on the nonnegative rank of the
+spanning-tree slack matrix. `Bridge.lean` proves [](#lem-spanning-tree-xc-lower-bound-bridge). The
+directory `Cap/` contains the proof of the uniform cap, ported to this archive from a stand-alone
+formalization: the product witness and its total mass (`Witness.lean`, `Levels.lean`), the
+decoupling (`Bias.lean`, `Plant.lean`), the bound for regular hubs (`RegularTotal.lean`), the link
+lemma (`CrossBiased.lean`, `DenseLink.lean`), the exceptional hubs (`ExceptionalCover.lean`,
+`Charges.lean`) and the assembly (`FullLower.lean`). The directory `Proof/` contains four files
+shared with the first, longer formalization of the bound: the weighted rank bound, the planted
+tree, and the matching lemma.
+
+```{literalinclude} ../../lean/Lemmata/SpanningTreeXcLowerBound/Main.lean
+:language: lean
+:start-after: -- DOCS_BEGIN_MAIN
+:end-before: -- DOCS_END_MAIN
+```
+
+```{include} ../_generated/verification/spanning-tree-xc-lower-bound.md
+```

@@ -1,0 +1,64 @@
+schema_version: 1
+id: spanning-tree-xc-lower-bound
+lean_namespace: Lemmata.SpanningTreeXcLowerBound
+subject: cs.CC
+cross_lists: [math.CO, math.OC]
+topics: [extended-formulations, nonnegative-rank]
+pages:
+  - index.md
+exports:
+  - name: Lemmata.SpanningTreeXcLowerBound.explicitBound
+    kind: definition
+    page: index.md
+    label: def-spanning-tree-xc-lower-bound-explicit-bound
+  - name: Lemmata.SpanningTreeXcLowerBound.xc_lower_bound_explicit
+    kind: theorem
+    page: index.md
+    label: thm-spanning-tree-xc-lower-bound-explicit
+  - name: Lemmata.SpanningTreeXcLowerBound.xc_lower_bound
+    kind: theorem
+    page: index.md
+    label: thm-spanning-tree-xc-lower-bound
+  - name: Lemmata.SpanningTreeXcLowerBound.rank_le_xc
+    kind: theorem
+    page: index.md
+    label: lem-spanning-tree-xc-lower-bound-bridge
+  - name: Lemmata.SpanningTreeXcLowerBound.rectangle_cap
+    kind: theorem
+    page: index.md
+    label: thm-spanning-tree-xc-lower-bound-cap
+  - name: Lemmata.SpanningTreeXcLowerBound.rank_lower_bound_explicit
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-rank
+contributors:
+  - {name: Nico Pelleriti, orcid: 0009-0000-5193-184X}
+  - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
+note: >-
+  Formalizes the main results of the accompanying manuscript by Nico Pelleriti and Sebastian
+  Pokutta, which has been submitted to arXiv; its arXiv identifier will be added here once it is
+  available.
+abstract: >-
+  Every extended formulation of the spanning tree polytope of the complete graph $K_n$ has
+  $\Omega(n^2\log n)$ inequalities, without any symmetry assumption; explicitly, at least
+  $\lfloor\binom n2(\lfloor\frac14\log_2n\rfloor-3)/25\rfloor$ for $n\ge2^{20}$. This is the first
+  lower bound beyond the quadratic dimension bound; the best known upper bound is $O(n^3)$. The
+  proof is a weighted rectangle argument for the slack matrix of the subtour inequalities: a
+  product measure on subtour rows and double brooms, two stars whose centers are joined through a
+  middle vertex, over $\frac14\log_2n$ dyadic scales, of which every rectangle without zero entries
+  captures mass less than $25$. Since the support of the slack matrix can be covered by
+  $O(n^2\log n)$ rectangles, the bound is the best possible for rectangle covering arguments.
+ai_use: >-
+  The mathematical argument, consisting of the double-broom witness and the uniform cap on positive
+  rectangles in its first and in its streamlined form, was developed by AI agents working in a
+  shared workspace under the direction of the authors, and was audited by independent instances of
+  GPT-6 Astra (OpenAI) and Claude Opus 5.5 (Anthropic). The stand-alone Lean formalization was
+  developed by an AI agent, with three lemmas contributed by GPT-6 Astra sub-agents, and was
+  replayed independently by a second agent. Its port to this archive, the bridge to the extension
+  complexity of the core entry, and this page were developed with Claude Opus 5.5 (Anthropic)
+  through the pi coding agent.
+acknowledgements: >-
+  This research was conducted in the context of the Agentic AI in Mathematics (EF-LiOpt-3) project
+  at the Berlin Mathematics Research Center MATH$^+$ (EXC-2046/2, project ID 390685689), funded by
+  the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under Germany's Excellence
+  Strategy. This work has been partially supported by OpenAI's Academic Researchers program.
