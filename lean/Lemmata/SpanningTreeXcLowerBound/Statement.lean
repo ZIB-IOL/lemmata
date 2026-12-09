@@ -2,6 +2,7 @@ module
 
 public import Lemmata.ExtendedFormulations.Main
 public import Lemmata.SpanningTreeMinSplit.Main
+public import Mathlib.NumberTheory.Harmonic.Defs
 
 @[expose] public section
 
@@ -67,5 +68,32 @@ def BinomialMoments : Prop :=
     (∑ k ∈ Finset.range (N + 1),
         binomWeight N k γ / (((k : ℝ) + 1) * ((k : ℝ) + 2) * ((k : ℝ) + 3)))
       ≤ 1 / (((N : ℝ) + 1) * ((N : ℝ) + 2) * ((N : ℝ) + 3) * γ ^ 3)
+
+/-- The subtour slack matrix `M_n`: rows are the sets `S` with `2 ≤ |S| < n`, columns the spanning
+trees of `K_n`, and the entry is the slack `|S| - 1 - |E(T) ∩ E(S)|` of the subtour inequality. -/
+noncomputable def subtourMatrix (n : ℕ) : Matrix (Subtour n) (Tree n) ℝ :=
+  fun S T => subtourSlack T S.val
+
+/-- **The self-scaled bound, explicit lower bound.** For `n ≥ 2^20` the self-scaled bound of the
+subtour slack matrix is at least `C(n,2) · (⌊log₂ n / 4⌋ - 3) / 25`. -/
+def SelfScaledLowerExplicit : Prop :=
+  ∀ n : ℕ, 2 ^ 20 ≤ n →
+    ENNReal.ofReal (((n.choose 2 * (Nat.log 2 n / 4 - 3) : ℕ) : ℝ) / 25) ≤
+      selfScaledBound (subtourMatrix n)
+
+/-- **The self-scaled bound, explicit upper bound.** For `n ≥ 2` the self-scaled bound of the subtour
+slack matrix is at most `n (n - 1) H_{n-2}`, where `H_k` is the `k`-th harmonic number. -/
+def SelfScaledUpperExplicit : Prop :=
+  ∀ n : ℕ, 2 ≤ n →
+    selfScaledBound (subtourMatrix n) ≤
+      ENNReal.ofReal ((n : ℝ) * ((n : ℝ) - 1) * (harmonic (n - 2) : ℝ))
+
+/-- **The self-scaled bound is `Θ(n² log n)`.** There are absolute constants `0 < c ≤ C` such that
+for all sufficiently large `n` the self-scaled bound of the subtour slack matrix lies between
+`c n² log n` and `C n² log n`. -/
+def SelfScaledTheta : Prop :=
+  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ᶠ n : ℕ in Filter.atTop,
+    ENNReal.ofReal (c * (n : ℝ) ^ 2 * Real.log n) ≤ selfScaledBound (subtourMatrix n) ∧
+      selfScaledBound (subtourMatrix n) ≤ ENNReal.ofReal (C * (n : ℝ) ^ 2 * Real.log n)
 
 end Lemmata.SpanningTreeXcLowerBound

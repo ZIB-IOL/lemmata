@@ -14,6 +14,8 @@ public import Lemmata.ExtendedFormulations.Defs.MatchingProblem
 public import Lemmata.ExtendedFormulations.Defs.Graphs
 public import Lemmata.ExtendedFormulations.Defs.GraphProblems
 public import Lemmata.ExtendedFormulations.Defs.SpanningTree
+public import Lemmata.ExtendedFormulations.Defs.SelfScaled
+public import Mathlib.Basic.Real.ENatENNReal
 public import Mathlib.LinearAlgebra.Span.Defs
 public import Mathlib.GroupTheory.Index
 public import Mathlib.LinearAlgebra.Matrix.Rank
@@ -484,6 +486,51 @@ def VertexCountBound : Prop :=
     (∀ j, v j ∈ K) → (∀ i, ∀ x ∈ K, 0 ≤ h i x) →
     (∀ j ∈ C, ∀ j' ∈ C, (∀ i, h i (v j) = 0 ↔ h i (v j') = 0) → j = j') → xc K ≤ r →
     C.card ≤ 2 ^ r
+
+/-- **Rectangle covers of a slack matrix.** For finitely many points `v j`, two of them distinct,
+and affine functions `h i` that are nonnegative at these points, the support of the slack matrix
+has a rectangle cover with at most as many rectangles as the extension complexity of the convex
+hull of the points. -/
+def SlackCoverBound : Prop :=
+  ∀ {E : Type u} {I : Type v} {J : Type w} [AddCommGroup E] [Module ℝ E] [Finite J]
+    (h : I → E →ᵃ[ℝ] ℝ) (v : J → E),
+    (∀ i j, 0 ≤ h i (v j)) → (∃ j₁ j₂, v j₁ ≠ v j₂) →
+      rectangleCoverNumber (support (slackMatrix h v)) ≤ xc (convexHull ℝ (Set.range v))
+
+/-- **The self-scaled bound through decompositions.** A dominated decomposition with any finite
+index type bounds the self-scaled bound from above by its total weight, and a lower bound on the
+total weights of all dominated decompositions is a lower bound on the self-scaled bound. -/
+def SelfScaledSpec : Prop :=
+  ∀ {I : Type u} {J : Type v} (M : Matrix I J ℝ),
+    (∀ {κ : Type w} [Fintype κ] (w : κ → ℝ) (T : Matrix I κ ℝ) (U : Matrix κ J ℝ),
+      IsDominatedDecomposition M w T U → selfScaledBound M ≤ ENNReal.ofReal (∑ k, w k)) ∧
+    ∀ b : ℝ, (∀ (r : ℕ) (w : Fin r → ℝ) (T : Matrix I (Fin r) ℝ) (U : Matrix (Fin r) J ℝ),
+      IsDominatedDecomposition M w T U → b ≤ ∑ k, w k) → ENNReal.ofReal b ≤ selfScaledBound M
+
+/-- **The self-scaled bound and the nonnegative rank.** The self-scaled bound of a matrix is at
+most its nonnegative rank. -/
+def SelfScaledLeNonnegRank : Prop :=
+  ∀ {I : Type u} {J : Type v} (M : Matrix I J ℝ), selfScaledBound M ≤ (nonnegRank M : ENNReal)
+
+/-- **The weighted bound for the self-scaled bound.** Let finitely many positive entries
+`M (row x) (col x)` carry nonnegative weights `w x`, and let the entries in every rectangle on
+which `M` is positive carry total weight at most `c`. Then the total weight is at most `c` times
+the self-scaled bound. -/
+def SelfScaledWeightedBound : Prop :=
+  ∀ {I : Type u} {J : Type v} {Ω : Type w} [Fintype Ω] (M : Matrix I J ℝ) (row : Ω → I)
+    (col : Ω → J) (w : Ω → ℝ) (c : ℝ), (∀ x, 0 ≤ w x) → (∀ x, 0 < M (row x) (col x)) →
+    (∀ (A : Set I) (B : Set J), (∀ i ∈ A, ∀ j ∈ B, 0 < M i j) →
+      ∑ x, {x | row x ∈ A ∧ col x ∈ B}.indicator w x ≤ c) →
+      ENNReal.ofReal (∑ x, w x) ≤ ENNReal.ofReal c * selfScaledBound M
+
+/-- **The self-scaled bound of a slack matrix.** For finitely many points `v j`, two of them
+distinct, and affine functions `h i` that are nonnegative at these points, the self-scaled bound
+of the slack matrix is at most the extension complexity of the convex hull of the points. -/
+def SelfScaledSlackBound : Prop :=
+  ∀ {E : Type u} {I : Type v} {J : Type w} [AddCommGroup E] [Module ℝ E] [Finite J]
+    (h : I → E →ᵃ[ℝ] ℝ) (v : J → E),
+    (∀ i j, 0 ≤ h i (v j)) → (∃ j₁ j₂, v j₁ ≠ v j₂) →
+      selfScaledBound (slackMatrix h v) ≤ (xc (convexHull ℝ (Set.range v)) : ENNReal)
 
 /-! ### Unique disjointness and the correlation polytope -/
 
