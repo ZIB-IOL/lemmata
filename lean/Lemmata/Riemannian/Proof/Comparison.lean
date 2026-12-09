@@ -33,6 +33,13 @@ theorem dist_geodesic_le_add (x y p : M) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ)
   rw [dist_left_geodesic x y ht] at h1
   nlinarith [mul_le_mul_of_nonneg_right ht.2 (dist_nonneg (x := x) (y := y))]
 
+/-- The distance from `p` to a point of the geodesic from `x` to `y`, through the end `y`. -/
+theorem dist_geodesic_le_add_right (x y p : M) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
+    dist p (geodesic x y t) ≤ dist p y + dist x y := by
+  have h1 := dist_triangle p y (geodesic x y t)
+  rw [dist_comm y, dist_geodesic_right x y ht] at h1
+  nlinarith [mul_le_mul_of_nonneg_right ht.1 (dist_nonneg (x := x) (y := y))]
+
 /-- A bound for the distances from `p` along the geodesic from `x` to `y` is one for the reversed
 geodesic. -/
 theorem bound_geodesic_symm {x y p : M} {D : ℝ}
@@ -57,6 +64,17 @@ theorem bound_right {x y p : M} {D : ℝ}
     (hD : ∀ t ∈ Set.Icc (0 : ℝ) 1, dist p (geodesic x y t) ≤ D) : dist y p ≤ D := by
   have h := hD 1 ⟨zero_le_one, le_rfl⟩
   rwa [geodesic_one, dist_comm] at h
+
+/-- **Intermediate distances along a geodesic.** If `d(x, p) ≤ ρ ≤ d(y, p)`, some point of the
+geodesic from `x` to `y` has distance exactly `ρ` from `p`. -/
+theorem exists_dist_geodesic_eq (x y p : M) {ρ : ℝ} (h0 : dist x p ≤ ρ) (h1 : ρ ≤ dist y p) :
+    ∃ s ∈ Set.Icc (0 : ℝ) 1, dist (geodesic x y s) p = ρ := by
+  have hc : ContinuousOn (fun s : ℝ => dist (geodesic x y s) p) (Set.Icc (0 : ℝ) 1) :=
+    (continuous_id.dist continuous_const).comp_continuousOn (continuousOn_geodesic x y)
+  have h := intermediate_value_Icc zero_le_one hc
+  simp only [geodesic_zero, geodesic_one] at h
+  obtain ⟨s, hs, hsρ⟩ := h ⟨h0, h1⟩
+  exact ⟨s, hs, hsρ⟩
 
 /-! ### The upper cosine inequality with a common constant -/
 
@@ -123,6 +141,23 @@ theorem CosineLower.norm_logMap_sub_le {κ : ℝ} (hL : CosineLower M κ) (hκ :
     rw [norm_logMap_sub_sq]
     linarith
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) dist_nonneg two_ne_zero).mp h1
+
+/-- **The quadrilateral inequality**, for `κ ≤ 0`: the squares of the two diagonals of a
+quadrilateral add up to at most the squares of its four sides. -/
+theorem CosineLower.quadrilateral {κ : ℝ} (hL : CosineLower M κ) (hκ : κ ≤ 0) (a b c d : M) :
+    dist a c ^ 2 + dist b d ^ 2 ≤
+      dist a b ^ 2 + dist b c ^ 2 + dist c d ^ 2 + dist d a ^ 2 := by
+  have hh : (1 / 2 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := by constructor <;> norm_num
+  obtain ⟨m, hm⟩ : ∃ m, m = geodesic b d (1 / 2) := ⟨_, rfl⟩
+  have h1 := hL.sq_dist_geodesic_le hκ b d a hh
+  have h2 := hL.sq_dist_geodesic_le hκ b d c hh
+  rw [← hm] at h1 h2
+  have h3 := dist_triangle a m c
+  have h4 : dist a c ^ 2 ≤ (dist a m + dist m c) ^ 2 := pow_le_pow_left₀ dist_nonneg h3 2
+  rw [dist_comm m c] at h4
+  rw [dist_comm c b] at h2
+  rw [dist_comm d a]
+  nlinarith [sq_nonneg (dist a m - dist c m)]
 
 /-! ### Moving hyperplanes -/
 

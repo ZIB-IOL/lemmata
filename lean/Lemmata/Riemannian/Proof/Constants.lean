@@ -65,6 +65,31 @@ theorem xcoth_le {x : ℝ} (hx : 0 ≤ x) : xcoth x ≤ 1 + x := by
   have h3 : x ≤ sinh x := self_le_sinh_iff.mpr hx
   nlinarith [mul_le_mul_of_nonneg_left h2 hx]
 
+/-- `x coth x < 1 + x` for `x > 0`. -/
+theorem xcoth_lt {x : ℝ} (hx : 0 < x) : xcoth x < 1 + x := by
+  rw [xcoth_of_ne hx.ne', div_lt_iff₀ (sinh_pos_iff.mpr hx)]
+  have h1 : cosh x - sinh x = exp (-x) := cosh_sub_sinh x
+  have h2 : exp (-x) < 1 := exp_lt_one_iff.mpr (by linarith)
+  have h3 : x ≤ sinh x := self_le_sinh_iff.mpr hx.le
+  nlinarith [mul_lt_mul_of_pos_left h2 hx]
+
+/-- `(c x) coth (c x) ≤ c (x coth x)` for `c ≥ 1`. -/
+theorem xcoth_mul_le {c x : ℝ} (hc : 1 ≤ c) (hx : 0 ≤ x) : xcoth (c * x) ≤ c * xcoth x := by
+  rcases eq_or_lt_of_le hx with h0 | h0
+  · rw [← h0, mul_zero, xcoth_zero, mul_one]
+    exact hc
+  have hc0 : 0 < c := zero_lt_one.trans_le hc
+  have hcx : 0 < c * x := mul_pos hc0 h0
+  have hs1 : 0 < sinh x := sinh_pos_iff.mpr h0
+  have hs2 : 0 < sinh (c * x) := sinh_pos_iff.mpr hcx
+  rw [xcoth_of_ne hcx.ne', xcoth_of_ne h0.ne', div_le_iff₀ hs2]
+  have h1 : 0 ≤ sinh (c * x - x) := sinh_nonneg_iff.mpr (by nlinarith)
+  rw [sinh_sub] at h1
+  have h2 : c * (x * cosh x / sinh x) * sinh (c * x) =
+      c * x * (cosh x * sinh (c * x)) / sinh x := by ring
+  rw [h2, le_div_iff₀ hs1]
+  nlinarith [mul_nonneg hcx.le h1]
+
 /-- `x coth x` is increasing on `[0, ∞)`. -/
 theorem xcoth_mono {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) : xcoth x ≤ xcoth y := by
   rcases eq_or_lt_of_le hx with h0 | h0
@@ -191,6 +216,20 @@ theorem zeta_le (κ : ℝ) {r : ℝ} (hr : 0 ≤ r) : zeta κ r ≤ 1 + r * √(
   split_ifs
   · exact xcoth_le (mul_nonneg hr (Real.sqrt_nonneg _))
   · linarith [mul_nonneg hr (Real.sqrt_nonneg (-κ))]
+
+/-- `ζ_r < 1 + r √|κ|` for `κ < 0` and `r > 0`. -/
+theorem zeta_lt {κ : ℝ} (hκ : κ < 0) {r : ℝ} (hr : 0 < r) : zeta κ r < 1 + r * √(-κ) := by
+  rw [zeta_eq, ite_eq_left hκ]
+  exact xcoth_lt (mul_pos hr (Real.sqrt_pos.mpr (neg_pos.mpr hκ)))
+
+/-- `ζ_{c r} ≤ c ζ_r` for `c ≥ 1`. -/
+theorem zeta_mul_le (κ : ℝ) {c r : ℝ} (hc : 1 ≤ c) (hr : 0 ≤ r) :
+    zeta κ (c * r) ≤ c * zeta κ r := by
+  rw [zeta_eq, zeta_eq]
+  split_ifs
+  · rw [mul_assoc]
+    exact xcoth_mul_le hc (mul_nonneg hr (Real.sqrt_nonneg _))
+  · linarith
 
 /-- `r √|κ| ≤ ζ_r`. -/
 theorem le_zeta (κ : ℝ) {r : ℝ} (hr : 0 ≤ r) : r * √(-κ) ≤ zeta κ r := by

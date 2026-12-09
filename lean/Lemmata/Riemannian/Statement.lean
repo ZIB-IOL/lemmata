@@ -2,6 +2,8 @@ module
 
 public import Lemmata.Riemannian.Defs.Comparison
 public import Lemmata.Riemannian.Defs.Euclidean
+public import Lemmata.Riemannian.Defs.Functions
+public import Lemmata.Riemannian.Defs.Exponential
 
 @[expose] public section
 
@@ -209,5 +211,289 @@ def TransportLogMapLipschitzHadamard : Prop :=
     CosineLower M κmax → HessianBound M κmin κmax → κmax ≤ 0 →
     ∀ x y p : M, ‖transport y x (logMap y p) - logMap x p‖ ≤
       zeta κmin (max (dist x p) (dist y p)) * dist x y
+
+/-! ### More on the constants and on geodesics -/
+
+/-- **Scaling of `ζ`.** For `c ≥ 1` and `r ≥ 0`, `ζ_{c r} ≤ c ζ_r`; for `κ < 0` and `r > 0`,
+`ζ_r < 1 + r √|κ|`. -/
+def ZetaScaling : Prop :=
+  ∀ κ c r : ℝ, (1 ≤ c → 0 ≤ r → zeta κ (c * r) ≤ c * zeta κ r) ∧
+    (κ < 0 → 0 < r → zeta κ r < 1 + r * √(-κ))
+
+/-- **Intermediate distances along a geodesic.** If `d(x, p) ≤ ρ ≤ d(y, p)`, some point of the
+geodesic from `x` to `y` has distance `ρ` from `p`. -/
+def GeodesicIntermediate : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (x y p : M) (ρ : ℝ),
+    dist x p ≤ ρ → ρ ≤ dist y p → ∃ s ∈ Set.Icc (0 : ℝ) 1, dist (geodesic x y s) p = ρ
+
+/-- **The quadrilateral inequality**, for `κ ≤ 0`:
+`d(a, c)² + d(b, d)² ≤ d(a, b)² + d(b, c)² + d(c, d)² + d(d, a)²`. -/
+def QuadrilateralInequality : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineLower M κ → κ ≤ 0 →
+    ∀ a b c d : M, dist a c ^ 2 + dist b d ^ 2 ≤
+      dist a b ^ 2 + dist b c ^ 2 + dist c d ^ 2 + dist d a ^ 2
+
+/-! ### Sets and functions -/
+
+/-- **Balls are geodesically convex**, for `κ ≤ 0`. -/
+def ClosedBallGConvex : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineLower M κ → κ ≤ 0 →
+    ∀ (p : M) (r : ℝ), GConvexSet (Metric.closedBall p r)
+
+/-- **The first-order inequality gives convexity along geodesics.** On a geodesically convex
+set, a function that satisfies the first-order inequality with modulus `μ` is strongly
+geodesically convex with modulus `μ`. -/
+def FirstOrderConvex : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f : M → ℝ)
+    (grad : ∀ x, T x) (μ : ℝ), GConvexSet X → StronglyGConvexOn X f grad μ →
+    StronglyGeodesicallyConvexOn X f μ
+
+/-- **The squared distance is smooth.** Under the upper cosine inequality, `y ↦ d(y, p)² / 2`
+with the gradient `-logMap y p` is `ζ_D`-smooth on the ball of radius `D` around `p`. -/
+def SqDistSmooth : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (p : M) (D : ℝ), GSmoothOn (Metric.closedBall p D) (fun y => dist y p ^ 2 / 2)
+      (fun y => -logMap y p) (zeta κ D)
+
+/-- **The squared distance is strongly convex.** Under the lower cosine inequality,
+`y ↦ d(y, p)² / 2` with the gradient `-logMap y p` is strongly convex with modulus `δ_D` on a
+set whose geodesics stay within distance `D` of `p`; for `κ ≤ 0` the modulus is `1` on every
+set. -/
+def SqDistStronglyConvex : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineLower M κ →
+    ∀ (p : M) (X : Set M),
+      (∀ D : ℝ, (∀ x ∈ X, ∀ y ∈ X, ∀ t ∈ Set.Icc (0 : ℝ) 1, dist p (geodesic x y t) ≤ D) →
+        (0 < κ → D * √κ < Real.pi) →
+        StronglyGConvexOn X (fun y => dist y p ^ 2 / 2) (fun y => -logMap y p) (delta κ D)) ∧
+      (κ ≤ 0 → StronglyGConvexOn X (fun y => dist y p ^ 2 / 2) (fun y => -logMap y p) 1)
+
+/-- **Sums.** The sum of two functions that satisfy the first-order inequalities with moduli `μ`
+and `ν` satisfies it with `μ + ν`, and the sum of an `L`-smooth and a `K`-smooth function is
+`(L + K)`-smooth; the gradients add. -/
+def SumRules : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f g : M → ℝ)
+    (gf gg : ∀ x, T x) (a b : ℝ),
+    (StronglyGConvexOn X f gf a → StronglyGConvexOn X g gg b →
+      StronglyGConvexOn X (fun x => f x + g x) (fun x => gf x + gg x) (a + b)) ∧
+    (GSmoothOn X f gf a → GSmoothOn X g gg b →
+      GSmoothOn X (fun x => f x + g x) (fun x => gf x + gg x) (a + b))
+
+/-- **Multiples.** For `c ≥ 0`, the function `c f` with the gradient `c • grad` satisfies the
+first-order inequality with modulus `c μ` if `f` does with `μ`, and it is `c L`-smooth if `f` is
+`L`-smooth. -/
+def ScaleRules : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f : M → ℝ)
+    (grad : ∀ x, T x) (a c : ℝ), 0 ≤ c →
+    (StronglyGConvexOn X f grad a →
+      StronglyGConvexOn X (fun x => c * f x) (fun x => c • grad x) (c * a)) ∧
+    (GSmoothOn X f grad a → GSmoothOn X (fun x => c * f x) (fun x => c • grad x) (c * a))
+
+/-- **A point with gradient zero.** If `grad xs = 0` at a point `xs ∈ X`, then for `y ∈ X`:
+`f(xs) + (μ/2) d(xs, y)² ≤ f(y)` for a strongly convex function, and
+`f(y) ≤ f(xs) + (L/2) d(xs, y)²` for a smooth function. -/
+def ZeroGradient : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f : M → ℝ)
+    (grad : ∀ x, T x) (c : ℝ) (xs y : M), xs ∈ X → y ∈ X → grad xs = 0 →
+    (StronglyGConvexOn X f grad c → f xs + c / 2 * dist xs y ^ 2 ≤ f y) ∧
+    (GSmoothOn X f grad c → f y ≤ f xs + c / 2 * dist xs y ^ 2)
+
+/-- **Gradient domination.** For a strongly convex function with modulus `μ > 0` and
+`x, y ∈ X`, `f(x) - f(y) ≤ ‖grad x‖² / (2μ)`. -/
+def GradientDomination : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f : M → ℝ)
+    (grad : ∀ x, T x) (μ : ℝ), StronglyGConvexOn X f grad μ → 0 < μ →
+    ∀ x ∈ X, ∀ y ∈ X, f x - f y ≤ ‖grad x‖ ^ 2 / (2 * μ)
+
+/-- **First-order optimality.** At a minimizer `xs` of a smooth function over a geodesically
+convex set `X`, `⟪grad xs, logMap xs y⟫ ≥ 0` for all `y ∈ X`. -/
+def FirstOrderOptimality : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f : M → ℝ)
+    (grad : ∀ x, T x) (L : ℝ) (xs : M), GConvexSet X → GSmoothOn X f grad L → xs ∈ X →
+    (∀ y ∈ X, f xs ≤ f y) → ∀ y ∈ X, 0 ≤ ⟪grad xs, logMap xs y⟫
+
+/-- **Quadratic growth at a minimizer.** If `f` is strongly geodesically convex with modulus `μ`
+on the geodesically convex set `X` and `xs` minimizes `f` over `X`, then
+`f(xs) + (μ/2) d(xs, y)² ≤ f(y)` for all `y ∈ X`. -/
+def QuadraticGrowth : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f : M → ℝ) (μ : ℝ)
+    (xs : M), GConvexSet X → StronglyGeodesicallyConvexOn X f μ → xs ∈ X →
+    (∀ y ∈ X, f xs ≤ f y) → ∀ y ∈ X, f xs + μ / 2 * dist xs y ^ 2 ≤ f y
+
+/-- **Descent of a gradient step.** If `logMap x x' = -η • grad x` and `f` is `L`-smooth on a
+set that contains `x` and `x'`, then `f(x') ≤ f(x) - η (1 - L η / 2) ‖grad x‖²`. -/
+def GradientStep : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f : M → ℝ)
+    (grad : ∀ x, T x) (L η : ℝ) (x x' : M), GSmoothOn X f grad L → x ∈ X → x' ∈ X →
+    logMap x x' = -(η • grad x) → f x' ≤ f x - η * (1 - L * η / 2) * ‖grad x‖ ^ 2
+
+/-- **Strong monotonicity of the gradient.** For a strongly convex function with modulus `μ`
+and `x, y ∈ X`: `μ d(x, y)² ≤ ⟪transport y x (grad y) - grad x, logMap x y⟫`, and therefore
+`μ d(x, y) ≤ ‖transport y x (grad y) - grad x‖`. -/
+def GradientMonotone : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f : M → ℝ)
+    (grad : ∀ x, T x) (μ : ℝ), StronglyGConvexOn X f grad μ → ∀ x ∈ X, ∀ y ∈ X,
+      μ * dist x y ^ 2 ≤ ⟪transport y x (grad y) - grad x, logMap x y⟫ ∧
+        μ * dist x y ≤ ‖transport y x (grad y) - grad x‖
+
+/-- **A Lipschitz gradient gives smoothness.** On a geodesically convex set, a function that
+satisfies the first-order inequality with some modulus `μ`, which may be negative, and whose
+gradient is `L`-Lipschitz is `L`-smooth. -/
+def LipschitzGradSmooth : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f : M → ℝ)
+    (grad : ∀ x, T x) (L μ : ℝ), GConvexSet X → StronglyGConvexOn X f grad μ →
+    GLipschitzGradOn X grad L → GSmoothOn X f grad L
+
+/-- **The gradient is determined in the interior.** Let `f` be convex on `X` with the field `g`
+and smooth with the field `g'`. If `X` contains points in the direction `g x - g' x` at
+arbitrarily small distances from `x ∈ X`, then `g x = g' x`. -/
+def GradientUnique : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f : M → ℝ)
+    (g g' : ∀ x, T x) (L : ℝ), GConvexOn X f g → GSmoothOn X f g' L → ∀ x ∈ X,
+      (∀ ε > 0, ∃ t ∈ Set.Ioc (0 : ℝ) ε, ∃ y ∈ X, logMap x y = t • (g x - g' x)) →
+      g x = g' x
+
+/-- **Jensen's inequality for geodesic averages.** For a geodesically convex function on a
+geodesically convex set, positive weights and points `x 0, x 1, …` of the set, the geodesic
+averages lie in the set and
+`(w 0 + … + w t) f(x̄_t) ≤ w 0 f(x 0) + … + w t f(x t)`. -/
+def GeodesicAverageJensen : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f : M → ℝ)
+    (w : ℕ → ℝ) (x : ℕ → M), GConvexSet X → GeodesicallyConvexOn X f → (∀ i, 0 < w i) →
+    (∀ i, x i ∈ X) → ∀ t : ℕ, geodesicAverage w x t ∈ X ∧
+      (∑ i ∈ Finset.range (t + 1), w i) * f (geodesicAverage w x t) ≤
+        ∑ i ∈ Finset.range (t + 1), w i * f (x i)
+
+/-! ### Proximal points and projections -/
+
+/-- **A proximal point is not farther than a minimizer.** If `p` is a proximal point of `z` and
+`zs ∈ X` has `f(zs) ≤ f(p)`, then `d(p, z) ≤ d(zs, z)`. -/
+def ProxFejer : Prop :=
+  ∀ {M : Type u} [MetricSpace M] (X : Set M) (f : M → ℝ) (η : ℝ) (z p zs : M), 0 < η →
+    IsProximalPoint X f η z p → zs ∈ X → f zs ≤ f p → dist p z ≤ dist zs z
+
+/-- **The optimality condition of the proximal problem.** Under the upper cosine inequality, if
+`f` is strongly geodesically convex with modulus `μ` on the geodesically convex set `X` and `p`
+is a proximal point of `z`, then `η⁻¹ • logMap p z` is a subgradient of `f` at `p` with modulus
+`μ`. -/
+def ProxOptimality : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (X : Set M) (f : M → ℝ) (μ η : ℝ) (z p : M), GConvexSet X →
+      StronglyGeodesicallyConvexOn X f μ → 0 < η → IsProximalPoint X f η z p →
+      IsSubgradientOn X f μ p (η⁻¹ • logMap p z)
+
+/-- **The optimality condition gives a proximal point.** Under the lower cosine inequality, let
+`η⁻¹ • logMap p z` be a subgradient of `f` at `p ∈ X`, and let `D` bound the distances from `z`
+along the geodesic from `p` to `y ∈ X`. Then
+`f(p) + d(p, z)²/(2η) + (δ_D/(2η)) d(p, y)² ≤ f(y) + d(y, z)²/(2η)`. -/
+def ProxOfSubgradient : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineLower M κ →
+    ∀ (X : Set M) (f : M → ℝ) (η D : ℝ) (z p y : M), 0 < η →
+      IsSubgradientOn X f 0 p (η⁻¹ • logMap p z) → y ∈ X →
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, dist z (geodesic p y t) ≤ D) → (0 < κ → D * √κ < Real.pi) →
+      f p + dist p z ^ 2 / (2 * η) + delta κ D / (2 * η) * dist p y ^ 2 ≤
+        f y + dist y z ^ 2 / (2 * η)
+
+/-- **The proximal map does not increase distances**, for `κ ≤ 0`: if `η⁻¹ • logMap px x` and
+`η⁻¹ • logMap py y` are subgradients of `f` at `px, py ∈ X`, then `d(px, py) ≤ d(x, y)`. -/
+def ProxNonexpansive : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineLower M κ → κ ≤ 0 →
+    ∀ (X : Set M) (f : M → ℝ) (η : ℝ) (x y px py : M), 0 < η → px ∈ X → py ∈ X →
+      IsSubgradientOn X f 0 px (η⁻¹ • logMap px x) →
+      IsSubgradientOn X f 0 py (η⁻¹ • logMap py y) → dist px py ≤ dist x y
+
+/-- **Proximal points of two points**, for `κmax ≤ 0`: if `f` is geodesically convex on the
+geodesically convex set `X`, and `px`, `py` are proximal points of `x`, `y`, then
+`d(px, py) ≤ d(x, y)`. -/
+def ProxNonexpansivePoints : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ), CosineUpper M κmin →
+    CosineLower M κmax → κmax ≤ 0 →
+    ∀ (X : Set M) (f : M → ℝ) (η : ℝ) (x y px py : M), GConvexSet X →
+      GeodesicallyConvexOn X f → 0 < η → IsProximalPoint X f η x px →
+      IsProximalPoint X f η y py → dist px py ≤ dist x y
+
+/-- **The projection makes an obtuse angle with the set.** Under the upper cosine inequality,
+if `p` is a point of the geodesically convex set `X` nearest to `x`, then
+`⟪logMap p x, logMap p y⟫ ≤ 0` for all `y ∈ X`. -/
+def ProjectionObtuse : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (X : Set M) (x p : M), GConvexSet X → IsProjection X x p →
+      ∀ y ∈ X, ⟪logMap p x, logMap p y⟫ ≤ 0
+
+/-- **The projection for `κmax ≤ 0`.** If `p` is a point of the geodesically convex set `X`
+nearest to `x`, then `d(p, y)² + d(p, x)² ≤ d(x, y)²` for all `y ∈ X`; in particular
+`d(p, y) ≤ d(x, y)`, and `p` is the only nearest point. -/
+def ProjectionNonexpansive : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ), CosineUpper M κmin →
+    CosineLower M κmax → κmax ≤ 0 →
+    ∀ (X : Set M) (x p : M), GConvexSet X → IsProjection X x p →
+      (∀ y ∈ X, dist p y ^ 2 + dist p x ^ 2 ≤ dist x y ^ 2 ∧ dist p y ≤ dist x y) ∧
+        ∀ q, IsProjection X x q → q = p
+
+/-! ### The exponential map -/
+
+/-- **The exponential map.** In a space with an exponential map, `expMap x` is the inverse of
+`logMap x`, it maps a vector of length `r` to a point at distance `r`, and the geodesic from `x`
+to `y` is `t ↦ expMap x (t • logMap x y)`. -/
+def ExpMapSpec : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] [HasExpMap M T] (x y : M) (w : T x)
+    (t : ℝ), logMap x (expMap x w) = w ∧ expMap x (logMap x y) = y ∧
+      dist x (expMap x w) = ‖w‖ ∧
+        (t ∈ Set.Icc (0 : ℝ) 1 → geodesic x y t = expMap x (t • logMap x y))
+
+/-- **Runs exist.** In a space with an exponential map, for every rule `V` that prescribes the
+logarithm of the next point there is a sequence from every starting point with
+`logMap (x t) (x (t + 1)) = V t (x t)`. -/
+def ExpMapRuns : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] [HasExpMap M T]
+    (V : ℕ → ∀ x : M, T x) (x₀ : M),
+    ∃ x : ℕ → M, x 0 = x₀ ∧ ∀ t, logMap (x t) (x (t + 1)) = V t (x t)
+
+/-- **The gradient is unique in the interior.** In a space with an exponential map, if `f` is
+convex on `X` with the field `g` and smooth with the field `g'`, then `g x = g' x` for every
+interior point `x` of `X`. -/
+def GradientUniqueInterior : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] [HasExpMap M T] (X : Set M)
+    (f : M → ℝ) (g g' : ∀ x, T x) (L : ℝ), GConvexOn X f g → GSmoothOn X f g' L →
+    ∀ x ∈ interior X, g x = g' x
+
+/-! ### Two bounds for sequences -/
+
+/-- **A product bound.** For `c > 1`,
+`∏_{t ≤ T} 1 / (1 - (t + c)⁻²) = c (c + T) / ((c - 1) (c + T + 1)) ≤ c / (c - 1)`. -/
+def ProductBound : Prop :=
+  ∀ (c : ℝ) (T : ℕ), 1 < c →
+    ∏ t ∈ Finset.range (T + 1), (1 - (((t : ℝ) + c) ^ 2)⁻¹)⁻¹ =
+        c * (c + T) / ((c - 1) * (c + T + 1)) ∧
+      ∏ t ∈ Finset.range (T + 1), (1 - (((t : ℝ) + c) ^ 2)⁻¹)⁻¹ ≤ c / (c - 1)
+
+/-- **A sum bound.** `∑_{t < T} (t + 2)⁻² ≤ 1`. -/
+def SumBound : Prop :=
+  ∀ T : ℕ, ∑ t ∈ Finset.range T, (((t : ℝ) + 2) ^ 2)⁻¹ ≤ 1
 
 end Lemmata.Riemannian
