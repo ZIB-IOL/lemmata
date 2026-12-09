@@ -165,6 +165,34 @@ Combine [](#cor-spanning-tree-xc-lower-bound-rank) with
 [](#lem-spanning-tree-xc-lower-bound-bridge).
 ```
 
+## Binomial moments
+
+The proof of the cap in the accompanying manuscript averages over the sizes of random sets with the
+following elementary estimates. The formal proof counts the outcomes of the experiments directly
+and does not need them; they are formalized separately.
+
+```{prf:lemma} Binomial moments
+:label: lem-spanning-tree-xc-lower-bound-binomial
+
+Let $Z$ be a binomial random variable with parameters $N$ and $\gamma$, where $0<\gamma\le1$, and
+let $s\in\mathbb R$. Then $\mathbb E[s^Z]=(1-\gamma+\gamma s)^N$,
+$$
+\mathbb E\Bigl[\frac1{(Z+1)(Z+2)}\Bigr]\le\frac1{(N+1)(N+2)\,\gamma^2}
+\qquad\text{and}\qquad
+\mathbb E\Bigl[\frac1{(Z+1)(Z+2)(Z+3)}\Bigr]\le\frac1{(N+1)(N+2)(N+3)\,\gamma^3} .
+$$
+```
+
+```{prf:proof} of [](#lem-spanning-tree-xc-lower-bound-binomial)
+:nonumber:
+
+The first identity is the binomial theorem. For the second,
+$\binom Nk\frac1{(k+1)(k+2)}=\binom{N+2}{k+2}\frac1{(N+1)(N+2)}$, so the expectation equals
+$\frac1{(N+1)(N+2)\gamma^2}\sum_{k=0}^N\binom{N+2}{k+2}\gamma^{k+2}(1-\gamma)^{N-k}$, and the sum
+consists of terms of the binomial expansion of $(\gamma+(1-\gamma))^{N+2}=1$. The third bound is
+analogous.
+```
+
 ## Remarks
 
 The support of $M_n$ can be covered by $O(n^2\log n)$ positive rectangles

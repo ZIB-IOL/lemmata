@@ -1705,6 +1705,7 @@ public import Lemmata.SpanningTreeSymmetricEF.SlackPermutation
 public import Lemmata.SpanningTreeSymmetricEF.SmallIndex
 public import Lemmata.SpanningTreeSymmetricEF.TreeModels
 public import Lemmata.SpanningTreeSymmetricEF.UpperLP
+public import Lemmata.SpanningTreeXcLowerBound.Binomial
 public import Lemmata.SpanningTreeXcLowerBound.Bridge
 public import Lemmata.SpanningTreeXcLowerBound.Cap.Bias
 public import Lemmata.SpanningTreeXcLowerBound.Cap.CaptureFiber

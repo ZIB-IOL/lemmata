@@ -31,6 +31,10 @@ exports:
     kind: theorem
     page: index.md
     label: cor-spanning-tree-xc-lower-bound-rank
+  - name: Lemmata.SpanningTreeXcLowerBound.binomial_moments
+    kind: theorem
+    page: index.md
+    label: lem-spanning-tree-xc-lower-bound-binomial
 contributors:
   - {name: Nico Pelleriti, orcid: 0009-0000-5193-184X}
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
