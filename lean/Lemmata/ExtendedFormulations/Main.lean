@@ -26,6 +26,7 @@ public import Lemmata.ExtendedFormulations.Proof.SpanningTree
 public import Lemmata.ExtendedFormulations.Proof.Binomial
 public import Lemmata.ExtendedFormulations.Proof.GraphProblems
 public import Lemmata.ExtendedFormulations.Proof.Bundled
+public import Lemmata.ExtendedFormulations.Proof.SelfScaled
 
 @[expose] public section
 
@@ -233,6 +234,26 @@ theorem logarithmic_bound : LogarithmicBound := fun M C r hC hr =>
 /-- A set with an extension with `r` inequalities has at most `2^r` vertices. -/
 theorem vertex_count_bound : VertexCountBound := fun K h v C r hv hh hC hr =>
   Proof.card_le_two_pow_of_xc K h v C r hv hh hC hr
+
+/-- The support of a slack matrix has a rectangle cover with at most `xc` rectangles. -/
+theorem slack_cover_bound : SlackCoverBound := fun h v hh hne =>
+  Proof.rectangleCover_slack_le_xc h v hh hne
+
+/-- The self-scaled bound through dominated decompositions. -/
+theorem selfScaled_spec : SelfScaledSpec := fun M =>
+  ⟨fun w T U h => Proof.selfScaledBound_le M w T U h, fun b h => Proof.le_selfScaledBound M b h⟩
+
+/-- The self-scaled bound is at most the nonnegative rank. -/
+theorem selfScaled_le_nonnegRank : SelfScaledLeNonnegRank := fun M =>
+  Proof.selfScaledBound_le_nonnegRank M
+
+/-- Weighted positive entries bound the self-scaled bound from below. -/
+theorem selfScaled_weighted_bound : SelfScaledWeightedBound :=
+  fun M row col w c hw hpos hrect => Proof.weighted_le_selfScaledBound M row col w c hw hpos hrect
+
+/-- The self-scaled bound of a slack matrix is at most the extension complexity. -/
+theorem selfScaled_slack_bound : SelfScaledSlackBound := fun h v hh hne =>
+  Proof.selfScaledBound_slack_le_xc h v hh hne
 
 /-- The entries of the matrix of unique disjointness. -/
 theorem udisj_entries : UdisjEntries := fun a b =>

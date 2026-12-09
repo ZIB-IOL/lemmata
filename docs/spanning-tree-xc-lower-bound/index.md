@@ -193,12 +193,83 @@ consists of terms of the binomial expansion of $(\gamma+(1-\gamma))^{N+2}=1$. Th
 analogous.
 ```
 
+## The self-scaled bound
+
+The self-scaled bound $\tau_+$ [](#def-extended-formulations-core-self-scaled) of
+@fawzi2015self takes the values of the entries into account, unlike the rectangle covering
+number. For the subtour slack matrix it has the same order.
+
+```{prf:definition} Subtour slack matrix
+:label: def-spanning-tree-xc-lower-bound-subtour-matrix
+
+The *subtour slack matrix* $M_n^\circ$ is the subtour part of $M_n$: it has a row for every subtour
+inequality, $2\le|S|\le n-1$, a column for every spanning tree $T$, and the entries
+$M_n^\circ(S,T)=|S|-1-|E(T)\cap E(S)|$.
+```
+
+```{prf:theorem} The self-scaled bound, upper bound
+:label: thm-spanning-tree-xc-lower-bound-self-scaled-upper
+
+For every $n\ge2$,
+$$
+\tau_+(M_n^\circ)\ \le\ n(n-1)\,H_{n-2} ,
+$$
+where $H_k=\sum_{d=1}^k\frac1d$ is the $k$-th harmonic number.
+```
+
+```{prf:theorem} The self-scaled bound, lower bound
+:label: thm-spanning-tree-xc-lower-bound-self-scaled-lower
+
+For every $n\ge2^{20}$,
+$$
+\tau_+(M_n^\circ)\ \ge\ \frac1{25}\binom n2\Bigl(\Bigl\lfloor\tfrac14\log_2n\Bigr\rfloor-3\Bigr) .
+$$
+```
+
+```{prf:corollary} The self-scaled bound is of order n² log n
+:label: cor-spanning-tree-xc-lower-bound-self-scaled
+
+There are absolute constants $0<c\le C$ such that
+$c\,n^2\log n\le\tau_+(M_n^\circ)\le C\,n^2\log n$ for all sufficiently large $n$.
+```
+
+```{prf:proof} of [](#thm-spanning-tree-xc-lower-bound-self-scaled-upper) and [](#thm-spanning-tree-xc-lower-bound-self-scaled-lower)
+:nonumber:
+
+The lower bound is the weighted bound [](#thm-extended-formulations-core-self-scaled-weighted)
+for the planted entries with the weights $\mu$: every positive rectangle captures mass less than
+$25$ [](#thm-spanning-tree-xc-lower-bound-cap), and the total mass is
+$\binom n2(\lfloor\frac14\log_2n\rfloor-3)$.
+
+For the upper bound, root a tree $T$ at a vertex $o\in S$. Then $M_n(S,T)$ is the number of
+$j\in S\setminus\{o\}$ whose neighbor $p_o(j)$ on the path to $o$ lies outside $S$. For $o\ne j$
+and a nonempty mask $D$ that avoids $o$ and $j$, the rows $S\ni o,j$ with $S\cap D=\emptyset$ and
+the trees with $p_o(j)\in D$ form a rectangle on which $M_n\ge1$; its indicator matrix is a
+dominated rank-one term, with the weight $1/(|D|\binom{n-1}{|D|})$. If $p_o(j)\notin S$, the masks
+that count it are $D=\{p_o(j)\}\cup D'$ with $D'\subseteq[n]\setminus(S\cup\{p_o(j)\})$, of total
+weight
+$$
+\sum_{d=0}^{m}\binom md\frac1{(d+1)\binom{n-1}{d+1}}\ =\ \frac1{|S|},\qquad m=n-1-|S| ,
+$$
+so the sum over the roots $o\in S$ gives $M_n(S,T)$ exactly. The masks of one pair $(o,j)$ have
+total weight $\sum_{d=1}^{n-2}\binom{n-2}d\big/\bigl(d\binom{n-1}d\bigr)\le H_{n-2}$. The weight
+$1/(d\binom{n-1}d)=\int_0^1s^{d-1}(1-s)^{n-1-d}\,ds$ is that of a mask in which every vertex other
+than $o$ and $j$ lies independently with probability $s$, averaged with the density $(1-s)/s$.
+```
+
+The weights $1/(d\binom{n-1}d)$ and the identity for their sums appear in the lower bound of
+Aprile and Cslovjecsek on the size of class covers [@aprile2018some, Theorem 3.26]. Kaibel and
+Averkov used class covers to cover the support of $M_n^\circ$ by $O(n^2\log n)$ rectangles
+[@aprile2018some, Theorem 3.29]; the rectangles of the proof above are contained in theirs.
+
 ## Remarks
 
 The support of $M_n$ can be covered by $O(n^2\log n)$ positive rectangles
 [@khoshkhah2018combinatorial], so the rectangle covering number, and the fractional one, are of
 order $n^2\log n$, and every argument based only on the support of the slack matrix stops at this
-order. The levels cannot go below density $n^{-1/2}$: for $m$ disjoint pairs of vertices, the rows
+order. Aprile noted that this leaves room for an $\Omega(n^2\log n)$ lower bound by
+rectangle covering [@aprile2018some, Section 3.6]. By [](#cor-spanning-tree-xc-lower-bound-self-scaled) the same holds for the self-scaled
+bound, which also sees the values of the entries. The levels cannot go below density $n^{-1/2}$: for $m$ disjoint pairs of vertices, the rows
 that contain exactly one pair and no other vertex of the pairs form a positive rectangle that
 captures mass of order $1/(np^2)$ at density $p\approx1/m$.
 

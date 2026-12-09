@@ -842,6 +842,95 @@ The LP rank of the slack matrix of the points with respect to the functions $h_i
 $r$, and two different vertices of a polytope lie on different sets of facets. This is the
 bound of @goemans2015smallest, who used it for the permutahedron.
 
+```{prf:corollary} Rectangle covers of a slack matrix
+:label: cor-extended-formulations-core-slack-cover
+:nonumber:
+
+Let $v_j$ be finitely many points, two of them distinct, and let $h_i$ be affine functions with
+$h_i(v_j) \ge 0$ for all $i$ and $j$. Then the support of the slack matrix $(h_i(v_j))$ has a
+rectangle cover with at most $\operatorname{xc}(\operatorname{conv}\{v_j\})$ rectangles.
+```
+
+This combines the rectangle covering bound with the lower bound from a slack matrix. A direct
+argument through the faces of an extension with $r$ inequalities gives a cover with $r + 1$
+rectangles: for each $h_i$ take the face of the extension on which $h_i$ vanishes; an inequality
+of the extension that is tight on the whole face and positive at a lifted point $v_j$ shows
+$h_i(v_j) \gt 0$, which gives $r$ rectangles, and one more rectangle takes the rows whose face is
+empty.
+
+```{prf:definition} Dominated decomposition
+:label: def-extended-formulations-core-dominated-decomposition
+:nonumber:
+
+A *dominated decomposition* of a matrix $M$ writes $M = \sum_{k \in K} w_k\, u_k v_k^\top$ with
+finitely many weights $w_k \ge 0$ and nonnegative vectors $u_k$ and $v_k$ such that
+$u_k v_k^\top \le M$ entrywise.
+```
+
+```{prf:definition} Self-scaled bound
+:label: def-extended-formulations-core-self-scaled
+:nonumber:
+
+The *self-scaled bound* $\tau_+(M)$ of a matrix $M$ is the infimum of the total weight
+$\sum_k w_k$ over all dominated decompositions of $M$, and $\infty$ if there is none.
+```
+
+This is the self-scaled bound of @fawzi2015self: $\tau_+(M)$ is the least $t$ with
+$M \in t \operatorname{conv} \{R : \operatorname{rank} R \le 1,\ 0 \le R \le M\}$. It uses the
+values of the entries, and it does not change when rows or columns are scaled by positive
+numbers.
+
+```{prf:proposition} The self-scaled bound through decompositions
+:label: prop-extended-formulations-core-self-scaled-spec
+:nonumber:
+
+A dominated decomposition of $M$ indexed by a finite set shows that $\tau_+(M)$ is at most its
+total weight. If every dominated decomposition of $M$ has total weight at least $b$, then
+$\tau_+(M) \ge b$.
+```
+
+```{prf:theorem} The self-scaled bound and the nonnegative rank
+:label: thm-extended-formulations-core-self-scaled-le-nonneg-rank
+:nonumber:
+
+The self-scaled bound of a matrix is at most its nonnegative rank.
+```
+
+A nonnegative factorization $M = \sum_{k=1}^r u_k v_k^\top$ is a dominated decomposition with
+unit weights, since each term is at most the sum.
+
+```{prf:theorem} The weighted bound for the self-scaled bound
+:label: thm-extended-formulations-core-self-scaled-weighted
+:nonumber:
+
+Let finitely many positive entries $M_{i_x j_x}$, $x \in \Omega$, carry weights $w_x \ge 0$ such
+that the entries in every rectangle on which $M$ is positive carry total weight at most $c$. Then
+$\sum_x w_x \le c\, \tau_+(M)$.
+```
+
+A term $u_k v_k^\top$ of a dominated decomposition is supported on the rectangle
+$\{i : u_{k,i} \gt 0\} \times \{j : v_{k,j} \gt 0\}$, on which $M$ is positive. At a positive entry
+$M_{ij} = \sum_k w_k u_{k,i} v_{k,j}$ every term is at most $M_{ij}$, so the terms that do not
+vanish there have total weight at least $1$. Summing over the weighted entries gives
+$\sum_x w_x \le \sum_k w_k \cdot c$. By linear programming duality the best such bound is the
+fractional rectangle covering number of the support, so the self-scaled bound is at least this
+number [@fawzi2015self].
+
+```{prf:corollary} The self-scaled bound of a slack matrix
+:label: cor-extended-formulations-core-self-scaled-slack
+:nonumber:
+
+Let $v_j$ be finitely many points, two of them distinct, and let $h_i$ be affine functions with
+$h_i(v_j) \ge 0$ for all $i$ and $j$. Then the self-scaled bound of the slack matrix
+$(h_i(v_j))$ is at most $\operatorname{xc}(\operatorname{conv}\{v_j\})$.
+```
+
+The self-scaled bound, the corollaries on slack matrices and the weighted bound were added in
+the context of the entry
+[A superquadratic lower bound on the extension complexity of the spanning tree polytope](../spanning-tree-xc-lower-bound/index.md),
+which shows that the self-scaled bound of the subtour slack matrix of the spanning tree polytope
+is of order $n^2 \log n$.
+
 ## Farkas' lemma for spectrahedra
 
 The semidefinite side replaces the nonnegative orthant by the cone of positive semidefinite

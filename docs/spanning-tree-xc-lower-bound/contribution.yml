@@ -35,6 +35,22 @@ exports:
     kind: theorem
     page: index.md
     label: lem-spanning-tree-xc-lower-bound-binomial
+  - name: Lemmata.SpanningTreeXcLowerBound.subtourMatrix
+    kind: definition
+    page: index.md
+    label: def-spanning-tree-xc-lower-bound-subtour-matrix
+  - name: Lemmata.SpanningTreeXcLowerBound.selfScaled_lower_explicit
+    kind: theorem
+    page: index.md
+    label: thm-spanning-tree-xc-lower-bound-self-scaled-lower
+  - name: Lemmata.SpanningTreeXcLowerBound.selfScaled_upper_explicit
+    kind: theorem
+    page: index.md
+    label: thm-spanning-tree-xc-lower-bound-self-scaled-upper
+  - name: Lemmata.SpanningTreeXcLowerBound.selfScaled_theta
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-self-scaled
 contributors:
   - {name: Nico Pelleriti, orcid: 0009-0000-5193-184X}
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}

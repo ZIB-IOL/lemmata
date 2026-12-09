@@ -3,6 +3,8 @@ module
 public import Lemmata.SpanningTreeXcLowerBound.Statement
 public import Lemmata.SpanningTreeXcLowerBound.Bridge
 public import Lemmata.SpanningTreeXcLowerBound.Cap.FullLower
+public import Lemmata.SpanningTreeXcLowerBound.SelfScaled
+public import Mathlib.NumberTheory.Harmonic.Bounds
 
 @[expose] public section
 
@@ -70,6 +72,15 @@ private theorem ceil_le_explicit {n : ℕ} (hn : 2 ^ 64 ≤ n) :
   unfold explicitBound
   linarith
 
+/-- A sum of an indicator is a `mass`. -/
+private theorem indicator_sum_eq_mass {Ω : Type*} [Fintype Ω] (w : Ω → ℝ) (P : Ω → Prop) :
+    ∑ x, {x | P x}.indicator w x = mass w P := by
+  unfold mass
+  refine Finset.sum_congr rfl fun x _ => ?_
+  by_cases h : P x
+  · simp only [h, ↓reduceIte]; exact Set.indicator_of_mem (s := {x | P x}) h w
+  · simp only [h, ↓reduceIte]; exact Set.indicator_of_notMem (s := {x | P x}) h w
+
 -- DOCS_BEGIN_MAIN
 /-- Every positive rectangle of the subtour slack matrix captures less than `25` of the weighted
 family of planted double brooms (total weight `C(n,2) · (⌊log₂ n / 4⌋ - 3)`), for `n ≥ 2^20`. -/
@@ -101,6 +112,69 @@ theorem xc_lower_bound : XcLowerBound := by
   refine ⟨c, hc, ?_⟩
   filter_upwards [h, Filter.eventually_ge_atTop 3] with n hn h3
   exact hn.trans (rank_le_xc n h3)
+
+/-- The self-scaled bound of the subtour slack matrix is at least
+`C(n,2) · (⌊log₂ n / 4⌋ - 3) / 25` for `n ≥ 2^20`: the weighted bound of the core, applied to the
+planted double brooms and the uniform cap. -/
+theorem selfScaled_lower_explicit : SelfScaledLowerExplicit := by
+  intro n hn
+  have h3 : 3 ≤ n := le_trans (by norm_num) hn
+  have key := selfScaled_weighted_bound (subtourMatrix n)
+    (fun z : ↥(Cap.levels n) × Cap.Draw n => Cap.row z.2) (fun z => Cap.col z.2) Cap.sampleWeight 25
+    (fun z => mul_nonneg (by positivity)
+      (Cap.trueWeight_nonneg (Cap.level_bounds z.1.property).1 (Cap.level_bounds z.1.property).2 _))
+    (fun z => by simp only [subtourMatrix, Cap.unit_entry]; norm_num)
+    (fun A B pos => (indicator_sum_eq_mass _ _).trans_le
+      (rectangle_cap hn A B (fun i hi j hj => pos i hi j hj)).le)
+  rw [Cap.sample_total h3] at key
+  have h25 : ENNReal.ofReal 25 ≠ 0 := by simp
+  calc ENNReal.ofReal (((n.choose 2 * (Nat.log 2 n / 4 - 3) : ℕ) : ℝ) / 25)
+      = ENNReal.ofReal ((n.choose 2 * (Nat.log 2 n / 4 - 3) : ℕ) : ℝ) / ENNReal.ofReal 25 :=
+        ENNReal.ofReal_div_of_pos (by norm_num)
+    _ ≤ ENNReal.ofReal 25 * selfScaledBound (subtourMatrix n) / ENNReal.ofReal 25 :=
+        ENNReal.div_le_div_right key _
+    _ = selfScaledBound (subtourMatrix n) := by
+        rw [mul_comm, ENNReal.mul_div_cancel_right h25 ENNReal.ofReal_ne_top]
+
+/-- The self-scaled bound of the subtour slack matrix is at most `n (n - 1) H_{n-2}`: an explicit
+dominated decomposition into rectangles of rows through a root and a vertex avoiding a mask. -/
+theorem selfScaled_upper_explicit : SelfScaledUpperExplicit := fun n hn => selfScaled_upper_aux n hn
+
+/-- The self-scaled bound of the subtour slack matrix is `Θ(n² log n)`. -/
+theorem selfScaled_theta : SelfScaledTheta := by
+  refine ⟨1 / 3200, 2, by norm_num, by norm_num, ?_⟩
+  filter_upwards [Filter.eventually_ge_atTop (2 ^ 64)] with n hn
+  have h20 : 2 ^ 20 ≤ n := le_trans (by norm_num) hn
+  have hn3 : (3 : ℝ) ≤ n := by exact_mod_cast le_trans (by norm_num : 3 ≤ 2 ^ 64) hn
+  constructor
+  · refine le_trans (ENNReal.ofReal_le_ofReal ?_) (selfScaled_lower_explicit n h20)
+    have h1 := Nat.le_ceil ((1 / 3200 : ℝ) * (n : ℝ) ^ 2 * Real.log n)
+    have h2 : ((⌈(1 / 3200 : ℝ) * (n : ℝ) ^ 2 * Real.log n⌉₊ : ℕ) : ℝ) ≤ (explicitBound n : ℝ) := by
+      exact_mod_cast ceil_le_explicit hn
+    have h3 : (explicitBound n : ℝ) ≤ ((n.choose 2 * (Nat.log 2 n / 4 - 3) : ℕ) : ℝ) / 25 := by
+      unfold explicitBound; exact Nat.cast_div_le
+    linarith
+  · refine le_trans (selfScaled_upper_explicit n (le_trans (by norm_num) hn)) (ENNReal.ofReal_le_ofReal ?_)
+    have hH : (harmonic (n - 2) : ℝ) ≤ 1 + Real.log ((n - 2 : ℕ) : ℝ) := harmonic_le_one_add_log (n - 2)
+    have hpos : (0 : ℝ) < ((n - 2 : ℕ) : ℝ) := by
+      have : 1 ≤ n - 2 := by omega
+      exact_mod_cast this
+    have hle : ((n - 2 : ℕ) : ℝ) ≤ n := by exact_mod_cast Nat.sub_le n 2
+    have hlog2 : Real.log ((n - 2 : ℕ) : ℝ) ≤ Real.log n := Real.log_le_log hpos hle
+    have hlog1 : 1 ≤ Real.log n := by
+      have := Real.add_one_le_exp 1
+      rw [Real.le_log_iff_exp_le (by linarith)]
+      linarith [Real.exp_one_lt_d9]
+    have hHn : (harmonic (n - 2) : ℝ) ≤ 2 * Real.log n := by linarith
+    have hH0 : (0 : ℝ) ≤ harmonic (n - 2) := by
+      exact_mod_cast (by unfold harmonic; positivity : (0 : ℚ) ≤ harmonic (n - 2))
+    have hnn : (n : ℝ) * ((n : ℝ) - 1) ≤ (n : ℝ) ^ 2 := by nlinarith
+    calc (n : ℝ) * ((n : ℝ) - 1) * (harmonic (n - 2) : ℝ)
+        ≤ (n : ℝ) ^ 2 * (harmonic (n - 2) : ℝ) := by
+          exact mul_le_mul_of_nonneg_right hnn hH0
+      _ ≤ (n : ℝ) ^ 2 * (2 * Real.log n) := by
+          exact mul_le_mul_of_nonneg_left hHn (by positivity)
+      _ = 2 * (n : ℝ) ^ 2 * Real.log n := by ring
 -- DOCS_END_MAIN
 
 end Lemmata.SpanningTreeXcLowerBound
