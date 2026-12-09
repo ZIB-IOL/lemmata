@@ -76,6 +76,18 @@ and the weighting is $\mu=\binom n2\sum_j\Pi_{p_j}$, of total mass $\binom n2(j_
 rectangle* is a pair of a set $\mathcal A$ of subtour rows and a set $\mathcal B$ of spanning trees
 with $M_n(S,T)>0$ for all $S\in\mathcal A$ and $T\in\mathcal B$.
 
+```{figure} ./images/planted-entry.svg
+:name: fig-spanning-tree-xc-lower-bound-planted
+:alt: A double broom with spine a, t, b drawn thick: the hubs a and b are joined through the middle vertex t. Four leaves on the left belong to a (label P, probability 1/2). Leaves on the right belong to b: three of them, drawn thick, have label S (probability p) and lie in the row S, which is the shaded box around a, b and these three leaves; the others have label Q (probability 1/2 - p). A rounded frame around a, t, b and all leaves of b marks the large ground X, the vertices without label P.
+:width: 100%
+
+A planted entry $(S,T)$ of $\Pi_p$. The vertices with label $\mathsf P$ are leaves of $a$; all
+other vertices are leaves of $b$, and those with label $\mathsf S$ form the row $S$ (shaded)
+together with the two hubs. Hence $T[S]$ consists of the isolated vertex $a$ and a star at $b$
+(thick), and $M_n(S,T)=1$. The large ground $X$ (frame) consists of all vertices without label
+$\mathsf P$.
+```
+
 ```{prf:theorem} Uniform rectangle cap
 :label: thm-spanning-tree-xc-lower-bound-cap
 
@@ -103,24 +115,61 @@ different incidence vectors. The lower bound through slack matrices
 vectors is $P_n$.
 ```
 
-```{prf:proof} of [](#thm-spanning-tree-xc-lower-bound-cap)
+````{prf:proof} of [](#thm-spanning-tree-xc-lower-bound-cap)
 :nonumber:
 
 Fix a positive rectangle with row set $\mathcal A$. A planted entry in it must avoid every row of
-$\mathcal A$ that is connected in the planted double broom: rows containing $a$, $b$ and $t$; rows
-through $a$ inside the leaves of $a$ together with $t$; and rows through $b$ inside the *large
-ground* $X$ of all vertices without label $\mathsf P$, with $a$ removed. Apart from $a,b,t$, the
-set $X$ is uniformly random at every level, and the vertices with label $\mathsf S$ form a
+$\mathcal A$ that is connected in the planted double broom
+([](#fig-spanning-tree-xc-lower-bound-zeros)): (Z1) rows containing $a$, $b$ and $t$; (Z2) rows
+through $a$ inside the leaves of $a$ together with $t$; and (Z3) rows through $b$ inside the
+*large ground* $X$ of all vertices without label $\mathsf P$, with $a$ removed. Apart from $a,b,t$,
+the set $X$ is uniformly random at every level, and the vertices with label $\mathsf S$ form a
 $2p$-random subset of it.
+
+```{figure} ./images/connected-rows.svg
+:name: fig-spanning-tree-xc-lower-bound-zeros
+:alt: Three copies of a double broom with spine a, t, b, each with a shaded region. (i) A row containing a, b and t. (ii) A row containing a, inside a, its leaves and t. (iii) A row containing b, inside b, its leaves and t.
+:width: 100%
+
+The three kinds of rows $A$ that are connected in a double broom; here $P$ consists of $a$ and its
+leaves, and $Q$ of $b$ and its leaves. A positive rectangle that contains the planted entry has no
+such row of the planted tree: these are the conditions (Z1)–(Z3).
+```
 
 1. *Decoupling.* Given the row and the spine, avoiding the rows on the side of $a$ is a decreasing
    event in the set of leaves of $a$, and avoiding the rows inside $X$ is an increasing one. By
    Harris' inequality [@harris1960lower] the two events may be evaluated on two independent copies
-   of the leaf set. This gives a second, independent *small ground* $G$.
+   of the leaf set. This gives a second, independent *small ground* $G$
+   ([](#fig-spanning-tree-xc-lower-bound-grounds)).
+
+   ```{figure} ./images/two-grounds.svg
+   :name: fig-spanning-tree-xc-lower-bound-grounds
+   :alt: Two overlapping ellipses: the small ground G on the left and the large ground X on the right. The vertex a lies in X but not in G; t and b lie in both. A shaded region in the overlap U = G ∩ X contains the rest Y = S \ {a} of the row. Two outlined curves mark rows that a capture must avoid: one through a inside {a} ∪ (G \ Y), forbidden by (Z2), and one through b inside X \ {a}, forbidden by (Z3).
+   :width: 75%
+
+   The two grounds after decoupling. The small ground $G$ consists of $b$, $t$, the vertices with
+   label $\mathsf S$ and one copy of the leaves of $a$; the large ground $X$ consists of all vertices
+   outside the other copy. The first hub $a$ lies in $X\setminus G$, and the rest $Y=S\setminus\{a\}$
+   of the row lies in $U=G\cap X$. A capture requires that $\mathcal A$ has no row through $a$ inside
+   $\{a\}\cup(G\setminus Y)$ (condition (Z2)) and no row through $b$ inside $X\setminus\{a\}$
+   (condition (Z3)); the outlined curves indicate such forbidden rows.
+   ```
 2. *Implications on the large ground.* Let $D_b(X)$ be the set of vertices other than $b$ that lie
    in every row of $\mathcal A$ through $b$ inside $X$, and $E_b(X)$ the set of vertices of $X$ in
    no such row. On a captured entry, $a\in D_b(X)\subseteq S$, $t\in E_b(X)$ and
-   $S\cap E_b(X)=\emptyset$. These sets do not depend on the level.
+   $S\cap E_b(X)=\emptyset$. These sets do not depend on the level
+   ([](#fig-spanning-tree-xc-lower-bound-implications)).
+
+   ```{figure} ./images/implications.svg
+   :name: fig-spanning-tree-xc-lower-bound-implications
+   :alt: A frame X containing several vertices and three shaded ellipses, the rows through b inside X. The vertices b and a lie in all three ellipses; their common part other than b is D_b(X), which contains a. The vertex t lies in none of the ellipses and belongs to E_b(X).
+   :width: 55%
+
+   Implications on the large ground. The shaded sets are the rows of $\mathcal A$ through $b$ inside
+   $X$, one of which is the planted row $S$. Their common elements other than $b$ form $D_b(X)$, which
+   must contain the first hub $a$; the vertices of $X$ in none of them form $E_b(X)$, which must
+   contain $t$. Both sets depend only on $X$ and $b$, not on the level.
+   ```
 3. *Links on the small ground.* For a fixed first hub, the rows that pass the test on the side of
    $a$ form an intersecting family on $G\cap X$. Call the *link density* of a second hub $b$ the
    probability, for a $q$-random set avoiding $E_b(X)$, of forming such a row together with $b$;
@@ -136,17 +185,40 @@ $2p$-random subset of it.
    $$
    Since $e$ does not depend on the level and $y\,e(1-y)^{e-1}\le2\bigl((1-\tfrac y2)^e-(1-y)^e\bigr)$,
    the sum over the dyadic levels telescopes to at most $12/((x-1)(x-2))$, whose mean is at most
-   $48/((n-1)(n-2))$.
+   $48/((n-1)(n-2))$ ([](#fig-spanning-tree-xc-lower-bound-levels)).
+
+   ```{figure} ./images/dyadic-levels.svg
+   :name: fig-spanning-tree-xc-lower-bound-levels
+   :alt: A plot over the level index i from 1 to 12 of the kernel e y (1-y)^(e-1) at y = 2^(-i), for e = 8, 64 and 512. Each curve is a bump of height about 0.37 centred at i = log2 e (at 3, 6 and 9) and close to zero elsewhere.
+   :width: 90%
+
+   The kernel $e\,y(1-y)^{e-1}$ at the dyadic densities $y=2^{-i}$, for three values of $e=|E_b(X)|$.
+   For each $e$ the kernel is of constant order only for $y\approx1/e$, and its sum over all $i$ is at
+   most $2$. A rectangle is therefore effective at essentially one scale, while the planted entries
+   spread their mass evenly over $\Theta(\log n)$ scales.
+   ```
 5. *Exceptional hubs.* Otherwise $D_b(X)=\{a\}$ and the link of $b$ is dense. The pairs $\{v,w\}$
    with $D_v(X)=\{w\}$ form a graph on $X$. A row respects $m$ disjoint such implications with
    probability at most $e^{-7pm/4}$, so a maximum matching of this graph has $O(\log n/p)$ edges or
    captures are negligible; its endpoints cover all edges. Hence $a$ or $b$ lies in a set of
    $O(\log n/p)$ vertices, and by step 3 there is at most one exceptional $b$ for each $a$. This
-   contributes $O(\log n/(p^2n^3))$ per level.
+   contributes $O(\log n/(p^2n^3))$ per level ([](#fig-spanning-tree-xc-lower-bound-cover)).
+
+   ```{figure} ./images/implication-graph.svg
+   :name: fig-spanning-tree-xc-lower-bound-cover
+   :alt: Three small examples of directed graphs on vertices of X. An arrow from v to w means D_v(X) = {w}. Matching edges are drawn thick, and their endpoints, the set C(X), are circled; every arrow has an endpoint in C(X).
+   :width: 85%
+
+   The graph of the implications with a single implied label: an arrow $v\to w$ means
+   $D_v(X)=\{w\}$. A maximum matching is drawn thick, and its endpoints are circled; every arrow has
+   an endpoint among them. A row inside $X$ must be closed under all arrows. If the matching is large
+   this is unlikely; otherwise its endpoints are few, and an exceptional pair of hubs must use one of
+   them.
+   ```
 
 Multiplying by $\binom n2$ and summing gives at most
 $24n/(n-2)+50\sqrt n\ln n/(n-2)+o(1)<25$ for $n\ge2^{20}$.
-```
+````
 
 ```{prf:proof} of [](#cor-spanning-tree-xc-lower-bound-rank)
 :nonumber:
