@@ -257,12 +257,18 @@ $1/(d\binom{n-1}d)=\int_0^1s^{d-1}(1-s)^{n-1-d}\,ds$ is that of a mask in which 
 than $o$ and $j$ lies independently with probability $s$, averaged with the density $(1-s)/s$.
 ```
 
+The weights $1/(d\binom{n-1}d)$ and the identity for their sums appear in the lower bound of
+Aprile and Cslovjecsek on the size of class covers [@aprile2018some, Theorem 3.26]. Kaibel and
+Averkov used class covers to cover the support of $M_n^\circ$ by $O(n^2\log n)$ rectangles
+[@aprile2018some, Theorem 3.29]; the rectangles of the proof above are contained in theirs.
+
 ## Remarks
 
 The support of $M_n$ can be covered by $O(n^2\log n)$ positive rectangles
 [@khoshkhah2018combinatorial], so the rectangle covering number, and the fractional one, are of
 order $n^2\log n$, and every argument based only on the support of the slack matrix stops at this
-order. By [](#cor-spanning-tree-xc-lower-bound-self-scaled) the same holds for the self-scaled
+order. Aprile noted that this leaves room for an $\Omega(n^2\log n)$ lower bound by
+rectangle covering [@aprile2018some, Section 3.6]. By [](#cor-spanning-tree-xc-lower-bound-self-scaled) the same holds for the self-scaled
 bound, which also sees the values of the entries. The levels cannot go below density $n^{-1/2}$: for $m$ disjoint pairs of vertices, the rows
 that contain exactly one pair and no other vertex of the pairs form a positive rectangle that
 captures mass of order $1/(np^2)$ at density $p\approx1/m$.
