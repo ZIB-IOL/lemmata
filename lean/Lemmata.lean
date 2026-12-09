@@ -1629,6 +1629,17 @@ public import Lemmata.RM59.Proof.TraceGeometry
 public import Lemmata.RM59.Proof.TraceVertical
 public import Lemmata.RM59.Proof.UpperBound
 public import Lemmata.RM59.Proof.VerticalFrames
+public import Lemmata.Riemannian.Defs.Comparison
+public import Lemmata.Riemannian.Defs.Constants
+public import Lemmata.Riemannian.Defs.Euclidean
+public import Lemmata.Riemannian.Defs.Space
+public import Lemmata.Riemannian.Main
+public import Lemmata.Riemannian.Proof.Comparison
+public import Lemmata.Riemannian.Proof.Constants
+public import Lemmata.Riemannian.Proof.Euclidean
+public import Lemmata.Riemannian.Proof.Geodesics
+public import Lemmata.Riemannian.Proof.Moving
+public import Lemmata.Riemannian.Statement
 public import Lemmata.SDPHardnessInP.Factorization
 public import Lemmata.SDPHardnessInP.Main
 public import Lemmata.SDPHardnessInP.Statement

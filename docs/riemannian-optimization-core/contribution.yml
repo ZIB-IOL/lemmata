@@ -1,0 +1,159 @@
+schema_version: 1
+id: riemannian-optimization-core
+lean_namespace: Lemmata.Riemannian
+subject: math.OC
+cross_lists: [math.DG, cs.LG]
+topics: [riemannian-optimization]
+abstract: >-
+  The shared foundation of the entries on Riemannian optimization. It defines geodesic spaces: a
+  metric space with a real inner product space as tangent space at every point, a logarithm, the
+  points of the geodesic between two points, and a parallel transport by linear isometries, subject
+  to eight laws that hold on a Riemannian manifold in which every two points are joined by exactly
+  one geodesic, a shortest path. No exponential map and no completeness are required. Curvature
+  enters through the constants $\zeta_r = r\sqrt{|\kappa|}\coth(r\sqrt{|\kappa|})$ and $\delta_r =
+  r\sqrt{\kappa}\cot(r\sqrt{\kappa})$ and three comparison inequalities for the squared distance:
+  the upper cosine inequality of Zhang and Sra for a lower curvature bound, the lower cosine
+  inequality for an upper curvature bound, and a bound on the transported logarithm that expresses
+  the two bounds on the Hessian of the squared distance. These inequalities are theorems of
+  Riemannian geometry that are not available in Mathlib; here they are named hypotheses of the
+  results that use them, and they are proved for Euclidean space. The entry proves the elementary
+  facts on geodesics and transport, the bounds and monotonicity of the constants, and, for
+  nonpositive upper curvature bounds, that the squared distance is strongly convex along geodesics,
+  that balls are geodesically convex and that the logarithm does not increase distances. From the
+  comparison inequalities it derives the lemmas that move an analysis from one tangent space to the
+  next: the moving hyperplanes lemma, the moving quadratics lemma, and its form for transported
+  vectors with the error term $\frac{\xi - \delta_D}{2} \frac{r}{1-r}\|a\|^2$, by algebra, without
+  integration along the geodesic; and the Lipschitz continuity of the transported logarithm with the
+  constant $\zeta_D$.
+contributors:
+  - name: Sebastian Pokutta
+    orcid: "0000-0001-7365-3000"
+ai_use: >-
+  The formalization and this page were developed with Claude (Anthropic) under the author's
+  direction and review, on top of Mathlib.
+acknowledgements: >-
+  This research was conducted in the context of the Agentic AI in Mathematics
+  (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$
+  (EXC-2046/2, project ID 390685689), funded by the Deutsche Forschungsgemeinschaft
+  (DFG, German Research Foundation) under Germany's Excellence Strategy.
+  This work has been partially supported by OpenAI's Academic Researchers program.
+license: CC-BY-4.0
+pages:
+  - index.md
+exports:
+  - name: Lemmata.Riemannian.GeodesicLaws
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-geodesic-laws
+  - name: Lemmata.Riemannian.zeta
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-zeta
+  - name: Lemmata.Riemannian.delta
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-delta
+  - name: Lemmata.Riemannian.CosineUpper
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-cosine-upper
+  - name: Lemmata.Riemannian.CosineLower
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-cosine-lower
+  - name: Lemmata.Riemannian.HessianBound
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-hessian-bound
+  - name: Lemmata.Riemannian.CurvatureBounds
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-curvature-bounds
+  - name: Lemmata.Riemannian.euclidean
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-euclidean
+  - name: Lemmata.Riemannian.geodesic_endpoints
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-geodesic-endpoints
+  - name: Lemmata.Riemannian.geodesic_dist
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-geodesic-dist
+  - name: Lemmata.Riemannian.geodesic_parts
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-geodesic-parts
+  - name: Lemmata.Riemannian.logMap_at_geodesic
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-logmap-at-geodesic
+  - name: Lemmata.Riemannian.transport_adjoint
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-transport-adjoint
+  - name: Lemmata.Riemannian.zeta_bounds
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-zeta-bounds
+  - name: Lemmata.Riemannian.zeta_monotone
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-zeta-monotone
+  - name: Lemmata.Riemannian.delta_bounds
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-delta-bounds
+  - name: Lemmata.Riemannian.constants_flat
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-constants-flat
+  - name: Lemmata.Riemannian.euclidean_curvatureBounds
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-optimization-core-euclidean-curvature-bounds
+  - name: Lemmata.Riemannian.cosineLower_nonpos
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-cosine-lower-nonpos
+  - name: Lemmata.Riemannian.sqDist_geodesic
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-sq-dist-geodesic
+  - name: Lemmata.Riemannian.logMap_nonexpansive
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-logmap-nonexpansive
+  - name: Lemmata.Riemannian.moving_hyperplanes_lower
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-optimization-core-moving-hyperplanes-lower
+  - name: Lemmata.Riemannian.moving_hyperplanes_upper
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-optimization-core-moving-hyperplanes-upper
+  - name: Lemmata.Riemannian.moving_quadratics_upper
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-optimization-core-moving-quadratics-upper
+  - name: Lemmata.Riemannian.moving_quadratics_lower
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-optimization-core-moving-quadratics-lower
+  - name: Lemmata.Riemannian.moving_quadratics_inexact_upper
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-optimization-core-moving-quadratics-inexact-upper
+  - name: Lemmata.Riemannian.moving_quadratics_inexact_lower
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-optimization-core-moving-quadratics-inexact-lower
+  - name: Lemmata.Riemannian.transport_logMap_lipschitz
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-transport-logmap-lipschitz
+  - name: Lemmata.Riemannian.transport_logMap_lipschitz_hadamard
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-transport-logmap-lipschitz-hadamard
