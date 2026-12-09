@@ -52,4 +52,20 @@ slack matrix is at most the extension complexity of the spanning tree polytope. 
 def RankLeXc : Prop :=
   ∀ n : ℕ, 3 ≤ n → nonnegativeRank (fullSlack n) ≤ xc (spanningTreePolytope (Fin n))
 
+/-- The binomial weight `P[Z = k]` of a random variable `Z ~ Bin(N, γ)`. -/
+noncomputable def binomWeight (N k : ℕ) (γ : ℝ) : ℝ := (N.choose k : ℝ) * γ ^ k * (1 - γ) ^ (N - k)
+
+/-- **Binomial moments.** For `Z ~ Bin(N, γ)` with `0 < γ ≤ 1` and `s ∈ ℝ`:
+`E[s^Z] = (1 - γ + γ s)^N`, `E[1/((Z+1)(Z+2))] ≤ 1/((N+1)(N+2)γ²)` and
+`E[1/((Z+1)(Z+2)(Z+3))] ≤ 1/((N+1)(N+2)(N+3)γ³)`; the expectations are written as sums over
+`k = 0, …, N` with the weights `binomWeight N k γ`. -/
+def BinomialMoments : Prop :=
+  ∀ (N : ℕ) {γ : ℝ}, 0 < γ → γ ≤ 1 → ∀ s : ℝ,
+    (∑ k ∈ Finset.range (N + 1), binomWeight N k γ * s ^ k) = (1 - γ + γ * s) ^ N ∧
+    (∑ k ∈ Finset.range (N + 1), binomWeight N k γ / (((k : ℝ) + 1) * ((k : ℝ) + 2)))
+      ≤ 1 / (((N : ℝ) + 1) * ((N : ℝ) + 2) * γ ^ 2) ∧
+    (∑ k ∈ Finset.range (N + 1),
+        binomWeight N k γ / (((k : ℝ) + 1) * ((k : ℝ) + 2) * ((k : ℝ) + 3)))
+      ≤ 1 / (((N : ℝ) + 1) * ((N : ℝ) + 2) * ((N : ℝ) + 3) * γ ^ 3)
+
 end Lemmata.SpanningTreeXcLowerBound
