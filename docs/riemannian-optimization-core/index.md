@@ -19,11 +19,12 @@ three comparison inequalities, and it proves the geometric lemmas that the analy
 
 What is assumed and what is proved has to be said precisely. Consider a Riemannian manifold in
 which every two points are joined by exactly one geodesic, this geodesic is a shortest path, and
-the sectional curvature lies in $[\kappa_{\min}, \kappa_{\max}]$; Hadamard manifolds and open
-hemispheres are examples. On such a manifold the three comparison inequalities are theorems. The
-first follows from Toponogov's comparison theorem [@burago2001course], which holds without
-completeness by the globalization theorem of @petrunin2016globalization, together with the
-trigonometric lemma of Zhang and Sra [@zhang2016first, Lemma 6]. The other two follow from the
+the sectional curvature lies in $[\kappa_{\min}, \kappa_{\max}]$; Hadamard manifolds with
+curvature bounded below and open hemispheres are examples. On such a manifold the three
+comparison inequalities are theorems. The first follows from Toponogov's comparison theorem
+[@burago2001course], which holds without completeness by the globalization theorem of
+@petrunin2016globalization, together with the trigonometric lemma of Zhang and Sra
+[@zhang2016first, Lemma 6]. The other two follow from the
 comparison theorem for the Hessian of the distance function [@lee2018introduction, Chapter 11]
 by integration along a geodesic. Mathlib has Riemannian metrics and the Levi-Civita connection,
 but not yet geodesics, the exponential map, parallel transport or curvature, so these theorems
@@ -190,7 +191,7 @@ because $\cosh x \ge \sinh x$, it is at most $1 + x$ because
 $x (\cosh x - \sinh x) = x e^{-x} \le \sinh x$, and its derivative
 $(\sinh x \cosh x - x)/\sinh^2 x$ is nonnegative. The function $x \cot x$ is at most $1$ on
 $[0, \pi)$ because $x \cos x \le \sin x$ there, and its derivative $(\sin x \cos x - x)/\sin^2 x$
-is nonpositive. The constant $\delta_r$ is negative for $r \sqrt{\kappa} \gt \pi/2$.
+is nonpositive. The constant $\delta_r$ is negative for $\pi/2 \lt r \sqrt{\kappa} \lt \pi$.
 
 ## The comparison inequalities
 
@@ -287,12 +288,13 @@ $\gamma_{xy}(t) = x + t (y - x)$ and $\Gamma_x^y = \mathrm{id}$.
 :label: thm-riemannian-optimization-core-euclidean-curvature-bounds
 :nonumber:
 
-A real inner product space has curvature in $[0, 0]$: the two cosine inequalities and the
-Hessian bound hold with $\zeta = \delta = 1$, and with equality.
+A real inner product space has curvature in $[0, 0]$: it satisfies the two cosine inequalities
+and the Hessian bound for $\kappa_{\min} = \kappa_{\max} = 0$, where $\zeta = \delta = 1$.
 ```
 
-So every result of the entries that build on this one specializes to a statement about inner
-product spaces, of any dimension.
+All three hold with equality: the cosine inequalities are the law of cosines, and the vector in
+the Hessian bound is zero. So every result of the entries that build on this one specializes to
+a statement about inner product spaces, of any dimension.
 
 ## Nonpositive curvature
 
@@ -379,7 +381,7 @@ $\langle g^x, \log_x p \rangle + \delta_D \|g\|^2 \le \langle g, \log_y p \rangl
 Euclidean space this is the identity
 $\langle g, p - y \rangle = \langle g, p - x \rangle + \|g\|^2$ for $g = x - y$.
 
-In the remaining lemmas of this section $y$ is the point with $\log_x y = r\, z^x$ for a vector
+In the next four lemmas $y$ is the point with $\log_x y = r\, z^x$ for a vector
 $z^x \in T_x M$ and a number $r$, and
 $z^y = \Gamma_x^y z^x + \log_y x = (1 - r)\, \Gamma_x^y z^x$. In Euclidean space $x + z^x$ and
 $y + z^y$ are the same point.
@@ -413,8 +415,10 @@ $$
 For $r = 1$ and $z^x = \log_x y$ these are the two cosine inequalities. For $0 \lt r \le 1$,
 expand the squares with $\Gamma_x^y z^x = -\log_y x / r$ and
 $\langle z^x, \log_x p \rangle = \langle \log_x y, \log_x p \rangle / r$, and apply the cosine
-inequality at $x$ with the weight $1/r$ and the one at $y$ with the weight $(1 - r)/r$. The two
-sides of the claim then agree.
+inequality at $x$ with the weight $1/r$ and the one at $y$ with the weight $(1 - r)/r$; the sum
+of the two is the claim. The paper states both bounds for $0 \le r \lt 1$ with the constants of
+a triangle of diameter $D$ and reaches $r = 1$ by a limit. Here $r = 1$ is included, and the
+upper bound needs $\xi$ only above $\zeta$ at the two distances $d(x, p)$ and $d(y, p)$.
 
 For a vector that is transported along with $z^x$, the Hessian bound is needed.
 
