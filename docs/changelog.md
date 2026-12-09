@@ -10,6 +10,10 @@ entry shows its own last change and links to the exact commit.
 
 Newest first. Add an item in the same pull request as the change it describes.
 
+## 2026-12-09
+
+- **New entry:** [Riemannian optimization: the core](riemannian-optimization-core/index.md) fixes the setting of the entries on Riemannian optimization that are to follow: geodesic spaces with tangent spaces, a logarithm and a parallel transport, the geometric constants zeta and delta, and three comparison inequalities for the squared distance, which are theorems of Riemannian geometry that Mathlib does not have yet and are therefore named hypotheses. It proves them for Euclidean space, and it derives from them the lemmas that move an analysis from one tangent space to the next (moving hyperplanes and moving quadratics), by algebra.
+
 ## 2026-12-07
 
 - [Sharp open-loop Frank–Wolfe rates at a nonstationary optimum](nonstationary-open-loop-frank-wolfe/index.md) gives the harmonic phase transition and matching planar examples. Lean checks the primal rates, the log-adaptive dual certificate and the critical quartic coefficient.
