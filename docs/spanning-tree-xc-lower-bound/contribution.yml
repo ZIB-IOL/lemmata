@@ -49,14 +49,15 @@ abstract: >-
   captures mass less than $25$. Since the support of the slack matrix can be covered by
   $O(n^2\log n)$ rectangles, the bound is the best possible for rectangle covering arguments.
 ai_use: >-
-  The mathematical argument, consisting of the double-broom witness and the uniform cap on positive
-  rectangles in its first and in its streamlined form, was developed by AI agents working in a
-  shared workspace under the direction of the authors, and was audited by independent instances of
-  GPT-6 Astra (OpenAI) and Claude Opus 5.5 (Anthropic). The stand-alone Lean formalization was
-  developed by an AI agent, with three lemmas contributed by GPT-6 Astra sub-agents, and was
-  replayed independently by a second agent. Its port to this archive, the bridge to the extension
-  complexity of the core entry, and this page were developed with Claude Opus 5.5 (Anthropic)
-  through the pi coding agent.
+  Generative AI was used extensively in this work. The lower bound argument, including the
+  double-broom witness and the cap on positive rectangles, was collaboratively developed by AI
+  agents working in a shared workspace under the direction of and in interaction with the authors;
+  the agents included Claude Opus 5.5 (Anthropic) and GPT-6.2 Astra (OpenAI). The Lean
+  formalization was developed by AI agents and replayed independently by a further agent; its port
+  to this archive, the bridge to the extension complexity of the core entry, and this page were
+  developed with the help of Claude Opus 5.5. The authors have edited and reviewed the mathematical
+  arguments and the formal statements and take responsibility for the final content, including
+  material developed with the aid of generative AI.
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics (EF-LiOpt-3) project
   at the Berlin Mathematics Research Center MATH$^+$ (EXC-2046/2, project ID 390685689), funded by
