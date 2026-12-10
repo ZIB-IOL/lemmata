@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Real.Sqrt
 
 @[expose] public section
 
-/-! Definitions shared by the statement-only challenge and the proofs.
+/-! Definitions shared by the statements and the proofs.
 `Supports` uses maximization, i.e. the manuscript's `LMO (-p)`. -/
 namespace Lemmata.LinearOracleStronglyConvex.Proof
 open scoped InnerProductSpace

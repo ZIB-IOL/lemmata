@@ -10,10 +10,11 @@ public import Mathlib.Tactic
 
 Paper: Appendix `app:horizon`, `prop:horizon` and `eq:horizon`.
 
-**Conditional on `thm:lower`.** The hard distributions `𝒟 T` of `thm:lower` and
-their per-horizon lower bound enter as the explicit hypothesis `hlower` of
-`horizon_lower_bound`; `thm:lower` itself is not Lean-verified end to end in this
-project (see `README.md`). What is proved here is the new part of `prop:horizon`:
+The hard distributions `𝒟 T` of `thm:lower` and their per-horizon lower bound enter
+as the explicit hypothesis `hlower` of `horizon_lower_bound`. That bound is the theorem
+`lower_bound`, and `horizon_family` (module `HorizonFamily`) discharges the hypothesis
+with it, so `prop:horizon` holds for the actual family. What is proved here is the
+mixing step of `prop:horizon`:
 
 * `horizon_weight_sum`: the weights `p j = 6/(π²(j+1)²)` sum to one (Basel);
 * `horizon_mixture_prob`: the dyadic mixture `P = ∑ p_j 𝒟_{2^j}` is a probability
@@ -33,7 +34,6 @@ instance `x`. The paper's `E_{P,U}` is the `P`-integral of `err` (Tonelli).
 open MeasureTheory
 
 namespace Lemmata.LinearOracleStronglyConvex.Proof
--- Same universe names as in `Challenge.lean`.
 universe u v
 
 lemma horizon_weight_nonneg (j : ℕ) : 0 ≤ horizonWeight j := by

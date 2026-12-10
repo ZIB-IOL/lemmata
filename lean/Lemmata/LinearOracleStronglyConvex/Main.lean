@@ -15,8 +15,7 @@ public import Lemmata.LinearOracleStronglyConvex.Proof.UCComplexity
 
 Proofs of the claims in `Statement.lean`. Each is obtained from the corresponding theorem of
 `Proof/`, which is stated with first-order hypotheses, through the equivalences of `Bridge.lean`.
-The modules in `Proof/` are the formalization that accompanies the manuscript, with its namespace
-and module headers adapted to this archive.
+The modules in `Proof/` contain all proofs.
 -/
 
 namespace Lemmata.LinearOracleStronglyConvex
