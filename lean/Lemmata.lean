@@ -419,6 +419,13 @@ public import Lemmata.CommonInformationHsb.Units
 public import Lemmata.CompleteGraphTensorRank.Main
 public import Lemmata.CompleteGraphTensorRank.Restriction
 public import Lemmata.CompleteGraphTensorRank.Statement
+public import Lemmata.ConstantCurvature.Defs.Distance
+public import Lemmata.ConstantCurvature.Defs.Geodesics
+public import Lemmata.ConstantCurvature.Defs.Minkowski
+public import Lemmata.ConstantCurvature.Main
+public import Lemmata.ConstantCurvature.Proof.Hyperboloid
+public import Lemmata.ConstantCurvature.Proof.Sinh
+public import Lemmata.ConstantCurvature.Statement
 public import Lemmata.DasUnitaryZumkeller.General
 public import Lemmata.DasUnitaryZumkeller.Main
 public import Lemmata.DasUnitaryZumkeller.Statement
