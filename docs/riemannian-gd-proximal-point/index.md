@@ -15,7 +15,8 @@ step size $1/L$ the iterates stay in a ball of radius $\varphi R \zeta_R$ around
 minimizer), Proposition 2 (the rates that follow), Theorem 3 (the step size $1/(\zeta L)$ and
 the radius $\sqrt{3/2}\, R$) and Theorem 4 (the subgradient method). For the proximal point
 method: Proposition 6 (the exact method never moves away from a minimizer) and Theorem 7 (the
-inexact method), the latter for variational inequalities and for minimization. The
+inexact method), both for minimization and for saddle point problems on a product of two
+spaces, and Theorem 7 also for variational inequalities. The
 $O$-notation of the paper is replaced by explicit bounds. The entry builds on
 [Riemannian optimization: the core](../riemannian-optimization-core/index.md). The manifolds of
 the paper are replaced by geodesic spaces that satisfy the cosine inequalities; that the
@@ -96,10 +97,13 @@ average of $z_1, \dots, z_N$ is the image of $z_0$ under
 $\tfrac1N A (I - A^N)(I - A)^{-1}$, which is invertible, so the average $(\bar x, \bar y)$ is
 not zero when $z_0 \ne 0$, and then
 $\sup_y f(\bar x, y) - \inf_x f(x, \bar y) = \infty$. With comparators in a bounded set the
-claim is not established by the proof. For $\kappa_{\max} \le 0$ the bound against a comparator
-([](#prop-riemannian-gd-proximal-point-rippa-comparator)) is the estimate that such a claim
-needs, with a constant that depends on the set. The saddle point case is not formalized in this
-entry yet, and the example is a computation.
+claim is not established by the proof. Formalized here: the bound for the gap against the saddle
+point, which is what the proof gives ([](#thm-riemannian-gd-proximal-point-rippa-saddle)); and,
+for $\kappa_{\max} \le 0$ and a set $X \times Y$ whose points have distance at most $\rho$ from
+the saddle point, that the average is an $\varepsilon$-saddle point on $X \times Y$ with
+$\varepsilon = ((R + \rho)^2 + (\sqrt2 R + \rho)^2)/(2 \eta N)$
+([](#thm-riemannian-gd-proximal-point-rippa-saddle-approx)). The example is a computation and
+is not formalized.
 
 **Proof of Theorem 7.** In the case $\mu = 0$, the three displays that follow the bound
 $d(z_{t+1}, z^\ast)^2 \le 2 R^2$ have the inner product
@@ -818,12 +822,136 @@ $$
 Both are the theorems for a variational inequality with $g_t = f(z_{t+1}) - f(z^\ast)$: the
 subgradient inequality at $z_{t+1}$ for the point $z^\ast$ is the condition on $g_t$, the
 proximal points have the two properties by the core, and the average is handled by Jensen's
-inequality for geodesic averages. For a saddle point problem $\min_x \max_y f(x, y)$ on a
-product of two spaces, with the distance $d(z, z')^2 = d(x, x')^2 + d(y, y')^2$ for
-$z = (x, y)$, the vector $w_t$ is the pair of a subgradient of $f(\cdot, y_{t+1})$ at $x_{t+1}$
-and a subgradient of $-f(x_{t+1}, \cdot)$ at $y_{t+1}$, and
-$g_t = f(x_{t+1}, y^\ast) - f(x^\ast, y_{t+1})$. The core has no products of geodesic spaces
-yet, so this case is not stated formally here.
+inequality for geodesic averages.
+
+## Saddle point problems
+
+For a saddle point problem $\min_{x \in X} \max_{y \in Y} f(x, y)$ the pair $z = (x, y)$ is a
+point of the product of two geodesic spaces $M$ and $N$, with the distance
+$d(z, z')^2 = d(x, x')^2 + d(y, y')^2$
+([core](../riemannian-optimization-core/index.md)). The function $f$ is convex-concave on
+$X \times Y$: geodesically convex in $x$ and geodesically concave in $y$. A saddle point
+$z^\ast = (x^\ast, y^\ast)$ satisfies $f(x^\ast, y) \le f(x^\ast, y^\ast) \le f(x, y^\ast)$ on
+$X \times Y$. A saddle subgradient at $z = (x, y)$ is a pair $w = (w_1, w_2)$ of a subgradient
+of $f(\cdot, y)$ at $x$ and a subgradient of $-f(x, \cdot)$ at $y$; for a differentiable function
+it is $(\nabla_x f, -\nabla_y f)$. A saddle proximal point of $z = (x, y)$ is a saddle point
+of $f(a, b) + \tfrac{1}{2\eta} d(a, x)^2 - \tfrac{1}{2\eta} d(b, y)^2$ on $X \times Y$. In this
+section both factors satisfy an upper cosine inequality and the lower cosine inequality for
+$\kappa_{\max}$; the product then satisfies them too.
+
+```{prf:proposition} The exact method for saddle point problems
+:label: prop-riemannian-gd-proximal-point-rppa-saddle
+:enumerator: 6
+
+Let $X$ and $Y$ be geodesically convex, let $f$ be convex-concave on $X \times Y$, and let
+$z^\ast$ be a saddle point of $f$ on $X \times Y$. Let $z_{t+1}$ be a saddle proximal point of
+$z_t$ for all $t$, and let $d(z_0, z^\ast) \le R$, where $\delta_{2R} \ge 0$, and
+$2 R \sqrt{\kappa_{\max}} \lt \pi$ if $\kappa_{\max} \gt 0$. Then for all $t$
+
+$$
+d(z_{t+1}, z^\ast) \le d(z_t, z^\ast) \le R .
+$$
+```
+
+```{prf:theorem} The inexact method for saddle point problems
+:label: thm-riemannian-gd-proximal-point-rippa-saddle
+:enumerator: 7
+
+Let $X$ and $Y$ be geodesically convex sets whose product contains the closed ball of radius
+$5R$ around $z^\ast$, let $f$ be convex-concave on $X \times Y$ with the saddle point
+$z^\ast = (x^\ast, y^\ast)$. Let $\eta \gt 0$ and $d(z_0, z^\ast) \le R$, where
+$\delta_{5R} \ge 0$, and $5 R \sqrt{\kappa_{\max}} \lt \pi$ if $\kappa_{\max} \gt 0$. For all $t$
+let $p_t$ be a saddle proximal point of $z_t$ and $w_t$ a saddle subgradient of $f$ at
+$z_{t+1} = (x_{t+1}, y_{t+1})$, with
+
+$$
+d(z_{t+1}, p_t) \le \tfrac12\, d(z_t, p_t) \qquad \text{and} \qquad
+\|\eta\, w_t - \log_{z_{t+1}} z_t\|^2 \le \frac{\delta_{5R}}{(t + 2)^2}\, d(z_{t+1}, z_t)^2 .
+$$
+
+Then for all $t$
+
+$$
+d(z_t, z^\ast)^2 \le 2 R^2 \qquad \text{and} \qquad
+2 \eta \sum_{i=1}^{t} \bigl( f(x_i, y^\ast) - f(x^\ast, y_i) \bigr) + d(z_t, z^\ast)^2 \le 3 R^2 ,
+$$
+
+and for $N \ge 1$ the uniform geodesic average $(\bar x, \bar y)$ of $z_1, \dots, z_N$
+satisfies
+
+$$
+f(\bar x, y^\ast) - f(x^\ast, \bar y) \le \frac{3 R^2}{2 \eta N} .
+$$
+```
+
+```{prf:theorem} The inexact method for saddle point problems, strongly convex-concave case
+:label: thm-riemannian-gd-proximal-point-rippa-saddle-strongly
+:enumerator: 7
+
+In the same situation, let $\mu \ge 0$, let $w_t$ be a saddle subgradient of $f$ at $z_{t+1}$
+with modulus $\mu$ on a product of sets that contains $z^\ast$, and let the second criterion
+hold with $\eta \mu/2$ in place of $(t + 2)^{-2}$. Then for all $t$
+
+$$
+d(z_{t+1}, z^\ast)^2 \le \frac{d(z_t, z^\ast)^2}{1 + \eta \mu/2}
+\qquad \text{and} \qquad
+d(z_t, z^\ast)^2 \le \frac{R^2}{(1 + \eta \mu/2)^t} .
+$$
+
+If $\mu \gt 0$, $R \gt 0$ and $\varepsilon \gt 0$, then $d(z_t, z^\ast)^2 \le \varepsilon$ for
+all $t \ge (1 + \tfrac{2}{\eta \mu}) \ln (R^2/\varepsilon)$.
+```
+
+These are the statements of the previous sections for the product space. A saddle proximal
+point is not farther from $z_t$ than a saddle point, and
+$\langle \log_{p_t} z_t, \log_{p_t} z^\ast \rangle \le 0$; the gap inequality of saddle
+subgradients,
+
+$$
+f(x, y^\ast) - f(x^\ast, y) + \frac{\mu}{2}\, d(z, z^\ast)^2 \le \langle -w, \log_z z^\ast \rangle ,
+$$
+
+is the condition on $g_t$ with $g_t = f(x_{t+1}, y^\ast) - f(x^\ast, y_{t+1}) \ge 0$; and
+geodesic averages in the product are taken in each component
+([core](../riemannian-optimization-core/index.md)).
+
+The quantity $f(\bar x, y^\ast) - f(x^\ast, \bar y)$ is nonnegative and vanishes at the saddle
+point, but it does not measure how far $(\bar x, \bar y)$ is from being a saddle point: for
+$f(x, y) = x y$ on $\mathbb{R} \times \mathbb{R}$ it is zero for every point. A point is an
+$\varepsilon$-saddle point on $X \times Y$ if $f(\bar x, b) - f(a, \bar y) \le \varepsilon$ for
+all $a \in X$ and $b \in Y$. For $\kappa_{\max} \le 0$ this can be shown for bounded sets.
+
+```{prf:theorem} An approximate saddle point, for nonpositive curvature
+:label: thm-riemannian-gd-proximal-point-rippa-saddle-approx
+:nonumber:
+
+Let $\kappa_{\max} \le 0$. Let $X$ and $Y$ be geodesically convex, let $f$ be convex-concave on
+$X \times Y$ with the saddle point $z^\ast$, and let every point of $X \times Y$ have distance
+at most $\rho$ from $z^\ast$. Let $\eta \gt 0$ and $d(z_0, z^\ast) \le R$. For all $t$ let
+$z_{t+1} \in X \times Y$, with a saddle subgradient $w_t$ of $f$ at $z_{t+1}$ and
+
+$$
+\|\eta\, w_t - \log_{z_{t+1}} z_t\|^2 \le \frac{1}{(t + 2)^2}\, d(z_{t+1}, z_t)^2 .
+$$
+
+Then for $N \ge 1$ the uniform geodesic average $(\bar x, \bar y)$ of $z_1, \dots, z_N$ lies in
+$X \times Y$, and for all $a \in X$ and $b \in Y$
+
+$$
+f(\bar x, b) - f(a, \bar y) \le \frac{(R + \rho)^2 + (\sqrt2 R + \rho)^2}{2 \eta N} .
+$$
+```
+
+By the inexact method for nonpositive curvature the iterates stay within distance $\sqrt2 R$ of
+$z^\ast$, hence within $\sqrt2 R + \rho$ of any comparator $c = (a, b)$ in $X \times Y$. The gap
+inequality for the comparator $c$ gives
+$f(x_{t+1}, b) - f(a, y_{t+1}) \le \langle -w_t, \log_{z_{t+1}} c \rangle$, and the bound against
+a comparator ([](#prop-riemannian-gd-proximal-point-rippa-comparator)) gives
+$2 \eta \sum_{i=1}^{N} (f(x_i, b) - f(a, y_i)) \le d(z_0, c)^2 + (\sqrt2 R + \rho)^2$. Jensen's
+inequality in two variables passes to the average. For example, the product of the balls of
+radius $5R/\sqrt2$ around $x^\ast$ and $y^\ast$ lies in the ball of radius $5R$ around $z^\ast$
+and contains the ball of radius $\sqrt2 R$, in which the iterates lie; for this set
+$\rho = 5R$, and the bound is less than $39 R^2/(\eta N)$.
 
 :::{admonition} Stronger than the paper
 :class: tip
@@ -848,8 +976,9 @@ yet, so this case is not stated formally here.
   ([](#prop-riemannian-gd-proximal-point-rppa-rate)). The paper obtains the rates of the exact
   method from Theorem 7: for the average of the iterates, and with the factor
   $1/(1 + \eta \mu/2)$.
-- **Theorem 7.** The gap of the average is at most $3 R^2/(2 \eta N)$
-  ([](#thm-riemannian-gd-proximal-point-rippa-convex)); the proof in the paper gives
+- **Theorem 7.** The gap of the average is at most $3 R^2/(2 \eta N)$, for minimization and
+  for the gap against the saddle point ([](#thm-riemannian-gd-proximal-point-rippa-convex),
+  [](#thm-riemannian-gd-proximal-point-rippa-saddle)); the proof in the paper gives
   $3 R^2/(\eta N)$, with the sum of the tolerances bounded by $2$ where it is at most $1$.
 :::
 
@@ -899,29 +1028,34 @@ yet, so this case is not stated formally here.
   $\kappa_{\max} \le 0$ both hold. The paper remarks in its preliminaries that in positive
   curvature the radii of the balls it assumes may be restricted.
 - *Saddle point problems.* The paper states Proposition 6 and Theorem 7 for minimization and
-  for saddle point problems on a product of two manifolds. Here Theorem 7 is proved for a
-  variational inequality on one geodesic space and specialized to minimization; Proposition 6
-  is for minimization. The specialization to saddle point problems needs products of geodesic
-  spaces and is not formalized yet.
+  for saddle point problems together. Here Theorem 7 is proved for a variational inequality on
+  one geodesic space and then specialized to minimization and to saddle point problems on the
+  product of two geodesic spaces; Proposition 6 has one statement for each. In the paper the
+  feasible set of a saddle point problem is a ball of the product; here it is a product
+  $X \times Y$ of two geodesically convex sets that contains this ball. For saddle point
+  problems the conclusion of Theorem 7 is the bound for the gap against the saddle point, and
+  the $\varepsilon$-saddle point property is proved for $\kappa_{\max} \le 0$ only; see the
+  errata.
 - *Additions.* The proposition on monotone distances
   ([](#prop-riemannian-gd-proximal-point-fejer)), the rate of the exact proximal point method
-  ([](#prop-riemannian-gd-proximal-point-rppa-rate)) and the bound against a comparator
-  ([](#prop-riemannian-gd-proximal-point-rippa-comparator)) are not in the paper.
+  ([](#prop-riemannian-gd-proximal-point-rppa-rate)), the bound against a comparator
+  ([](#prop-riemannian-gd-proximal-point-rippa-comparator)) and the theorem on approximate
+  saddle points ([](#thm-riemannian-gd-proximal-point-rippa-saddle-approx)) are not in the
+  paper.
 :::
 
 ## Coverage
 
 Covered: the results of the paper on gradient descent (Theorem 1, Proposition 2, Theorem 3,
 Theorem 4, and Remark 12 through the descent of a gradient step), and on the proximal point
-method for minimization (Proposition 6, Theorem 7), with Theorem 7 also in the form for
-variational inequalities. Of the auxiliary results of the paper, Proposition 20, Lemmas 17,
-24, 25, 27 and 29 and Corollaries 26 and 28 are in the
-[core](../riemannian-optimization-core/index.md), in the forms stated there and Lemma 29 for
-minimization only; Lemma 21, Remark 22 and Lemma 23 are the comparison inequalities that the
-core takes as hypotheses. Not covered yet: the saddle point case of Proposition 6 and
-Theorem 7, the composite method (Proposition 5), the implementations of the inexact method
-(Propositions 8 and 9, Lemma 14), the Moreau envelope (Lemma 10, Theorem 11, Proposition 19),
-and the reduction of Remark 13.
+method (Proposition 6, Theorem 7), for minimization and for saddle point problems, with
+Theorem 7 also in the form for variational inequalities. Of the auxiliary results of the
+paper, Proposition 20, Lemmas 17, 24, 25, 27 and 29, Corollaries 26 and 28 and Definition 15
+are in the [core](../riemannian-optimization-core/index.md), in the forms stated there;
+Lemma 21, Remark 22 and Lemma 23 are the comparison inequalities that the core takes as
+hypotheses. Not covered yet: the composite method (Proposition 5), the implementations of the
+inexact method (Propositions 8 and 9, Lemma 14), the Moreau envelope (Lemma 10, Theorem 11,
+Proposition 19), and the reduction of Remark 13.
 
 ## The formal statements at a glance
 

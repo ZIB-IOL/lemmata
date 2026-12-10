@@ -1656,6 +1656,7 @@ public import Lemmata.RiemannianGD.Proof.Bounded
 public import Lemmata.RiemannianGD.Proof.Complexity
 public import Lemmata.RiemannianGD.Proof.ProxMethod
 public import Lemmata.RiemannianGD.Proof.ProxStep
+public import Lemmata.RiemannianGD.Proof.SaddleMethod
 public import Lemmata.RiemannianGD.Proof.Sequences
 public import Lemmata.RiemannianGD.Proof.Smooth
 public import Lemmata.RiemannianGD.Proof.Step
