@@ -3,6 +3,7 @@ module
 public import Lemmata.ConstantCurvature.Statement
 public import Lemmata.ConstantCurvature.Proof.Hyperboloid
 public import Lemmata.ConstantCurvature.Proof.Comparison
+public import Lemmata.ConstantCurvature.Proof.Scaled
 
 @[expose] public section
 
@@ -60,6 +61,29 @@ theorem hyperbolic_hessianBound : HyperbolicHessianBound := Hyperbolic.hessianBo
 theorem hyperbolic_curvatureBounds : HyperbolicCurvatureBounds := fun _ _ hmin hmax =>
   (curvatureBounds_mono (-1) (-1) _ _ hmin hmax).2.2.2
     ⟨Hyperbolic.cosineUpper, Hyperbolic.cosineLower, Hyperbolic.hessianBound⟩
+
+theorem scaled_spec : ScaledSpec := fun _ _ _ _ => ⟨rfl, rfl, rfl, rfl⟩
+
+theorem scaled_exponential : ScaledExponential := fun _ _ => rfl
+
+theorem scaled_constants : ScaledConstants := fun _ κ r hs =>
+  ⟨zeta_div_sq hs κ r, delta_div_sq hs κ r⟩
+
+theorem scaled_curvature : ScaledCurvature := fun _ _ =>
+  ⟨Scaled.cosineUpper, Scaled.cosineLower, Scaled.hessianBound, Scaled.curvatureBounds⟩
+
+theorem hyperbolic_curvature : HyperbolicCurvature := fun _ _ _ _ hmin hmax =>
+  hyperbolic_scaled hmin hmax
+
+theorem exists_modelSpace : ExistsModelSpace := fun _ hκ => exists_space hκ
+
+theorem hyperbolic_product : HyperbolicProduct := fun s s' _ _ _ _ hmin hmin' hmax => by
+  have h0 : -(1 / s ^ 2) ≤ (0 : ℝ) := neg_nonpos.mpr (by positivity)
+  have h0' : -(1 / s' ^ 2) ≤ (0 : ℝ) := neg_nonpos.mpr (by positivity)
+  exact ⟨(product_curvature _ _).2.2.2 (hyperbolic_scaled hmin (h0.trans hmax))
+      (hyperbolic_scaled hmin' (h0'.trans hmax)),
+    (product_curvature _ _).2.2.2 (hyperbolic_scaled hmin (h0.trans hmax))
+      ((curvatureBounds_mono 0 0 _ _ (hmin.trans h0) hmax).2.2.2 euclidean_curvatureBounds)⟩
 -- DOCS_END_MAIN
 
 end Lemmata.ConstantCurvature

@@ -1,17 +1,19 @@
 module
 
 public import Lemmata.ConstantCurvature.Defs.Geodesics
+public import Lemmata.ConstantCurvature.Defs.Scaled
 
 @[expose] public section
 
 /-!
-# Statements: hyperbolic space
+# Statements: spaces of constant curvature
 
 The statements about the hyperboloid model: its points, the tangent frame, the distance, the
 logarithm, the exponential map, the geodesics, the parallel transport and the law of cosines;
-and the three comparison inequalities of the core for hyperbolic space. The instances that make
-`Hyperbolic V` a metric space, a geodesic space in the sense of the core and a space with an
-exponential map are in `Defs`.
+the three comparison inequalities of the core for hyperbolic space; and the scaling of a
+geodesic space, which gives the hyperbolic spaces of every negative curvature. The instances
+that make `Hyperbolic V` and `Scaled s M` metric spaces, geodesic spaces in the sense of the
+core and spaces with an exponential map are in `Defs`.
 -/
 
 namespace Lemmata.ConstantCurvature
@@ -19,7 +21,7 @@ namespace Lemmata.ConstantCurvature
 open scoped RealInnerProductSpace
 open Lemmata.Riemannian
 
-universe u
+universe u v
 
 /-- **The points of the hyperboloid.** The vector of a point `x` satisfies `mink x x = -1` and
 has a positive time coordinate; every such vector of `ℝ × V` is the vector of a point; and a
@@ -138,5 +140,72 @@ comparison inequalities for every pair of curvature bounds `κmin ≤ -1 ≤ κm
 def HyperbolicCurvatureBounds : Prop :=
   ∀ {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (κmin κmax : ℝ),
     κmin ≤ -1 → -1 ≤ κmax → CurvatureBounds (Hyperbolic V) κmin κmax
+
+/-! ### Scaling -/
+
+/-- **The scaled space.** In `Scaled s M` the distance is `s` times the distance of `M`, the
+logarithm is `s` times the logarithm of `M`, and the points of geodesics and the transport are
+those of `M`. -/
+def ScaledSpec : Prop :=
+  ∀ {s : ℝ} [Fact (0 < s)] {M : Type u} [MetricSpace M] {T : M → Type v}
+    [∀ x, NormedAddCommGroup (T x)] [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T]
+    (x y : Scaled s M) (t : ℝ) (a : T x.point),
+    dist x y = s * dist x.point y.point ∧ logMap x y = s • logMap x.point y.point ∧
+    (geodesic x y t).point = geodesic x.point y.point t ∧
+    transport x y a = transport x.point y.point a
+
+/-- **The exponential map of the scaled space**: `exp_x a` is the point `exp_x (a / s)` of
+`M`. -/
+def ScaledExponential : Prop :=
+  ∀ {s : ℝ} [Fact (0 < s)] {M : Type u} [MetricSpace M] {T : M → Type v}
+    [∀ x, NormedAddCommGroup (T x)] [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T]
+    [HasExpMap M T] (x : Scaled s M) (a : T x.point),
+    (expMap x a).point = expMap x.point (s⁻¹ • a)
+
+/-- **The constants of the scaled space**: `ζ` and `δ` for the curvature `κ / s²` at the
+distance `r` are `ζ` and `δ` for the curvature `κ` at the distance `r / s`. -/
+def ScaledConstants : Prop :=
+  ∀ (s κ r : ℝ), 0 < s →
+    zeta (κ / s ^ 2) r = zeta κ (r / s) ∧ delta (κ / s ^ 2) r = delta κ (r / s)
+
+/-- **Scaling divides the curvature bounds by `s²`.** Each of the three comparison inequalities
+for `M` and the curvature bounds `κmin`, `κmax` gives the same inequality for `Scaled s M` and
+the bounds `κmin / s²`, `κmax / s²`. -/
+def ScaledCurvature : Prop :=
+  ∀ {s : ℝ} [Fact (0 < s)] {M : Type u} [MetricSpace M] {T : M → Type v}
+    [∀ x, NormedAddCommGroup (T x)] [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T]
+    (κmin κmax : ℝ),
+    (CosineUpper M κmin → CosineUpper (Scaled s M) (κmin / s ^ 2)) ∧
+    (CosineLower M κmax → CosineLower (Scaled s M) (κmax / s ^ 2)) ∧
+    (HessianBound M κmin κmax → HessianBound (Scaled s M) (κmin / s ^ 2) (κmax / s ^ 2)) ∧
+    (CurvatureBounds M κmin κmax →
+      CurvatureBounds (Scaled s M) (κmin / s ^ 2) (κmax / s ^ 2))
+
+/-- **Hyperbolic space of curvature `-1 / s²`.** The hyperbolic space scaled by `s` satisfies
+the three comparison inequalities for all curvature bounds `κmin ≤ -1 / s² ≤ κmax`. -/
+def HyperbolicCurvature : Prop :=
+  ∀ {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (s : ℝ) [Fact (0 < s)]
+    (κmin κmax : ℝ), κmin ≤ -(1 / s ^ 2) → -(1 / s ^ 2) ≤ κmax →
+      CurvatureBounds (Scaled s (Hyperbolic V)) κmin κmax
+
+/-- **A model space for every nonpositive curvature.** For every real inner product space `V`
+and every `κ ≤ 0` there is a geodesic space with an exponential map, with the tangent space `V`
+at every point, that satisfies the three comparison inequalities for the curvature bounds `κ`
+and `κ`. -/
+def ExistsModelSpace : Prop :=
+  ∀ {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (κ : ℝ), κ ≤ 0 →
+    ∃ (M : Type u) (_ : MetricSpace M) (_ : GeodesicSpace M (fun _ => V))
+      (_ : HasExpMap M (fun _ => V)), CurvatureBounds M κ κ
+
+/-- **Products.** The product of two hyperbolic spaces, of the curvatures `-1 / s²` and
+`-1 / s'²`, and the product of a hyperbolic space with a Euclidean space satisfy the three
+comparison inequalities for all curvature bounds `κmin`, `κmax` with `κmin` at most the
+curvatures of the factors and `κmax ≥ 0`. -/
+def HyperbolicProduct : Prop :=
+  ∀ {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {W : Type v}
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] (s s' : ℝ) [Fact (0 < s)] [Fact (0 < s')]
+    (κmin κmax : ℝ), κmin ≤ -(1 / s ^ 2) → κmin ≤ -(1 / s' ^ 2) → 0 ≤ κmax →
+      CurvatureBounds (GProd (Scaled s (Hyperbolic V)) (Scaled s' (Hyperbolic W))) κmin κmax ∧
+      CurvatureBounds (GProd (Scaled s (Hyperbolic V)) W) κmin κmax
 
 end Lemmata.ConstantCurvature
