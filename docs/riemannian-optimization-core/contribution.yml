@@ -278,6 +278,18 @@ exports:
     kind: theorem
     page: index.md
     label: prop-riemannian-optimization-core-geodesic-average-jensen
+  - name: Lemmata.Riemannian.geodesicAverage_uniform
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-optimization-core-geodesic-average-uniform
+  - name: Lemmata.Riemannian.constants_curvature
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-constants-curvature
+  - name: Lemmata.Riemannian.curvatureBounds_mono
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-curvature-bounds-mono
   - name: Lemmata.Riemannian.prox_fejer
     kind: theorem
     page: index.md

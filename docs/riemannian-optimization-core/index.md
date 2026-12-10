@@ -269,6 +269,32 @@ cosine inequality for $\kappa_{\min}$, the lower cosine inequality for $\kappa_{
 Hessian bound for $[\kappa_{\min}, \kappa_{\max}]$.
 ```
 
+```{prf:proposition} The constants and the curvature bound
+:label: prop-riemannian-optimization-core-constants-curvature
+:nonumber:
+
+Let $\kappa \le \kappa'$ and $r \ge 0$. Then $\zeta_r$ for $\kappa'$ is at most $\zeta_r$ for
+$\kappa$, and $\delta_r$ for $\kappa'$ is at most $\delta_r$ for $\kappa$, provided
+$r \sqrt{\kappa'} \lt \pi$ if $\kappa' \gt 0$.
+```
+
+```{prf:proposition} Weaker curvature bounds
+:label: prop-riemannian-optimization-core-curvature-bounds-mono
+:nonumber:
+
+Let $\kappa_{\min}' \le \kappa_{\min}$ and $\kappa_{\max} \le \kappa_{\max}'$. The upper cosine
+inequality for $\kappa_{\min}$ implies the one for $\kappa_{\min}'$, the lower cosine inequality
+for $\kappa_{\max}$ implies the one for $\kappa_{\max}'$, and the Hessian bound for
+$[\kappa_{\min}, \kappa_{\max}]$ implies the one for $[\kappa_{\min}', \kappa_{\max}']$. So a
+space with curvature in an interval has curvature in every larger interval.
+```
+
+The definitions behave like curvature bounds: weakening the bounds weakens the constants, since
+$x \coth x$ is increasing and $x \cot x$ is decreasing. For the Hessian bound, the vector on the
+left changes by a multiple of $\log_x y$ when the constants change, and the triangle inequality
+gives the bound with the new constants. In particular Euclidean space has curvature in
+$[\kappa_{\min}, \kappa_{\max}]$ whenever $\kappa_{\min} \le 0 \le \kappa_{\max}$.
+
 In Euclidean space $2 \langle y - x, p - x \rangle = \|y - x\|^2 + \|p - x\|^2 - \|y - p\|^2$ is
 the law of cosines, and the two cosine inequalities say how far a curved space is from it. With
 $\nabla \Phi_p(x) = -\log_x p$ they read
@@ -845,18 +871,26 @@ $$
 :label: prop-riemannian-optimization-core-geodesic-average-jensen
 :nonumber:
 
-Let $X$ be geodesically convex, let $f$ be geodesically convex on $X$, and let all $x_i$ lie in
-$X$. Then every $\bar x_t$ lies in $X$, and
+Let $X$ be geodesically convex, let $f$ be geodesically convex on $X$, and let
+$x_0, \dots, x_t$ lie in $X$. Then $\bar x_t$ lies in $X$, and
 
 $$
 (w_0 + \dots + w_t)\, f(\bar x_t) \le w_0 f(x_0) + \dots + w_t f(x_t) .
 $$
 ```
 
-This is Lemma 27 of @martinezrubio2024convergence, and for weights $1$ its Corollary 28: the
-uniform geodesic average satisfies $f(\bar x_t) \le \tfrac{1}{t+1} \sum_{i \le t} f(x_i)$. The
-proof is an induction with the definition of geodesic convexity. The average depends on the
-order of the points.
+```{prf:corollary} Uniform geodesic averages
+:label: cor-riemannian-optimization-core-geodesic-average-uniform
+:nonumber:
+
+In the same situation, with all weights equal to $1$,
+$(t + 1)\, f(\bar x_t) \le f(x_0) + \dots + f(x_t)$.
+```
+
+These are Lemma 27 and Corollary 28 of @martinezrubio2024convergence. The proof is an induction
+with the definition of geodesic convexity. Only the points $x_0, \dots, x_t$ have to lie in
+$X$, which matters for methods whose iterates are controlled up to a horizon only. The average
+depends on the order of the points.
 
 ## Proximal points and projections
 

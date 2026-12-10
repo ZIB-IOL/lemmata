@@ -273,6 +273,27 @@ theorem delta_anti (κ : ℝ) {r s : ℝ} (hr : 0 ≤ r) (hrs : r ≤ s) (hπ : 
       (mul_le_mul_of_nonneg_right hrs (Real.sqrt_nonneg _)) (hπ hκ)
   · exact le_rfl
 
+/-- `ζ` is decreasing in the curvature bound: a smaller lower bound gives a larger constant. -/
+theorem zeta_anti_curvature {κ κ' : ℝ} (hκ : κ' ≤ κ) {r : ℝ} (hr : 0 ≤ r) :
+    zeta κ r ≤ zeta κ' r := by
+  rcases lt_or_ge κ 0 with h | h
+  · rw [zeta_eq, zeta_eq, ite_eq_left h, ite_eq_left (lt_of_le_of_lt hκ h)]
+    exact xcoth_mono (mul_nonneg hr (Real.sqrt_nonneg _))
+      (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (by linarith)) hr)
+  · rw [zeta_of_nonneg h]
+    exact one_le_zeta κ' hr
+
+/-- `δ` is decreasing in the curvature bound: a larger upper bound gives a smaller constant. -/
+theorem delta_anti_curvature {κ κ' : ℝ} (hκ : κ ≤ κ') {r : ℝ} (hr : 0 ≤ r)
+    (hπ : 0 < κ' → r * √κ' < π) : delta κ' r ≤ delta κ r := by
+  rcases lt_or_ge 0 κ with h | h
+  · have h' : 0 < κ' := lt_of_lt_of_le h hκ
+    rw [delta_eq, delta_eq, ite_eq_left h, ite_eq_left h']
+    exact xcot_anti (mul_nonneg hr (Real.sqrt_nonneg _))
+      (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hκ) hr) (hπ h')
+  · rw [delta_of_nonpos h]
+    exact delta_le_one κ' hr hπ
+
 theorem delta_le_zeta (κmin κmax : ℝ) {r : ℝ} (hr : 0 ≤ r) (hπ : 0 < κmax → r * √κmax < π) :
     delta κmax r ≤ zeta κmin r :=
   (delta_le_one κmax hr hπ).trans (one_le_zeta κmin hr)

@@ -235,6 +235,25 @@ def QuadrilateralInequality : Prop :=
     ∀ a b c d : M, dist a c ^ 2 + dist b d ^ 2 ≤
       dist a b ^ 2 + dist b c ^ 2 + dist c d ^ 2 + dist d a ^ 2
 
+/-- **The constants and the curvature bound.** For `r ≥ 0`: `ζ` is decreasing in the lower
+curvature bound, and `δ` is decreasing in the upper curvature bound (with `r √κ' < π` if
+`κ' > 0`). -/
+def ConstantsCurvature : Prop :=
+  ∀ κ κ' r : ℝ, κ ≤ κ' → 0 ≤ r →
+    zeta κ' r ≤ zeta κ r ∧ ((0 < κ' → r * √κ' < Real.pi) → delta κ' r ≤ delta κ r)
+
+/-- **Weaker curvature bounds.** A geodesic space with curvature in `[κmin, κmax]` has curvature
+in every larger interval `[κmin', κmax']`; each of the three comparison inequalities is
+monotone in this sense. -/
+def CurvatureBoundsMono : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax κmin' κmax' : ℝ),
+    κmin' ≤ κmin → κmax ≤ κmax' →
+      (CosineUpper M κmin → CosineUpper M κmin') ∧
+      (CosineLower M κmax → CosineLower M κmax') ∧
+      (HessianBound M κmin κmax → HessianBound M κmin' κmax') ∧
+      (CurvatureBounds M κmin κmax → CurvatureBounds M κmin' κmax')
+
 /-! ### Sets and functions -/
 
 /-- **Balls are geodesically convex**, for `κ ≤ 0`. -/
@@ -369,16 +388,26 @@ def GradientUnique : Prop :=
       g x = g' x
 
 /-- **Jensen's inequality for geodesic averages.** For a geodesically convex function on a
-geodesically convex set, positive weights and points `x 0, x 1, …` of the set, the geodesic
-averages lie in the set and
+geodesically convex set, positive weights and points `x 0, …, x t` of the set, the geodesic
+average `x̄_t` lies in the set and
 `(w 0 + … + w t) f(x̄_t) ≤ w 0 f(x 0) + … + w t f(x t)`. -/
 def GeodesicAverageJensen : Prop :=
   ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
     [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f : M → ℝ)
     (w : ℕ → ℝ) (x : ℕ → M), GConvexSet X → GeodesicallyConvexOn X f → (∀ i, 0 < w i) →
-    (∀ i, x i ∈ X) → ∀ t : ℕ, geodesicAverage w x t ∈ X ∧
+    ∀ t : ℕ, (∀ i ≤ t, x i ∈ X) → geodesicAverage w x t ∈ X ∧
       (∑ i ∈ Finset.range (t + 1), w i) * f (geodesicAverage w x t) ≤
         ∑ i ∈ Finset.range (t + 1), w i * f (x i)
+
+/-- **Uniform geodesic averages.** With all weights `1` and points `x 0, …, x t` of the set,
+`(t + 1) f(x̄_t) ≤ f(x 0) + … + f(x t)`. -/
+def GeodesicAverageUniform : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f : M → ℝ)
+    (x : ℕ → M), GConvexSet X → GeodesicallyConvexOn X f →
+    ∀ t : ℕ, (∀ i ≤ t, x i ∈ X) →
+      ((t : ℝ) + 1) * f (geodesicAverage (fun _ => 1) x t) ≤
+        ∑ i ∈ Finset.range (t + 1), f (x i)
 
 /-! ### Proximal points and projections -/
 
