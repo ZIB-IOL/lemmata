@@ -12,6 +12,8 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-10
 
+- **New entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) starts with Lemmas 11, 36 and 40: sensitivity of best responses, strong convexity and concavity of the value functions, and explicit conversions between duality gaps and distances. It corrects the slice-attainment argument of Lemma 36, with a counterexample to inferring attainment at all slices from compact superlevels on one slice.
+
 - **Errata:** [Accelerated Riemannian optimization: handling constraints with a prox to bound geometric penalties [formalization]](riemannian-acceleration-prox/index.md) now puts the proof correction for Proposition 3 in its Errata box and notes two slips in the paper: the restart logarithm in the proof of Theorem 4 and the missing square root in the curvature bound after Theorem 6. The page lists the checked strengthenings separately. The Lean statements and proofs are unchanged.
 
 - **New entry:** [Accelerated Riemannian optimization: handling constraints with a prox to bound geometric penalties [formalization]](riemannian-acceleration-prox/index.md) formalizes Riemacon's inexact proximal updates, Lyapunov inequality and accelerated rates, including strong convexity via restarts and the convex rate on hyperbolic space. It repairs the cancellation of the carried energy in the proof of Proposition 3 without changing the statement. It also checks the radius and accuracy of the boosted outer loop given accurate ball solves.

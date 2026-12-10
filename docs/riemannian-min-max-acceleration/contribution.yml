@@ -1,0 +1,95 @@
+schema_version: 1
+id: riemannian-min-max-acceleration
+lean_namespace: Lemmata.RiemannianMinMax
+subject: math.OC
+cross_lists: [cs.LG]
+topics: [riemannian-optimization]
+arxiv: "2305.16186"
+note: >-
+  Formalizes the value functions, best-response bounds and comparisons between optimality
+  criteria (Lemmas 11, 36 and 40) from David Martínez-Rubio, Christophe Roux, Christopher
+  Criscitiello and Sebastian Pokutta [@martinezrubio2025accelerated]. It assumes a saddle
+  point where needed and gives a counterexample to the attainment argument from compact
+  superlevels in one slice. Numbering follows the arXiv version.
+abstract: >-
+  For a min-max objective on a product of geodesic spaces, the upper and lower value functions
+  inherit the strong convexity and strong concavity of the slices. A compact, nonempty superlevel
+  gives a maximizing response on that slice; compact superlevels on one slice alone do not
+  suffice on other slices. Where responses exist, their sensitivity is bounded by the cross-gradient
+  Lipschitz constant divided by the strong convexity or concavity modulus. Given a saddle point,
+  explicit bounds pass between the two one-sided gaps, the full duality gap and the distances to
+  the saddle, including when only one response is computed approximately.
+contributors:
+  - name: Sebastian Pokutta
+    orcid: 0000-0001-7365-3000
+ai_use: >-
+  An AI assistant helped prepare the Lean proofs and accompanying exposition.
+related:
+  - {kind: paper, title: AISTATS 2025 proceedings, url: "https://proceedings.mlr.press/v258/martinez-rubio25a.html"}
+pages:
+  - index.md
+exports:
+  - name: Lemmata.RiemannianMinMax.IsMinResponse
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-min-response
+  - name: Lemmata.RiemannianMinMax.IsMaxResponse
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-max-response
+  - name: Lemmata.RiemannianMinMax.upperValue
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-upper-value
+  - name: Lemmata.RiemannianMinMax.lowerValue
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-lower-value
+  - name: Lemmata.RiemannianMinMax.dualityGap
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-duality-gap
+  - name: Lemmata.RiemannianMinMax.min_response_dist_le
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-min-lipschitz
+  - name: Lemmata.RiemannianMinMax.max_response_dist_le
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-max-lipschitz
+  - name: Lemmata.RiemannianMinMax.upper_value_strongly_convex
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-upper-convex
+  - name: Lemmata.RiemannianMinMax.lower_value_strongly_concave
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-lower-concave
+  - name: Lemmata.RiemannianMinMax.upper_value_attained
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-attainment
+  - name: Lemmata.RiemannianMinMax.one_slice_sup_compact_counterexample
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-min-max-acceleration-one-slice
+  - name: Lemmata.RiemannianMinMax.gap_decomposition
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-gap-decomposition
+  - name: Lemmata.RiemannianMinMax.approx_saddle_iff_gap
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-approx-saddle
+  - name: Lemmata.RiemannianMinMax.gap_controls_distance
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-gap-to-distance
+  - name: Lemmata.RiemannianMinMax.approx_min_response_distance
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-approx-response
+  - name: Lemmata.RiemannianMinMax.distance_controls_gap
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-distance-to-gap
