@@ -8,9 +8,10 @@ public import Lemmata.ConstantCurvature.Defs.Geodesics
 # Statements: hyperbolic space
 
 The statements about the hyperboloid model: its points, the tangent frame, the distance, the
-logarithm, the exponential map, the geodesics, the parallel transport and the law of cosines.
-The instances that make `Hyperbolic V` a metric space, a geodesic space in the sense of the
-core and a space with an exponential map are in `Defs`.
+logarithm, the exponential map, the geodesics, the parallel transport and the law of cosines;
+and the three comparison inequalities of the core for hyperbolic space. The instances that make
+`Hyperbolic V` a metric space, a geodesic space in the sense of the core and a space with an
+exponential map are in `Defs`.
 -/
 
 namespace Lemmata.ConstantCurvature
@@ -98,5 +99,44 @@ def HyperbolicLawOfCosines : Prop :=
     Real.cosh (dist y p) = Real.cosh (dist x y) * Real.cosh (dist x p) -
       Real.sinh (dist x y) / dist x y * (Real.sinh (dist x p) / dist x p) *
         ⟪logMap x y, logMap x p⟫
+
+/-! ### The comparison inequalities -/
+
+/-- **The trigonometric distance bound** in the hyperbolic plane of curvature `κ < 0`. Let `a`,
+`b`, `c` be the sides of a triangle and `k` the cosine of the angle between the sides `a` and
+`b`, so that the law of cosines
+`cosh (√|κ| c) = cosh (√|κ| a) cosh (√|κ| b) - sinh (√|κ| a) sinh (√|κ| b) k` holds. Then
+`a² + b² - 2 a b k ≤ c² ≤ ζ_b a² + b² - 2 a b k`. The upper bound is Lemma 18 and Corollary 19
+of Zhang and Sra; the lower bound is the comparison with the Euclidean plane. -/
+def TrigonometricDistanceBound : Prop :=
+  ∀ (κ a b c k : ℝ), κ < 0 → 0 ≤ a → 0 ≤ b → 0 ≤ c → -1 ≤ k → k ≤ 1 →
+    Real.cosh (√(-κ) * c) = Real.cosh (√(-κ) * a) * Real.cosh (√(-κ) * b) -
+      Real.sinh (√(-κ) * a) * Real.sinh (√(-κ) * b) * k →
+    a ^ 2 + b ^ 2 - 2 * a * b * k ≤ c ^ 2 ∧
+      c ^ 2 ≤ zeta κ b * a ^ 2 + b ^ 2 - 2 * a * b * k
+
+/-- **Hyperbolic space satisfies the upper cosine inequality** of the core for the curvature
+`-1`: `2 ⟪log_x y, log_x p⟫ ≤ ζ_{d(x, p)} d(x, y)² + d(x, p)² - d(y, p)²` with
+`ζ_r = r coth r`. -/
+def HyperbolicCosineUpper : Prop :=
+  ∀ {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V], CosineUpper (Hyperbolic V) (-1)
+
+/-- **Hyperbolic space satisfies the lower cosine inequality** of the core for the curvature
+`-1`: `d(x, y)² + d(x, p)² - d(y, p)² ≤ 2 ⟪log_x y, log_x p⟫`. -/
+def HyperbolicCosineLower : Prop :=
+  ∀ {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V], CosineLower (Hyperbolic V) (-1)
+
+/-- **Hyperbolic space satisfies the Hessian bound** of the core for the curvature bounds `-1`
+and `-1`: if `D` bounds the distance from `p` along the geodesic from `x` to `y`, then
+`‖Γ_y^x log_y p - log_x p + ((ζ_D + 1) / 2) log_x y‖ ≤ ((ζ_D - 1) / 2) d(x, y)`. -/
+def HyperbolicHessianBound : Prop :=
+  ∀ {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V],
+    HessianBound (Hyperbolic V) (-1) (-1)
+
+/-- **The curvature bounds of hyperbolic space.** Hyperbolic space satisfies the three
+comparison inequalities for every pair of curvature bounds `κmin ≤ -1 ≤ κmax`. -/
+def HyperbolicCurvatureBounds : Prop :=
+  ∀ {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (κmin κmax : ℝ),
+    κmin ≤ -1 → -1 ≤ κmax → CurvatureBounds (Hyperbolic V) κmin κmax
 
 end Lemmata.ConstantCurvature
