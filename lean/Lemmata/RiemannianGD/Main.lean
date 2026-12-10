@@ -3,6 +3,7 @@ module
 public import Lemmata.RiemannianGD.Statement
 public import Lemmata.RiemannianGD.Proof.Complexity
 public import Lemmata.RiemannianGD.Proof.Subgradient
+public import Lemmata.RiemannianGD.Proof.ProxMethod
 
 @[expose] public section
 
@@ -103,6 +104,50 @@ theorem subgradient_rate_average : SubgradientRate :=
 theorem subgradient_steps : SubgradientComplexity :=
   fun _ hU _ _ _ _ _ _ _ _ hX hc hmin hG hG0 hR hN0 hε hrun hx0 hN =>
     subgradient_complexity hU hX hc hmin hG hG0 hR hN0 hrun hx0 hε hN
+
+theorem rppa_monotone : RPPAMonotone :=
+  fun _ _ hU hL _ _ _ _ _ _ hX hf hzs hmin hη hp h0 hπ hδ t =>
+    rppa_dist_le hU hL hX hf hzs hmin hη hp h0 hπ hδ t
+
+theorem rppa_rate_exact : RPPARate :=
+  fun _ _ hU hL _ _ _ _ _ _ _ hX hf hμ hzs hmin hη hp hz0 h0 hπ hδ t =>
+    (rppa_rate hU hL hX hf hμ hzs hmin hη hp hz0 h0 hπ hδ t).2
+
+theorem prox_step_inexact : ProxStepInexact :=
+  fun _ hL _ _ _ _ _ _ _ _ hD hπ hβ0 hβ hΔ hcrit =>
+    prox_step_inexact_aux hL hD hπ hβ0 hβ hΔ hcrit
+
+theorem rippa_variational : RIPPAVariational :=
+  fun _ hL _ _ _ _ _ _ _ hη hR hπ hδ h0 hfej hobt hc1 hc2 hvi t =>
+    rippa_vi_convex hL hη hR hπ hδ h0 hfej hobt hc1 hc2 hvi t
+
+theorem rippa_variational_strongly : RIPPAVariationalStrongly :=
+  fun _ hL _ _ _ _ _ _ _ _ hη hμ hR hπ hδ h0 hfej hobt hc1 hc2 hvi t =>
+    have h := rippa_vi_strongly hL hη hμ hR hπ hδ h0 hfej hobt hc1 hc2 hvi t
+    ⟨h.1.2, h.2⟩
+
+theorem rippa_variational_nonpos : RIPPAVariationalNonpos :=
+  fun _ hL hκ _ _ _ _ _ _ _ hη h0 =>
+    ⟨fun hc2 hvi t => rippa_vi_convex_of_nonpos hL hκ hη h0 hc2 hvi t,
+      fun hμ hc2 hvi t =>
+        have h := rippa_vi_strongly_of_nonpos hL hκ hη hμ h0 hc2 hvi t
+        ⟨h.1.2, h.2⟩⟩
+
+theorem rippa_comparator : RIPPAComparator :=
+  fun _ hL hκ _ _ _ _ _ _ hη hc2 hvi hB t =>
+    rippa_vi_comparator_of_nonpos hL hκ hη hc2 hvi hB t
+
+theorem rippa_min_convex : RIPPAConvex :=
+  fun _ _ hU hL _ _ _ _ _ _ _ _ hX hball hf hmin hη hR hπ hδ h0 hp hsub hc1 hc2 =>
+    ⟨fun t => rippa_convex hU hL hX hball hf hmin hη hR hπ hδ h0 hp hsub hc1 hc2 t,
+      fun _ hN => rippa_convex_average hU hL hX hball hf hmin hη hR hπ hδ h0 hp hsub hc1 hc2
+        hN⟩
+
+theorem rippa_min_stronglyConvex : RIPPAStronglyConvex :=
+  fun _ _ hU hL _ _ _ _ _ _ _ _ _ hX hball hf hmin hη hR hμ hπ hδ h0 hp hsub hc1 hc2 t =>
+    ⟨rippa_stronglyConvex hU hL hX hball hf hmin hη hR hμ hπ hδ h0 hp hsub hc1 hc2 t,
+      fun hμ0 hR0 _ hε ht => rippa_stronglyConvex_complexity hU hL hX hball hf hmin hη hR0 hμ0
+        hπ hδ h0 hp hsub hc1 hc2 hε ht⟩
 -- DOCS_END_MAIN
 
 end Lemmata.RiemannianGD

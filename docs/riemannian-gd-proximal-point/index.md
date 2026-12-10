@@ -10,14 +10,16 @@ numbering:
 :::{note}
 This entry formalizes results of the paper *Convergence and Trade-Offs in Riemannian Gradient
 Descent and Riemannian Proximal Point* by David Martínez-Rubio, Christophe Roux and Sebastian
-Pokutta [@martinezrubio2024convergence]. This first part covers Riemannian gradient descent:
-Theorem 1 (with the step size $1/L$ the iterates stay in a ball of radius $\varphi R \zeta_R$
-around the minimizer), Proposition 2 (the rates that follow), Theorem 3 (the step size
-$1/(\zeta L)$ and the radius $\sqrt{3/2}\, R$) and Theorem 4 (the subgradient method). The
+Pokutta [@martinezrubio2024convergence]. For Riemannian gradient descent: Theorem 1 (with the
+step size $1/L$ the iterates stay in a ball of radius $\varphi R \zeta_R$ around the
+minimizer), Proposition 2 (the rates that follow), Theorem 3 (the step size $1/(\zeta L)$ and
+the radius $\sqrt{3/2}\, R$) and Theorem 4 (the subgradient method). For the proximal point
+method: Proposition 6 (the exact method never moves away from a minimizer) and Theorem 7 (the
+inexact method), the latter for variational inequalities and for minimization. The
 $O$-notation of the paper is replaced by explicit bounds. The entry builds on
 [Riemannian optimization: the core](../riemannian-optimization-core/index.md). The manifolds of
-the paper are replaced by geodesic spaces that satisfy the upper cosine inequality; that the
-manifolds of the paper satisfy it is a theorem of Riemannian geometry, which the core states
+the paper are replaced by geodesic spaces that satisfy the cosine inequalities; that the
+manifolds of the paper satisfy them is a theorem of Riemannian geometry, which the core states
 and does not prove. Numbers refer to the arXiv version.
 :::
 
@@ -55,15 +57,55 @@ $c = \varphi$. The constant $C = 8$ gives $c = 4 + \sqrt{17} \approx 8.12$ and t
 $O(L R^2/\varepsilon)$ of Proposition 2, for functions that are smooth on this larger ball
 ([](#cor-riemannian-gd-proximal-point-hyperbolic)).
 
+**Proof of Theorem 3.** The proof says that $C - 1 + \zeta$ is increasing in $\zeta$ with the
+limit $3/2$, for $C = \zeta^2/(2\zeta - 1)$. This holds for $(C - 1 + \zeta)/\zeta$, which is
+what the estimate uses.
+
 **Theorem 4.** The statement omits the hypothesis that $f$ is g-convex in the ball, which the
 sentence before the theorem has and the proof uses. In the proof the induction hypothesis is
 written as $d(x_t, x^\ast) \le R$ and the constant as $\zeta_R$. The induction gives
 $d(x_t, x^\ast) \le \sqrt2 R$, so the constant has to be $\zeta_{\sqrt2 R}$, as in the step size
 of the statement.
 
-**Proof of Theorem 3.** The proof says that $C - 1 + \zeta$ is increasing in $\zeta$ with the
-limit $3/2$, for $C = \zeta^2/(2\zeta - 1)$. This holds for $(C - 1 + \zeta)/\zeta$, which is
-what the estimate uses.
+**Proof of Proposition 6.** The last step drops the term
+$-\tfrac12 \delta_{2R}\, d(z_{t+1}, z_t)^2$ as negative. It is negative only if
+$\delta_{2R} \ge 0$, that is $2 R \sqrt{\kappa_{\max}} \le \pi/2$ if $\kappa_{\max} \gt 0$. This is
+not among the hypotheses. On a sphere of curvature $\kappa_{\max}$ it is automatic, because a
+uniquely geodesic subset of a sphere contains no closed hemisphere. In general it is not. A
+rotationally symmetric plane whose curvature lies in $[-\kappa, \kappa]$, is $\kappa$ at the
+centre and is $-\kappa$ outside the disc of radius $1/(4 \sqrt{\kappa})$ around the centre has no
+conjugate points, by a comparison argument for the Riccati equation along its geodesics. So it
+is uniquely geodesic, and it contains balls of every radius. This example is an argument on
+paper, supported by a numerical integration of the Jacobi equation; it is not formalized, and
+it does not refute the proposition. Theorem 7 uses Proposition 6 at its iterates, and its second
+criterion can be met by a point $z_{t+1} \ne z_t$ only if $\delta_{5R} \ge 0$. Here
+Proposition 6 assumes $\delta_{2R} \ge 0$ and Theorem 7 assumes $\delta_{5R} \ge 0$
+([](#prop-riemannian-gd-proximal-point-rppa-monotone),
+[](#thm-riemannian-gd-proximal-point-rippa-variational)).
+
+**Theorem 7, saddle point problems.** The theorem states that for a saddle point problem the
+output $(\bar x, \bar y)$ of the method is an $\varepsilon$-saddle point. The proof bounds
+$f(\bar x, y^\ast) - f(x^\ast, \bar y)$, the gap against the saddle point $(x^\ast, y^\ast)$
+alone. An $\varepsilon$-saddle point has to satisfy
+$f(\bar x, y) - f(x, \bar y) \le \varepsilon$ for all comparators $(x, y)$: in a set
+$\mathcal{X}$ in the preliminaries of the paper, in the whole space in its Definition 15. With
+comparators in the whole space the claim is false. For $f(x, y) = \langle x, y \rangle$ on
+$\mathbb{R}^n \times \mathbb{R}^n$ the exact method is $z_{t+1} = A z_t$ with the invertible
+linear map $A (x, y) = (x - \eta y, y + \eta x)/(1 + \eta^2)$ of norm $(1 + \eta^2)^{-1/2}$. The
+average of $z_1, \dots, z_N$ is the image of $z_0$ under
+$\tfrac1N A (I - A^N)(I - A)^{-1}$, which is invertible, so the average $(\bar x, \bar y)$ is
+not zero when $z_0 \ne 0$, and then
+$\sup_y f(\bar x, y) - \inf_x f(x, \bar y) = \infty$. With comparators in a bounded set the
+claim is not established by the proof. For $\kappa_{\max} \le 0$ the bound against a comparator
+([](#prop-riemannian-gd-proximal-point-rippa-comparator)) is the estimate that such a claim
+needs, with a constant that depends on the set. The saddle point case is not formalized in this
+entry yet, and the example is a computation.
+
+**Proof of Theorem 7.** In the case $\mu = 0$, the three displays that follow the bound
+$d(z_{t+1}, z^\ast)^2 \le 2 R^2$ have the inner product
+$\langle v_{t+1}, \operatorname{Log}_{z_{t+1}}(z^\ast) \rangle$ where its negative is meant:
+g-convexity gives
+$f(x_{t+1}) - f(x^\ast) \le -\langle v_{t+1}, \operatorname{Log}_{x_{t+1}}(x^\ast) \rangle$.
 
 **Remark 12.** The display has the factor $-\eta + L \eta^2$. It should be
 $-\eta + L \eta^2/2$, which is negative exactly for $\eta \lt 2/L$, as the remark says.
@@ -502,6 +544,287 @@ geodesic average is $\bar x_0 = x_0$ and
 $\bar x_{t+1} = \gamma_{\bar x_t x_{t+1}}(1/(t + 2))$, the point of the geodesic from
 $\bar x_t$ to $x_{t+1}$ at the parameter $1/(t+2)$.
 
+## The proximal point method
+
+The proximal point method replaces the gradient step by the solution of a regularized problem:
+$z_{t+1}$ is a proximal point of $z_t$, a minimizer of $y \mapsto f(y) + \tfrac{1}{2\eta}
+d(y, z_t)^2$. The function need not be smooth, and $\eta \gt 0$ is arbitrary. For an upper
+curvature bound $\kappa_{\max} \le 0$ the proximal map does not increase distances
+([core](../riemannian-optimization-core/index.md)), so the distance from the iterates to every
+minimizer does not increase. In positive curvature the proximal map can increase distances;
+the paper recalls an example on the sphere in its Remark 16. It shows that the distance to a
+minimizer still does not increase.
+
+In this section and the next, $M$ satisfies the upper cosine inequality for $\kappa_{\min}$ and
+the lower cosine inequality for $\kappa_{\max}$,
+
+$$
+\delta_D\, d(x, y)^2 + d(x, p)^2 - d(y, p)^2 \le 2 \langle \log_x y, \log_x p \rangle ,
+\qquad \delta_r = r \sqrt{\kappa_{\max}}\, \cot\bigl(r \sqrt{\kappa_{\max}}\bigr)
+$$
+
+for $\kappa_{\max} \gt 0$, and $\delta_r = 1$ for $\kappa_{\max} \le 0$; here $D$ bounds the
+distance from $p$ along the geodesic from $x$ to $y$, and $D \sqrt{\kappa_{\max}} \lt \pi$ if
+$\kappa_{\max} \gt 0$. Proximal points are taken over a geodesically convex set $X$, which may
+be the whole space; a point $p \in X$ is a proximal point of $z$ if it minimizes
+$f + \tfrac{1}{2\eta} d(\cdot, z)^2$ over $X$.
+
+```{prf:proposition} The exact proximal point method
+:label: prop-riemannian-gd-proximal-point-rppa-monotone
+:enumerator: 6
+
+Let $f$ be geodesically convex on the geodesically convex set $X$, and let $z^\ast \in X$
+minimize $f$ over $X$. Let $z_{t+1}$ be a proximal point of $z_t$ for all $t$, and let
+$d(z_0, z^\ast) \le R$, where $\delta_{2R} \ge 0$, and $2 R \sqrt{\kappa_{\max}} \lt \pi$ if
+$\kappa_{\max} \gt 0$. Then for all $t$
+
+$$
+d(z_{t+1}, z^\ast) \le d(z_t, z^\ast) \le R .
+$$
+```
+
+```{prf:proposition} The rate of the exact proximal point method
+:label: prop-riemannian-gd-proximal-point-rppa-rate
+:nonumber:
+
+In the same situation, let $z_0 \in X$ and let $f$ be strongly geodesically convex on $X$ with
+modulus $\mu \ge 0$. Then for all $t$
+
+$$
+2 \eta\, (f(z_{t+1}) - f(z^\ast)) + (1 + \eta \mu)\, d(z_{t+1}, z^\ast)^2 \le d(z_t, z^\ast)^2
+$$
+
+and
+
+$$
+2 \eta\, t\, (f(z_t) - f(z^\ast)) + d(z_t, z^\ast)^2 \le d(z_0, z^\ast)^2 .
+$$
+```
+
+Let $p$ be a proximal point of $z$. By the optimality condition of the proximal problem
+([core](../riemannian-optimization-core/index.md)), which uses the upper cosine inequality,
+the vector $\tfrac1\eta \log_p z$ is a subgradient of $f$ at $p$ with modulus $\mu$, so
+
+$$
+f(p) - f(z^\ast) + \frac{\mu}{2}\, d(p, z^\ast)^2
+  \le \frac1\eta \langle -\log_p z, \log_p z^\ast \rangle .
+$$
+
+A proximal point is not farther from $z$ than a minimizer, $d(p, z) \le d(z^\ast, z)$, so the
+geodesic from $p$ to $z$ stays within distance $2\, d(z, z^\ast)$ of $z^\ast$, and the lower
+cosine inequality at $p$ gives
+
+$$
+2 \langle -\log_p z, \log_p z^\ast \rangle
+  \le d(z, z^\ast)^2 - d(p, z^\ast)^2 - \delta_{2R}\, d(p, z)^2 .
+$$
+
+The last term is dropped, which needs $\delta_{2R} \ge 0$. This gives the first inequality of
+the second proposition, and Proposition 6 is its consequence for $\mu = 0$. The function values
+decrease along the method, so the sum of the first inequalities bounds the last gap.
+
+## The inexact proximal point method
+
+In practice the proximal problem is solved up to an error. Algorithm 1 of the paper accepts a
+point $z_{t+1}$ with a subgradient $v_{t+1}$ of $f$ at $z_{t+1}$ if
+
+$$
+\begin{aligned}
+d(z_{t+1}, z_{t+1}^\ast)^2 & \le \tfrac14\, d(z_t, z_{t+1}^\ast)^2 , \\
+\|\eta\, v_{t+1} - \log_{z_{t+1}} z_t\|^2 & \le \Delta_{t+1}\, \delta_{5R}\, d(z_{t+1}, z_t)^2 ,
+\end{aligned}
+$$
+
+where $z_{t+1}^\ast$ is the exact proximal point of $z_t$, and $\Delta_{t+1} = (t + 2)^{-2}$ or,
+for a $\mu$-strongly convex problem, $\Delta_{t+1} = \eta \mu/2$. For the exact proximal point
+the vector $\eta\, v_{t+1} - \log_{z_{t+1}} z_t$ is zero. The first criterion keeps the new
+point in a ball in which the constant $\delta$ is under control; the second is the one that
+drives the convergence.
+
+```{prf:lemma} An inexact proximal step
+:label: lem-riemannian-gd-proximal-point-prox-step-inexact
+:nonumber:
+
+Let $z$, $z'$, $z^\ast$ be points and $w \in T_{z'} M$. Let $D$ bound the distance from
+$z^\ast$ along the geodesic from $z'$ to $z$, with $D \sqrt{\kappa_{\max}} \lt \pi$ if
+$\kappa_{\max} \gt 0$. Let $0 \le \beta \le \delta_D$, $\Delta \ge 0$ and
+$\|\eta\, w - \log_{z'} z\|^2 \le \Delta \beta\, d(z', z)^2$. Then
+
+$$
+2 \eta\, \langle -w, \log_{z'} z^\ast \rangle \le d(z, z^\ast)^2 - (1 - \Delta)\, d(z', z^\ast)^2 .
+$$
+```
+
+With $r = \eta w - \log_{z'} z$, the left side is
+$-2 \langle \log_{z'} z, \log_{z'} z^\ast \rangle - 2 \langle r, \log_{z'} z^\ast \rangle$. The
+lower cosine inequality bounds the first term by
+$d(z, z^\ast)^2 - d(z', z^\ast)^2 - \delta_D\, d(z', z)^2$, and Young's inequality bounds the
+second by $\beta\, d(z', z)^2 + \Delta\, d(z', z^\ast)^2$.
+
+The lemma does not mention a function. The function enters through a lower bound for
+$\langle -w, \log_{z'} z^\ast \rangle$, and this is the form in which the paper treats
+minimization and saddle point problems together.
+
+```{prf:theorem} The inexact method for a variational inequality
+:label: thm-riemannian-gd-proximal-point-rippa-variational
+:enumerator: 7
+
+Let $z^\ast$ be a point with $d(z_0, z^\ast) \le R$, where $\delta_{5R} \ge 0$, and
+$5 R \sqrt{\kappa_{\max}} \lt \pi$ if $\kappa_{\max} \gt 0$. Let $\eta \ge 0$, and for all $t$
+let $p_t$ be a point with
+
+$$
+d(p_t, z_t) \le d(z^\ast, z_t) \qquad \text{and} \qquad
+\langle \log_{p_t} z_t, \log_{p_t} z^\ast \rangle \le 0 ,
+$$
+
+let $w_t \in T_{z_{t+1}} M$ with
+
+$$
+d(z_{t+1}, p_t) \le \tfrac12\, d(z_t, p_t) \qquad \text{and} \qquad
+\|\eta\, w_t - \log_{z_{t+1}} z_t\|^2 \le \frac{\delta_{5R}}{(t + 2)^2}\, d(z_{t+1}, z_t)^2 ,
+$$
+
+and let $g_t$ be a number with
+$0 \le g_t \le \langle -w_t, \log_{z_{t+1}} z^\ast \rangle$ whenever
+$d(z_{t+1}, z^\ast) \le 5 R$. Then for all $t$
+
+$$
+d(z_t, z^\ast)^2 \le 2 R^2 \qquad \text{and} \qquad
+2 \eta\, (g_0 + \dots + g_{t-1}) + d(z_t, z^\ast)^2 \le 3 R^2 .
+$$
+```
+
+```{prf:theorem} The inexact method for a variational inequality, strongly monotone case
+:label: thm-riemannian-gd-proximal-point-rippa-variational-strongly
+:enumerator: 7
+
+In the same situation, let $\mu \ge 0$, let the second criterion hold with $\eta \mu/2$ in
+place of $(t + 2)^{-2}$, and let $g_t \ge 0$ and
+$g_t + \tfrac{\mu}{2} d(z_{t+1}, z^\ast)^2 \le \langle -w_t, \log_{z_{t+1}} z^\ast \rangle$
+whenever $d(z_{t+1}, z^\ast) \le 5 R$. Then for all $t$
+
+$$
+2 \eta\, g_t + \Bigl( 1 + \frac{\eta \mu}{2} \Bigr) d(z_{t+1}, z^\ast)^2 \le d(z_t, z^\ast)^2
+\qquad \text{and} \qquad
+d(z_t, z^\ast)^2 \le \frac{d(z_0, z^\ast)^2}{(1 + \eta \mu/2)^t} .
+$$
+```
+
+The points $p_t$ stand for the exact proximal points: both of their properties hold for the
+proximal point of $z_t$ and a minimizer $z^\ast$. They imply
+$d(p_t, z^\ast) \le d(z_t, z^\ast)$ as in Proposition 6, and with the first criterion
+$d(z_{t+1}, z^\ast) \le \tfrac32 d(z_t, z^\ast)$. So if $d(z_t, z^\ast)^2 \le 2 R^2$, the
+geodesic from $z_{t+1}$ to $z_t$ stays within distance
+$(2 + \tfrac32) \sqrt2 R \le 5 R$ of $z^\ast$, the lemma applies with $D = 5R$ and
+$\beta = \delta_{5R}$, and
+
+$$
+2 \eta\, g_t + (1 - \Delta_{t+1})\, d(z_{t+1}, z^\ast)^2 \le d(z_t, z^\ast)^2 .
+$$
+
+For $\Delta_{t+1} = (t + 2)^{-2}$ the products of the factors $1/(1 - \Delta_{i+1})$ are at
+most $2$ and the sum of the $\Delta_{i+1}$ is at most $1$
+([core](../riemannian-optimization-core/index.md)). The first fact gives
+$d(z_t, z^\ast)^2 \le 2 R^2$ by induction, and then the sum of the inequalities gives
+$2 \eta \sum_{i \lt t} g_i + d(z_t, z^\ast)^2 \le R^2 + 2 R^2 \sum_i \Delta_{i+1} \le 3 R^2$.
+In the strongly monotone case the inequality has the additional term
+$\eta \mu\, d(z_{t+1}, z^\ast)^2$ on the left, and $\Delta_{t+1} = \eta \mu/2$ leaves the factor
+$1 + \eta \mu/2$.
+
+```{prf:proposition} The inexact method for nonpositive curvature
+:label: prop-riemannian-gd-proximal-point-rippa-nonpos
+:nonumber:
+
+Let $\kappa_{\max} \le 0$. Then the conclusions of the two theorems hold without the points
+$p_t$ and the first criterion, with the second criterion in the form
+$\|\eta\, w_t - \log_{z_{t+1}} z_t\|^2 \le \Delta_{t+1}\, d(z_{t+1}, z_t)^2$, and with the
+conditions on $g_t$ for all $t$.
+```
+
+```{prf:proposition} A bound against any comparator
+:label: prop-riemannian-gd-proximal-point-rippa-comparator
+:nonumber:
+
+Let $\kappa_{\max} \le 0$ and $\eta \ge 0$, and let
+$\|\eta\, w_t - \log_{z_{t+1}} z_t\|^2 \le (t + 2)^{-2}\, d(z_{t+1}, z_t)^2$ for all $t$. Let $c$
+be any point, let $d(z_t, c) \le B$ for all $t$, and let $h_t$ be numbers, of any sign, with
+$h_t \le \langle -w_t, \log_{z_{t+1}} c \rangle$. Then for all $t$
+
+$$
+2 \eta\, (h_0 + \dots + h_{t-1}) + d(z_t, c)^2 \le d(z_0, c)^2 + B^2 .
+$$
+```
+
+For $\kappa_{\max} \le 0$ the constant $\delta$ is $1$ on every ball, so the lemma needs no
+bound on distances; the paper notes this in its proof of Proposition 9. The lemma also holds
+for every point in place of $z^\ast$, which gives the second proposition: a comparator $c$ need
+not be a solution, but then the sequence is not known to approach it, and the bound $B$ takes
+the place of $2 R^2$.
+
+For minimization, $w_t$ is a subgradient of $f$ at $z_{t+1}$ and $g_t$ is the gap.
+
+```{prf:theorem} The inexact method for minimization
+:label: thm-riemannian-gd-proximal-point-rippa-convex
+:enumerator: 7
+
+Let $X$ be a geodesically convex set that contains the closed ball of radius $5R$ around
+$z^\ast$, let $f$ be geodesically convex on $X$, and let $z^\ast$ minimize $f$ over $X$. Let
+$\eta \gt 0$ and $d(z_0, z^\ast) \le R$, where $\delta_{5R} \ge 0$, and
+$5 R \sqrt{\kappa_{\max}} \lt \pi$ if $\kappa_{\max} \gt 0$. For all $t$ let $p_t$ be a proximal
+point of $z_t$ and $w_t$ a subgradient of $f$ at $z_{t+1}$ on $X$, with
+
+$$
+d(z_{t+1}, p_t) \le \tfrac12\, d(z_t, p_t) \qquad \text{and} \qquad
+\|\eta\, w_t - \log_{z_{t+1}} z_t\|^2 \le \frac{\delta_{5R}}{(t + 2)^2}\, d(z_{t+1}, z_t)^2 .
+$$
+
+Then for all $t$
+
+$$
+d(z_t, z^\ast)^2 \le 2 R^2 \qquad \text{and} \qquad
+2 \eta \sum_{i=1}^{t} (f(z_i) - f(z^\ast)) + d(z_t, z^\ast)^2 \le 3 R^2 ,
+$$
+
+and for $N \ge 1$ the uniform geodesic average $\bar z$ of $z_1, \dots, z_N$ satisfies
+
+$$
+f(\bar z) - f(z^\ast) \le \frac{3 R^2}{2 \eta N} .
+$$
+```
+
+```{prf:theorem} The inexact method for minimization, strongly convex case
+:label: thm-riemannian-gd-proximal-point-rippa-strongly-convex
+:enumerator: 7
+
+In the same situation, let $\mu \ge 0$, let $w_t$ be a subgradient of $f$ at $z_{t+1}$ with
+modulus $\mu$ on the ball of radius $\sqrt2 R$ around $z^\ast$, and let the second criterion
+hold with $\eta \mu/2$ in place of $(t + 2)^{-2}$. Then for all $t$
+
+$$
+d(z_{t+1}, z^\ast)^2 \le \frac{d(z_t, z^\ast)^2}{1 + \eta \mu/2}
+\qquad \text{and} \qquad
+d(z_t, z^\ast)^2 \le \frac{R^2}{(1 + \eta \mu/2)^t} .
+$$
+
+If $\mu \gt 0$, $R \gt 0$ and $\varepsilon \gt 0$, then $d(z_t, z^\ast)^2 \le \varepsilon$ for
+all
+
+$$
+t \ge \Bigl( 1 + \frac{2}{\eta \mu} \Bigr) \ln \frac{R^2}{\varepsilon} .
+$$
+```
+
+Both are the theorems for a variational inequality with $g_t = f(z_{t+1}) - f(z^\ast)$: the
+subgradient inequality at $z_{t+1}$ for the point $z^\ast$ is the condition on $g_t$, the
+proximal points have the two properties by the core, and the average is handled by Jensen's
+inequality for geodesic averages. For a saddle point problem $\min_x \max_y f(x, y)$ on a
+product of two spaces, with the distance $d(z, z')^2 = d(x, x')^2 + d(y, y')^2$ for
+$z = (x, y)$, the vector $w_t$ is the pair of a subgradient of $f(\cdot, y_{t+1})$ at $x_{t+1}$
+and a subgradient of $-f(x_{t+1}, \cdot)$ at $y_{t+1}$, and
+$g_t = f(x_{t+1}, y^\ast) - f(x^\ast, y_{t+1})$. The core has no products of geodesic spaces
+yet, so this case is not stated formally here.
+
 :::{admonition} Stronger than the paper
 :class: tip
 
@@ -519,6 +842,15 @@ $\bar x_t$ to $x_{t+1}$ at the parameter $1/(t+2)$.
   every step, which gives $(\zeta L/\mu) \ln(L R^2/(2 \varepsilon))$ steps
   ([](#thm-riemannian-gd-proximal-point-zeta-steps)). The argument of the paper, by restarts,
   gives $\lceil 3 \zeta L/\mu \rceil \lceil \log_2(L R^2/\varepsilon) \rceil$ steps.
+- **Proposition 6.** For the exact method the entry also proves the rate of the last iterate,
+  $f(z_t) - f(z^\ast) \le d(z_0, z^\ast)^2/(2 \eta t)$, and the contraction factor
+  $1/(1 + \eta \mu)$ under strong convexity
+  ([](#prop-riemannian-gd-proximal-point-rppa-rate)). The paper obtains the rates of the exact
+  method from Theorem 7: for the average of the iterates, and with the factor
+  $1/(1 + \eta \mu/2)$.
+- **Theorem 7.** The gap of the average is at most $3 R^2/(2 \eta N)$
+  ([](#thm-riemannian-gd-proximal-point-rippa-convex)); the proof in the paper gives
+  $3 R^2/(\eta N)$, with the sum of the tolerances bounded by $2$ where it is at most $1$.
 :::
 
 :::{note}
@@ -556,21 +888,40 @@ $\bar x_t$ to $x_{t+1}$ at the parameter $1/(t+2)$.
   first $N$ steps only.
 - *Hyperbolic space.* The statements of Theorem 1 and Proposition 2 for hyperbolic space are
   replaced by statements with a hypothesis on the initial gap; see the errata.
+- *Proximal points.* The paper defines the proximal point as the minimizer over the manifold,
+  for functions with values in $\mathbb{R} \cup \{+\infty\}$, and notes that it exists in its
+  setting. Here functions are real-valued, proximal points are taken over a geodesically convex
+  set $X$, and the statements are about sequences whose terms are proximal points; their
+  existence is not proved. In Theorem 7 the exact proximal points $p_t$ and the subgradients
+  $w_t$ are part of the data.
+- *Positive curvature.* Proposition 6 has the hypothesis $\delta_{2R} \ge 0$ and Theorem 7 the
+  hypothesis $\delta_{5R} \ge 0$, which the paper does not state; see the errata. For
+  $\kappa_{\max} \le 0$ both hold. The paper remarks in its preliminaries that in positive
+  curvature the radii of the balls it assumes may be restricted.
+- *Saddle point problems.* The paper states Proposition 6 and Theorem 7 for minimization and
+  for saddle point problems on a product of two manifolds. Here Theorem 7 is proved for a
+  variational inequality on one geodesic space and specialized to minimization; Proposition 6
+  is for minimization. The specialization to saddle point problems needs products of geodesic
+  spaces and is not formalized yet.
 - *Additions.* The proposition on monotone distances
-  ([](#prop-riemannian-gd-proximal-point-fejer)) is not in the paper.
+  ([](#prop-riemannian-gd-proximal-point-fejer)), the rate of the exact proximal point method
+  ([](#prop-riemannian-gd-proximal-point-rppa-rate)) and the bound against a comparator
+  ([](#prop-riemannian-gd-proximal-point-rippa-comparator)) are not in the paper.
 :::
 
 ## Coverage
 
-This part covers the results of the paper on gradient descent: Theorem 1, Proposition 2,
-Theorem 3 and Theorem 4, and Remark 12 through the descent of a gradient step. Of the
-auxiliary results of the paper, Proposition 20, Lemmas 17, 24, 25, 27 and 29 and
-Corollaries 26 and 28 are in the [core](../riemannian-optimization-core/index.md), in the
-forms stated there and Lemma 29 for minimization only; Lemma 21, Remark 22 and Lemma 23 are
-the comparison inequalities that the core takes as hypotheses. Not covered
-yet: the composite method (Proposition 5), the proximal point method and its inexact version
-(Proposition 6, Theorem 7), their implementations (Propositions 8 and 9, Lemma 14), the Moreau
-envelope (Lemma 10, Theorem 11, Proposition 19), and the reduction of Remark 13.
+Covered: the results of the paper on gradient descent (Theorem 1, Proposition 2, Theorem 3,
+Theorem 4, and Remark 12 through the descent of a gradient step), and on the proximal point
+method for minimization (Proposition 6, Theorem 7), with Theorem 7 also in the form for
+variational inequalities. Of the auxiliary results of the paper, Proposition 20, Lemmas 17,
+24, 25, 27 and 29 and Corollaries 26 and 28 are in the
+[core](../riemannian-optimization-core/index.md), in the forms stated there and Lemma 29 for
+minimization only; Lemma 21, Remark 22 and Lemma 23 are the comparison inequalities that the
+core takes as hypotheses. Not covered yet: the saddle point case of Proposition 6 and
+Theorem 7, the composite method (Proposition 5), the implementations of the inexact method
+(Propositions 8 and 9, Lemma 14), the Moreau envelope (Lemma 10, Theorem 11, Proposition 19),
+and the reduction of Remark 13.
 
 ## The formal statements at a glance
 
