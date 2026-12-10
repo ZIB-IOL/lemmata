@@ -11,12 +11,15 @@ numbering:
 This entry does not formalize one paper. It constructs the model spaces of constant curvature as
 geodesic spaces in the sense of
 [Riemannian optimization: the core](../riemannian-optimization-core/index.md), so that the
-results of the core and of the entries built on it apply to spaces that are not flat. This
-first part constructs hyperbolic space of curvature $-1$ in the hyperboloid model
+results of the core and of the entries built on it apply to spaces that are not flat. It
+constructs hyperbolic space of curvature $-1$ in the hyperboloid model
 [@ratcliffe2019foundations, Chapter 3; @bridson1999metric, Chapter I.2], over an arbitrary real
 inner product space, with its distance, logarithm, exponential map, geodesics and parallel
-transport, and proves the hyperbolic law of cosines. The comparison inequalities of the core for
-this space, the spaces of other curvatures and the sphere are the subject of later parts.
+transport, and proves the hyperbolic law of cosines. It then proves for this space the three
+comparison inequalities that the core takes as hypotheses. One of them is the trigonometric
+distance bound of Zhang and Sra [@zhang2016first, Lemma 18 and Corollary 19 of the arXiv
+version], which is proved here in another way. The spaces of other curvatures and the sphere
+are the subject of later parts.
 :::
 
 The core proves its results for a *geodesic space*: a metric space $M$ with an inner product
@@ -24,7 +27,9 @@ space $T_x M$ at every point, a logarithm $\log_x \colon M \to T_x M$, points $\
 geodesics and isometries $\Gamma_x^y \colon T_x M \to T_y M$, subject to eight laws. The only
 geodesic space that the core constructs is Euclidean space. This entry constructs hyperbolic
 space, the simplest space of negative curvature, and with it the laws become theorems about
-explicit formulas.
+explicit formulas. The results of the core on optimization assume, in addition, three
+*comparison inequalities* with constants that depend on bounds for the curvature. For
+hyperbolic space they are proved in the last section.
 
 Throughout, $V$ is a real inner product space. Its dimension is arbitrary and may be infinite;
 for $V = \mathbb{R}^n$ the space constructed here is the hyperbolic space of dimension $n$.
@@ -345,15 +350,183 @@ $y = \cosh a \cdot x + \tfrac{\sinh a}{a} \operatorname{Log}_x y$ and
 $p = \cosh b \cdot x + \tfrac{\sinh b}{b} \operatorname{Log}_x p$. For $a = 0$ the quotient
 $\sinh a / a$ is zero in Lean, and so is the logarithm of $y$.
 
+## The comparison inequalities
+
+The core takes three inequalities as hypotheses on a geodesic space: the upper cosine
+inequality for a lower curvature bound, the lower cosine inequality for an upper curvature
+bound, and the Hessian bound for both. For a Riemannian manifold they follow from comparison
+theorems of Riemannian geometry, which are not available in Mathlib. For hyperbolic space they are
+proved here, from the formulas of the previous sections. The constant of curvature $-1$ at the
+distance $r$ is $\zeta_r = r \coth r$, with $\zeta_0 = 1$.
+
+```{prf:theorem} The upper cosine inequality
+:label: thm-constant-curvature-spaces-cosine-upper
+:nonumber:
+
+Hyperbolic space satisfies the upper cosine inequality of the core for the curvature $-1$: for
+all points $x$, $y$, $p$,
+
+$$
+2 \langle \log_x y, \log_x p \rangle
+  \le \zeta_{d(x, p)}\, d(x, y)^2 + d(x, p)^2 - d(y, p)^2 .
+$$
+```
+
+```{prf:theorem} The lower cosine inequality
+:label: thm-constant-curvature-spaces-cosine-lower
+:nonumber:
+
+Hyperbolic space satisfies the lower cosine inequality of the core for the curvature $-1$: for
+all points $x$, $y$, $p$,
+
+$$
+d(x, y)^2 + d(x, p)^2 - d(y, p)^2 \le 2 \langle \log_x y, \log_x p \rangle .
+$$
+```
+
+```{prf:theorem} The Hessian bound
+:label: thm-constant-curvature-spaces-hessian-bound
+:nonumber:
+
+Hyperbolic space satisfies the Hessian bound of the core for the curvature bounds $-1$ and
+$-1$: for all points $x$, $y$, $p$ and every $D$ with $d(p, \gamma_{xy}(t)) \le D$ for
+$t \in [0, 1]$,
+
+$$
+\Bigl\| \Gamma_y^x \log_y p - \log_x p + \frac{\zeta_D + 1}{2} \log_x y \Bigr\|
+  \le \frac{\zeta_D - 1}{2}\, d(x, y) .
+$$
+```
+
+```{prf:theorem} The curvature bounds of hyperbolic space
+:label: thm-constant-curvature-spaces-curvature-bounds
+:nonumber:
+
+For all real numbers $\kappa_{\min} \le -1 \le \kappa_{\max}$, hyperbolic space satisfies the
+three comparison inequalities of the core for the curvature bounds $\kappa_{\min}$ and
+$\kappa_{\max}$.
+```
+
+So every theorem of the core, and of the entries built on it, that assumes comparison
+inequalities for bounds $\kappa_{\min} \le -1$ and $\kappa_{\max} \ge -1$ holds in hyperbolic
+space of every dimension without a geometric hypothesis. The last theorem follows from the
+first three, because the inequalities become weaker when $\kappa_{\min}$ decreases and
+$\kappa_{\max}$ increases ([core](../riemannian-optimization-core/index.md)). For
+$\kappa_{\max} = 0$ the second inequality says that hyperbolic space is a space of nonpositive
+curvature in the sense of comparison geometry.
+
+For real numbers the two cosine inequalities are a statement about the law of cosines.
+
+```{prf:theorem} The trigonometric distance bound
+:label: thm-constant-curvature-spaces-trigonometric-bound
+:nonumber:
+
+Let $\kappa \lt 0$ and $s = \sqrt{-\kappa}$. Let $a, b, c \ge 0$ and $k \in [-1, 1]$ with
+
+$$
+\cosh(s c) = \cosh(s a) \cosh(s b) - \sinh(s a) \sinh(s b)\, k .
+$$
+
+Then
+
+$$
+a^2 + b^2 - 2 a b k \le c^2 \le \zeta_b\, a^2 + b^2 - 2 a b k ,
+\qquad \zeta_b = s b \coth(s b) .
+$$
+```
+
+The equation is the law of cosines of the hyperbolic plane of curvature $\kappa$, for a
+triangle with the sides $a$, $b$, $c$ and the angle of cosine $k$ between the sides $a$ and
+$b$. The upper bound is the trigonometric distance bound of Zhang and Sra: their Lemma 18 for
+$\kappa = -1$ and their Corollary 19 for $\kappa \lt 0$, which by the comparison theorem of
+Toponogov give their Lemma 6 for spaces of curvature at least $\kappa$ [@zhang2016first]. The
+lower bound says that the third side of a hyperbolic triangle is at least as long as in the
+Euclidean triangle with the same two sides and the same angle.
+
+**The frame of a line.** Let $x \ne y$, $a = d(x, y)$ and
+$u = \operatorname{Log}_x y / a$, so that the geodesic from $x$ to $y$ is the line
+$\ell(s) = \cosh s \cdot x + \sinh s \cdot u$ for $0 \le s \le a$. Write
+
+$$
+p = \alpha\, x + \beta\, u + n , \qquad \alpha = -\langle x, p \rangle_L = \cosh d(x, p) , \quad
+\beta = \langle u, p \rangle_L ,
+$$
+
+with $n$ orthogonal to $x$ and $u$, and $m^2 = \langle n, n \rangle_L = \alpha^2 - \beta^2 - 1$.
+The number $m$ is the hyperbolic sine of the distance from $p$ to the line. The distance
+$\rho(s)$ from $p$ to $\ell(s)$ has
+$\cosh \rho(s) = C(s) = \alpha \cosh s - \beta \sinh s$. With $\psi = \rho / \sinh \rho$ and
+$j = \psi\, C' = \tfrac12 (\rho^2)'$, the logarithm of $p$ at $\ell(s)$, transported to $x$
+along the line, is
+
+$$
+P_{\ell(s)}^x \bigl( \operatorname{Log}_{\ell(s)} p \bigr) = \psi(s)\, n - j(s)\, u .
+$$
+
+So the three inequalities for the points $x$, $y$, $p$ are statements about the two real
+functions $\psi$ and $j$ on $[0, a]$: the inner product
+$\langle \log_x y, \log_x p \rangle$ is $-a\, j(0)$, the squared distances are $\rho(0)^2$ and
+$\rho(a)^2$, and the vector in the Hessian bound is the increment over $[0, a]$ of
+$f(s) = \psi(s)\, n + (\tfrac{\zeta_D + 1}{2}\, s - j(s))\, u$.
+
+**The derivatives.** If $p$ is not on the line, then $m \gt 0$, $\rho \gt 0$, and
+
+$$
+\psi' = -F(\rho)\, C' , \qquad j' = 1 + F(\rho)\, m^2 , \qquad
+F(r) = \frac{r \cosh r - \sinh r}{\sinh^3 r} .
+$$
+
+The function $F$ is nonnegative, $F(r) \sinh^2 r = \zeta_r - 1$, and $F$ is decreasing. The
+last fact is the inequality $3 \sinh r \cosh r \le r\, (1 + 2 \cosh^2 r)$ for $r \ge 0$, a
+hyperbolic form of the Cusa–Huygens inequality; the derivative of the difference of its two
+sides is $4 \sinh r\, (r \cosh r - \sinh r) \ge 0$. Since $\sinh^2 \rho - m^2 = C'^2$, also
+$m^2 \le \sinh^2 \rho(s)$ for all $s$.
+
+**The cosine inequalities.** With $b = \rho(0) = d(x, p)$ these facts give
+$1 \le j' \le \zeta_b$. Where $\rho \le b$, $F(\rho)\, m^2 \le F(\rho) \sinh^2 \rho
+= \zeta_\rho - 1 \le \zeta_b - 1$. Where $\rho \ge b$, $F(\rho)\, m^2 \le F(b) \sinh^2 b
+= \zeta_b - 1$. Integrating $j' - 1 \ge 0$ and $j' - \zeta_b \le 0$ twice over $[0, a]$ gives
+
+$$
+a^2 \le \rho(a)^2 - \rho(0)^2 - 2 a\, j(0) \le \zeta_b\, a^2 ,
+$$
+
+which are the two cosine inequalities. The constant $\zeta$ is taken at the distance $d(x, p)$
+of the starting point, although the distance from $p$ can grow along the geodesic; this is what
+the monotonicity of $F$ is needed for.
+
+**The Hessian bound.** With $\bar c = (\zeta_D + 1)/2$ and $h = (\zeta_D - 1)/2$,
+
+$$
+\|f'\|^2 = F(\rho)^2 C'^2 m^2 + (\bar c - j')^2
+  = h^2 - F(\rho)\, m^2\, (\zeta_D - \zeta_\rho) \le h^2
+$$
+
+where $\rho \le D$, and the mean value inequality bounds the increment of $f$ over $[0, a]$ by
+$h\, a$.
+
+**A point on the line.** If $m = 0$, then $\alpha = \cosh s_0$ and $\beta = \sinh s_0$ for a
+real number $s_0$, $\rho(s) = |s - s_0|$ and $j(s) = s - s_0$, and the three inequalities hold
+by direct computation, the lower cosine inequality with equality.
+
+**Comparison with the proof of Zhang and Sra.** They fix $b$ and $k$, consider
+$g(a) = \cosh \sqrt{\zeta_b a^2 + b^2 - 2 a b k}$, show $g'' \ge g$, and compare $g$ with
+$\cosh c$, which as a function of $a$ solves $f'' = f$ with the same initial values. The proof
+here bounds the second derivative of the squared distance along the geodesic instead. It gives
+the lower cosine inequality and the Hessian bound by the same computation.
+
 ## Coverage
 
-Covered in this part: the hyperboloid model of hyperbolic space of curvature $-1$ over an
-arbitrary real inner product space, as a metric space and as a geodesic space of the core with an
-exponential map, with the formulas for the distance, the logarithm, the exponential map, the
-points of geodesics and the parallel transport, and the hyperbolic law of cosines.
+Covered: the hyperboloid model of hyperbolic space of curvature $-1$ over an arbitrary real
+inner product space, as a metric space and as a geodesic space of the core with an exponential
+map, with the formulas for the distance, the logarithm, the exponential map, the points of
+geodesics and the parallel transport, and the hyperbolic law of cosines; the three comparison
+inequalities of the core for this space; and the trigonometric distance bound for the
+hyperbolic plane of every negative curvature.
 
-Not covered yet: the three comparison inequalities of the core for hyperbolic space, the spaces
-of other curvatures, and the sphere. Not covered: that the space constructed here is a
+Not covered yet: the spaces of other curvatures as geodesic spaces, and the sphere. Not
+covered: the comparison inequalities for general Riemannian manifolds with bounded curvature,
+which need the comparison theorems of Rauch and Toponogov; that the space constructed here is a
 Riemannian manifold of constant sectional curvature $-1$ in the sense of differential geometry,
 for which Mathlib has no definition yet; the other models of hyperbolic space and its isometry
 group; and the relation to the upper half plane of Mathlib.

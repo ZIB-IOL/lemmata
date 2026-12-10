@@ -8,29 +8,31 @@ note: >-
   Constructs hyperbolic space of curvature $-1$ in the hyperboloid model [@ratcliffe2019foundations,
   Chapter 3; @bridson1999metric, Chapter I.2], over an arbitrary real inner product space, as a
   geodesic space in the sense of the shared entry on Riemannian optimization, with an exponential
-  map, and proves the hyperbolic law of cosines.
+  map, and proves the hyperbolic law of cosines and, for this space, the three comparison
+  inequalities that the shared entry takes as hypotheses. One of them is the trigonometric distance
+  bound of @zhang2016first (Lemma 18 and Corollary 19 of the arXiv version), proved in another way.
 abstract: >-
   The entries on Riemannian optimization prove their results for a geodesic space: a metric space
   with an inner product space at every point, a logarithm, points of geodesics and a parallel
-  transport, subject to eight laws. This entry constructs the model spaces of constant curvature as
-  such spaces. This first part constructs hyperbolic space of curvature $-1$ in the hyperboloid
-  model, over an arbitrary real inner product space $V$, so in every dimension. The points are the
-  vectors $x$ of $\mathbb{R} \times V$ with $\langle x, x \rangle_L = -1$ and positive time
-  coordinate, for the Minkowski form $\langle \xi, \eta \rangle_L = \langle \xi_s, \eta_s \rangle -
-  \xi_0 \eta_0$. The distance is $d(x, y) = \operatorname{arcosh}(-\langle x, y \rangle_L)$; the
-  triangle inequality is the Cauchy-Schwarz inequality in a tangent space. The tangent space at $x$,
-  the vectors orthogonal to $x$ with the Minkowski form, is identified with $V$ by the Lorentz boost
-  that takes the point $(1, 0)$ to $x$, so the tangent space at every point is $V$ itself. The
-  logarithm is $\operatorname{Log}_x y = \frac{d}{\sinh d}(y - \cosh d \cdot x)$, the exponential
-  map takes a tangent vector $\xi$ of length $r$ to $\cosh r \cdot x + \frac{\sinh r}{r} \xi$, the
-  geodesic from $x$ to $y$ is $\frac{\sinh((1-t)d)}{\sinh d} x + \frac{\sinh(td)}{\sinh d} y$, and
-  the parallel transport along it is $\xi \mapsto \xi + \frac{\langle y, \xi \rangle_L}{1 - \langle
-  x, y \rangle_L}(x + y)$. With these, hyperbolic space is a geodesic space with an exponential map:
-  the eight laws are proved, so every result of the core applies to it. The hyperbolic law of
-  cosines is proved in the form $\cosh d(y, p) = \cosh a \cosh b - \frac{\sinh a}{a} \frac{\sinh
-  b}{b} \langle \log_x y, \log_x p \rangle$ with $a = d(x, y)$ and $b = d(x, p)$. The comparison
-  inequalities of the core for this space, the spaces of other curvatures and the sphere are the
-  subject of later parts.
+  transport, subject to eight laws; and they assume three comparison inequalities with constants
+  that depend on bounds for the curvature. This entry constructs model spaces of constant curvature
+  as such spaces and proves the inequalities for them. It constructs hyperbolic space of curvature
+  $-1$ in the hyperboloid model, over an arbitrary real inner product space $V$, so in every
+  dimension. The points are the vectors $x$ of $\mathbb{R} \times V$ with $\langle x, x \rangle_L =
+  -1$ and positive time coordinate, for the Minkowski form $\langle \xi, \eta \rangle_L = \langle
+  \xi_s, \eta_s \rangle - \xi_0 \eta_0$; the distance is $d(x, y) = \operatorname{arcosh}(-\langle
+  x, y \rangle_L)$. The tangent space at $x$ is identified with $V$ by the Lorentz boost that takes
+  the point $(1, 0)$ to $x$. The logarithm is $\frac{d}{\sinh d}(y - \cosh d \cdot x)$, and the
+  parallel transport is $\xi \mapsto \xi + \frac{\langle y, \xi \rangle_L}{1 - \langle x, y
+  \rangle_L}(x + y)$. With these, hyperbolic space is a geodesic space with an exponential map, and
+  the hyperbolic law of cosines holds. The three comparison inequalities are proved for all
+  curvature bounds $\kappa_{\min} \le -1 \le \kappa_{\max}$: the upper cosine inequality $2\langle
+  \log_x y, \log_x p \rangle \le \zeta_{d(x,p)}\, d(x,y)^2 + d(x,p)^2 - d(y,p)^2$ with $\zeta_r = r
+  \coth r$, which is the trigonometric distance bound of Zhang and Sra; the lower cosine inequality,
+  with the constant $1$; and the Hessian bound for the transported logarithm. The proof bounds the
+  second derivative of the squared distance along a geodesic by $\zeta$ at the starting point,
+  through a hyperbolic form of the Cusa-Huygens inequality. So the results of the core hold in
+  hyperbolic space without geometric hypotheses. Other curvatures and the sphere follow later.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -135,3 +137,23 @@ exports:
     kind: theorem
     page: index.md
     label: thm-constant-curvature-spaces-law-of-cosines
+  - name: Lemmata.ConstantCurvature.hyperbolic_cosineUpper
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-cosine-upper
+  - name: Lemmata.ConstantCurvature.hyperbolic_cosineLower
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-cosine-lower
+  - name: Lemmata.ConstantCurvature.hyperbolic_hessianBound
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-hessian-bound
+  - name: Lemmata.ConstantCurvature.hyperbolic_curvatureBounds
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-curvature-bounds
+  - name: Lemmata.ConstantCurvature.trigonometric_distance_bound
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-trigonometric-bound

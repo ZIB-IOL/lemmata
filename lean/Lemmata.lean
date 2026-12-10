@@ -423,8 +423,10 @@ public import Lemmata.ConstantCurvature.Defs.Distance
 public import Lemmata.ConstantCurvature.Defs.Geodesics
 public import Lemmata.ConstantCurvature.Defs.Minkowski
 public import Lemmata.ConstantCurvature.Main
+public import Lemmata.ConstantCurvature.Proof.Comparison
 public import Lemmata.ConstantCurvature.Proof.Hyperboloid
 public import Lemmata.ConstantCurvature.Proof.Sinh
+public import Lemmata.ConstantCurvature.Proof.Trig
 public import Lemmata.ConstantCurvature.Statement
 public import Lemmata.DasUnitaryZumkeller.General
 public import Lemmata.DasUnitaryZumkeller.Main

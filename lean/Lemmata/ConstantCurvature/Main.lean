@@ -2,6 +2,7 @@ module
 
 public import Lemmata.ConstantCurvature.Statement
 public import Lemmata.ConstantCurvature.Proof.Hyperboloid
+public import Lemmata.ConstantCurvature.Proof.Comparison
 
 @[expose] public section
 
@@ -46,6 +47,19 @@ theorem hyperbolic_transport : HyperbolicTransport := fun x y =>
 
 theorem hyperbolic_law_of_cosines : HyperbolicLawOfCosines := fun x y p =>
   Hyperbolic.cosh_dist_eq x y p
+
+theorem trigonometric_distance_bound : TrigonometricDistanceBound :=
+  fun _ _ _ _ _ hκ ha hb hc hk1 hk2 h => trig_bound hκ ha hb hc hk1 hk2 h
+
+theorem hyperbolic_cosineUpper : HyperbolicCosineUpper := Hyperbolic.cosineUpper
+
+theorem hyperbolic_cosineLower : HyperbolicCosineLower := Hyperbolic.cosineLower
+
+theorem hyperbolic_hessianBound : HyperbolicHessianBound := Hyperbolic.hessianBound
+
+theorem hyperbolic_curvatureBounds : HyperbolicCurvatureBounds := fun _ _ hmin hmax =>
+  (curvatureBounds_mono (-1) (-1) _ _ hmin hmax).2.2.2
+    ⟨Hyperbolic.cosineUpper, Hyperbolic.cosineLower, Hyperbolic.hessianBound⟩
 -- DOCS_END_MAIN
 
 end Lemmata.ConstantCurvature
