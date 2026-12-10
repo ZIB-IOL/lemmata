@@ -17,6 +17,23 @@ a product of two polytopes (Proposition 4.8), its objective for the feasibility 
 5.1) and the preparatory bounds of Lemma A.2; numbers refer to the arXiv version.
 :::
 
+:::{admonition} Errata
+:class: warning
+
+- **Proof of Theorem 4.5.** The lower-bound argument uses two proper factor faces. A proper
+  face of the product can also have the form $F_1\times\mathcal{P}_2$ or
+  $\mathcal{P}_1\times F_2$. The formal proof handles these cases separately
+  ([](#thm-frank-wolfe-product-polytopes-product-width)).
+- **Polyak–Łojasiewicz inequality and Proposition 4.8.** The quadratic-growth display
+  following the PL definition needs the *squared* distance to the solution set. The usual
+  unconstrained implication from the gradient PL inequality to quadratic growth does not
+  hold as stated for a constrained minimum. For example, on $[0,1]^2$,
+  $f(x,y)=x^4+y$ satisfies PL with $\mu=1/4$ since $\|\nabla f\|^2\ge1$ and $f-f^\star\le2$.
+  But along $y=0$ the gap $x^4$ cannot bound any positive multiple of the squared distance
+  $x^2$ to $(0,0)$. The formal two-factor rate assumes quadratic growth on the polytope
+  directly ([](#prop-frank-wolfe-product-polytopes-rate)).
+:::
+
 Away-step and pairwise Frank–Wolfe converge linearly over polytopes, at a rate governed by a
 condition number of the polytope such as its pyramidal width (see [Conditional gradient methods:
 away-step, fully-corrective and pairwise Frank–Wolfe](../away-step-frank-wolfe/index.md)). Many
@@ -313,17 +330,11 @@ term is nondecreasing in $a$ and in $b$.
 - Theorem 4.5 is also stated as two bounds: below by the affine pyramidal widths of the factors, in
   any real inner product space, and above by their pyramidal widths, for factors with at least two
   vertices as in the paper's definition. The equality uses Corollary 4.4 and is stated in finite
-  dimensions, as in the paper. The proof of the lower bound also treats the faces
-  $F_1 \times \mathcal{P}_2$ and $\mathcal{P}_1 \times F_2$ of the product, which the paper's
-  argument, written for two proper factor faces, does not mention.
+  dimensions, as in the paper.
 - The objective of Proposition 5.1 is defined on the Euclidean product of copies of any real inner
   product space, and the proof uses the orthogonal projection onto the complement of the diagonal
   instead of the Hessian.
-- Proposition 4.8 is stated for two factors and assumes quadratic growth on the product polytope.
-  The paper assumes the PL inequality and uses its equivalence with quadratic growth for convex
-  functions, which is a statement about unconstrained minimization; the proof uses quadratic growth.
-  For two factors the rate constant $\alpha \ge \min\{\hat{\delta}_1, \hat{\delta}_2\}/\sqrt{2}$ is
-  better than the paper's $\min\{\delta_1, \delta_2\}/2$ for $k = 2$.
+- Proposition 4.8 is stated for two factors, with quadratic growth on their product.
 - Lemma 4.3 does not assume that the polytope is full-dimensional, and the relative interior is
   expressed by minimal faces: the point lies in the face, and its minimal face is the face itself.
   The proof avoids facets, as explained above.

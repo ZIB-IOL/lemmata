@@ -13,6 +13,17 @@ Swap Steps* by Kazuma Tsuji, Ken'ichiro Tanaka and Sebastian Pokutta [@tsuji2021
 its application to kernel herding; numbers refer to the arXiv version.
 :::
 
+:::{admonition} Errata
+:class: warning
+
+**Algorithms 1 and 2, drop rule.** If the away and local Frank–Wolfe vertices coincide ($a=s$),
+the direction is zero. Every line-search choice leaves the iterate and weights unchanged,
+including the endpoint $\gamma=\lambda_a$. Deleting $a$ at that endpoint would make the active
+set inconsistent. Both formal step definitions require $a\ne s$ for a drop
+([](#def-blended-pairwise-conditional-gradients-step),
+[](#def-blended-pairwise-conditional-gradients-lazy-step)).
+:::
+
 Pairwise Frank–Wolfe moves weight from the away vertex to the Frank–Wolfe vertex. When the
 Frank–Wolfe vertex is new and the away vertex loses all its weight, the step is a swap step: the
 active set keeps its size and the step need not make much progress, and the known bounds on runs of
@@ -31,8 +42,9 @@ $V$ a finite set in a real normed space.
 
 At $x$ with active set $S$ and weights $\lambda$, let $a$ and $s$ maximize and minimize $f'(x)$ over
 $S$, and let $w$ minimize $f'(x)$ over $V$. If $f'(x)(a - s) \ge f'(x)(x - w)$, the step moves weight
-$\gamma \in [0, \lambda_a]$ from $a$ to $s$, with exact line search, and drops $a$ when its weight is
-used up; otherwise it is a Frank–Wolfe step toward $w$ with exact line search on $[0, 1]$.
+$\gamma \in [0, \lambda_a]$ from $a$ to $s$, with exact line search, and drops $a$ if $a\ne s$ and
+$\gamma=\lambda_a$. If the global gap is strictly larger, it is a Frank–Wolfe step toward $w$
+with exact line search on $[0, 1]$.
 ```
 
 ```{prf:definition} BPCG run
@@ -78,13 +90,6 @@ convexity, $f(x) - f(x^*) \le f'(x)(a - w)^2/(2\mu\delta^2)$, every such step co
 gap by $1 - \min\{1/2, \mu\delta^2/(4LD^2)\}$. Only Frank–Wolfe steps add vertices and only drop steps
 remove them, so drop steps are at most as many as the other steps, and at least half of all steps
 make progress.
-
-:::{note}
-**Differences from the paper.** A pairwise step whose away vertex is also the local Frank–Wolfe
-vertex does not drop it: the step is then zero, and dropping a vertex that keeps its weight would
-make the active set inconsistent. Theorem 3.2 is stated for any constant $\delta > 0$ with the
-scaling property, in particular the pyramidal width.
-:::
 
 ## Lazified BPCG
 
@@ -134,9 +139,17 @@ that do not drop a vertex then contract the primal gap by $1 - \mu\delta^2/(16J^
 first gap step they gain the constant $\Phi_0^2/(2J^2LD^2)$. The paper states case (A) as
 $\mathcal{O}(\exp(-cT))$.
 
-## Not yet covered
+:::{note}
+**Differences from the paper.** The linear rates use any $\delta > 0$ with the scaling property,
+in particular the pyramidal width. The lazified rates give explicit iteration budgets under
+the stated initialization bounds on $\Phi_0$.
+:::
 
-The application to kernel herding is out of scope.
+## Coverage
+
+Covered: Algorithms 1 and 2 as run relations, Theorems 3.1 and 3.2, and both cases of
+Theorem 3.6. The finer sparsity-control variant, the application to kernel herding,
+and the numerical experiments are not covered.
 
 ## The formal statements at a glance
 
