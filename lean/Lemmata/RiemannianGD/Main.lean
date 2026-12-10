@@ -6,6 +6,7 @@ public import Lemmata.RiemannianGD.Proof.Subgradient
 public import Lemmata.RiemannianGD.Proof.ProxMethod
 public import Lemmata.RiemannianGD.Proof.SaddleMethod
 public import Lemmata.RiemannianGD.Proof.Moreau
+public import Lemmata.RiemannianGD.Proof.Composite
 
 @[expose] public section
 
@@ -193,6 +194,33 @@ theorem moreau_gradient : MoreauGradient :=
 
 theorem moreau_proximal_is_gd : MoreauProximalIsGD := fun _ prox z hη =>
   isRGDRun_moreau_iff hη prox z
+
+theorem composite_step : CompositeStep :=
+  fun _ _ _ _ _ _ _ _ _ _ hX hc hs hL hF hμ hxs hmin hx hstep hα =>
+    composite_step_aux hX hc hs hL hF hμ hxs hmin hx hstep hα
+
+theorem composite_rate : CompositeRate :=
+  fun _ _ _ _ _ _ _ _ hX hc hs hL hF hμ hxs hmin hx0 hrun t =>
+    ⟨composite_contraction hX hc hs hL hF hμ hxs hmin (composite_mem hx0 hrun t) (hrun t),
+      composite_rate_aux hX hc hs hL hF hμ hxs hmin hx0 hrun t,
+      fun _ hε ht => composite_complexity_aux hX hc hs hL hF hμ hxs hmin hx0 hrun hε ht⟩
+
+theorem prox_error : ProxError := fun _ _ hH _ _ _ _ _ _ _ hη hstat hlip hD hπ =>
+  prox_error_le hH hη hstat hlip hD hπ
+
+theorem prox_criterion : ProxCriterion :=
+  fun _ _ hH _ _ _ _ _ _ _ _ _ _ hη hC hΔ hβ hstat hlip hD hπ hCK hdist =>
+    prox_criterion_aux hH hη hC hΔ hβ hstat hlip hD hπ hCK hdist
+
+theorem composite_prox : CompositeProx :=
+  fun _ hLow _ _ _ _ _ _ _ _ hX hL hc hs hz hp hD hπ hδ hpmin hstat hy0 hrun s =>
+    composite_prox_aux hLow hX hL hc hs hz hp hD hπ hδ hpmin hstat hy0 hrun s
+
+theorem composite_implements : CompositeImplements :=
+  fun _ _ hLow hH _ _ _ _ _ _ _ _ _ _ _ hX hL hc hlip hz hp hD hπ hδ hpmin hstat hy0 hrun
+      hC hC4 hΔ hβ hCK _ hs' =>
+    composite_implements_aux hLow hH hX hL hc hlip hz hp hD hπ hδ hpmin hstat hy0 hrun hC
+      hC4 hΔ hβ hCK hs'
 -- DOCS_END_MAIN
 
 end Lemmata.RiemannianGD

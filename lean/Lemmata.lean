@@ -1654,6 +1654,7 @@ public import Lemmata.RiemannianGD.Defs
 public import Lemmata.RiemannianGD.Main
 public import Lemmata.RiemannianGD.Proof.Bounded
 public import Lemmata.RiemannianGD.Proof.Complexity
+public import Lemmata.RiemannianGD.Proof.Composite
 public import Lemmata.RiemannianGD.Proof.Moreau
 public import Lemmata.RiemannianGD.Proof.ProxMethod
 public import Lemmata.RiemannianGD.Proof.ProxStep
