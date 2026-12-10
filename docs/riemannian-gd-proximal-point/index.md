@@ -70,12 +70,17 @@ of the statement.
 **Proof of Proposition 6.** The last step drops the term
 $-\tfrac12 \delta_{2R}\, d(z_{t+1}, z_t)^2$ as negative. It is negative only if
 $\delta_{2R} \ge 0$, that is $2 R \sqrt{\kappa_{\max}} \le \pi/2$ if $\kappa_{\max} \gt 0$. This is
-not among the hypotheses. It follows from them when the curvature is constant, because a
-uniquely geodesic subset of a sphere of curvature $\kappa$ contains no closed ball of radius
-$\pi/(2 \sqrt{\kappa})$, but not when the curvature varies. Theorem 7 uses Proposition 6 at its
-iterates, and its second criterion can be met by a point $z_{t+1} \ne z_t$ only if
-$\delta_{5R} \ge 0$. Here Proposition 6 assumes $\delta_{2R} \ge 0$ and Theorem 7 assumes
-$\delta_{5R} \ge 0$ ([](#prop-riemannian-gd-proximal-point-rppa-monotone),
+not among the hypotheses. On a sphere of curvature $\kappa_{\max}$ it is automatic, because a
+uniquely geodesic subset of a sphere contains no closed hemisphere. In general it is not. A
+rotationally symmetric plane whose curvature lies in $[-\kappa, \kappa]$, is $\kappa$ at the
+centre and is $-\kappa$ outside the disc of radius $1/(4 \sqrt{\kappa})$ around the centre has no
+conjugate points, by a comparison argument for the Riccati equation along its geodesics. So it
+is uniquely geodesic, and it contains balls of every radius. This example is an argument on
+paper, supported by a numerical integration of the Jacobi equation; it is not formalized, and
+it does not refute the proposition. Theorem 7 uses Proposition 6 at its iterates, and its second
+criterion can be met by a point $z_{t+1} \ne z_t$ only if $\delta_{5R} \ge 0$. Here
+Proposition 6 assumes $\delta_{2R} \ge 0$ and Theorem 7 assumes $\delta_{5R} \ge 0$
+([](#prop-riemannian-gd-proximal-point-rppa-monotone),
 [](#thm-riemannian-gd-proximal-point-rippa-variational)).
 
 **Theorem 7, saddle point problems.** The theorem states that for a saddle point problem the
@@ -86,8 +91,10 @@ $f(\bar x, y) - f(x, \bar y) \le \varepsilon$ for all comparators $(x, y)$: in a
 $\mathcal{X}$ in the preliminaries of the paper, in the whole space in its Definition 15. With
 comparators in the whole space the claim is false. For $f(x, y) = \langle x, y \rangle$ on
 $\mathbb{R}^n \times \mathbb{R}^n$ the exact method is $z_{t+1} = A z_t$ with the invertible
-linear map $A (x, y) = (x - \eta y, y + \eta x)/(1 + \eta^2)$ of norm $(1 + \eta^2)^{-1/2}$, so
-the average $(\bar x, \bar y)$ of the iterates is not zero when $z_0 \ne 0$, and then
+linear map $A (x, y) = (x - \eta y, y + \eta x)/(1 + \eta^2)$ of norm $(1 + \eta^2)^{-1/2}$. The
+average of $z_1, \dots, z_N$ is the image of $z_0$ under
+$\tfrac1N A (I - A^N)(I - A)^{-1}$, which is invertible, so the average $(\bar x, \bar y)$ is
+not zero when $z_0 \ne 0$, and then
 $\sup_y f(\bar x, y) - \inf_x f(x, \bar y) = \infty$. With comparators in a bounded set the
 claim is not established by the proof. For $\kappa_{\max} \le 0$ the bound against a comparator
 ([](#prop-riemannian-gd-proximal-point-rippa-comparator)) is the estimate that such a claim
