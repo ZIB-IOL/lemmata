@@ -89,7 +89,9 @@ $\tfrac{\mu/L}{2 \ln(1 + \mu/L)}$ steps, which is unbounded as $\mu/L \to \infty
 a computation and is not formalized. Formalized here: the
 factor $1 - \min\{\mu/(4L), 1/2\}$ for every $\mu \gt 0$
 ([](#prop-riemannian-gd-proximal-point-composite-rate)). In Proposition 8, where the paper
-applies the method, $\mu \le L$.
+applies the method, $\mu \le L$. The authors have corrected the statement themselves: a later
+paper says that Proposition 5 "contains a minor error" and restates it with this factor
+[@roux2025implicit, Proposition 22].
 
 **Proofs of Propositions 5 and 8.** Both proofs give the number of iterations as
 $T \ge \tfrac{L}{4\mu} \log(\cdot)$. The contraction factor $1 - \mu/(4L)$ gives
