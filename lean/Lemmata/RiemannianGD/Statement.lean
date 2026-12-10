@@ -319,4 +319,182 @@ def SubgradientComplexity : Prop :=
       dist (x 0) xs ≤ R → zeta κ (√2 * R) * G ^ 2 * R ^ 2 / ε ^ 2 ≤ N →
       f (geodesicAverage (fun _ => 1) x (N - 1)) - f xs ≤ ε
 
+/-! ### The proximal point method -/
+
+/-- **Proposition 6.** Let `f` be geodesically convex on the geodesically convex set `X`, let
+`zs` minimize `f` over `X`, and let `z (t + 1)` be a proximal point of `z t` for all `t`. If
+`d(z 0, zs) ≤ R`, with `2 R √κmax < π` if `κmax > 0`, and `δ_{2R} ≥ 0`, then
+`d(z (t + 1), zs) ≤ d(z t, zs) ≤ R` for all `t`. -/
+def RPPAMonotone : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ), CosineUpper M κmin →
+    CosineLower M κmax →
+    ∀ (X : Set M) (f : M → ℝ) (zs : M) (η R : ℝ) (z : ℕ → M), GConvexSet X →
+      GeodesicallyConvexOn X f → zs ∈ X → (∀ y ∈ X, f zs ≤ f y) → 0 < η →
+      (∀ t, IsProximalPoint X f η (z t) (z (t + 1))) → dist (z 0) zs ≤ R →
+      (0 < κmax → 2 * R * √κmax < Real.pi) → 0 ≤ delta κmax (2 * R) →
+      ∀ t : ℕ, dist (z (t + 1)) zs ≤ dist (z t) zs ∧ dist (z t) zs ≤ R
+
+/-- **The rate of the exact proximal point method.** In the situation of Proposition 6, with
+`z 0 ∈ X` and `f` strongly geodesically convex with modulus `μ ≥ 0` on `X`: for all `t`,
+`2 η (f(z (t + 1)) - f(zs)) + (1 + η μ) d(z (t + 1), zs)² ≤ d(z t, zs)²` and
+`2 η t (f(z t) - f(zs)) + d(z t, zs)² ≤ d(z 0, zs)²`. -/
+def RPPARate : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ), CosineUpper M κmin →
+    CosineLower M κmax →
+    ∀ (X : Set M) (f : M → ℝ) (zs : M) (η μ R : ℝ) (z : ℕ → M), GConvexSet X →
+      StronglyGeodesicallyConvexOn X f μ → 0 ≤ μ → zs ∈ X → (∀ y ∈ X, f zs ≤ f y) → 0 < η →
+      (∀ t, IsProximalPoint X f η (z t) (z (t + 1))) → z 0 ∈ X → dist (z 0) zs ≤ R →
+      (0 < κmax → 2 * R * √κmax < Real.pi) → 0 ≤ delta κmax (2 * R) →
+      ∀ t : ℕ,
+        2 * η * (f (z (t + 1)) - f zs) + (1 + η * μ) * dist (z (t + 1)) zs ^ 2 ≤
+          dist (z t) zs ^ 2 ∧
+        2 * η * (t * (f (z t) - f zs)) + dist (z t) zs ^ 2 ≤ dist (z 0) zs ^ 2
+
+/-- **An inexact proximal step.** Let `D` bound the distances from `zs` along the geodesic from
+the new point `z'` to `z`, with `D √κ < π` if `κ > 0`, let `0 ≤ β ≤ δ_D` and `Δ ≥ 0`, and let
+a vector `w` at `z'` satisfy `‖η • w - logMap z' z‖² ≤ Δ β d(z', z)²`. Then
+`2 η ⟪-w, logMap z' zs⟫ ≤ d(z, zs)² - (1 - Δ) d(z', zs)²`. -/
+def ProxStepInexact : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineLower M κ →
+    ∀ (z z' zs : M) (w : T z') (η Δ β D : ℝ),
+      (∀ s ∈ Set.Icc (0 : ℝ) 1, dist zs (geodesic z' z s) ≤ D) →
+      (0 < κ → D * √κ < Real.pi) → 0 ≤ β → β ≤ delta κ D → 0 ≤ Δ →
+      ‖η • w - logMap z' z‖ ^ 2 ≤ Δ * β * dist z' z ^ 2 →
+      2 * η * ⟪-w, logMap z' zs⟫ ≤ dist z zs ^ 2 - (1 - Δ) * dist z' zs ^ 2
+
+/-- **Theorem 7 for a variational inequality, convex case.** Let `zs` be a point with
+`d(z 0, zs) ≤ R`, with `5 R √κ < π` if `κ > 0`, and `δ_{5R} ≥ 0`. Let the points `p t` satisfy
+`d(p t, z t) ≤ d(zs, z t)` and `⟪logMap (p t) (z t), logMap (p t) zs⟫ ≤ 0`, as the exact
+proximal points do. Let the new points satisfy the two criteria of the method,
+`d(z (t + 1), p t) ≤ d(z t, p t) / 2` and
+`‖η • w t - logMap (z (t + 1)) (z t)‖² ≤ (t + 2)⁻² δ_{5R} d(z (t + 1), z t)²`, and let
+`0 ≤ g t ≤ ⟪-w t, logMap (z (t + 1)) zs⟫` whenever `d(z (t + 1), zs) ≤ 5 R`. Then for all `t`:
+`d(z t, zs)² ≤ 2 R²` and `2 η (g 0 + … + g (t - 1)) + d(z t, zs)² ≤ 3 R²`. -/
+def RIPPAVariational : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineLower M κ →
+    ∀ (zs : M) (η R : ℝ) (z p : ℕ → M) (w : ∀ t, T (z (t + 1))) (g : ℕ → ℝ), 0 ≤ η → 0 ≤ R →
+      (0 < κ → 5 * R * √κ < Real.pi) → 0 ≤ delta κ (5 * R) → dist (z 0) zs ≤ R →
+      (∀ t, dist (p t) (z t) ≤ dist zs (z t)) →
+      (∀ t, ⟪logMap (p t) (z t), logMap (p t) zs⟫ ≤ 0) →
+      (∀ t, dist (z (t + 1)) (p t) ≤ dist (z t) (p t) / 2) →
+      (∀ t, ‖η • w t - logMap (z (t + 1)) (z t)‖ ^ 2 ≤
+        (((t : ℝ) + 2) ^ 2)⁻¹ * delta κ (5 * R) * dist (z (t + 1)) (z t) ^ 2) →
+      (∀ t, dist (z (t + 1)) zs ≤ 5 * R →
+        0 ≤ g t ∧ g t ≤ ⟪-w t, logMap (z (t + 1)) zs⟫) →
+      ∀ t : ℕ, dist (z t) zs ^ 2 ≤ 2 * R ^ 2 ∧
+        2 * η * ∑ i ∈ Finset.range t, g i + dist (z t) zs ^ 2 ≤ 3 * R ^ 2
+
+/-- **Theorem 7 for a variational inequality, strongly convex case.** As in the convex case,
+with `μ ≥ 0`, the tolerance `η μ / 2` in place of `(t + 2)⁻²`, and
+`0 ≤ g t` and `g t + (μ/2) d(z (t + 1), zs)² ≤ ⟪-w t, logMap (z (t + 1)) zs⟫`. Then for all
+`t`: `2 η g t + (1 + η μ / 2) d(z (t + 1), zs)² ≤ d(z t, zs)²` and
+`d(z t, zs)² ≤ d(z 0, zs)² / (1 + η μ / 2)^t`. -/
+def RIPPAVariationalStrongly : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineLower M κ →
+    ∀ (zs : M) (η μ R : ℝ) (z p : ℕ → M) (w : ∀ t, T (z (t + 1))) (g : ℕ → ℝ), 0 ≤ η →
+      0 ≤ μ → 0 ≤ R → (0 < κ → 5 * R * √κ < Real.pi) → 0 ≤ delta κ (5 * R) →
+      dist (z 0) zs ≤ R → (∀ t, dist (p t) (z t) ≤ dist zs (z t)) →
+      (∀ t, ⟪logMap (p t) (z t), logMap (p t) zs⟫ ≤ 0) →
+      (∀ t, dist (z (t + 1)) (p t) ≤ dist (z t) (p t) / 2) →
+      (∀ t, ‖η • w t - logMap (z (t + 1)) (z t)‖ ^ 2 ≤
+        η * μ / 2 * delta κ (5 * R) * dist (z (t + 1)) (z t) ^ 2) →
+      (∀ t, dist (z (t + 1)) zs ≤ 5 * R → 0 ≤ g t ∧
+        g t + μ / 2 * dist (z (t + 1)) zs ^ 2 ≤ ⟪-w t, logMap (z (t + 1)) zs⟫) →
+      ∀ t : ℕ, 2 * η * g t + (1 + η * μ / 2) * dist (z (t + 1)) zs ^ 2 ≤ dist (z t) zs ^ 2 ∧
+        dist (z t) zs ^ 2 ≤ dist (z 0) zs ^ 2 / (1 + η * μ / 2) ^ t
+
+/-- **Theorem 7 for a variational inequality and `κ ≤ 0`.** For an upper curvature bound
+`κ ≤ 0`, the conclusions of the two cases hold without the points `p t` and the first
+criterion, and with the second criterion in the form
+`‖η • w t - logMap (z (t + 1)) (z t)‖² ≤ Δ d(z (t + 1), z t)²`, `Δ = (t + 2)⁻²` or
+`Δ = η μ / 2`. -/
+def RIPPAVariationalNonpos : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineLower M κ → κ ≤ 0 →
+    ∀ (zs : M) (η μ R : ℝ) (z : ℕ → M) (w : ∀ t, T (z (t + 1))) (g : ℕ → ℝ), 0 ≤ η →
+      dist (z 0) zs ≤ R →
+      ((∀ t, ‖η • w t - logMap (z (t + 1)) (z t)‖ ^ 2 ≤
+          (((t : ℝ) + 2) ^ 2)⁻¹ * dist (z (t + 1)) (z t) ^ 2) →
+        (∀ t, 0 ≤ g t ∧ g t ≤ ⟪-w t, logMap (z (t + 1)) zs⟫) →
+        ∀ t : ℕ, dist (z t) zs ^ 2 ≤ 2 * R ^ 2 ∧
+          2 * η * ∑ i ∈ Finset.range t, g i + dist (z t) zs ^ 2 ≤ 3 * R ^ 2) ∧
+      (0 ≤ μ →
+        (∀ t, ‖η • w t - logMap (z (t + 1)) (z t)‖ ^ 2 ≤
+          η * μ / 2 * dist (z (t + 1)) (z t) ^ 2) →
+        (∀ t, 0 ≤ g t ∧
+          g t + μ / 2 * dist (z (t + 1)) zs ^ 2 ≤ ⟪-w t, logMap (z (t + 1)) zs⟫) →
+        ∀ t : ℕ,
+          2 * η * g t + (1 + η * μ / 2) * dist (z (t + 1)) zs ^ 2 ≤ dist (z t) zs ^ 2 ∧
+          dist (z t) zs ^ 2 ≤ dist (z 0) zs ^ 2 / (1 + η * μ / 2) ^ t)
+
+/-- **A bound against any comparator, for `κ ≤ 0`.** Let the second criterion hold with the
+tolerance `(t + 2)⁻²`, let `c` be any point, and let `h t ≤ ⟪-w t, logMap (z (t + 1)) c⟫`; the
+numbers `h t` may be negative. If `B` bounds the distances `d(z t, c)`, then for all `t`:
+`2 η (h 0 + … + h (t - 1)) + d(z t, c)² ≤ d(z 0, c)² + B²`. -/
+def RIPPAComparator : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineLower M κ → κ ≤ 0 →
+    ∀ (c : M) (η B : ℝ) (z : ℕ → M) (w : ∀ t, T (z (t + 1))) (h : ℕ → ℝ), 0 ≤ η →
+      (∀ t, ‖η • w t - logMap (z (t + 1)) (z t)‖ ^ 2 ≤
+        (((t : ℝ) + 2) ^ 2)⁻¹ * dist (z (t + 1)) (z t) ^ 2) →
+      (∀ t, h t ≤ ⟪-w t, logMap (z (t + 1)) c⟫) → (∀ t, dist (z t) c ≤ B) →
+      ∀ t : ℕ, 2 * η * ∑ i ∈ Finset.range t, h i + dist (z t) c ^ 2 ≤ dist (z 0) c ^ 2 + B ^ 2
+
+/-- **Theorem 7 for minimization, convex case.** Let `X` be a geodesically convex set that
+contains the closed ball of radius `5 R` around `zs`, let `f` be geodesically convex on `X`
+with minimizer `zs`, and let `d(z 0, zs) ≤ R`, with `5 R √κmax < π` if `κmax > 0`, and
+`δ_{5R} ≥ 0`. Let `p t` be a proximal point of `z t`, let `w t` be a subgradient of `f` at
+`z (t + 1)`, and let the two criteria hold with the tolerance `(t + 2)⁻²`. Then for all `t`:
+`d(z t, zs)² ≤ 2 R²`,
+`2 η ((f(z 1) - f(zs)) + … + (f(z t) - f(zs))) + d(z t, zs)² ≤ 3 R²`, and for `N ≥ 1` the
+uniform geodesic average `z̄` of `z 1, …, z N` satisfies `2 η N (f(z̄) - f(zs)) ≤ 3 R²`. -/
+def RIPPAConvex : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ), CosineUpper M κmin →
+    CosineLower M κmax →
+    ∀ (X : Set M) (f : M → ℝ) (zs : M) (η R : ℝ) (z p : ℕ → M) (w : ∀ t, T (z (t + 1))),
+      GConvexSet X → Metric.closedBall zs (5 * R) ⊆ X → GeodesicallyConvexOn X f →
+      (∀ y ∈ X, f zs ≤ f y) → 0 < η → 0 ≤ R → (0 < κmax → 5 * R * √κmax < Real.pi) →
+      0 ≤ delta κmax (5 * R) → dist (z 0) zs ≤ R →
+      (∀ t, IsProximalPoint X f η (z t) (p t)) →
+      (∀ t, IsSubgradientOn X f 0 (z (t + 1)) (w t)) →
+      (∀ t, dist (z (t + 1)) (p t) ≤ dist (z t) (p t) / 2) →
+      (∀ t, ‖η • w t - logMap (z (t + 1)) (z t)‖ ^ 2 ≤
+        (((t : ℝ) + 2) ^ 2)⁻¹ * delta κmax (5 * R) * dist (z (t + 1)) (z t) ^ 2) →
+      (∀ t : ℕ, dist (z t) zs ^ 2 ≤ 2 * R ^ 2 ∧
+        2 * η * ∑ i ∈ Finset.range t, (f (z (i + 1)) - f zs) + dist (z t) zs ^ 2 ≤
+          3 * R ^ 2) ∧
+      ∀ N : ℕ, 0 < N →
+        2 * η * N * (f (geodesicAverage (fun _ => 1) (fun i => z (i + 1)) (N - 1)) - f zs) ≤
+          3 * R ^ 2
+
+/-- **Theorem 7 for minimization, strongly convex case.** In the same situation, with vectors
+`w t` that are subgradients of modulus `μ ≥ 0` at `z (t + 1)` on the ball of radius `√2 R`
+around `zs`, and the tolerance `η μ / 2`: for all `t`,
+`(1 + η μ / 2) d(z (t + 1), zs)² ≤ d(z t, zs)²` and `d(z t, zs)² ≤ R² / (1 + η μ / 2)^t`; and
+for `μ > 0`, `R > 0` and `ε > 0`, `d(z t, zs)² ≤ ε` for all
+`t ≥ (1 + 2 / (η μ)) log (R² / ε)`. -/
+def RIPPAStronglyConvex : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ), CosineUpper M κmin →
+    CosineLower M κmax →
+    ∀ (X : Set M) (f : M → ℝ) (zs : M) (η μ R : ℝ) (z p : ℕ → M) (w : ∀ t, T (z (t + 1))),
+      GConvexSet X → Metric.closedBall zs (5 * R) ⊆ X → GeodesicallyConvexOn X f →
+      (∀ y ∈ X, f zs ≤ f y) → 0 < η → 0 ≤ R → 0 ≤ μ →
+      (0 < κmax → 5 * R * √κmax < Real.pi) → 0 ≤ delta κmax (5 * R) → dist (z 0) zs ≤ R →
+      (∀ t, IsProximalPoint X f η (z t) (p t)) →
+      (∀ t, IsSubgradientOn (Metric.closedBall zs (√2 * R)) f μ (z (t + 1)) (w t)) →
+      (∀ t, dist (z (t + 1)) (p t) ≤ dist (z t) (p t) / 2) →
+      (∀ t, ‖η • w t - logMap (z (t + 1)) (z t)‖ ^ 2 ≤
+        η * μ / 2 * delta κmax (5 * R) * dist (z (t + 1)) (z t) ^ 2) →
+      ∀ t : ℕ, ((1 + η * μ / 2) * dist (z (t + 1)) zs ^ 2 ≤ dist (z t) zs ^ 2 ∧
+          dist (z t) zs ^ 2 ≤ R ^ 2 / (1 + η * μ / 2) ^ t) ∧
+        (0 < μ → 0 < R → ∀ ε : ℝ, 0 < ε →
+          (1 + 2 / (η * μ)) * Real.log (R ^ 2 / ε) ≤ t → dist (z t) zs ^ 2 ≤ ε)
+
 end Lemmata.RiemannianGD

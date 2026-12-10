@@ -6,33 +6,35 @@ cross_lists: [math.DG, cs.LG]
 topics: [riemannian-optimization]
 arxiv: "2403.10429"
 note: >-
-  Formalizes the results of @martinezrubio2024convergence on Riemannian gradient descent: Theorem 1
-  (the iterates stay in a ball around the minimizer), Proposition 2 (rates), Theorem 3 (the step
-  size $1/(\zeta L)$) and Theorem 4 (the subgradient method), with explicit constants, for geodesic
-  spaces that satisfy the cosine inequality of Zhang and Sra. The statement of Theorem 1 for
-  hyperbolic space is replaced by one with a hypothesis on the initial gap. Built on the shared
-  entry on Riemannian optimization. Numbers refer to the arXiv version.
+  Formalizes results of @martinezrubio2024convergence. Riemannian gradient descent: Theorem 1 (the
+  iterates stay in a ball around the minimizer), Proposition 2 (rates), Theorem 3 (the step size
+  $1/(\zeta L)$) and Theorem 4 (the subgradient method). Proximal point method: Proposition 6 and
+  Theorem 7 (the inexact method), for minimization and for variational inequalities. All with
+  explicit constants, for geodesic spaces that satisfy the cosine inequalities. The statement of
+  Theorem 1 for hyperbolic space is replaced by one with a hypothesis on the initial gap. Built on
+  the shared entry on Riemannian optimization. Numbers refer to the arXiv version.
 abstract: >-
-  Martínez-Rubio, Roux and Pokutta show that the iterates of Riemannian gradient descent stay in a
-  ball around the minimizer whose radius is determined by the initial distance $R$ and the
-  curvature, so that geodesic convexity and smoothness are needed on this ball only and the rates
-  are fully quantified. This entry formalizes the results of the paper on gradient descent, for
-  geodesic spaces with the cosine inequality of Zhang and Sra and its constant $\zeta_r =
-  r\sqrt{|\kappa|}\coth(r\sqrt{|\kappa|})$, and for sequences with $\log_{x_t} x_{t+1} = -\eta
-  \nabla f(x_t)$. One theorem covers every step size: if $\zeta_\rho \le \lambda(2 - L\eta)$ for
-  some $\lambda \ge 1$ and $2\eta(\lambda - 1)(f(x_0) - f(x^\ast)) + d(x_0, x^\ast)^2 \lt \rho^2$,
-  the iterates stay in the ball of radius $\rho$, the function values decrease, and $\eta(t +
-  \lambda - 1)(f(x_t) - f(x^\ast)) + d(x_t, x^\ast)^2/2$ is at most its initial value. Theorem 1 is
-  the case $\eta = 1/L$, $\rho = \varphi R \zeta_R$ with the golden ratio $\varphi$; it gives
-  $f(x_t) - f(x^\ast) \le \varphi^2 \zeta_R^2 L R^2/(2t)$ and, under strong convexity, the
-  contraction factor $1 - \mu/L$ (Proposition 2). Theorem 3 is the case $\eta = 1/(\zeta L)$, $\rho
-  = \sqrt{3/2}\,R$, with $f(x_t) - f(x^\ast) \le 3\zeta L R^2/(4t)$ and the factor $1 - \mu/(\zeta
-  L)$. Theorem 4: the subgradient method with step size $R/(G\sqrt{\zeta N})$ stays in the ball of
-  radius $\sqrt{2} R$, and the geodesic average of its iterates has gap at most $\sqrt{\zeta}\, G
-  R/\sqrt{N}$. The statement of Theorem 1 for hyperbolic space, with the radius $\varphi R$, rests
-  on a bound for the initial gap that the proof quotes with the constant $\varphi$ where its source
-  has $8$. Here the radius $cR$ is proved from the hypothesis $\zeta_R (f(x_0) - f(x^\ast)) \le C L
-  R^2/2$ whenever $Cc + 1 \le c^2$.
+  Martínez-Rubio, Roux and Pokutta show that the iterates of Riemannian gradient descent and of the
+  Riemannian proximal point method stay in a ball around the minimizer whose radius is determined by
+  the initial distance $R$ and the curvature, so that convexity and smoothness are needed on this
+  ball only. This entry formalizes these results for geodesic spaces with the cosine inequalities
+  and their constants $\zeta$, $\delta$, with explicit constants. Gradient descent, for sequences
+  with $\log_{x_t} x_{t+1} = -\eta \nabla f(x_t)$: if $\zeta_\rho \le \lambda(2 - L\eta)$ for some
+  $\lambda \ge 1$ and $2\eta(\lambda - 1)(f(x_0) - f(x^\ast)) + d(x_0, x^\ast)^2 \lt \rho^2$, the
+  iterates stay in the ball of radius $\rho$ and $\eta(t + \lambda - 1)(f(x_t) - f(x^\ast)) + d(x_t,
+  x^\ast)^2/2$ is at most its initial value. Theorem 1 is the case $\eta = 1/L$, $\rho = \varphi R
+  \zeta_R$ with the golden ratio $\varphi$, with $f(x_t) - f(x^\ast) \le \varphi^2 \zeta_R^2 L
+  R^2/(2t)$ and the factor $1 - \mu/L$ under strong convexity (Proposition 2). Theorem 3 is the case
+  $\eta = 1/(\zeta L)$, $\rho = \sqrt{3/2}\,R$. Theorem 4: the subgradient method stays in the ball
+  of radius $\sqrt{2} R$, and the geodesic average of its iterates has gap at most $\sqrt{\zeta}\, G
+  R/\sqrt{N}$. Proximal point method: the exact method never moves away from a minimizer
+  (Proposition 6), with gap at most $d(z_0, z^\ast)^2/(2\eta t)$. The inexact method (Theorem 7)
+  with relative errors $(t+2)^{-2}$ stays in the ball of radius $\sqrt{2} R$, and the average of its
+  iterates has gap at most $3R^2/(2\eta N)$; under strong convexity the squared distance contracts
+  by $1/(1 + \eta\mu/2)$. Theorem 7 is proved for variational inequalities and specialized to
+  minimization. The statement of Theorem 1 for hyperbolic space, with the radius $\varphi R$, rests
+  on a misquoted bound for the initial gap; here the radius $cR$ is proved from the hypothesis
+  $\zeta_R (f(x_0) - f(x^\ast)) \le C L R^2/2$ whenever $Cc + 1 \le c^2$.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -133,3 +135,39 @@ exports:
     kind: theorem
     page: index.md
     label: thm-riemannian-gd-proximal-point-subgradient-steps
+  - name: Lemmata.RiemannianGD.rppa_monotone
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-rppa-monotone
+  - name: Lemmata.RiemannianGD.rppa_rate_exact
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-rppa-rate
+  - name: Lemmata.RiemannianGD.prox_step_inexact
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-gd-proximal-point-prox-step-inexact
+  - name: Lemmata.RiemannianGD.rippa_variational
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-rippa-variational
+  - name: Lemmata.RiemannianGD.rippa_variational_strongly
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-rippa-variational-strongly
+  - name: Lemmata.RiemannianGD.rippa_variational_nonpos
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-rippa-nonpos
+  - name: Lemmata.RiemannianGD.rippa_comparator
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-rippa-comparator
+  - name: Lemmata.RiemannianGD.rippa_min_convex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-rippa-convex
+  - name: Lemmata.RiemannianGD.rippa_min_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-rippa-strongly-convex
