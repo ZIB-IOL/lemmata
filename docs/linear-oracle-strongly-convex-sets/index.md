@@ -762,8 +762,8 @@ The entry covers every numbered result of the manuscript except three, which hav
 only: Proposition A.2 (for $\alpha D=2$ the set is a ball determined by two linear minimizations,
 and the rate is linear), Proposition D.1 (the atoms of Algorithm 2 are Frank–Wolfe atoms of the
 projection objective) and Proposition G.2 (backtracking without an estimate of $L$). Results quoted
-from other work, the numerical experiments behind the two plots, and the Julia implementation are
-not part of the formalization.
+from other work and the numerical experiments behind the two plots are not part of the
+formalization.
 
 Three points of the formal statements differ from the wording above.
 
@@ -783,9 +783,9 @@ Three points of the formal statements differ from the wording above.
   [](#prop-linear-oracle-strongly-convex-sets-model), are proved in the modules under `Proof/` and
   audited with them, but are not stated on this page.
 
-The modules under `Proof/` are the formalization that accompanies the manuscript, with namespace and
-module headers adapted to this archive. It was checked there against a statement-only file with the
-comparator of Lean; the statements of this page were added on top of it.
+The modules under `Proof/` contain all proofs, in the namespace
+`Lemmata.LinearOracleStronglyConvex.Proof`. For the lemmas of the manuscript that this page does not
+state, the verification appendix of the manuscript names their declarations there.
 
 ## The formal statements at a glance
 
