@@ -6,39 +6,41 @@ cross_lists: [math.DG, cs.LG]
 topics: [riemannian-optimization]
 arxiv: "2501.18381"
 note: >-
-  Formalizes results of @roux2025implicit on the online method RIOD: Theorem 1 (regret) and Theorem
-  7 (dynamic regret) with the precision of Algorithm 1, and the inequality of one round with exact
-  and with inexact updates, for geodesic spaces that satisfy the comparison inequalities with a
-  nonpositive upper curvature bound. Theorem 7 is proved with the additional hypothesis $\mu\eta \le
-  1$, which its proof uses. Built on the shared entry on Riemannian optimization. Numbers refer to
-  the arXiv version.
+  Formalizes results of @roux2025implicit: for the online method RIOD, Theorem 1 (regret) and
+  Theorem 7 (dynamic regret) with the precision of Algorithm 1; for the min-max method RIODA on
+  constrained problems, Lemma 8 and Theorem 3, with the precision of Algorithm 2 in a corrected
+  form; and the inequalities of one round with exact and with inexact updates. The setting is that
+  of geodesic spaces that satisfy the comparison inequalities with a nonpositive upper curvature
+  bound. Theorem 7 is proved with the additional hypothesis $\mu\eta \le 1$, which its proof uses.
+  Built on the shared entry on Riemannian optimization. Numbers refer to the arXiv version.
 abstract: >-
   Roux, Martínez-Rubio and Pokutta introduce RIOD, an optimistic online method on Hadamard manifolds
   with implicit updates: with a secondary point $x_t$, the learner plays an approximate proximal
   point $\tilde x_t$ of $x_t$ for a hint function $\tilde\ell_t$, sees the loss $\ell_t$, and moves
-  $x_t$ to an approximate proximal point of $x_t$ for $\ell_t$, all over a set $X$. This entry
-  formalizes the regret bounds of the method, for geodesic spaces with the comparison inequalities
+  $x_t$ to an approximate proximal point of $x_t$ for $\ell_t$, all over a set $X$. Applied to both
+  players of a problem $\min_{x \in X} \max_{y \in Y} f(x, y)$ it gives the method RIODA. This entry
+  formalizes the regret bounds and the rates, for geodesic spaces with the comparison inequalities
   for curvature bounds $\kappa_{\min} \le \kappa_{\max} \le 0$. Theorem 1: for convex losses and
   convex hints with $L$-Lipschitz gradients on a set of diameter $D$, and updates with the precision
   of Algorithm 1, the regret against every $u \in X$ is at most $\frac{3D^2}{2\eta} + \eta \sum_t
   \|\nabla\ell_t(\tilde x_t) - \nabla\tilde\ell_t(\tilde x_t)\|^2$, with no constant that depends on
-  the curvature. Theorem 7: for losses that are strongly convex with modulus $\mu$ and comparators
-  $u_t$, the dynamic regret is at most $\frac{2 P D + 3D^2}{2\eta} + \sum_t (\eta
-  \|\nabla\ell_t(\tilde x_t) - \nabla\tilde\ell_t(\tilde x_t)\|^2 - \frac{\mu}{4} d(x_{t+1},
-  u_t)^2)$ with the path length $P = \sum_t d(u_t, u_{t+1})$. The proof of Theorem 7 uses $\mu\eta
-  \le 1$, which the paper does not assume and which is a hypothesis here; one step of the proof is
-  repaired by a finer splitting of a squared distance. The inequality of a single round is
-  formalized in the form in which the min-max method of the paper uses it, with the constant $C_t$
-  of the error terms. For exact updates the entry proves better bounds: regret at most $\frac{d(x_0,
-  u)^2}{2\eta} + \frac{\eta}{2} \sum_t \|\nabla\ell_t(\tilde x_t) - \nabla\tilde\ell_t(\tilde
-  x_t)\|^2$, without a bound on the diameter. The losses need not be smooth. The min-max method
-  RIODA is the subject of later parts.
+  the curvature. Theorem 7 bounds the dynamic regret for strongly convex losses; its proof uses
+  $\mu\eta \le 1$, which is a hypothesis here. Lemma 8 reduces the min-max problem to two online
+  problems. Theorem 3: for convex-concave $f$ with $L$-Lipschitz partial gradients and a saddle
+  point $(x^\ast, y^\ast)$, with $\eta = 1/(4L)$, the geodesic averages of the played points satisfy
+  $f(\bar x_T, y^\ast) - f(x^\ast, \bar y_T) \le \epsilon$ after $8 L R^2/\epsilon$ rounds, and for
+  strongly convex-concave $f$ with modulus $\mu$ the played points do so after $\frac{17 L}{\mu}
+  \log \frac{4 L R^2}{\epsilon}$ rounds; $R$ is the initial distance to the saddle point. The
+  precision of Algorithm 2 is corrected: it has $\epsilon/6$ where $6/\epsilon$ is needed. For exact
+  updates the bounds are better: for RIODA every $\eta \le 1/L$ is allowed, with the contraction
+  factor $(1 + \mu\eta)^{-1}$. Theorem 3 is also stated for problems on two hyperbolic spaces.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
 ai_use: >-
   The formalization and this page were developed with Claude (Anthropic) under the author's
-  direction and review, on top of the shared entry Riemannian optimization: the core.
+  direction and review, on top of the shared entry Riemannian optimization: the core. The statement
+  for hyperbolic spaces uses the entry Spaces of constant curvature.
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics
   (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$
@@ -69,6 +71,30 @@ exports:
     kind: definition
     page: index.md
     label: def-riemannian-implicit-optimism-precision
+  - name: Lemmata.RiemannianOptimism.StronglyConvexConcaveOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-convex-concave
+  - name: Lemmata.RiemannianOptimism.SaddleLipschitzOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-saddle-lipschitz
+  - name: Lemmata.RiemannianOptimism.IsRIODAStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-rioda-step
+  - name: Lemmata.RiemannianOptimism.IsRIODARun
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-rioda-run
+  - name: Lemmata.RiemannianOptimism.IsExactRIODARun
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-rioda-exact-run
+  - name: Lemmata.RiemannianOptimism.riodaPrecision
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-rioda-precision
   - name: Lemmata.RiemannianOptimism.prox_optimality_gradient
     kind: theorem
     page: index.md
@@ -105,3 +131,43 @@ exports:
     kind: theorem
     page: index.md
     label: thm-riemannian-implicit-optimism-regret
+  - name: Lemmata.RiemannianOptimism.online_to_minmax
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-reduction
+  - name: Lemmata.RiemannianOptimism.rioda_step
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-rioda-step
+  - name: Lemmata.RiemannianOptimism.rioda_precision
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-rioda-precision
+  - name: Lemmata.RiemannianOptimism.rioda_convex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-convex
+  - name: Lemmata.RiemannianOptimism.rioda_duality_gap
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-duality-gap
+  - name: Lemmata.RiemannianOptimism.rioda_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-strongly-convex
+  - name: Lemmata.RiemannianOptimism.rioda_hyperbolic_space
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-implicit-optimism-rioda-hyperbolic-space
+  - name: Lemmata.RiemannianOptimism.rioda_exact_step
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-rioda-exact-step
+  - name: Lemmata.RiemannianOptimism.rioda_exact_convex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-exact-convex
+  - name: Lemmata.RiemannianOptimism.rioda_exact_saddle
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-exact-saddle
