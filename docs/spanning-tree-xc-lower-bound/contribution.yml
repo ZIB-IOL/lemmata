@@ -54,10 +54,10 @@ exports:
 contributors:
   - {name: Nico Pelleriti, orcid: 0009-0000-5193-184X}
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
+arxiv: "2612.14834"
 note: >-
-  Formalizes the main results of the accompanying manuscript by Nico Pelleriti and Sebastian
-  Pokutta, which has been submitted to arXiv; its arXiv identifier will be added here once it is
-  available.
+  Formalizes Theorems 1.1 and 4.1, the nonnegative-rank lower bound in Corollary 5.1,
+  and Proposition 6.1 of @pelleriti2026superquadratic.
 abstract: >-
   Every extended formulation of the spanning tree polytope of the complete graph $K_n$ has
   $\Omega(n^2\log n)$ inequalities, without any symmetry assumption; explicitly, at least
