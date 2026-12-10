@@ -8,13 +8,37 @@ numbering:
 ```
 
 :::{note}
-This entry formalizes results of David Martínez-Rubio and Sebastian Pokutta
-[@martinezrubio2023accelerated]. It covers Riemacon (Algorithm 1), its Lyapunov inequality
+This entry formalizes results of the paper *Accelerated Riemannian Optimization: Handling
+Constraints with a Prox to Bound Geometric Penalties* by David Martínez-Rubio and Sebastian
+Pokutta [@martinezrubio2023accelerated]. It covers Riemacon (Algorithm 1), its Lyapunov inequality
 (Proposition 3), and its rates for convex and strongly convex objectives (Theorem 4). It also
 covers the outer ball-optimization loop of Algorithm 2: the radius bound (Proposition 11),
 the accuracy part of Theorem 6 given accurate ball solves, and the regularization reduction.
 The gradient-oracle implementation of the ball solver is not formalized. Numbers refer to
 the arXiv version.
+:::
+
+:::{admonition} Errata
+:class: warning
+
+**Proof of Proposition 3.** In the tangent space at the proximal center, Lemma 8 adds
+$\Delta E(c,\log_x p)$ for the old carried vector $c$. Dropping $1-\Delta$ from the new
+objective term at the start of the proof leaves $\Delta E(m,\log_x p)$, for the vector $m$
+after the mirror step, to absorb it. The proof gives no bound of the old energy by the new
+one. Keeping $1-\Delta$ on the objective difference gives the
+coefficient $(1-\Delta)(1+\Delta)=1-\Delta^2\le1$ on the old carried energy. This is how
+[](#prop-riemannian-acceleration-prox-lyapunov) is proved. The statement and the proximal
+tolerance are unchanged.
+
+**Proof of Theorem 4, restarts.** One sentence has $\log(\mu R_0^2\varepsilon)$ where
+$\log(\mu R_0^2/\varepsilon)$ is meant, as in the next sentence. The explicit estimate for
+every block is [](#thm-riemannian-acceleration-prox-restart).
+
+**The geometric penalty after Theorem 6.** The summary bounds $\zeta_R^2$ by
+$(1+R|\kappa_{\min}|)^2$. The upper bound is $(1+R\sqrt{|\kappa_{\min}|})^2$; see the
+[core's bounds for $\zeta$](../riemannian-optimization-core/index.md#prop-riemannian-optimization-core-zeta-bounds).
+For instance, with $\kappa_{\min}=-1/4$ and $R=8$, even the lower bound
+$\zeta_R\ge R\sqrt{|\kappa_{\min}|}=4$ exceeds the printed $1+R|\kappa_{\min}|=3$.
 :::
 
 Riemacon accelerates proximal optimization on a geodesically convex set. It combines an
@@ -234,16 +258,6 @@ factor $1-\Delta$ on the old objective term. This gives the claimed comparison. 
 paper's weights the required bound on $r$ holds: $r\le 5/64$.
 ```
 
-:::{admonition} Proof correction
-:class: warning
-
-In the proof of Proposition 3, the weighted error in Lemma 8 contains $\Delta$ times the **old
-carried** energy. Dropping $1-\Delta$ from the new objective term at the start of the proof
-leaves $\Delta$ times the **new** energy to absorb it, so the stated cancellation does not
-follow. Keeping the factor on the objective difference, as above, absorbs the error with
-$1-\Delta^2$. The proximal accuracy and the statement of the proposition are unchanged.
-:::
-
 ## Accelerated rates
 
 ```{prf:lemma} The initial proximal point
@@ -453,17 +467,61 @@ $\nu=\varepsilon/R^2$ and solving the regularized problem to accuracy $\varepsil
 accuracy $\varepsilon$ for $f$. An application of the outer-loop theorem to $F$ uses the
 working ball around its own minimizer.
 
-## Scope
+:::{admonition} Stronger than the paper
+:class: tip
 
-- Algorithm 1 and Theorem 4 are about runs with relative proximal accuracy. Exact runs exist on
-  compact sets with a continuous objective and an exponential map. No gradient cost for a
-  proximal subroutine is asserted.
-- The outer-loop theorem proves Proposition 11 and the iteration and accuracy calculation
-  of Theorem 6 from the ball-solve specifications. The tangent pullback theorem, the
-  gradient-oracle count for implementing those solves, and the alternative gradient methods
-  in the appendices are outside this entry.
-- The comparison assumptions replace general Riemannian curvature theory. The exact and
-  inexact moving-quadratic estimates used for Lemma 9 already live in the shared core.
+- **Proposition 3 and Theorem 4.** The Lyapunov inequality and both rates hold for every
+  $\xi\ge4\zeta_{2D}-3$, where Algorithm 1 fixes equality. Given a run and a minimizer, the
+  bounds do not require compactness. The convex rate gives the explicit bound
+  $1040\xi^2R_0^2/(\gamma k^2)$, and the restarted rate gives a budget and a gap estimate for every
+  block, in place of the $O$-notation of Theorem 4
+  ([](#prop-riemannian-acceleration-prox-lyapunov), [](#thm-riemannian-acceleration-prox-rate),
+  [](#thm-riemannian-acceleration-prox-restart)).
+- **Lemma 8.** The first affine lower bound holds for any candidate $y$ in the ambient
+  space, whereas the paper states it for $y\in X$. The weighted error bound permits any
+  nonnegative weights satisfying the coupling identity and the upper weight inequality. Actual
+  Riemacon outputs still have to belong to $X$
+  ([](#lem-riemannian-acceleration-prox-affine-model),
+  [](#lem-riemannian-acceleration-prox-weighted-error)).
+- **Proposition 11 and the outer loop.** Exact ball minimization gives the squared-distance
+  inequality for any comparator $p$ in the region of strong convexity with $f(p)\le f(q)$,
+  not just an unconstrained minimizer
+  ([](#lem-riemannian-acceleration-prox-ball-minimizer)). Given accurate ball solves, the
+  outer-loop theorem needs only a minimizer on the working ball and keeps the bound
+  $R+nR/N$ for each center, rather than rounding it to $2R$
+  ([](#thm-riemannian-acceleration-prox-boosted)).
+:::
+
+:::{note}
+**Differences from the paper.**
+
+- *The setting.* The paper works on finite-dimensional Hadamard manifolds. Here a geodesic
+  space satisfies the core's two cosine inequalities and Hessian bound with
+  $\kappa_{\max}\le0$. The convex rate is also stated on hyperbolic space, where these
+  hypotheses are proved ([](#cor-riemannian-acceleration-prox-hyperbolic)).
+- *The run.* The proximal parameter is $\gamma$ instead of $\lambda$. The coupling is a
+  logarithm equation rather than an application of the exponential map. The exact proximal
+  points in the relative test are witnesses, not evaluations made by the algorithm.
+  An exponential map, compactness and continuity suffice for a separate existence result
+  for exact runs ([](#cor-riemannian-acceleration-prox-exact-run)).
+- *Boosted Riemacon.* The theorem takes accurate ball solves as hypotheses and counts
+  outer rounds, not gradient calls. It gives a conservative explicit diameter satisfying
+  the paper's small-ball condition ([](#lem-riemannian-acceleration-prox-ball-diameter)).
+  The regularization reduction checks the bias separately; applying the outer-loop theorem
+  to the regularized objective uses the working-ball assumptions around its own minimizer.
+:::
+
+## Coverage
+
+Covered: Algorithm 1 as a run relation, Lemmas 7–9, Proposition 3, and Theorem 4 for both
+convex and strongly convex objectives, including existence of exact runs and the convex
+rate on hyperbolic space. For Algorithm 2: Proposition 11, the radius and accuracy of
+Theorem 6 under the ball-solve hypotheses, and the regularization reduction. The exact and
+inexact moving-quadratic estimates used for Lemma 9 are in the
+[core](../riemannian-optimization-core/index.md).
+
+Not covered: the tangent pullback theorem, the gradient-oracle cost of implementing the
+ball solves, and the alternative gradient methods in the appendices.
 
 ## The formal statements at a glance
 
