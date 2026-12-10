@@ -5,9 +5,9 @@ subject: math.OC
 cross_lists: [cs.LG]
 topics: [frank-wolfe]
 note: >-
-  Formalizes the results of the accompanying manuscript by Sebastian Pokutta, which is not yet on
-  arXiv; its arXiv identifier will be added here once it is available. Builds on the hard family of
-  @grimmer2026lower and the estimation bound of @pokutta2026lower.
+  Formalizes the main results of the accompanying manuscript by Sebastian Pokutta, which is being
+  submitted to arXiv; its arXiv identifier will be added here once it is available. Builds on the
+  hard family of @grimmer2026lower and the estimation bound of @pokutta2026lower.
 abstract: >-
   Minimize an $L$-smooth and $\mu$-strongly convex function over a compact $\alpha$-strongly convex
   set of diameter $D$, with access to the set only through linear minimization. For $\alpha$ and $D$
@@ -32,12 +32,13 @@ ai_use: >-
   manuscript editing. None of the claims were obtained zero-shot: they emerged through sustained
   back-and-forth discussion, including failed attempts, counterexamples, audits, and repairs. The
   associated checks include symbolic calculations, numerical and adversarial tests, and
-  machine-checked proofs for the results covered by the formalization. All claims have been
-  independently verified by the author, who takes responsibility for the final content, including
-  text, claims or artifacts produced with the aid of generative AI. The Lean formalization was
-  developed with OpenAI Codex and Claude (Anthropic); its restatement on top of the shared entry
-  Frank–Wolfe: the core and this page were developed with Claude (Anthropic), under the author's
-  direction and review.
+  machine-checked proofs for the results covered by the formalization. The Lean formalization was
+  developed by AI agents under the direction of and in interaction with the author; the agents
+  included GPT-6.2 Astra (OpenAI), Claude Opus 5.5 and Claude Fable 5.2 (Anthropic). Its port to
+  this archive, the restatement on top of the shared entry Frank–Wolfe: the core, and this page were
+  developed with the help of Claude Fable 5.2. All claims have been independently verified by the
+  author, who takes responsibility for the final content, including text, claims or artifacts
+  produced with the aid of generative AI.
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics
   (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$

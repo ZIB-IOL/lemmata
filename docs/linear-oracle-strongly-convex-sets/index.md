@@ -1,5 +1,5 @@
 ---
-title: The optimal rate for linear-oracle optimization over strongly convex sets
+title: The optimal T⁻⁴ rate for linear-oracle optimization over strongly convex sets
 numbering:
   headings: false
 ---
@@ -12,9 +12,9 @@ This entry formalizes the results of the manuscript *The Optimal $T^{-4}$ Rate f
 Optimization over Strongly Convex Sets* by Sebastian Pokutta: Lemmas 2.2 and 2.3, Theorems 3.1, 3.2
 and 3.4, Corollaries 3.3 and 3.5, Propositions 4.1–4.3, Lemmas 5.1–5.4, Theorem 6.1, Lemma A.1,
 Propositions C.1 and G.1, and Corollary H.11; the numbers are those of the manuscript. The manuscript
-contains the full proofs. It is not yet on arXiv; its identifier will be added here once it is
-available. [Coverage](#sec-linear-oracle-strongly-convex-sets-coverage) lists what is not
-formalized.
+contains the full proofs and is being submitted to arXiv; its arXiv identifier will be added here
+once it is available. [Coverage](#sec-linear-oracle-strongly-convex-sets-coverage) lists what is
+not formalized.
 :::
 
 Minimize an $L$-smooth and $\mu$-strongly convex function $f$ over a compact $\alpha$-strongly
