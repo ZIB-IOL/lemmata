@@ -19,8 +19,8 @@ inexact method), both for minimization and for saddle point problems on a produc
 spaces, and Theorem 7 also for variational inequalities. For the implementation of the inexact
 method: Proposition 5 (the composite method), Lemma 14 and the first half of Proposition 8.
 For the Moreau envelope: Theorem 11 (smoothness) and, for nonpositive curvature, Lemma 10 and
-Proposition 18 (its gradient). The
-$O$-notation of the paper is replaced by explicit bounds. The entry builds on
+Proposition 18 (its gradient). The $O$-notation of the paper is replaced by explicit bounds. The
+entry builds on
 [Riemannian optimization: the core](../riemannian-optimization-core/index.md). The manifolds of
 the paper are replaced by geodesic spaces that satisfy the cosine inequalities; that the
 manifolds of the paper satisfy them is a theorem of Riemannian geometry, which the core states
@@ -92,13 +92,6 @@ $T \ge \tfrac{L}{4\mu} \log(\cdot)$. The contraction factor $1 - \mu/(4L)$ gives
 $T \ge \tfrac{4L}{\mu} \log(\cdot)$. In the proof of Proposition 8 the modulus of strong
 convexity of $\tfrac{L}{2} d(x_t, \cdot)^2$ is written $L/\delta_{2R}$; it is $L\, \delta_{2R}$.
 
-**Lemma 14.** The constant $C_t$ of the lemma is defined with $\delta_{3R}$, and the proof shows
-$\|r_{t+1}\|^2 \le \Delta_{t+1} \delta_{3R}\, d(x_t, x_{t+1})^2$, with the stated aim of the
-bound with $\delta_{5R/2}$. The criterion of Algorithm 1, which the lemma claims, has
-$\delta_{5R}$, and $\delta_{5R} \lt \delta_{3R}$ if $\kappa_{\max} \gt 0$. With $\delta_{5R}$ in
-the definition of $C_t$ the proof gives the criterion. Here the lemma has an arbitrary constant
-in this place ([](#lem-riemannian-gd-proximal-point-prox-criterion)).
-
 **Proof of Proposition 6.** The last step drops the term
 $-\tfrac12 \delta_{2R}\, d(z_{t+1}, z_t)^2$ as negative. It is negative only if
 $\delta_{2R} \ge 0$, that is $2 R \sqrt{\kappa_{\max}} \le \pi/2$ if $\kappa_{\max} \gt 0$. This is
@@ -148,6 +141,13 @@ the factor $1/\eta$, which the cosine inequality gives and the next line uses.
 
 **Remark 12.** The display has the factor $-\eta + L \eta^2$. It should be
 $-\eta + L \eta^2/2$, which is negative exactly for $\eta \lt 2/L$, as the remark says.
+
+**Lemma 14.** The constant $C_t$ of the lemma is defined with $\delta_{3R}$, and the proof shows
+$\|r_{t+1}\|^2 \le \Delta_{t+1} \delta_{3R}\, d(x_t, x_{t+1})^2$, with the stated aim of the
+bound with $\delta_{5R/2}$. The criterion of Algorithm 1, which the lemma claims, has
+$\delta_{5R}$, and $\delta_{5R} \lt \delta_{3R}$ if $\kappa_{\max} \gt 0$. With $\delta_{5R}$ in
+the definition of $C_t$ the proof gives the criterion. Here the lemma has an arbitrary constant
+in this place ([](#lem-riemannian-gd-proximal-point-prox-criterion)).
 :::
 
 The rate of a first-order method is stated in terms of constants of the function: its
@@ -1292,14 +1292,14 @@ proved directly above.
   ([](#prop-riemannian-gd-proximal-point-rppa-rate)). The paper obtains the rates of the exact
   method from Theorem 7: for the average of the iterates, and with the factor
   $1/(1 + \eta \mu/2)$.
-- **Proposition 8.** The number of steps of the composite method is explicit,
-  $\tfrac{4}{\delta_D} \ln \tfrac{2}{\delta_D C}$ for the relative accuracy $C$
-  ([](#prop-riemannian-gd-proximal-point-composite-implements)); the paper has
-  $\tilde O(1/\delta_{4R})$.
 - **Theorem 7.** The gap of the average is at most $3 R^2/(2 \eta N)$, for minimization and
   for the gap against the saddle point ([](#thm-riemannian-gd-proximal-point-rippa-convex),
   [](#thm-riemannian-gd-proximal-point-rippa-saddle)); the proof in the paper gives
   $3 R^2/(\eta N)$, with the sum of the tolerances bounded by $2$ where it is at most $1$.
+- **Proposition 8.** The number of steps of the composite method is explicit,
+  $\tfrac{4}{\delta_D} \ln \tfrac{2}{\delta_D C}$ for the relative accuracy $C$
+  ([](#prop-riemannian-gd-proximal-point-composite-implements)); the paper has
+  $\tilde O(1/\delta_{4R})$.
 :::
 
 :::{note}
