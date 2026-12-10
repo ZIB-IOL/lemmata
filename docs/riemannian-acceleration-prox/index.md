@@ -1,0 +1,477 @@
+---
+title: "Accelerated Riemannian optimization: handling constraints with a prox to bound geometric penalties [formalization]"
+numbering:
+  headings: false
+---
+
+```{include} ../_generated/provenance/riemannian-acceleration-prox.md
+```
+
+:::{note}
+This entry formalizes results of David Martínez-Rubio and Sebastian Pokutta
+[@martinezrubio2023accelerated]. It covers Riemacon (Algorithm 1), its Lyapunov inequality
+(Proposition 3), and its rates for convex and strongly convex objectives (Theorem 4). It also
+covers the outer ball-optimization loop of Algorithm 2: the radius bound (Proposition 11),
+the accuracy part of Theorem 6 given accurate ball solves, and the regularization reduction.
+The gradient-oracle implementation of the ball solver is not formalized. Numbers refer to
+the arXiv version.
+:::
+
+Riemacon accelerates proximal optimization on a geodesically convex set. It combines an
+inexact proximal step, which produces a feasible point, with a mirror step in a tangent space.
+The mirror vector is clipped before choosing the next proximal center; the center itself need
+not be feasible, but it stays close enough to the set to control the comparison constants.
+
+The setting is that of [Riemannian optimization: the core](../riemannian-optimization-core/index.md).
+Write $\log_x y$ for the logarithm, $\Gamma_x^y$ for transport, and $d$ for distance. Unless
+stated otherwise the space satisfies the upper and lower cosine inequalities and the Hessian
+bound with curvature bounds $\kappa_{\min},\kappa_{\max}$, where $\kappa_{\max}\le 0$. Write
+$\zeta_r$ for the constant of the lower curvature bound at radius $r$. We use a nonempty
+geodesically convex set $X$ of diameter at most $D\ge0$, an objective $f$ that is convex along
+geodesics in $X$, and a minimizer $p$ of $f$ on $X$. Neither differentiability nor smoothness
+of $f$ is needed for Algorithm 1.
+
+## Riemacon
+
+The proximal parameter is $\gamma\gt0$ ($\lambda$ in the paper). The algorithm chooses
+$\xi=4\zeta_{2D}-3$; the proofs apply for every $\xi\ge4\zeta_{2D}-3$. For $k\ge1$ put
+
+$$
+a_k=\frac{2\gamma(k+32\xi)}5,\qquad
+A_k=\gamma\left(\frac{k(k+1+64\xi)}{5\xi}+200\xi\right),\qquad
+\Delta_k=\frac{1}{(k+1)^2}.
+$$
+
+Here $A_0=200\gamma\xi$, $A_k=A_{k-1}+a_k/\xi$, and $\Delta_0=1$.
+
+```{prf:definition} The relative proximal test
+:label: def-riemannian-acceleration-prox-relative-prox
+:nonumber:
+
+For a center $x$, let $F_x(y)=f(y)+d(y,x)^2/(2\gamma)$ and let $q$ minimize $F_x$ on $X$. An
+output $y\in X$ satisfies the relative test with tolerance $\Delta$ if
+
+$$
+F_x(y)-F_x(q)\le \frac{\Delta\,d(x,q)^2}{78\gamma}.
+$$
+
+The exact proximal point $q$ is a witness; it is not supplied to the algorithm.
+```
+
+```{prf:definition} One Riemacon step
+:label: def-riemannian-acceleration-prox-step
+:nonumber:
+
+Let $y_-$ and $w\in T_{y_-}$ be the preceding output and its dual vector. Clip $w$ to the
+closed tangent ball of radius $D$ about zero, obtaining $\bar w$. For weights $A,a\gt0$, set
+$\alpha=a/(A+a)$ and choose $x$ with $\log_{y_-}x=\alpha\bar w$. Take an output $y$ passing
+the relative proximal test at $x$. Put
+
+$$
+c=\Gamma_{y_-}^x\bar w+\log_x y_- ,\quad
+u=-\gamma^{-1}\log_x y ,\quad m=c-(a/\xi)u ,\quad w^+=\Gamma_x^y m+\log_y x.
+$$
+
+The new output and dual vector are $y,w^+$.
+```
+
+Clipping is the radial formula $\bar w=w$ for $\|w\|\le D$ and $\bar w=Dw/\|w\|$ otherwise.
+If the space has an exponential map, $c=\log_x(\exp_{y_-}\bar w)$, as in the paper: $x$ is at
+fraction $\alpha$ of the geodesic from $y_-$ to $\exp_{y_-}\bar w$. The formal run uses the
+logarithmic equation and does not need a total exponential map.
+
+```{prf:lemma} Projection onto the tangent ball
+:label: lem-riemannian-acceleration-prox-tangent-projection
+:nonumber:
+
+If $\|b\|\le D$, the clipped vector satisfies
+$\|\bar w-b\|^2+\|w-\bar w\|^2\le\|w-b\|^2$.
+```
+
+```{prf:proof} of [](#lem-riemannian-acceleration-prox-tangent-projection)
+:nonumber:
+
+There is nothing to show if $w=\bar w$. Otherwise $w-\bar w$ is a positive multiple of $w$,
+and $\langle w,b-\bar w\rangle\le\|w\|D-\|w\|D=0$. Expanding the squared distance proves
+both the inequality and the projection property.
+```
+
+```{prf:definition} A run of Algorithm 1
+:label: def-riemannian-acceleration-prox-run
+:nonumber:
+
+The run starts with $x_0\in X$, its relative proximal output $y_0$ at $\Delta_0=1$, and
+$w_0=0$ at $y_0$. Round $k\ge1$ uses the preceding $y_{k-1},w_{k-1}$, the weights $A_{k-1},a_k$
+and tolerance $\Delta_k$ in the step above. All outputs lie in $X$; the exact proximal
+points used in the test are included in the run data.
+```
+
+## Moving the potential
+
+```{prf:lemma} The two weight inequalities
+:label: lem-riemannian-acceleration-prox-weights
+:enumerator: 7
+
+With $A=A_{k-1}$ and $a=a_k$, for every $k\ge1$,
+
+$$
+\frac{3\gamma}{4}(\xi A+\xi a)\le a^2\le \frac{8\gamma}{9}(\xi A+a).
+$$
+```
+
+```{prf:proof} of [](#lem-riemannian-acceleration-prox-weights)
+:nonumber:
+
+Expand the two differences. Dividing them by $\gamma^2$ gives polynomials in $k,\xi$ with
+nonnegative coefficients (with denominators $100$ and $225$, respectively).
+```
+
+```{prf:definition} The Lyapunov function
+:label: def-riemannian-acceleration-prox-potential
+:nonumber:
+
+In one tangent space write $E(z,b)=\tfrac12\|z-b\|^2+\tfrac{\xi-1}{2}\|z\|^2$. The potential is
+$\Psi_k=A_k(f(y_k)-f(p))+E(w_k,\log_{y_k}p)$, using the dual vector before clipping.
+```
+
+```{prf:lemma} An affine lower model from an inexact proximal point
+:label: lem-riemannian-acceleration-prox-affine-model
+:enumerator: 8
+
+For an exact proximal point $q$ of $x$ and any $y$, define
+
+$$
+e(b)=F_x(y)-F_x(q)-\gamma^{-1}\langle\log_x y-\log_x q,\log_x b\rangle .
+$$
+
+For every $b\in X$, with $u=-\gamma^{-1}\log_x y$,
+$f(y)+\langle u,\log_x b\rangle+d(y,x)^2/(2\gamma)-e(b)\le f(b)$.
+```
+
+```{prf:proof} of [](#lem-riemannian-acceleration-prox-affine-model)
+:nonumber:
+
+The proximal optimality condition at $q$ gives the subgradient $\gamma^{-1}\log_q x$.
+Add the two lower cosine inequalities along $x,q$ to move this lower bound to $T_x$:
+$f(b)\ge f(q)-\gamma^{-1}\langle\log_x q,\log_x b\rangle+d(x,q)^2/\gamma$.
+Substitute the definition of $e(b)$ and drop half the squared-distance term.
+```
+
+```{prf:lemma} The weighted inexact error
+:label: lem-riemannian-acceleration-prox-weighted-error
+:nonumber:
+
+For a relative proximal step at $x$ with $0\lt\Delta\le1$, let $c$ satisfy
+$A\log_x y_-+ac=0$. Suppose $A,a\ge0$, $\xi\ge1$, and $a^2\le(8\gamma/9)(\xi A+a)$.
+Then the errors in the two lower models satisfy
+
+$$
+A e(y_-)+(a/\xi)e(p)\le
+(A+a/\xi)\frac{d(y,x)^2}{18\gamma}+\Delta E(c,\log_x p).
+$$
+```
+
+```{prf:proof} of [](#lem-riemannian-acceleration-prox-weighted-error)
+:nonumber:
+
+Write $g=F_x(y)-F_x(q)$. The logarithm is nonexpansive and the proximal objective has
+quadratic growth, so $\|\log_x y-\log_x q\|^2\le 2\gamma g$. The relative test then also gives
+$d(y,q)\le d(x,q)/4$, hence $d(x,q)^2\le2d(y,x)^2$ and
+$g\le\Delta d(y,x)^2/(39\gamma)$. By the coupling identity the two linear error terms combine
+into the inner product of $\log_x y-\log_x q$ with a multiple of $\log_x p-\xi c$. Use
+$\|b-\xi c\|^2\le 2\xi E(c,b)$ and Young's inequality to bound this by
+$a^2 g/(\Delta\gamma\xi)+\Delta E(c,\log_x p)$. Adding $(A+a/\xi)g$ and using the upper weight
+inequality gives the stated bound.
+```
+
+```{prf:lemma} The two changes of base
+:label: lem-riemannian-acceleration-prox-transport
+:enumerator: 9
+
+Use the notation of a step. Suppose $d(y_-,p),d(y,p)\le D$ and that the lower weight inequality
+of Lemma 7 holds and $r=\xi\gamma/a\le 5/6$. For $0\le s\le1$,
+
+$$
+E(c,\log_x p)-s E(m,\log_x p)
+  \le E(w,\log_{y_-}p)-s E(w^+,\log_y p).
+$$
+```
+
+```{prf:proof} of [](#lem-riemannian-acceleration-prox-transport)
+:nonumber:
+
+Clipping gives $d(x,p)\le2D$ and does not increase the old energy. The exact moving-quadratic
+bound at $\zeta_{2D}$ gives a credit of at least
+$(\xi-\zeta_{2D})(\|\bar w\|^2-\|c\|^2)/2$ on the first change of base. Because
+$\|\bar w\|=(1+a/A)\|c\|$ and $\xi-\zeta_{2D}\ge3(\xi-1)/4$, this is at least
+$3(\xi-1)(a/A)\|c\|^2/4$. The inexact moving-quadratic bound on the second change of base costs
+at most $(\xi-1)(r/(1-r))\|c\|^2/4$. The lower weight inequality and $r\le5/6$ give
+$r/(1-r)\le3a/A$. Multiplication of the cost by $s\le1$ preserves the bound.
+```
+
+```{prf:proposition} One round of the Lyapunov inequality
+:label: prop-riemannian-acceleration-prox-lyapunov
+:enumerator: 3
+
+In a run of Riemacon, for every $k\ge1$, $(1-\Delta_k)\Psi_k\le\Psi_{k-1}$.
+```
+
+```{prf:proof} of [](#prop-riemannian-acceleration-prox-lyapunov)
+:nonumber:
+
+Use the two lower models with $b=y_-$ and $b=p$, respectively. By the upper weight
+inequality, the cost of the mirror step is covered by the negative squared-distance term
+left after the weighted error bound. In the tangent space at $x$, this gives
+
+$$
+J\le(1+\Delta) E(c,\log_x p)-E(m,\log_x p),\qquad
+J=(A+a/\xi)(f(y)-f(p))-A(f(y_-)-f(p)).
+$$
+
+Multiply **all of** this inequality by $1-\Delta$. The coefficient of the old carried energy
+is now $1-\Delta^2\le1$. Apply Lemma 9 with $s=1-\Delta$, and use $f(y_-)\ge f(p)$ to drop the
+factor $1-\Delta$ on the old objective term. This gives the claimed comparison. For the
+paper's weights the required bound on $r$ holds: $r\le 5/64$.
+```
+
+:::{admonition} Proof correction
+:class: warning
+
+In the proof of Proposition 3, the weighted error in Lemma 8 contains $\Delta$ times the **old
+carried** energy. Dropping $1-\Delta$ from the new objective term at the start of the proof
+leaves $\Delta$ times the **new** energy to absorb it, so the stated cancellation does not
+follow. Keeping the factor on the objective difference, as above, absorbs the error with
+$1-\Delta^2$. The proximal accuracy and the statement of the proposition are unchanged.
+:::
+
+## Accelerated rates
+
+```{prf:lemma} The initial proximal point
+:label: lem-riemannian-acceleration-prox-warm-start
+:nonumber:
+
+Let $R_0=d(x_0,p)$ and use the relative test with $\Delta_0=1$. Then
+$f(y_0)-f(p)\le 20R_0^2/(39\gamma)$ and $d(y_0,p)^2\le 2R_0^2$.
+```
+
+```{prf:proof} of [](#lem-riemannian-acceleration-prox-warm-start)
+:nonumber:
+
+Quadratic growth at the exact proximal point $q_0$ gives
+$d(x_0,q_0)^2+d(q_0,p)^2\le R_0^2$ and, with the relative accuracy test,
+$d(y_0,q_0)^2\le d(x_0,q_0)^2/39$. The squared triangle inequality gives the distance bound.
+For the objective bound, evaluate the proximal objective at the comparator $p$ and add
+$d(x_0,q_0)^2/(78\gamma)$ for inexactness.
+```
+
+```{prf:theorem} The accelerated convex rate
+:label: thm-riemannian-acceleration-prox-rate
+:enumerator: 4
+
+For a Riemacon run and $k\ge1$, $y_k\in X$ and
+
+$$
+f(y_k)-f(p)\le \frac{1040\,\xi^2 d(x_0,p)^2}{\gamma k^2}.
+$$
+```
+
+```{prf:proof} of [](#thm-riemannian-acceleration-prox-rate)
+:nonumber:
+
+The warm start with $w_0=0$ gives $\Psi_0\le104\xi R_0^2$. The product of inverse potential
+factors exactly telescopes:
+$\prod_{i=1}^{k}(1-\Delta_i)^{-1}=2(k+1)/(k+2)\le2$. Thus the objective gap is at most
+$2\Psi_0/A_k$, and $A_k\ge \gamma k^2/(5\xi)$.
+```
+
+For the algorithm's choice, $\xi\le 8\zeta_D-3$. Exact proximal steps also satisfy the test.
+
+```{prf:corollary} Existence of an exact run
+:label: cor-riemannian-acceleration-prox-exact-run
+:nonumber:
+
+If the space has an exponential map, $X$ is compact, and $f$ is continuous on $X$, there is a
+Riemacon run from every $x_0\in X$ with all proximal steps exact. The existence statement does
+not require the comparison inequalities; the rate for that run uses them as before.
+```
+
+```{prf:proof} of [](#cor-riemannian-acceleration-prox-exact-run)
+:nonumber:
+
+Every proximal objective is continuous on the nonempty compact set $X$, so it has a
+minimizer there. Choose one for every center. Starting with the chosen minimizer for $x_0$
+and a zero dual vector, use the exponential map for the next center and the chosen minimizer
+for the next output. The mirror vector is defined by the update formula. With exact outputs,
+the left side of every relative test is zero.
+```
+
+```{prf:definition} Restarting Riemacon
+:label: def-riemannian-acceleration-prox-restart
+:nonumber:
+
+A restart run consists of fresh runs of Algorithm 1, each using its own relative proximal
+warm start and zero dual vector. Block $j+1$ starts at the last output of block $j$, after
+$m$ rounds. Write $x_{j,0}$ for block $j$'s initial center and $y_{j,m}$ for that last output.
+```
+
+```{prf:theorem} Strongly convex rate by restarting
+:label: thm-riemannian-acceleration-prox-restart
+:nonumber:
+
+If $f$ is $\mu$-strongly convex along geodesics on $X$, $\mu\gt0$, use $m\ge1$ with
+$\gamma\mu m^2\ge8320\xi^2$. After starting from $x_{0,0}$,
+
+$$
+d(x_{j,0},p)^2\le 4^{-j}d(x_{0,0},p)^2,\qquad
+f(y_{j,m})-f(p)\le (\mu/8)4^{-j}d(x_{0,0},p)^2.
+$$
+```
+
+```{prf:proof} of [](#thm-riemannian-acceleration-prox-restart)
+:nonumber:
+
+The convex rate gives a gap of at most $(\mu/8)d(x_{j,0},p)^2$ within each block. Quadratic
+growth at $p$ says that the squared distance is at most $2/\mu$ times that gap. Hence the
+squared distance contracts by a factor $1/4$ per restart, without assuming that $f$ is smooth.
+```
+
+```{prf:corollary} Riemacon in hyperbolic space
+:label: cor-riemannian-acceleration-prox-hyperbolic
+:nonumber:
+
+On the hyperbolic space of curvature $-1/s^2$, $s\gt0$, over any real inner product space,
+Theorem 4 holds for convex objectives with $\xi=4\zeta_{2D}-3$. The geometry of the space is not
+an additional hypothesis.
+```
+
+The comparison hypotheses are discharged by
+[Spaces of constant curvature](../constant-curvature-spaces/index.md).
+
+## The outer ball-optimization loop
+
+```{prf:definition} A run of ball optimization
+:label: def-riemannian-acceleration-prox-ball-run
+:nonumber:
+
+For $k\lt N$, $q_k$ minimizes $f$ in the closed ball of radius $D/2$ about $x_k$. The next
+center $x_{k+1}$ belongs to that ball and satisfies $f(x_{k+1})\le f(q_k)+\varepsilon'$.
+```
+
+```{prf:lemma} Exact ball minimization and distance
+:label: lem-riemannian-acceleration-prox-ball-minimizer
+:nonumber:
+
+Let $q$ minimize $f$ on a closed ball centered at $c$, and let $p$ be a point with $f(p)\le f(q)$.
+Suppose $f$ is strongly convex with positive modulus on a set containing the ball and $p$.
+Then $d(q,p)^2+d(q,c)^2\le d(c,p)^2$.
+```
+
+```{prf:proof} of [](#lem-riemannian-acceleration-prox-ball-minimizer)
+:nonumber:
+
+A positive inner product of $\log_q c$ and $\log_q p$ would, by the upper cosine inequality,
+put a short initial segment from $q$ toward $p$ inside the ball. Strong convexity and
+$f(p)\le f(q)$ would make $f$ strictly smaller there, contradicting minimality. The lower
+cosine inequality at $q$ now gives the squared-distance inequality.
+```
+
+```{prf:theorem} Radius and accuracy of the outer loop
+:label: thm-riemannian-acceleration-prox-boosted
+:nonumber:
+
+Let $R,\mu\gt0$, $0\lt D\le2R$, $d(x_0,p)\le R$, and let $p$ minimize $f$ on the closed ball of
+radius $3R$ about $p$, where $f$ is $\mu$-strongly convex. Suppose the ball solves form a run of
+length $N\ge1$, with $0\le\varepsilon'\le\mu R^2/(2N^2)$. For every $n\le N$,
+
+$$
+d(x_n,p)\le R+nR/N,\qquad
+f(x_n)-f(p)\le (1-D/(4R))^n(f(x_0)-f(p))+(4R/D)\varepsilon'.
+$$
+
+If $L,\varepsilon\gt0$, $f(x_0)-f(p)\le LR^2/2$, and the run also satisfies
+
+$$
+\varepsilon'\le D\varepsilon/(8R),\qquad (D/(4R))N\ge \ln(LR^2/\varepsilon),
+$$
+
+then $f(x_N)-f(p)\le\varepsilon$.
+```
+
+```{prf:proof} of [](#thm-riemannian-acceleration-prox-boosted)
+:nonumber:
+
+Up to the horizon, induction bounds each center by $2R$, so its ball lies in the $3R$ ball
+of strong convexity. Exact ball minimization cannot increase the distance to $p$, and
+quadratic growth limits the displacement from an exact minimizer to the approximate output
+to $R/N$. This gives the radius induction. The point at fraction $D/(4R)$ of the geodesic
+from the current center to $p$ belongs to the current ball. Its value bounds the next gap by
+$(1-D/(4R))$ times the old gap plus $\varepsilon'$. Sum the geometric recursion and use
+$1-u\le e^{-u}$ for the accuracy assertion.
+```
+
+```{prf:definition} A conservative explicit ball diameter
+:label: def-riemannian-acceleration-prox-ball-diameter
+:nonumber:
+
+For the outer loop take $D=R/(1+100R^2(-\kappa_{\min}))$.
+```
+
+```{prf:lemma} The diameter meets the small-ball condition
+:label: lem-riemannian-acceleration-prox-ball-diameter
+:nonumber:
+
+For $R\gt0$ and $\kappa_{\min}\le0$, this diameter satisfies $0\lt D\le2R$,
+$46R(-\kappa_{\min})D\zeta_D\le1$, and $R/D\le101\zeta_R^2$.
+```
+
+Indeed $100R(-\kappa_{\min})D\le1$ and $D\le R$, so $D\sqrt{-\kappa_{\min}}\le1$ and
+$\zeta_D\le2$. Also $\zeta_R\ge\max\{1,R\sqrt{-\kappa_{\min}}\}$. This conservative choice gives
+a number of **ball solves** of order $1+\zeta_R^2\max\{0,\ln(LR^2/\varepsilon)\}$. The cost of the
+ball solver in gradient queries is separate.
+
+```{prf:lemma} Regularizing convex objectives
+:label: lem-riemannian-acceleration-prox-regularized-convexity
+:nonumber:
+
+When $f$ is geodesically convex on a set, $F(v)=f(v)+(\nu/2)d(c,v)^2$ is strongly geodesically
+convex on the same set with modulus $\nu\ge0$ under the lower cosine inequality for
+$\kappa_{\max}\le0$.
+```
+
+```{prf:lemma} The regularization bias
+:label: lem-riemannian-acceleration-prox-regularized-accuracy
+:nonumber:
+
+Let $\nu\gt0$. If $p$ minimizes $f$ on a set, $q$ minimizes $F$ there and $d(c,p)\le R$, then
+$d(c,q)\le R$. Any $y$ with $F(y)\le F(q)+\varepsilon'$ satisfies
+$f(y)-f(p)\le \varepsilon'+\nu R^2/2$.
+```
+
+These inequalities follow from strong convexity of the squared distance and comparison of
+the two objectives at their respective minimizers. In particular, with $R\gt0$, choosing
+$\nu=\varepsilon/R^2$ and solving the regularized problem to accuracy $\varepsilon/2$ yields
+accuracy $\varepsilon$ for $f$. An application of the outer-loop theorem to $F$ uses the
+working ball around its own minimizer.
+
+## Scope
+
+- Algorithm 1 and Theorem 4 are about runs with relative proximal accuracy. Exact runs exist on
+  compact sets with a continuous objective and an exponential map. No gradient cost for a
+  proximal subroutine is asserted.
+- The outer-loop theorem proves Proposition 11 and the iteration and accuracy calculation
+  of Theorem 6 from the ball-solve specifications. The tangent pullback theorem, the
+  gradient-oracle count for implementing those solves, and the alternative gradient methods
+  in the appendices are outside this entry.
+- The comparison assumptions replace general Riemannian curvature theory. The exact and
+  inexact moving-quadratic estimates used for Lemma 9 already live in the shared core.
+
+## The formal statements at a glance
+
+```{literalinclude} ../../lean/Lemmata/RiemannianAcceleration/Main.lean
+:language: lean
+:start-after: -- DOCS_BEGIN_MAIN
+:end-before: -- DOCS_END_MAIN
+```
+
+```{include} ../_generated/verification/riemannian-acceleration-prox.md
+```

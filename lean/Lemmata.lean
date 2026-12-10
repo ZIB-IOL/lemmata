@@ -1728,6 +1728,16 @@ public import Lemmata.Riemannian.Proof.Proximal
 public import Lemmata.Riemannian.Proof.Saddle
 public import Lemmata.Riemannian.Proof.Sequences
 public import Lemmata.Riemannian.Statement
+public import Lemmata.RiemannianAcceleration.Defs
+public import Lemmata.RiemannianAcceleration.Main
+public import Lemmata.RiemannianAcceleration.Proof.Boosted
+public import Lemmata.RiemannianAcceleration.Proof.Existence
+public import Lemmata.RiemannianAcceleration.Proof.Geometry
+public import Lemmata.RiemannianAcceleration.Proof.Lyapunov
+public import Lemmata.RiemannianAcceleration.Proof.Mirror
+public import Lemmata.RiemannianAcceleration.Proof.Proximal
+public import Lemmata.RiemannianAcceleration.Proof.Weights
+public import Lemmata.RiemannianAcceleration.Statement
 public import Lemmata.RiemannianGD.Defs
 public import Lemmata.RiemannianGD.Main
 public import Lemmata.RiemannianGD.Proof.Bounded
