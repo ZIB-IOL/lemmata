@@ -18,8 +18,10 @@ inner product space, with its distance, logarithm, exponential map, geodesics an
 transport, and proves the hyperbolic law of cosines. It then proves for this space the three
 comparison inequalities that the core takes as hypotheses. One of them is the trigonometric
 distance bound of Zhang and Sra [@zhang2016first, Lemma 18 and Corollary 19 of the arXiv
-version], which is proved here in another way. The spaces of other curvatures and the sphere
-are the subject of later parts.
+version], which is proved here in another way. Multiplying all distances by a constant gives
+the hyperbolic spaces of every negative curvature, and with the products of the core the
+inequalities hold for products of such spaces and Euclidean spaces. The sphere is the subject
+of a later part.
 :::
 
 The core proves its results for a *geodesic space*: a metric space $M$ with an inner product
@@ -29,7 +31,8 @@ geodesic space that the core constructs is Euclidean space. This entry construct
 space, the simplest space of negative curvature, and with it the laws become theorems about
 explicit formulas. The results of the core on optimization assume, in addition, three
 *comparison inequalities* with constants that depend on bounds for the curvature. For
-hyperbolic space they are proved in the last section.
+hyperbolic space they are proved below, first for the curvature $-1$ and then, by scaling, for
+every negative curvature.
 
 Throughout, $V$ is a real inner product space. Its dimension is arbitrary and may be infinite;
 for $V = \mathbb{R}^n$ the space constructed here is the hyperbolic space of dimension $n$.
@@ -515,17 +518,133 @@ $\cosh c$, which as a function of $a$ solves $f'' = f$ with the same initial val
 here bounds the second derivative of the squared distance along the geodesic instead. It gives
 the lower cosine inequality and the Hessian bound by the same computation.
 
+## Scaling and other curvatures
+
+Multiplying all distances of a space by $s \gt 0$ divides its curvature by $s^2$. For a metric
+space $M$ the type `Scaled s M` is a structure with the single field `point`, a point of $M$;
+below it is written $s M$.
+
+```{prf:definition} The scaled metric
+:label: def-constant-curvature-spaces-scaled-metric
+:nonumber:
+
+For a metric space $M$ and $s \gt 0$, the space $s M$ has the points of $M$ and the distance
+$s\, d(x, y)$.
+```
+
+```{prf:definition} The scaled geodesic space
+:label: def-constant-curvature-spaces-scaled-geodesic-space
+:nonumber:
+
+For a geodesic space $M$ and $s \gt 0$, the space $s M$ is a geodesic space with the tangent
+spaces, the points of geodesics and the transport of $M$, and with the logarithm
+$s \log_x y$.
+```
+
+```{prf:definition} The exponential map of the scaled space
+:label: def-constant-curvature-spaces-scaled-exp-map
+:nonumber:
+
+If $M$ has an exponential map, then so does $s M$: the exponential of a tangent vector $a$ at
+$x$ is the point $\exp_x(a / s)$ of $M$.
+```
+
+```{prf:proposition} The scaled space
+:label: prop-constant-curvature-spaces-scaled-spec
+:nonumber:
+
+In $s M$ the distance of $x$ and $y$ is $s\, d(x, y)$, the logarithm of $y$ at $x$ is
+$s \log_x y$, and the points $\gamma_{xy}(t)$ and the transport $\Gamma_x^y$ are those of $M$.
+```
+
+```{prf:proposition} The exponential map of the scaled space
+:label: prop-constant-curvature-spaces-scaled-exponential
+:nonumber:
+
+If $M$ has an exponential map, the exponential of $a$ at $x$ in $s M$ is the point
+$\exp_x(s^{-1} a)$ of $M$.
+```
+
+```{prf:proposition} The constants of the scaled space
+:label: prop-constant-curvature-spaces-scaled-constants
+:nonumber:
+
+For $s \gt 0$ and all real $\kappa$ and $r$, the constants $\zeta$ and $\delta$ of the core for
+the curvature $\kappa / s^2$ at $r$ are the constants for the curvature $\kappa$ at $r / s$.
+```
+
+```{prf:theorem} Scaling divides the curvature bounds by $s^2$
+:label: thm-constant-curvature-spaces-scaled-curvature
+:nonumber:
+
+Let $M$ be a geodesic space and $s \gt 0$. If $M$ satisfies the upper cosine inequality for
+$\kappa_{\min}$, then $s M$ satisfies it for $\kappa_{\min} / s^2$. If $M$ satisfies the lower
+cosine inequality for $\kappa_{\max}$, then $s M$ satisfies it for $\kappa_{\max} / s^2$. If $M$
+satisfies the Hessian bound for $\kappa_{\min}$ and $\kappa_{\max}$, then $s M$ satisfies it
+for $\kappa_{\min} / s^2$ and $\kappa_{\max} / s^2$.
+```
+
+Every term of the three inequalities is homogeneous: the inner products and the squared
+distances are multiplied by $s^2$, the vectors in the Hessian bound by $s$, and the constants
+are unchanged, because a distance $s r$ in $s M$ is the distance $r$ in $M$. The condition on
+the bound $D$ of the distances along a geodesic, and for positive $\kappa_{\max}$ the condition
+$D \sqrt{\kappa_{\max}} \lt \pi$, are equivalent to the conditions for $D / s$ in $M$.
+
+```{prf:theorem} Hyperbolic space of curvature $-1/s^2$
+:label: thm-constant-curvature-spaces-hyperbolic-curvature
+:nonumber:
+
+For $s \gt 0$, the scaled hyperbolic space $s H$, with $H$ the hyperbolic space over $V$,
+satisfies the three comparison inequalities of the core for all curvature bounds
+$\kappa_{\min} \le -1/s^2 \le \kappa_{\max}$.
+```
+
+```{prf:theorem} A model space for every nonpositive curvature
+:label: thm-constant-curvature-spaces-model-space
+:nonumber:
+
+For every real inner product space $V$ and every $\kappa \le 0$ there is a geodesic space with
+an exponential map, with the tangent space $V$ at every point, that satisfies the three
+comparison inequalities for the curvature bounds $\kappa_{\min} = \kappa_{\max} = \kappa$.
+```
+
+For $\kappa \lt 0$ the space is the hyperbolic space over $V$ scaled by $s = 1/\sqrt{-\kappa}$,
+and for $\kappa = 0$ it is $V$ with the Euclidean structure of the core. Its upper cosine
+inequality has the constant
+$\zeta_r = r \sqrt{-\kappa}\, \coth(r \sqrt{-\kappa})$ of the core.
+
+```{prf:theorem} Products
+:label: thm-constant-curvature-spaces-product
+:nonumber:
+
+Let $H$ and $H'$ be the hyperbolic spaces over $V$ and over $W$, and let $s, s' \gt 0$. Let
+$\kappa_{\min} \le -1/s^2$, $\kappa_{\min} \le -1/s'^2$ and $\kappa_{\max} \ge 0$. Then the
+products $s H \times s' H'$ and $s H \times W$, with $W$ as a Euclidean space, satisfy the three
+comparison inequalities for the curvature bounds $\kappa_{\min}$ and $\kappa_{\max}$.
+```
+
+The products are those of the [core](../riemannian-optimization-core/index.md), which proves
+that a product satisfies a comparison inequality if both factors do, for the same bounds. They
+are the spaces of min-max problems. A product of two hyperbolic planes contains flat planes, so
+its curvature is not constant: it lies between the smaller of the two curvatures and $0$. The
+comparison inequalities for an upper bound $\kappa_{\max} \le 0$ do not depend on
+$\kappa_{\max}$, since the constant $\delta$ is $1$ for all of them; they say that the
+curvature is nonpositive. This is why the last theorem of the previous section holds for
+$\kappa_{\max} = -1$ and the statement for products is made for $\kappa_{\max} \ge 0$.
+
 ## Coverage
 
 Covered: the hyperboloid model of hyperbolic space of curvature $-1$ over an arbitrary real
 inner product space, as a metric space and as a geodesic space of the core with an exponential
 map, with the formulas for the distance, the logarithm, the exponential map, the points of
 geodesics and the parallel transport, and the hyperbolic law of cosines; the three comparison
-inequalities of the core for this space; and the trigonometric distance bound for the
-hyperbolic plane of every negative curvature.
+inequalities of the core for this space; the trigonometric distance bound for the hyperbolic
+plane of every negative curvature; the scaling of a geodesic space and its effect on the
+comparison inequalities; the hyperbolic spaces of every negative curvature; and products of
+hyperbolic and Euclidean spaces.
 
-Not covered yet: the spaces of other curvatures as geodesic spaces, and the sphere. Not
-covered: the comparison inequalities for general Riemannian manifolds with bounded curvature,
+Not covered yet: the sphere and its convex balls, which are the model for positive curvature.
+Not covered: the comparison inequalities for general Riemannian manifolds with bounded curvature,
 which need the comparison theorems of Rauch and Toponogov; that the space constructed here is a
 Riemannian manifold of constant sectional curvature $-1$ in the sense of differential geometry,
 for which Mathlib has no definition yet; the other models of hyperbolic space and its isometry

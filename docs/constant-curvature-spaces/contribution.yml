@@ -11,28 +11,30 @@ note: >-
   map, and proves the hyperbolic law of cosines and, for this space, the three comparison
   inequalities that the shared entry takes as hypotheses. One of them is the trigonometric distance
   bound of @zhang2016first (Lemma 18 and Corollary 19 of the arXiv version), proved in another way.
+  By scaling, the same holds for hyperbolic spaces of every negative curvature and for their
+  products.
 abstract: >-
-  The entries on Riemannian optimization prove their results for a geodesic space: a metric space
-  with an inner product space at every point, a logarithm, points of geodesics and a parallel
-  transport, subject to eight laws; and they assume three comparison inequalities with constants
-  that depend on bounds for the curvature. This entry constructs model spaces of constant curvature
-  as such spaces and proves the inequalities for them. It constructs hyperbolic space of curvature
-  $-1$ in the hyperboloid model, over an arbitrary real inner product space $V$, so in every
-  dimension. The points are the vectors $x$ of $\mathbb{R} \times V$ with $\langle x, x \rangle_L =
-  -1$ and positive time coordinate, for the Minkowski form $\langle \xi, \eta \rangle_L = \langle
-  \xi_s, \eta_s \rangle - \xi_0 \eta_0$; the distance is $d(x, y) = \operatorname{arcosh}(-\langle
-  x, y \rangle_L)$. The tangent space at $x$ is identified with $V$ by the Lorentz boost that takes
-  the point $(1, 0)$ to $x$. The logarithm is $\frac{d}{\sinh d}(y - \cosh d \cdot x)$, and the
-  parallel transport is $\xi \mapsto \xi + \frac{\langle y, \xi \rangle_L}{1 - \langle x, y
-  \rangle_L}(x + y)$. With these, hyperbolic space is a geodesic space with an exponential map, and
-  the hyperbolic law of cosines holds. The three comparison inequalities are proved for all
-  curvature bounds $\kappa_{\min} \le -1 \le \kappa_{\max}$: the upper cosine inequality $2\langle
-  \log_x y, \log_x p \rangle \le \zeta_{d(x,p)}\, d(x,y)^2 + d(x,p)^2 - d(y,p)^2$ with $\zeta_r = r
-  \coth r$, which is the trigonometric distance bound of Zhang and Sra; the lower cosine inequality,
-  with the constant $1$; and the Hessian bound for the transported logarithm. The proof bounds the
-  second derivative of the squared distance along a geodesic by $\zeta$ at the starting point,
-  through a hyperbolic form of the Cusa-Huygens inequality. So the results of the core hold in
-  hyperbolic space without geometric hypotheses. Other curvatures and the sphere follow later.
+  The entries on Riemannian optimization prove their results for a geodesic space (a metric space
+  with tangent spaces, a logarithm, geodesics and a parallel transport, subject to eight laws) and
+  assume three comparison inequalities with constants that depend on bounds for the curvature. This
+  entry constructs model spaces of constant curvature as such spaces and proves the inequalities.
+  Hyperbolic space of curvature $-1$ is constructed in the hyperboloid model over an arbitrary real
+  inner product space $V$, so in every dimension: the points are the vectors $x$ of $\mathbb{R}
+  \times V$ with $\langle x, x \rangle_L = -1$ and positive time coordinate, for the Minkowski form
+  $\langle \xi, \eta \rangle_L = \langle \xi_s, \eta_s \rangle - \xi_0 \eta_0$, and $d(x, y) =
+  \operatorname{arcosh}(-\langle x, y \rangle_L)$. The tangent space at $x$ is identified with $V$
+  by the Lorentz boost that takes $(1, 0)$ to $x$. With the classical formulas for the logarithm,
+  the exponential map and the parallel transport, hyperbolic space is a geodesic space with an
+  exponential map, and the hyperbolic law of cosines holds. The three comparison inequalities are
+  proved: the upper cosine inequality $2\langle \log_x y, \log_x p \rangle \le \zeta_{d(x,p)}\,
+  d(x,y)^2 + d(x,p)^2 - d(y,p)^2$ with $\zeta_r = r \coth r$, which is the trigonometric distance
+  bound of Zhang and Sra; the lower cosine inequality, with the constant $1$; and the Hessian bound
+  for the transported logarithm. The proof bounds the second derivative of the squared distance
+  along a geodesic, through a hyperbolic form of the Cusa-Huygens inequality. Multiplying the
+  distances of a geodesic space by $s$ divides the curvature bounds by $s^2$. So for every $\kappa
+  \le 0$ and every $V$ there is such a space, with tangent spaces $V$ and an exponential map, that
+  satisfies the inequalities for the bounds $\kappa$, $\kappa$; products satisfy them for the
+  smallest curvature and $0$. There the results of the core need no geometric hypotheses.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -101,6 +103,18 @@ exports:
     kind: definition
     page: index.md
     label: def-constant-curvature-spaces-exp-map
+  - name: Lemmata.ConstantCurvature.Scaled.metricSpace
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-scaled-metric
+  - name: Lemmata.ConstantCurvature.Scaled.geodesicSpace
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-scaled-geodesic-space
+  - name: Lemmata.ConstantCurvature.Scaled.hasExpMap
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-scaled-exp-map
   - name: Lemmata.ConstantCurvature.hyperboloid_points
     kind: theorem
     page: index.md
@@ -157,3 +171,31 @@ exports:
     kind: theorem
     page: index.md
     label: thm-constant-curvature-spaces-trigonometric-bound
+  - name: Lemmata.ConstantCurvature.scaled_spec
+    kind: theorem
+    page: index.md
+    label: prop-constant-curvature-spaces-scaled-spec
+  - name: Lemmata.ConstantCurvature.scaled_exponential
+    kind: theorem
+    page: index.md
+    label: prop-constant-curvature-spaces-scaled-exponential
+  - name: Lemmata.ConstantCurvature.scaled_constants
+    kind: theorem
+    page: index.md
+    label: prop-constant-curvature-spaces-scaled-constants
+  - name: Lemmata.ConstantCurvature.scaled_curvature
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-scaled-curvature
+  - name: Lemmata.ConstantCurvature.hyperbolic_curvature
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-hyperbolic-curvature
+  - name: Lemmata.ConstantCurvature.exists_modelSpace
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-model-space
+  - name: Lemmata.ConstantCurvature.hyperbolic_product
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-product
