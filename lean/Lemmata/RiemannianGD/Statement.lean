@@ -1,6 +1,7 @@
 module
 
 public import Lemmata.RiemannianGD.Defs
+public import Lemmata.ConstantCurvature.Main
 public import Mathlib.NumberTheory.Real.GoldenRatio
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
@@ -13,12 +14,14 @@ The setting of all statements: a geodesic space `M` with the upper cosine inequa
 curvature bound `κ`, a function `f` with a field `grad`, a point `xs`, and a run `x` of gradient
 descent that starts at distance at most `R` from `xs`. Convexity and smoothness are assumed on a
 closed ball around `xs` only, and the statements say that the run stays in this ball. Numbers of
-theorems are those of the paper.
+theorems are those of the paper. One statement is about hyperbolic space itself, as constructed
+in the entry on spaces of constant curvature; it has no geometric hypothesis.
 -/
 
 namespace Lemmata.RiemannianGD
 
 open Lemmata.Riemannian
+open Lemmata.ConstantCurvature (Scaled Hyperbolic)
 open scoped RealInnerProductSpace
 
 universe u v u' v'
@@ -215,6 +218,24 @@ def RGDHyperbolic : Prop :=
       zeta κ R * (f (x 0) - f xs) ≤ 4 * L * R ^ 2 →
       ∀ t : ℕ, dist (x t) xs ≤ (4 + √17) * R ∧
         (t : ℝ) * (f (x t) - f xs) ≤ (4 + √17) ^ 2 * L * R ^ 2 / 2
+
+/-- **Theorem 1 and Proposition 2 in hyperbolic space.** Let `H` be the hyperbolic space over
+`V` with the distances multiplied by `s`, a space of curvature `κ = -1 / s²`. Let `f` be convex
+and `L`-smooth on the closed ball of radius `φ R ζ_R` around a point `xs` with `grad xs = 0`.
+Then from every point `x₀` at distance at most `R` from `xs` there is a run of gradient descent
+with step size `1 / L`; it stays in this ball, and `t (f(x_t) - f(xs)) ≤ ζ_ρ L R² / 2` with
+`ρ = φ R ζ_R`. There is no hypothesis on the geometry. -/
+def RGDHyperbolicSpace : Prop :=
+  ∀ {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (s : ℝ) [Fact (0 < s)]
+    (f : Scaled s (Hyperbolic V) → ℝ) (grad : Scaled s (Hyperbolic V) → V) (L R : ℝ)
+    (xs x₀ : Scaled s (Hyperbolic V)), 0 < L →
+      GConvexOn (Metric.closedBall xs (Real.goldenRatio * R * zeta (-(1 / s ^ 2)) R)) f grad →
+      GSmoothOn (Metric.closedBall xs (Real.goldenRatio * R * zeta (-(1 / s ^ 2)) R)) f grad L →
+      grad xs = 0 → dist x₀ xs ≤ R →
+      ∃ x : ℕ → Scaled s (Hyperbolic V), x 0 = x₀ ∧ IsRGDRun grad (1 / L) x ∧
+        ∀ t : ℕ, dist (x t) xs ≤ Real.goldenRatio * R * zeta (-(1 / s ^ 2)) R ∧
+          (t : ℝ) * (f (x t) - f xs) ≤
+            zeta (-(1 / s ^ 2)) (Real.goldenRatio * R * zeta (-(1 / s ^ 2)) R) * L * R ^ 2 / 2
 
 /-! ### Step size `1 / (ζ L)` -/
 

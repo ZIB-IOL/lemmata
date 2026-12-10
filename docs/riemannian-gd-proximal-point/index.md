@@ -24,7 +24,11 @@ entry builds on
 [Riemannian optimization: the core](../riemannian-optimization-core/index.md). The manifolds of
 the paper are replaced by geodesic spaces that satisfy the cosine inequalities; that the
 manifolds of the paper satisfy them is a theorem of Riemannian geometry, which the core states
-and does not prove. Numbers refer to the arXiv version.
+and does not prove. For hyperbolic spaces of every dimension and every negative curvature the
+inequalities are proved in
+[Spaces of constant curvature](../constant-curvature-spaces/index.md), and Theorem 1 with
+Proposition 2 is stated below for these spaces without a geometric hypothesis. Numbers refer
+to the arXiv version.
 :::
 
 :::{admonition} Errata
@@ -466,7 +470,39 @@ $L \log\cosh d(\cdot, x^\ast)$ on hyperbolic space of curvature $-1$ the quotien
 $\zeta_R \Delta_0/(L R^2/2) = 2 \log\cosh R/(R \tanh R)$ is larger than $1$ for every $R \gt 0$
 and tends to $2$, so no constant $C \lt 2$ works for all $R$, and this argument cannot give a
 radius below $(1 + \sqrt2) R$ for all $R$. The hypothesis on the gap is not derived here: the
-entry has no model of hyperbolic space yet.
+proposition of Criscitiello and Boumal is not formalized.
+
+### In hyperbolic space
+
+The results of this entry assume the cosine inequalities. For hyperbolic space they are
+theorems: the entry
+[Spaces of constant curvature](../constant-curvature-spaces/index.md) constructs hyperbolic
+space over an arbitrary real inner product space $V$, in the hyperboloid model, and proves the
+three comparison inequalities of the core for it. With the distances multiplied by $s \gt 0$
+the space has the curvature $\kappa = -1/s^2$. So every result of this entry holds there
+without a hypothesis on the geometry. One of them is stated in this form.
+
+```{prf:corollary} Theorem 1 and Proposition 2 in hyperbolic space
+:label: cor-riemannian-gd-proximal-point-hyperbolic-space
+:nonumber:
+
+Let $H$ be the hyperbolic space of curvature $\kappa = -1/s^2$ over a real inner product space
+$V$, with $\zeta$ for $\kappa$. Let $f \colon H \to \mathbb{R}$ be g-convex and $L$-smooth,
+$L \gt 0$, on the closed ball of radius $\rho = \varphi R \zeta_R$ around a point $x^\ast$ with
+$g(x^\ast) = 0$, and let $x_0$ be a point with $d(x_0, x^\ast) \le R$. Then there is a run
+$x_0, x_1, \dots$ of gradient descent with step size $1/L$ that starts at $x_0$, and for all $t$
+
+$$
+d(x_t, x^\ast) \le \varphi R \zeta_R \qquad \text{and} \qquad
+t\, (f(x_t) - f(x^\ast)) \le \frac{\zeta_\rho\, L R^2}{2} .
+$$
+```
+
+The upper cosine inequality for $\kappa$ is a theorem for $H$, and the run exists because $H$
+has an exponential map: $x_{t+1} = \exp_{x_t}(-\tfrac1L g(x_t))$. The tangent space at every
+point of $H$ is $V$, so the gradient is a map $g \colon H \to V$. The radius is the radius
+$\varphi R \zeta_R$ of the general theorem. The smaller radius $\varphi R$ that the paper states
+for hyperbolic space is not established; see the errata.
 
 ## The step size $1/(\zeta L)$
 
@@ -1396,7 +1432,11 @@ of Proposition 8); and on the Moreau envelope (Theorem 11, and for nonpositive c
 Lemma 10 and Proposition 18). Of the auxiliary results of the paper, Proposition 20, Lemmas 17,
 24, 25, 27 and 29, Corollaries 26 and 28 and Definition 15 are in the
 [core](../riemannian-optimization-core/index.md), in the forms stated there; Lemma 21,
-Remark 22 and Lemma 23 are the comparison inequalities that the core takes as hypotheses.
+Remark 22 and Lemma 23 are the comparison inequalities that the core takes as hypotheses. For
+hyperbolic spaces these are proved in
+[Spaces of constant curvature](../constant-curvature-spaces/index.md), and Theorem 1 with
+Proposition 2 is also stated for hyperbolic space itself
+([](#cor-riemannian-gd-proximal-point-hyperbolic-space)).
 
 Not covered: the second half of Proposition 8 (projected gradient descent on Hadamard
 manifolds) and Proposition 9 (gradient descent ascent for min-max problems), which rest on
