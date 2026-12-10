@@ -4,6 +4,7 @@ public import Lemmata.RiemannianGD.Statement
 public import Lemmata.RiemannianGD.Proof.Complexity
 public import Lemmata.RiemannianGD.Proof.Subgradient
 public import Lemmata.RiemannianGD.Proof.ProxMethod
+public import Lemmata.RiemannianGD.Proof.SaddleMethod
 
 @[expose] public section
 
@@ -148,6 +149,30 @@ theorem rippa_min_stronglyConvex : RIPPAStronglyConvex :=
     ⟨rippa_stronglyConvex hU hL hX hball hf hmin hη hR hμ hπ hδ h0 hp hsub hc1 hc2 t,
       fun hμ0 hR0 _ hε ht => rippa_stronglyConvex_complexity hU hL hX hball hf hmin hη hR0 hμ0
         hπ hδ h0 hp hsub hc1 hc2 hε ht⟩
+
+theorem rppa_saddle : RPPASaddle :=
+  fun _ _ _ hM hN hLM hLN _ _ _ _ _ _ _ hX hY hf hzs hη hp h0 hπ hδ t =>
+    rppa_saddle_dist_le hM hN hLM hLN hX hY hf hzs hη hp h0 hπ hδ t
+
+theorem rippa_saddle : RIPPASaddle :=
+  fun _ _ _ hM hN hLM hLN _ _ _ _ _ _ _ _ _ hX hY hball hf hzs hη hR hπ hδ h0 hp hsub hc1
+      hc2 =>
+    ⟨fun t => rippa_saddle_convex hM hN hLM hLN hX hY hball hf hzs hη hR hπ hδ h0 hp hsub hc1
+        hc2 t,
+      fun _ hn => rippa_saddle_average hM hN hLM hLN hX hY hball hf hzs hη hR hπ hδ h0 hp hsub
+        hc1 hc2 hn⟩
+
+theorem rippa_saddle_stronglyConvex : RIPPASaddleStrongly :=
+  fun _ _ _ hM hN hLM hLN _ _ _ _ _ _ _ _ _ _ _ _ hX hY hball hf hzs hη hR hμ hπ hδ h0 hp
+      hzs' hsub hc1 hc2 t =>
+    ⟨rippa_saddle_strongly hM hN hLM hLN hX hY hball hf hzs hη hR hμ hπ hδ h0 hp hzs' hsub
+        hc1 hc2 t,
+      fun hμ0 hR0 _ hε ht => rippa_saddle_strongly_complexity hM hN hLM hLN hX hY hball hf hzs
+        hη hR0 hμ0 hπ hδ h0 hp hzs' hsub hc1 hc2 hε ht⟩
+
+theorem rippa_saddle_approximate : RIPPASaddleApprox :=
+  fun _ hLM hLN hκ _ _ _ _ _ _ _ _ _ hX hY hf hzs hη hR h0 hz hsub hc2 hρ _ hn =>
+    rippa_saddle_approx hLM hLN hκ hX hY hf hzs hη hR h0 hz hsub hc2 hρ hn
 -- DOCS_END_MAIN
 
 end Lemmata.RiemannianGD

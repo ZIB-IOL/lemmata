@@ -9,10 +9,11 @@ note: >-
   Formalizes results of @martinezrubio2024convergence. Riemannian gradient descent: Theorem 1 (the
   iterates stay in a ball around the minimizer), Proposition 2 (rates), Theorem 3 (the step size
   $1/(\zeta L)$) and Theorem 4 (the subgradient method). Proximal point method: Proposition 6 and
-  Theorem 7 (the inexact method), for minimization and for variational inequalities. All with
-  explicit constants, for geodesic spaces that satisfy the cosine inequalities. The statement of
-  Theorem 1 for hyperbolic space is replaced by one with a hypothesis on the initial gap. Built on
-  the shared entry on Riemannian optimization. Numbers refer to the arXiv version.
+  Theorem 7 (the inexact method), for minimization, saddle point problems and variational
+  inequalities. All with explicit constants, for geodesic spaces that satisfy the cosine
+  inequalities. The statement of Theorem 1 for hyperbolic space is replaced by one with a hypothesis
+  on the initial gap. Built on the shared entry on Riemannian optimization. Numbers refer to the
+  arXiv version.
 abstract: >-
   Martínez-Rubio, Roux and Pokutta show that the iterates of Riemannian gradient descent and of the
   Riemannian proximal point method stay in a ball around the minimizer whose radius is determined by
@@ -31,10 +32,10 @@ abstract: >-
   (Proposition 6), with gap at most $d(z_0, z^\ast)^2/(2\eta t)$. The inexact method (Theorem 7)
   with relative errors $(t+2)^{-2}$ stays in the ball of radius $\sqrt{2} R$, and the average of its
   iterates has gap at most $3R^2/(2\eta N)$; under strong convexity the squared distance contracts
-  by $1/(1 + \eta\mu/2)$. Theorem 7 is proved for variational inequalities and specialized to
-  minimization. The statement of Theorem 1 for hyperbolic space, with the radius $\varphi R$, rests
-  on a misquoted bound for the initial gap; here the radius $cR$ is proved from the hypothesis
-  $\zeta_R (f(x_0) - f(x^\ast)) \le C L R^2/2$ whenever $Cc + 1 \le c^2$.
+  by $1/(1 + \eta\mu/2)$. Theorem 7 is proved for variational inequalities and for saddle point
+  problems. The statement of Theorem 1 for hyperbolic space, with the radius $\varphi R$, rests on a
+  misquoted bound for the initial gap; here the radius $cR$ is proved from the hypothesis $\zeta_R
+  (f(x_0) - f(x^\ast)) \le C L R^2/2$ whenever $Cc + 1 \le c^2$.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -171,3 +172,19 @@ exports:
     kind: theorem
     page: index.md
     label: thm-riemannian-gd-proximal-point-rippa-strongly-convex
+  - name: Lemmata.RiemannianGD.rppa_saddle
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-rppa-saddle
+  - name: Lemmata.RiemannianGD.rippa_saddle
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-rippa-saddle
+  - name: Lemmata.RiemannianGD.rippa_saddle_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-rippa-saddle-strongly
+  - name: Lemmata.RiemannianGD.rippa_saddle_approximate
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-rippa-saddle-approx

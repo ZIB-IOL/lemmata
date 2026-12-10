@@ -21,7 +21,7 @@ namespace Lemmata.RiemannianGD
 open Lemmata.Riemannian
 open scoped RealInnerProductSpace
 
-universe u v
+universe u v u' v'
 
 /-! ### Runs -/
 
@@ -496,5 +496,114 @@ def RIPPAStronglyConvex : Prop :=
           dist (z t) zs ^ 2 ≤ R ^ 2 / (1 + η * μ / 2) ^ t) ∧
         (0 < μ → 0 < R → ∀ ε : ℝ, 0 < ε →
           (1 + 2 / (η * μ)) * Real.log (R ^ 2 / ε) ≤ t → dist (z t) zs ^ 2 ≤ ε)
+
+/-! ### The proximal point method for saddle point problems -/
+
+/-- **Proposition 6 for saddle point problems.** Let both factors satisfy an upper cosine
+inequality and the lower cosine inequality for `κmax`. Let `f` be convex-concave on the product
+of the geodesically convex sets `X` and `Y`, let `zs` be a saddle point of `f` on `X × Y`, and
+let `z (t + 1)` be a saddle proximal point of `z t` for all `t`. If `d(z 0, zs) ≤ R`, with
+`2 R √κmax < π` if `κmax > 0`, and `δ_{2R} ≥ 0`, then `d(z (t + 1), zs) ≤ d(z t, zs) ≤ R` for
+all `t`. -/
+def RPPASaddle : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (κ κ' κmax : ℝ), CosineUpper M κ → CosineUpper N κ' → CosineLower M κmax →
+    CosineLower N κmax →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (zs : GProd M N) (η R : ℝ) (z : ℕ → GProd M N),
+      GConvexSet X → GConvexSet Y → ConvexConcaveOn X Y f →
+      IsSaddlePointOn X Y f zs.fst zs.snd → 0 < η →
+      (∀ t, IsSaddleProximalPoint X Y f η (z t) (z (t + 1))) → dist (z 0) zs ≤ R →
+      (0 < κmax → 2 * R * √κmax < Real.pi) → 0 ≤ delta κmax (2 * R) →
+      ∀ t : ℕ, dist (z (t + 1)) zs ≤ dist (z t) zs ∧ dist (z t) zs ≤ R
+
+/-- **Theorem 7 for saddle point problems, convex-concave case.** Let `X` and `Y` be
+geodesically convex sets whose product contains the closed ball of radius `5 R` around the
+saddle point `zs` of the convex-concave function `f`, and let `d(z 0, zs) ≤ R`, with
+`5 R √κmax < π` if `κmax > 0`, and `δ_{5R} ≥ 0`. Let `p t` be a saddle proximal point of `z t`,
+let `w t` be a saddle subgradient at `z (t + 1)`, and let the two criteria of the method hold
+with the tolerance `(t + 2)⁻²`. Then for all `t`: `d(z t, zs)² ≤ 2 R²` and
+`2 η Σ_{i=1}^{t} (f(x_i, ys) - f(xs, y_i)) + d(z t, zs)² ≤ 3 R²`; and for `n ≥ 1` the uniform
+geodesic average `(x̄, ȳ)` of `z 1, …, z n` satisfies `2 η n (f(x̄, ys) - f(xs, ȳ)) ≤ 3 R²`. -/
+def RIPPASaddle : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (κ κ' κmax : ℝ), CosineUpper M κ → CosineUpper N κ' → CosineLower M κmax →
+    CosineLower N κmax →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (zs : GProd M N) (η R : ℝ)
+      (z p : ℕ → GProd M N) (w : ∀ t, ProdTangent T S (z (t + 1))),
+      GConvexSet X → GConvexSet Y → Metric.closedBall zs (5 * R) ⊆ prodSet X Y →
+      ConvexConcaveOn X Y f → IsSaddlePointOn X Y f zs.fst zs.snd → 0 < η → 0 ≤ R →
+      (0 < κmax → 5 * R * √κmax < Real.pi) → 0 ≤ delta κmax (5 * R) → dist (z 0) zs ≤ R →
+      (∀ t, IsSaddleProximalPoint X Y f η (z t) (p t)) →
+      (∀ t, IsSaddleSubgradientOn X Y f 0 (z (t + 1)) (w t)) →
+      (∀ t, dist (z (t + 1)) (p t) ≤ dist (z t) (p t) / 2) →
+      (∀ t, ‖η • w t - logMap (z (t + 1)) (z t)‖ ^ 2 ≤
+        (((t : ℝ) + 2) ^ 2)⁻¹ * delta κmax (5 * R) * dist (z (t + 1)) (z t) ^ 2) →
+      (∀ t : ℕ, dist (z t) zs ^ 2 ≤ 2 * R ^ 2 ∧
+        2 * η * ∑ i ∈ Finset.range t,
+            (f (z (i + 1)).fst zs.snd - f zs.fst (z (i + 1)).snd) +
+          dist (z t) zs ^ 2 ≤ 3 * R ^ 2) ∧
+      ∀ n : ℕ, 0 < n →
+        2 * η * n *
+            (f (geodesicAverage (fun _ => 1) (fun i => z (i + 1)) (n - 1)).fst zs.snd -
+              f zs.fst (geodesicAverage (fun _ => 1) (fun i => z (i + 1)) (n - 1)).snd) ≤
+          3 * R ^ 2
+
+/-- **Theorem 7 for saddle point problems, strongly convex-concave case.** In the same
+situation, let `w t` be saddle subgradients with modulus `μ ≥ 0` on sets `X'`, `Y'` that contain
+the components of the saddle point, and let the second criterion hold with the tolerance
+`η μ / 2`. Then for all `t`: `(1 + η μ / 2) d(z (t + 1), zs)² ≤ d(z t, zs)²` and
+`d(z t, zs)² ≤ R² / (1 + η μ / 2)^t`; and for `μ > 0`, `R > 0`, `ε > 0`,
+`d(z t, zs)² ≤ ε` for all `t ≥ (1 + 2 / (η μ)) log (R² / ε)`. -/
+def RIPPASaddleStrongly : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (κ κ' κmax : ℝ), CosineUpper M κ → CosineUpper N κ' → CosineLower M κmax →
+    CosineLower N κmax →
+    ∀ (X X' : Set M) (Y Y' : Set N) (f : M → N → ℝ) (zs : GProd M N) (η μ R : ℝ)
+      (z p : ℕ → GProd M N) (w : ∀ t, ProdTangent T S (z (t + 1))),
+      GConvexSet X → GConvexSet Y → Metric.closedBall zs (5 * R) ⊆ prodSet X Y →
+      ConvexConcaveOn X Y f → IsSaddlePointOn X Y f zs.fst zs.snd → 0 < η → 0 ≤ R → 0 ≤ μ →
+      (0 < κmax → 5 * R * √κmax < Real.pi) → 0 ≤ delta κmax (5 * R) → dist (z 0) zs ≤ R →
+      (∀ t, IsSaddleProximalPoint X Y f η (z t) (p t)) → zs ∈ prodSet X' Y' →
+      (∀ t, IsSaddleSubgradientOn X' Y' f μ (z (t + 1)) (w t)) →
+      (∀ t, dist (z (t + 1)) (p t) ≤ dist (z t) (p t) / 2) →
+      (∀ t, ‖η • w t - logMap (z (t + 1)) (z t)‖ ^ 2 ≤
+        η * μ / 2 * delta κmax (5 * R) * dist (z (t + 1)) (z t) ^ 2) →
+      ∀ t : ℕ, ((1 + η * μ / 2) * dist (z (t + 1)) zs ^ 2 ≤ dist (z t) zs ^ 2 ∧
+          dist (z t) zs ^ 2 ≤ R ^ 2 / (1 + η * μ / 2) ^ t) ∧
+        (0 < μ → 0 < R → ∀ ε : ℝ, 0 < ε →
+          (1 + 2 / (η * μ)) * Real.log (R ^ 2 / ε) ≤ t → dist (z t) zs ^ 2 ≤ ε)
+
+/-- **An `ε`-saddle point, for `κmax ≤ 0`.** Let both factors satisfy the lower cosine
+inequality for some `κmax ≤ 0`. Let `f` be convex-concave on the product of the geodesically
+convex sets `X` and `Y`, with a saddle point `zs` and `d(z 0, zs) ≤ R`, and let every point of
+`X × Y` have distance at most `ρ` from `zs`. Let the points `z (t + 1)` lie in `X × Y`, with
+saddle subgradients `w t`, and let
+`‖η • w t - logMap (z (t + 1)) (z t)‖² ≤ (t + 2)⁻² d(z (t + 1), z t)²`. Then for `n ≥ 1` the
+uniform geodesic average of `z 1, …, z n` is an `ε`-saddle point of `f` on `X × Y` for
+`ε = ((R + ρ)² + (√2 R + ρ)²) / (2 η n)`. -/
+def RIPPASaddleApprox : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (κmax : ℝ), CosineLower M κmax → CosineLower N κmax → κmax ≤ 0 →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (zs : GProd M N) (η R ρ : ℝ)
+      (z : ℕ → GProd M N) (w : ∀ t, ProdTangent T S (z (t + 1))),
+      GConvexSet X → GConvexSet Y → ConvexConcaveOn X Y f →
+      IsSaddlePointOn X Y f zs.fst zs.snd → 0 < η → 0 ≤ R → dist (z 0) zs ≤ R →
+      (∀ t, z (t + 1) ∈ prodSet X Y) →
+      (∀ t, IsSaddleSubgradientOn X Y f 0 (z (t + 1)) (w t)) →
+      (∀ t, ‖η • w t - logMap (z (t + 1)) (z t)‖ ^ 2 ≤
+        (((t : ℝ) + 2) ^ 2)⁻¹ * dist (z (t + 1)) (z t) ^ 2) →
+      (∀ c ∈ prodSet X Y, dist c zs ≤ ρ) →
+      ∀ n : ℕ, 0 < n →
+        IsApproxSaddlePointOn X Y f (((R + ρ) ^ 2 + (√2 * R + ρ) ^ 2) / (2 * η * n))
+          (geodesicAverage (fun _ => 1) (fun i => z (i + 1)) (n - 1)).fst
+          (geodesicAverage (fun _ => 1) (fun i => z (i + 1)) (n - 1)).snd
 
 end Lemmata.RiemannianGD
