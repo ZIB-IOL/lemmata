@@ -76,11 +76,13 @@ $\varepsilon$ in $O(\tfrac{L}{\mu} \log \tfrac{F(x_0) - F(x^\ast)}{\varepsilon})
 proof takes $\alpha = \mu/(2L)$ in a minimum over $\alpha \in [0, 1]$, which needs
 $\mu \le 2L$, and obtains the factor $1 - \mu/(4L)$, which is negative for $\mu \gt 4L$. The
 hypotheses allow $\mu \gt 2L$, because $\mu$ is the modulus of $F = f + g$ and not of $f$, and
-then the bound can fail. On the real line let $f = 0$, which is convex and $L$-smooth, and
-$g(x) = \tfrac{\mu}{2} x^2$. The update is $x_{t+1} = \tfrac{L}{L + \mu} x_t$, so the gap
-contracts by exactly $(L/(L + \mu))^2$ per step. For
-$\varepsilon = (F(x_0) - F(x^\ast))\, e^{-\mu/L}$ the claimed bound is a constant, and the method
-needs $\tfrac{\mu/L}{2 \ln(1 + \mu/L)}$ steps, which is unbounded in $\mu/L$. Formalized here: the
+the stated bound does not hold uniformly in $\mu/L$. On the real line let $f = 0$, which is
+convex and $L$-smooth for every $L \gt 0$, and $g(x) = \tfrac{\mu}{2} x^2$. The update is
+$x_{t+1} = \tfrac{L}{L + \mu} x_t$, so the gap contracts by exactly $(L/(L + \mu))^2$ per step.
+For $\varepsilon = (F(x_0) - F(x^\ast))\, e^{-\mu/L}$ the quantity
+$\tfrac{L}{\mu} \log \tfrac{F(x_0) - F(x^\ast)}{\varepsilon}$ is $1$, and the method needs
+$\tfrac{\mu/L}{2 \ln(1 + \mu/L)}$ steps, which is unbounded as $\mu/L \to \infty$. This example is
+a computation and is not formalized. Formalized here: the
 factor $1 - \min\{\mu/(4L), 1/2\}$ for every $\mu \gt 0$
 ([](#prop-riemannian-gd-proximal-point-composite-rate)). In Proposition 8, where the paper
 applies the method, $\mu \le L$.
