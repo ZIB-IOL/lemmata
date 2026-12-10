@@ -1,5 +1,5 @@
 ---
-title: "Frank–Wolfe with simple steps for generalized self-concordant functions"
+title: "Frank–Wolfe with simple steps for generalized self-concordant functions [formalization]"
 numbering:
   headings: false
 ---

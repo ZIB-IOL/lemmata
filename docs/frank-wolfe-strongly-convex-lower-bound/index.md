@@ -1,5 +1,5 @@
 ---
-title: Lower bounds for Frank–Wolfe on strongly convex sets
+title: Lower bounds for Frank–Wolfe on strongly convex sets [formalization]
 numbering:
   headings: false
 ---

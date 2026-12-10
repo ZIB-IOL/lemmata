@@ -1,5 +1,5 @@
 ---
-title: "Approximation limits of linear programs (beyond hierarchies)"
+title: "Approximation limits of linear programs (beyond hierarchies) [formalization]"
 numbering:
   headings: false
 ---

@@ -1,5 +1,5 @@
 ---
-title: "No small linear program approximates vertex cover within a factor 2 − ε"
+title: "No small linear program approximates vertex cover within a factor 2 − ε [formalization]"
 numbering:
   headings: false
 ---

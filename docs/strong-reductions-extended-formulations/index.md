@@ -1,5 +1,5 @@
 ---
-title: "Strong reductions for extended formulations"
+title: "Strong reductions for extended formulations [formalization]"
 numbering:
   headings: false
 ---

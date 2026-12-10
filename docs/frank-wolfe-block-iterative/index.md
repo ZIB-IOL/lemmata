@@ -1,5 +1,5 @@
 ---
-title: "Flexible block-iterative analysis for Frank–Wolfe"
+title: "Flexible block-iterative analysis for Frank–Wolfe [formalization]"
 numbering:
   headings: false
 ---

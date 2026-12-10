@@ -1,5 +1,5 @@
 ---
-title: "Affine-invariant accelerated rates for Frank–Wolfe with open-loop step-sizes"
+title: "Affine-invariant accelerated rates for Frank–Wolfe with open-loop step-sizes [formalization]"
 numbering:
   headings: false
 ---

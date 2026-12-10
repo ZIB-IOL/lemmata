@@ -1,5 +1,5 @@
 ---
-title: "Restarting Frank–Wolfe under Hölderian error bounds"
+title: "Restarting Frank–Wolfe under Hölderian error bounds [formalization]"
 numbering:
   headings: false
 ---

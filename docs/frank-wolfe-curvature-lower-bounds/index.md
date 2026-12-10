@@ -1,5 +1,5 @@
 ---
-title: "Curvature-dependent lower bounds for Frank–Wolfe"
+title: "Curvature-dependent lower bounds for Frank–Wolfe [formalization]"
 numbering:
   headings: false
 ---

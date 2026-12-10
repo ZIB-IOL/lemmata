@@ -1,5 +1,5 @@
 ---
-title: "Dual prices for Frank–Wolfe algorithms"
+title: "Dual prices for Frank–Wolfe algorithms [formalization]"
 numbering:
   headings: false
 ---

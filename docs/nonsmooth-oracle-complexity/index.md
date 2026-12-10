@@ -1,5 +1,5 @@
 ---
-title: "Oracle complexity of nonsmooth convex optimization via information theory"
+title: "Oracle complexity of nonsmooth convex optimization via information theory [formalization]"
 numbering:
   headings: false
 ---

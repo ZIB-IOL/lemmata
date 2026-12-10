@@ -1,5 +1,5 @@
 ---
-title: "Frank–Wolfe over uniformly convex sets"
+title: "Frank–Wolfe over uniformly convex sets [formalization]"
 numbering:
   headings: false
 ---

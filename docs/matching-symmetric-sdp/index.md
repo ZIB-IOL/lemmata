@@ -1,5 +1,5 @@
 ---
-title: "The matching problem has no small symmetric SDP"
+title: "The matching problem has no small symmetric SDP [formalization]"
 numbering:
   headings: false
 ---
