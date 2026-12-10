@@ -10,6 +10,7 @@ public import Lemmata.Riemannian.Proof.Functions
 public import Lemmata.Riemannian.Proof.Proximal
 public import Lemmata.Riemannian.Proof.Exponential
 public import Lemmata.Riemannian.Proof.Sequences
+public import Lemmata.Riemannian.Proof.Saddle
 
 @[expose] public section
 
@@ -178,6 +179,34 @@ theorem expMap_runs : ExpMapRuns := fun V x₀ => exists_run V x₀
 
 theorem gradient_unique_interior : GradientUniqueInterior := fun _ _ _ _ _ hc hs _ hx =>
   grad_eq_of_mem_interior hc hs hx
+
+theorem transport_logMap_lipschitz_general : TransportLogMapLipschitzGeneral :=
+  fun _ _ hH x y p _ hD hπ => hH.norm_transport_logMap_sub_le_max x y p hD hπ
+
+theorem product_spec : ProductSpec := fun z w a b _ =>
+  ⟨prod_dist_sq z w, prod_inner z a b, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem product_curvature : ProductCurvature := fun _ _ =>
+  ⟨fun hM hN => hM.prod hN, fun hM hN => hM.prod hN, fun hM hN => hM.prod hN,
+    fun hM hN => hM.prod hN⟩
+
+theorem product_sets : ProductSets := fun _ _ w z t =>
+  ⟨fun hX hY => hX.prod hY, geodesicAverage_fst w z t, geodesicAverage_snd w z t⟩
+
+theorem saddlePoint_iff : SaddlePointIff := fun _ _ _ _ _ => isSaddlePointOn_iff
+
+theorem saddle_gap : SaddleGap := fun _ _ _ _ _ _ _ hw hc => hw.gap_le hc
+
+theorem saddleProx_fejer : SaddleProxFejer := fun _ _ _ _ _ _ _ hη hp hzs =>
+  hp.dist_le hη hzs
+
+theorem saddleProx_optimality : SaddleProxOptimality :=
+  fun _ _ hM hN _ _ _ _ _ _ hX hY hf hη hp =>
+    ⟨isSaddleSubgradientOn_of_isSaddleProximalPoint hM hN hX hY hf hη hp,
+      fun _ hzs => inner_le_zero_of_isSaddleProximalPoint hM hN hX hY hf hη hp hzs⟩
+
+theorem saddle_jensen : SaddleJensen := fun _ _ _ _ _ t hX hY hf hz hc =>
+  ⟨geodesicAverage_mem_prodSet hX hY t hz, hf.geodesicAverage_gap_le hX hY t hz hc⟩
 
 theorem product_bound : ProductBound := fun _ T hc =>
   ⟨prod_inv_one_sub_inv_sq hc T, prod_inv_one_sub_inv_sq_le hc T⟩
