@@ -12,6 +12,8 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-10
 
+- **Errata:** [Accelerated Riemannian optimization: handling constraints with a prox to bound geometric penalties [formalization]](riemannian-acceleration-prox/index.md) now puts the proof correction for Proposition 3 in its Errata box and notes two slips in the paper: the restart logarithm in the proof of Theorem 4 and the missing square root in the curvature bound after Theorem 6. The page lists the checked strengthenings separately. The Lean statements and proofs are unchanged.
+
 - **New entry:** [Accelerated Riemannian optimization: handling constraints with a prox to bound geometric penalties [formalization]](riemannian-acceleration-prox/index.md) formalizes Riemacon's inexact proximal updates, Lyapunov inequality and accelerated rates, including strong convexity via restarts and the convex rate on hyperbolic space. It repairs the cancellation of the carried energy in the proof of Proposition 3 without changing the statement. It also checks the radius and accuracy of the boosted outer loop given accurate ball solves.
 
 - **Updated entry:** [Implicit Riemannian optimism with applications to min-max problems [formalization]](riemannian-implicit-optimism/index.md) now checks the composite implementations of RIOD and RIODA (Corollaries 2, 4 and 6). It gives finite, explicit step budgets using only gradients at the secondary points, and proves that all inner iterates of unconstrained RIODA stay within $5R$ of a saddle point, in both the convex-concave and strongly convex-concave cases. The page also records corrections to the precision and radius estimates in the proof of Corollary 6.
