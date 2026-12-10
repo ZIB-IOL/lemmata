@@ -606,4 +606,72 @@ def RIPPASaddleApprox : Prop :=
           (geodesicAverage (fun _ => 1) (fun i => z (i + 1)) (n - 1)).fst
           (geodesicAverage (fun _ => 1) (fun i => z (i + 1)) (n - 1)).snd
 
+/-! ### The Moreau envelope -/
+
+/-- **The value of the Moreau envelope.** If `p` is a proximal point of `x`, the Moreau envelope
+at `x` is `f(p) + d(p, x)² / (2η)`. -/
+def MoreauValue : Prop :=
+  ∀ {M : Type u} [MetricSpace M] (X : Set M) (f : M → ℝ) (η : ℝ) (x p : M),
+    IsProximalPoint X f η x p → moreauEnvelope X f η x = f p + dist p x ^ 2 / (2 * η)
+
+/-- **Theorem 11.** Under the upper cosine inequality, let `p` be a proximal point of `x` and
+`q` a proximal point of `y`. Then the Moreau envelope `M` satisfies
+`M(y) ≤ M(x) + ⟪-η⁻¹ • logMap x p, logMap x y⟫ + (ζ_{d(x, p)} / (2η)) d(x, y)²`. -/
+def MoreauSmooth : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (X : Set M) (f : M → ℝ) (η : ℝ) (x y p q : M), 0 < η → IsProximalPoint X f η x p →
+      IsProximalPoint X f η y q →
+      moreauEnvelope X f η y ≤ moreauEnvelope X f η x + ⟪-(η⁻¹ • logMap x p), logMap x y⟫ +
+        zeta κ (dist x p) / (2 * η) * dist x y ^ 2
+
+/-- **Theorem 11, on a set.** Under the upper cosine inequality, if every point `x` of a set
+`X'` has the proximal point `prox x`, at distance at most `D` from `x`, then the Moreau envelope
+is `(ζ_D / η)`-smooth on `X'` with the gradient `-η⁻¹ • logMap x (prox x)`. -/
+def MoreauSmoothOn : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (X X' : Set M) (f : M → ℝ) (η D : ℝ) (prox : M → M), 0 < η →
+      (∀ x ∈ X', IsProximalPoint X f η x (prox x)) → (∀ x ∈ X', dist x (prox x) ≤ D) →
+      GSmoothOn X' (moreauEnvelope X f η) (fun x => -(η⁻¹ • logMap x (prox x))) (zeta κ D / η)
+
+/-- **Proposition 18.** For curvature bounds with `κmax ≤ 0`, let `f` be geodesically convex on
+the geodesically convex set `X`, let `p` and `q` be proximal points of `x` and `y`, and let
+`D ≥ d(x, q), d(y, q)`. Then the gradients `-η⁻¹ • logMap x p` and `-η⁻¹ • logMap y q` of the
+Moreau envelope satisfy
+`‖η⁻¹ • logMap x p - transport y x (η⁻¹ • logMap y q)‖ ≤ ((1 + ζ_D) / η) d(x, y)`. -/
+def MoreauGradLipschitz : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ), CosineUpper M κmin →
+    CosineLower M κmax → HessianBound M κmin κmax → κmax ≤ 0 →
+    ∀ (X : Set M) (f : M → ℝ) (η D : ℝ) (x y p q : M), GConvexSet X →
+      GeodesicallyConvexOn X f → 0 < η → IsProximalPoint X f η x p →
+      IsProximalPoint X f η y q → dist x q ≤ D → dist y q ≤ D →
+      ‖η⁻¹ • logMap x p - transport y x (η⁻¹ • logMap y q)‖ ≤
+        (1 + zeta κmin D) / η * dist x y
+
+/-- **Lemma 10, in a quantitative form.** In the situation of Proposition 18, with
+`D ≥ d(x, p), d(x, q), d(y, q)`: the Moreau envelope `M` satisfies
+`|M(y) - M(x) - ⟪-η⁻¹ • logMap x p, logMap x y⟫| ≤ ((3 ζ_D + 2) / (2η)) d(x, y)²`. So
+`-η⁻¹ • logMap x p` is the gradient of `M` at `x`. -/
+def MoreauGradient : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ), CosineUpper M κmin →
+    CosineLower M κmax → HessianBound M κmin κmax → κmax ≤ 0 →
+    ∀ (X : Set M) (f : M → ℝ) (η D : ℝ) (x y p q : M), GConvexSet X →
+      GeodesicallyConvexOn X f → 0 < η → IsProximalPoint X f η x p →
+      IsProximalPoint X f η y q → dist x p ≤ D → dist x q ≤ D → dist y q ≤ D →
+      |moreauEnvelope X f η y - moreauEnvelope X f η x -
+          ⟪-(η⁻¹ • logMap x p), logMap x y⟫| ≤
+        (3 * zeta κmin D + 2) / (2 * η) * dist x y ^ 2
+
+/-- **The proximal point method is gradient descent on the Moreau envelope.** For `η ≠ 0` and a
+map `prox`, a sequence is a run of gradient descent with step size `η` for the field
+`-η⁻¹ • logMap x (prox x)` if and only if `z (t + 1) = prox (z t)` for all `t`. -/
+def MoreauProximalIsGD : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (η : ℝ) (prox : M → M)
+    (z : ℕ → M), η ≠ 0 →
+    (IsRGDRun (fun x => -(η⁻¹ • logMap x (prox x))) η z ↔ ∀ t, z (t + 1) = prox (z t))
+
 end Lemmata.RiemannianGD

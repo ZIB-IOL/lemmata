@@ -5,6 +5,7 @@ public import Lemmata.RiemannianGD.Proof.Complexity
 public import Lemmata.RiemannianGD.Proof.Subgradient
 public import Lemmata.RiemannianGD.Proof.ProxMethod
 public import Lemmata.RiemannianGD.Proof.SaddleMethod
+public import Lemmata.RiemannianGD.Proof.Moreau
 
 @[expose] public section
 
@@ -173,6 +174,25 @@ theorem rippa_saddle_stronglyConvex : RIPPASaddleStrongly :=
 theorem rippa_saddle_approximate : RIPPASaddleApprox :=
   fun _ hLM hLN hκ _ _ _ _ _ _ _ _ _ hX hY hf hzs hη hR h0 hz hsub hc2 hρ _ hn =>
     rippa_saddle_approx hLM hLN hκ hX hY hf hzs hη hR h0 hz hsub hc2 hρ hn
+
+theorem moreau_value : MoreauValue := fun _ _ _ _ _ hp => moreauEnvelope_eq hp
+
+theorem moreau_smooth : MoreauSmooth := fun _ hU _ _ _ _ _ _ _ hη hp hq =>
+  moreau_smooth_aux hU hη hp hq
+
+theorem moreau_smoothOn : MoreauSmoothOn := fun _ hU _ _ _ _ _ _ hη hprox hD =>
+  moreau_gSmoothOn hU hη hprox hD
+
+theorem moreau_gradLipschitz : MoreauGradLipschitz :=
+  fun _ _ hU hL hH hκ _ _ _ _ _ _ _ _ hX hf hη hp hq hDx hDy =>
+    moreau_grad_lipschitz_aux hU hL hH hκ hX hf hη hp hq hDx hDy
+
+theorem moreau_gradient : MoreauGradient :=
+  fun _ _ hU hL hH hκ _ _ _ _ _ _ _ _ hX hf hη hp hq hDp hDx hDy =>
+    moreau_gradient_aux hU hL hH hκ hX hf hη hp hq hDp hDx hDy
+
+theorem moreau_proximal_is_gd : MoreauProximalIsGD := fun _ prox z hη =>
+  isRGDRun_moreau_iff hη prox z
 -- DOCS_END_MAIN
 
 end Lemmata.RiemannianGD

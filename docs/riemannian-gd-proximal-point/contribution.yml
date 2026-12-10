@@ -10,32 +10,33 @@ note: >-
   iterates stay in a ball around the minimizer), Proposition 2 (rates), Theorem 3 (the step size
   $1/(\zeta L)$) and Theorem 4 (the subgradient method). Proximal point method: Proposition 6 and
   Theorem 7 (the inexact method), for minimization, saddle point problems and variational
-  inequalities. All with explicit constants, for geodesic spaces that satisfy the cosine
-  inequalities. The statement of Theorem 1 for hyperbolic space is replaced by one with a hypothesis
-  on the initial gap. Built on the shared entry on Riemannian optimization. Numbers refer to the
-  arXiv version.
+  inequalities. Moreau envelope: Theorem 11, and Lemma 10 and Proposition 18 for nonpositive
+  curvature. All with explicit constants, for geodesic spaces that satisfy the cosine inequalities.
+  The statement of Theorem 1 for hyperbolic space is replaced by one with a hypothesis on the
+  initial gap. Built on the shared entry on Riemannian optimization. Numbers refer to the arXiv
+  version.
 abstract: >-
   Martínez-Rubio, Roux and Pokutta show that the iterates of Riemannian gradient descent and of the
   Riemannian proximal point method stay in a ball around the minimizer whose radius is determined by
   the initial distance $R$ and the curvature, so that convexity and smoothness are needed on this
   ball only. This entry formalizes these results for geodesic spaces with the cosine inequalities
-  and their constants $\zeta$, $\delta$, with explicit constants. Gradient descent, for sequences
-  with $\log_{x_t} x_{t+1} = -\eta \nabla f(x_t)$: if $\zeta_\rho \le \lambda(2 - L\eta)$ for some
-  $\lambda \ge 1$ and $2\eta(\lambda - 1)(f(x_0) - f(x^\ast)) + d(x_0, x^\ast)^2 \lt \rho^2$, the
-  iterates stay in the ball of radius $\rho$ and $\eta(t + \lambda - 1)(f(x_t) - f(x^\ast)) + d(x_t,
-  x^\ast)^2/2$ is at most its initial value. Theorem 1 is the case $\eta = 1/L$, $\rho = \varphi R
-  \zeta_R$ with the golden ratio $\varphi$, with $f(x_t) - f(x^\ast) \le \varphi^2 \zeta_R^2 L
-  R^2/(2t)$ and the factor $1 - \mu/L$ under strong convexity (Proposition 2). Theorem 3 is the case
-  $\eta = 1/(\zeta L)$, $\rho = \sqrt{3/2}\,R$. Theorem 4: the subgradient method stays in the ball
-  of radius $\sqrt{2} R$, and the geodesic average of its iterates has gap at most $\sqrt{\zeta}\, G
-  R/\sqrt{N}$. Proximal point method: the exact method never moves away from a minimizer
-  (Proposition 6), with gap at most $d(z_0, z^\ast)^2/(2\eta t)$. The inexact method (Theorem 7)
-  with relative errors $(t+2)^{-2}$ stays in the ball of radius $\sqrt{2} R$, and the average of its
-  iterates has gap at most $3R^2/(2\eta N)$; under strong convexity the squared distance contracts
-  by $1/(1 + \eta\mu/2)$. Theorem 7 is proved for variational inequalities and for saddle point
-  problems. The statement of Theorem 1 for hyperbolic space, with the radius $\varphi R$, rests on a
-  misquoted bound for the initial gap; here the radius $cR$ is proved from the hypothesis $\zeta_R
-  (f(x_0) - f(x^\ast)) \le C L R^2/2$ whenever $Cc + 1 \le c^2$.
+  and their constants $\zeta$, $\delta$. Gradient descent, for sequences with $\log_{x_t} x_{t+1} =
+  -\eta \nabla f(x_t)$: if $\zeta_\rho \le \lambda(2 - L\eta)$ for some $\lambda \ge 1$ and
+  $2\eta(\lambda - 1)(f(x_0) - f(x^\ast)) + d(x_0, x^\ast)^2 \lt \rho^2$, the iterates stay in the
+  ball of radius $\rho$ and $\eta(t + \lambda - 1)(f(x_t) - f(x^\ast)) + d(x_t, x^\ast)^2/2$ does
+  not exceed its initial value. Theorem 1 is the case $\eta = 1/L$, $\rho = \varphi R \zeta_R$ with
+  the golden ratio $\varphi$, with $f(x_t) - f(x^\ast) \le \varphi^2 \zeta_R^2 L R^2/(2t)$ and the
+  factor $1 - \mu/L$ under strong convexity (Proposition 2). Theorem 3 is the case $\eta = 1/(\zeta
+  L)$, $\rho = \sqrt{3/2}\,R$. Theorem 4: the subgradient method stays in the ball of radius
+  $\sqrt{2} R$, and the geodesic average of its iterates has gap at most $\sqrt{\zeta}\, G
+  R/\sqrt{N}$. The exact proximal point method never moves away from a minimizer or saddle point
+  (Proposition 6). The inexact method (Theorem 7) with relative errors $(t+2)^{-2}$ stays in the
+  ball of radius $\sqrt{2} R$, the average of its iterates has gap at most $3R^2/(2\eta N)$, and
+  under strong convexity the squared distance contracts by $1/(1 + \eta\mu/2)$; this is proved for
+  variational inequalities, minimization and saddle points. The Moreau envelope is
+  $(\zeta_D/\eta)$-smooth (Theorem 11). The statement of Theorem 1 for hyperbolic space, with the
+  radius $\varphi R$, rests on a misquoted bound for the initial gap; here the radius $cR$ is proved
+  from $\zeta_R (f(x_0) - f(x^\ast)) \le C L R^2/2$ whenever $Cc + 1 \le c^2$.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -56,6 +57,10 @@ exports:
     kind: definition
     page: index.md
     label: def-riemannian-gd-proximal-point-run
+  - name: Lemmata.RiemannianGD.moreauEnvelope
+    kind: definition
+    page: index.md
+    label: def-riemannian-gd-proximal-point-moreau-envelope
   - name: Lemmata.RiemannianGD.rgd_run_exists
     kind: theorem
     page: index.md
@@ -188,3 +193,27 @@ exports:
     kind: theorem
     page: index.md
     label: thm-riemannian-gd-proximal-point-rippa-saddle-approx
+  - name: Lemmata.RiemannianGD.moreau_value
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-moreau-value
+  - name: Lemmata.RiemannianGD.moreau_smooth
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-moreau-smooth
+  - name: Lemmata.RiemannianGD.moreau_smoothOn
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-moreau-smooth-on
+  - name: Lemmata.RiemannianGD.moreau_gradLipschitz
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-moreau-grad-lipschitz
+  - name: Lemmata.RiemannianGD.moreau_gradient
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-gd-proximal-point-moreau-gradient
+  - name: Lemmata.RiemannianGD.moreau_proximal_is_gd
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-moreau-proximal-gd
