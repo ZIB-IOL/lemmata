@@ -1750,6 +1750,7 @@ public import Lemmata.RiemannianOptimism.Proof.Regret
 public import Lemmata.RiemannianOptimism.Proof.Rioda
 public import Lemmata.RiemannianOptimism.Proof.RiodaExact
 public import Lemmata.RiemannianOptimism.Proof.Step
+public import Lemmata.RiemannianOptimism.Proof.Unconstrained
 public import Lemmata.RiemannianOptimism.Statement
 public import Lemmata.SDPHardnessInP.Factorization
 public import Lemmata.SDPHardnessInP.Main
