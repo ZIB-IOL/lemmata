@@ -1,0 +1,107 @@
+schema_version: 1
+id: riemannian-implicit-optimism
+lean_namespace: Lemmata.RiemannianOptimism
+subject: math.OC
+cross_lists: [math.DG, cs.LG]
+topics: [riemannian-optimization]
+arxiv: "2501.18381"
+note: >-
+  Formalizes results of @roux2025implicit on the online method RIOD: Theorem 1 (regret) and Theorem
+  7 (dynamic regret) with the precision of Algorithm 1, and the inequality of one round with exact
+  and with inexact updates, for geodesic spaces that satisfy the comparison inequalities with a
+  nonpositive upper curvature bound. Theorem 7 is proved with the additional hypothesis $\mu\eta \le
+  1$, which its proof uses. Built on the shared entry on Riemannian optimization. Numbers refer to
+  the arXiv version.
+abstract: >-
+  Roux, Martínez-Rubio and Pokutta introduce RIOD, an optimistic online method on Hadamard manifolds
+  with implicit updates: with a secondary point $x_t$, the learner plays an approximate proximal
+  point $\tilde x_t$ of $x_t$ for a hint function $\tilde\ell_t$, sees the loss $\ell_t$, and moves
+  $x_t$ to an approximate proximal point of $x_t$ for $\ell_t$, all over a set $X$. This entry
+  formalizes the regret bounds of the method, for geodesic spaces with the comparison inequalities
+  for curvature bounds $\kappa_{\min} \le \kappa_{\max} \le 0$. Theorem 1: for convex losses and
+  convex hints with $L$-Lipschitz gradients on a set of diameter $D$, and updates with the precision
+  of Algorithm 1, the regret against every $u \in X$ is at most $\frac{3D^2}{2\eta} + \eta \sum_t
+  \|\nabla\ell_t(\tilde x_t) - \nabla\tilde\ell_t(\tilde x_t)\|^2$, with no constant that depends on
+  the curvature. Theorem 7: for losses that are strongly convex with modulus $\mu$ and comparators
+  $u_t$, the dynamic regret is at most $\frac{2 P D + 3D^2}{2\eta} + \sum_t (\eta
+  \|\nabla\ell_t(\tilde x_t) - \nabla\tilde\ell_t(\tilde x_t)\|^2 - \frac{\mu}{4} d(x_{t+1},
+  u_t)^2)$ with the path length $P = \sum_t d(u_t, u_{t+1})$. The proof of Theorem 7 uses $\mu\eta
+  \le 1$, which the paper does not assume and which is a hypothesis here; one step of the proof is
+  repaired by a finer splitting of a squared distance. The inequality of a single round is
+  formalized in the form in which the min-max method of the paper uses it, with the constant $C_t$
+  of the error terms. For exact updates the entry proves better bounds: regret at most $\frac{d(x_0,
+  u)^2}{2\eta} + \frac{\eta}{2} \sum_t \|\nabla\ell_t(\tilde x_t) - \nabla\tilde\ell_t(\tilde
+  x_t)\|^2$, without a bound on the diameter. The losses need not be smooth. The min-max method
+  RIODA is the subject of later parts.
+contributors:
+  - name: Sebastian Pokutta
+    orcid: "0000-0001-7365-3000"
+ai_use: >-
+  The formalization and this page were developed with Claude (Anthropic) under the author's
+  direction and review, on top of the shared entry Riemannian optimization: the core.
+acknowledgements: >-
+  This research was conducted in the context of the Agentic AI in Mathematics
+  (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$
+  (EXC-2046/2, project ID 390685689), funded by the Deutsche Forschungsgemeinschaft
+  (DFG, German Research Foundation) under Germany's Excellence Strategy.
+  This work has been partially supported by OpenAI's Academic Researchers program.
+license: CC-BY-4.0
+pages:
+  - index.md
+exports:
+  - name: Lemmata.RiemannianOptimism.IsRIODStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-step
+  - name: Lemmata.RiemannianOptimism.IsRIODRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-run
+  - name: Lemmata.RiemannianOptimism.IsExactRIODRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-exact-run
+  - name: Lemmata.RiemannianOptimism.riodConstant
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-constant
+  - name: Lemmata.RiemannianOptimism.riodPrecision
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-precision
+  - name: Lemmata.RiemannianOptimism.prox_optimality_gradient
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-prox-optimality
+  - name: Lemmata.RiemannianOptimism.prox_accuracy
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-prox-accuracy
+  - name: Lemmata.RiemannianOptimism.riod_step_exact
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-step-exact
+  - name: Lemmata.RiemannianOptimism.riod_exact_regret
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-exact-regret
+  - name: Lemmata.RiemannianOptimism.riod_exact_dynamic
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-exact-dynamic
+  - name: Lemmata.RiemannianOptimism.riod_step
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-step
+  - name: Lemmata.RiemannianOptimism.riod_precision
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-precision
+  - name: Lemmata.RiemannianOptimism.riod_dynamic_regret
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-dynamic-regret
+  - name: Lemmata.RiemannianOptimism.riod_regret
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-regret
