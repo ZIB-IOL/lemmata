@@ -144,8 +144,10 @@ $u' = u - \gamma_\star d_1$ and $w' = w + \gamma_\star d_2$.
 ```
 
 The gradient is $(-2u, 2w)$ with $\|\cdot\|_q = 2M$, so Lemma 6 gives the atom, and
-$uv_1 - wv_2 = (u^q + |w|^q)/M^{q-1} = M$. The step size is the short step, which on the segment is
-$(ud_1 - wd_2)/(d_1^2 + d_2^2)$.
+$uv_1 - wv_2 = (u^q + |w|^q)/M^{q-1} = M$. The unconstrained step size is
+$(ud_1 - wd_2)/(d_1^2 + d_2^2)$. It does not exceed $1$ in this model: write $r=e_1-x$ and
+$d=v-x$. The oracle can compare with $e_1\in B_p$, so $\langle r,e_1-v\rangle\le0$. Thus
+$\langle r,d\rangle-\|d\|^2=\langle e_1-v,r\rangle-\|e_1-v\|^2\le0$.
 
 ```{prf:corollary} The ratio identity
 :label: cor-frank-wolfe-curvature-lower-bounds-ratio
@@ -368,15 +370,25 @@ Things to try:
   there too, with exactly this level, but they have to be built backward for each horizon: see
   [Lower bounds for Frank–Wolfe on strongly convex sets](../frank-wolfe-strongly-convex-lower-bound/index.md).
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+- **Lemma 11.** The slow start is interior for all sufficiently small $u_0>0$ for every
+  $p>1$, rather than just $p\ge3$ ([](#lem-frank-wolfe-curvature-lower-bounds-slow-start)).
+  The slow-trajectory theorem still requires $p\ge3$.
+- **Proposition 15.** The power transform preserves exact-line-search runs over any
+  feasible set, not just the $\ell^p$-ball
+  ([](#prop-frank-wolfe-curvature-lower-bounds-power)).
+:::
+
 :::{note}
 **Differences from the paper.**
 - The setting is $\mathbb{R}^{n+2}$ with the Euclidean norm, for every $n \ge 0$; the paper works in
   $\mathbb{R}^2$ after Proposition 3. Runs may break ties arbitrarily.
 - The uniform convexity of $\ell^p$-balls, which the paper cites, is proved, with an explicit
   constant.
-- Proposition 7 is stated for steps with $\gamma_\star \le 1$, the case the paper uses (Proposition
-  13); the paper leaves the clipping of the step size to $[0, 1]$ implicit.
-- Lemma 11 is stated for every $p > 1$, and Proposition 15 for every feasible set.
+- Proposition 7 includes $\gamma_\star\le1$ as an explicit hypothesis for the unclipped step.
+  In the model problem it follows from the oracle comparison with $e_1$ as above.
 - Theorems 4 and 5 and Propositions 13 and 14 are proved for every $p \ge 3$, for every small
   $u_0$ and every run. For $p > 3$ the proof uses only the limits of the one-step map, the
   continuous part of Lemma 9: the limit map $F$ is a contraction near $C_p$, which gives an

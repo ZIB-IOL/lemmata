@@ -18,6 +18,22 @@ Theorem 2.2, Corollary 2.2) and for nonconvex objectives (Lemmas 3.1 and 3.2, Th
 refer to the arXiv version.
 :::
 
+:::{admonition} Errata
+:class: warning
+
+- **Theorem 2.2 and Corollary 2.2.** Applying Lemma 1.3 to the sequence of window gaps
+  $h_j=f(x_{jK})-f(x^\star)$ uses $h_{n_0+1}$ for the adaptive bound and $h_1$ for short steps,
+  not the gaps at $x_{n_0}$ and $x_1$ as printed. The resulting denominator retains the
+  term $2b/h_{n_0+1}$ or $2b/h_1$, respectively, for the applicable window weight $b$.
+  The sum of the extra gaps stops at window $n-1$, not $n$
+  ([](#thm-frank-wolfe-block-iterative-adaptive),
+  [](#cor-frank-wolfe-block-iterative-convex-rate)).
+- **Theorem 3.1.** Inverting the quadratic branch of $\rho(S,b)\le y$ requires $y\le b/2$.
+  With $y=2H_0$ and $b=nKLD^2$, the threshold is $nKLD^2\ge4H_0$, not $2H_0$.
+  The formal statement uses this threshold for the square-root bound and gives the
+  linear-branch estimate for all $n\ge1$ ([](#thm-frank-wolfe-block-iterative-nonconvex)).
+:::
+
 Many problems minimize a smooth function over a product $C_1 \times \cdots \times C_m$ of compact
 convex sets, each with its own linear minimization oracle. Block-coordinate Frank–Wolfe (BCFW)
 updates in each iteration only some of the blocks, so expensive oracles can be called rarely and the
@@ -349,14 +365,18 @@ sum $S$ on the left. The tangent line gives the first bound, and for $2H_0 \le n
 quadratic part of $\rho$ gives $S \le \sqrt{2 \cdot nKLD^2 \cdot 2H_0}$. So the smallest Frank–Wolfe
 gap among the iterates $x_{pK}$ is $O(1/\sqrt{n})$.
 
+:::{admonition} Stronger than the paper
+:class: tip
+
+**Lemma 1.1.** The partial-gap bound requires only bounded convex blocks, not compact blocks.
+It is stated against every comparator in the slice, without requiring an attained minimum
+or an oracle answer ([](#lem-frank-wolfe-block-iterative-partial-gap)).
+:::
+
 :::{note}
 **Differences from the paper.**
-- The blocks are real inner product spaces, and the product is their Hilbert sum `PiLp 2`. The
-  partial gaps are defined as suprema over the blocks; for compact blocks these equal the values at
-  oracle answers used in the paper.
-- Lemma 1.1 is stated for bounded blocks and a convex $f$ with gradient $g$ at $z$, and in the form
-  "$G_J(z) \ge f(z) - f(y)$ for all $y$ agreeing with $z$ outside $J$", which is the paper's bound
-  by the minimum without assuming it is attained.
+- The product space is the Hilbert sum `PiLp 2`. The partial gaps are defined as suprema over
+  the blocks; for compact blocks these equal the values at oracle answers used in the paper.
 - The joint convexity of $\rho$ from Fact 1.2 is not stated; subadditivity is proved directly.
 - In Lemma 1.3 the case $h_1 = 0$ is included, with $2b/h_1$ read as $0$.
 - Lemma 1.4 is not stated on its own; its part (i) is formalized in the form with the weight
@@ -364,19 +384,13 @@ gap among the iterates $x_{pK}$ is $O(1/\sqrt{n})$.
   3.2 go through it.
 - Lemma 2.1 assumes the condition of Fact 2.1 at consecutive iterates, which is what the loop of the
   adaptive Algorithm 2 guarantees, and the optimality of $x^\star$ on $C$.
-- Corollary 2.2 is stated with the bound that Lemma 1.3 gives: the denominator uses
-  $h_1 = f(x_K) - f(x^\star)$, keeps the term $2KLD^2/h_1$, and sums the extra gaps up to
-  $p = n - 1$. The paper's display writes $f(x_1)$, drops this term and sums up to $p = n$.
-- In Theorem 3.1 the second bound is stated for $nKLD^2 \ge 4H_0$. The proof inverts
-  $\rho(S, b) \le y$ with $y = 2H_0$ and $b = nKLD^2$ through the quadratic part of $\rho$, which
-  needs $y \le b/2$; the paper's case distinction is at $2H_0$ against $nKLD^2$. For Lemmas 3.1 and
-  3.2 and Theorem 3.1 the gradient is Lipschitz on $C$, as in the paper, and the descent inequality
-  on $C$ is derived from it.
+- For Lemmas 3.1 and 3.2 and Theorem 3.1 the formal statements assume a Lipschitz gradient
+  on $C$ and derive the descent inequality from it. Lemma 3.1 does not require compactness
+  given a short-step run.
 - Algorithm 2 is modeled by the properties of its estimates: each estimate is $\eta$ times the
   previous one, increased by factors $\tau$ only from below $\tau L$, which is what its loop and
-  Fact 2.1 give. Theorem 2.2 is stated with an arbitrary $n_0$ with $\eta^{n_0K}M_0 \le \tau L$, a
-  transient bound for every $n$, and the indices that Lemma 1.3 gives for the shifted sequence; the
-  counts of function and gradient evaluations are not formalized.
+  Fact 2.1 give. Theorem 2.2 takes any $n_0$ with $\eta^{n_0K}M_0 \le \tau L$ and gives a transient
+  bound for every $n\ge1$. The counts of function and gradient evaluations are not formalized.
 :::
 
 ## Coverage
