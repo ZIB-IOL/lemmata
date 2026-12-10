@@ -129,4 +129,10 @@ end MinMax
 noncomputable def riodaPrecision (L κ G E Δ : ℝ) : ℝ :=
   L * min (1 / 8) ((Δ⁻¹ * (40 + G ^ 2 / L * (E⁻¹ + 12 * -κ / L)))⁻¹)
 
+/-- **The precision of RIODA for unconstrained problems**, for a bound `R` on the initial
+distance to the saddle point: `(L/8) · min {1, (c (37 + 2385 R² |κ|))⁻¹}`. The convex-concave
+case uses `c = 2 (t + 2)²` in round `t`, the strongly convex-concave case uses `c = 8 L / μ`. -/
+noncomputable def riodaPrecisionUnconstrained (L κ R c : ℝ) : ℝ :=
+  L / 8 * min 1 ((c * (37 + 2385 * R ^ 2 * -κ))⁻¹)
+
 end Lemmata.RiemannianOptimism

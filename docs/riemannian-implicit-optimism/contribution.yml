@@ -7,12 +7,13 @@ topics: [riemannian-optimization]
 arxiv: "2501.18381"
 note: >-
   Formalizes results of @roux2025implicit: for the online method RIOD, Theorem 1 (regret) and
-  Theorem 7 (dynamic regret) with the precision of Algorithm 1; for the min-max method RIODA on
-  constrained problems, Lemma 8 and Theorem 3, with the precision of Algorithm 2 in a corrected
-  form; and the inequalities of one round with exact and with inexact updates. The setting is that
-  of geodesic spaces that satisfy the comparison inequalities with a nonpositive upper curvature
-  bound. Theorem 7 is proved with the additional hypothesis $\mu\eta \le 1$, which its proof uses.
-  Built on the shared entry on Riemannian optimization. Numbers refer to the arXiv version.
+  Theorem 7 (dynamic regret) with the precision of Algorithm 1; for the min-max method RIODA, Lemma
+  8, Theorem 3 (constrained problems, with the precision of Algorithm 2 in a corrected form), and
+  Proposition 9 and Theorem 5 (problems without constraints); and the inequalities of one round with
+  exact and with inexact updates. The setting is that of geodesic spaces that satisfy the comparison
+  inequalities with a nonpositive upper curvature bound. Theorem 7 is proved with the additional
+  hypothesis $\mu\eta \le 1$, which its proof uses. Built on the shared entry on Riemannian
+  optimization. Numbers refer to the arXiv version.
 abstract: >-
   Roux, Martínez-Rubio and Pokutta introduce RIOD, an optimistic online method on Hadamard manifolds
   with implicit updates: with a secondary point $x_t$, the learner plays an approximate proximal
@@ -31,16 +32,17 @@ abstract: >-
   $f(\bar x_T, y^\ast) - f(x^\ast, \bar y_T) \le \epsilon$ after $8 L R^2/\epsilon$ rounds, and for
   strongly convex-concave $f$ with modulus $\mu$ the played points do so after $\frac{17 L}{\mu}
   \log \frac{4 L R^2}{\epsilon}$ rounds; $R$ is the initial distance to the saddle point. The
-  precision of Algorithm 2 is corrected: it has $\epsilon/6$ where $6/\epsilon$ is needed. For exact
-  updates the bounds are better: for RIODA every $\eta \le 1/L$ is allowed, with the contraction
-  factor $(1 + \mu\eta)^{-1}$. Theorem 3 is also stated for problems on two hyperbolic spaces.
+  precision of Algorithm 2 is corrected: it has $\epsilon/6$ where $6/\epsilon$ is needed. Theorem
+  5: without constraints the played points stay within $3R$ of the saddle point, and for convex-
+  concave $f$, $4 L R^2/\epsilon$ rounds suffice. For exact updates every $\eta \le 1/L$ is allowed.
+  Theorems 3 and 5 are also stated for hyperbolic spaces.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
 ai_use: >-
   The formalization and this page were developed with Claude (Anthropic) under the author's
-  direction and review, on top of the shared entry Riemannian optimization: the core. The statement
-  for hyperbolic spaces uses the entry Spaces of constant curvature.
+  direction and review, on top of the shared entry Riemannian optimization: the core. The statements
+  for hyperbolic spaces use the entry Spaces of constant curvature.
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics
   (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$
@@ -95,6 +97,10 @@ exports:
     kind: definition
     page: index.md
     label: def-riemannian-implicit-optimism-rioda-precision
+  - name: Lemmata.RiemannianOptimism.riodaPrecisionUnconstrained
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-rioda-precision-unconstrained
   - name: Lemmata.RiemannianOptimism.prox_optimality_gradient
     kind: theorem
     page: index.md
@@ -155,10 +161,42 @@ exports:
     kind: theorem
     page: index.md
     label: thm-riemannian-implicit-optimism-rioda-strongly-convex
+  - name: Lemmata.RiemannianOptimism.prox_near_minimizer
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-prox-near-minimizer
+  - name: Lemmata.RiemannianOptimism.prox_gradient_interior
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-prox-gradient-interior
+  - name: Lemmata.RiemannianOptimism.rioda_distances
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-implicit-optimism-rioda-distances
+  - name: Lemmata.RiemannianOptimism.rioda_unconstrained_precision
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-rioda-unconstrained-precision
+  - name: Lemmata.RiemannianOptimism.rioda_unconstrained_step
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-rioda-unconstrained-step
+  - name: Lemmata.RiemannianOptimism.rioda_unconstrained_convex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-unconstrained-convex
+  - name: Lemmata.RiemannianOptimism.rioda_unconstrained_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-unconstrained-strongly-convex
   - name: Lemmata.RiemannianOptimism.rioda_hyperbolic_space
     kind: theorem
     page: index.md
     label: cor-riemannian-implicit-optimism-rioda-hyperbolic-space
+  - name: Lemmata.RiemannianOptimism.rioda_unconstrained_hyperbolic_space
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-implicit-optimism-rioda-unconstrained-hyperbolic-space
   - name: Lemmata.RiemannianOptimism.rioda_exact_step
     kind: theorem
     page: index.md

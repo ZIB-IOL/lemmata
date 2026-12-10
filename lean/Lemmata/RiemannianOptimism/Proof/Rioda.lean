@@ -265,11 +265,11 @@ theorem strong_recursion {A g : ℕ → ℝ} {c e r : ℝ} (hc : 0 < c) (he : 0 
     mul_le_mul_of_nonneg_left hmin1 he
   nlinarith [mul_le_mul_of_nonneg_left h2 hc.le]
 
-/-- **The linear rate in exponential form.** For `0 < μ ≤ L` and
-`(t + 1) μ ≥ 17 L log (B / ε)`, `(1 + μ / (16 L))⁻ᵗ B ≤ 17 ε / 16`. -/
-theorem rate_pow_le {μ L B ε : ℝ} (hμ : 0 < μ) (hμL : μ ≤ L) (hB : 0 ≤ B) (hε : 0 < ε) (t : ℕ)
-    (ht : 17 * L * Real.log (B / ε) ≤ ((t : ℝ) + 1) * μ) :
-    ((1 + μ / (16 * L))⁻¹) ^ t * B ≤ 17 / 16 * ε := by
+/-- **The linear rate in exponential form.** For `0 < μ ≤ L` and `n μ ≥ 17 L log (B / ε)`,
+`(1 + μ / (16 L))⁻ⁿ B ≤ ε`. -/
+theorem rate_pow_le_of_log {μ L B ε : ℝ} (hμ : 0 < μ) (hμL : μ ≤ L) (hB : 0 ≤ B) (hε : 0 < ε)
+    (n : ℕ) (hn : 17 * L * Real.log (B / ε) ≤ (n : ℝ) * μ) :
+    ((1 + μ / (16 * L))⁻¹) ^ n * B ≤ ε := by
   have hL : 0 < L := lt_of_lt_of_le hμ hμL
   have hμ17 : -(μ / (17 * L)) + 1 = 1 - 16 * (μ / (16 * L)) / 17 := by
     field_simp
@@ -282,7 +282,7 @@ theorem rate_pow_le {μ L B ε : ℝ} (hμ : 0 < μ) (hμL : μ ≤ L) (hB : 0 �
   rw [← hr] at hμ17 ⊢
   rcases hB.eq_or_lt with hB0 | hB0
   · rw [← hB0, mul_zero]
-    positivity
+    exact hε.le
   have hq : (1 + r)⁻¹ ≤ Real.exp (-(μ / (17 * L))) := by
     have h1 : (1 + r)⁻¹ ≤ 1 - 16 * r / 17 := by
       refine le_of_mul_le_mul_right ?_ (by positivity : (0 : ℝ) < 1 + r)
@@ -290,32 +290,97 @@ theorem rate_pow_le {μ L B ε : ℝ} (hμ : 0 < μ) (hμL : μ ≤ L) (hB : 0 �
       nlinarith [mul_nonneg hr0.le (by linarith : (0 : ℝ) ≤ 1 - 16 * r)]
     rw [← hμ17] at h1
     exact h1.trans (Real.add_one_le_exp _)
-  have hpow : ((1 + r)⁻¹) ^ (t + 1) ≤ Real.exp (-(((t : ℝ) + 1) * μ / (17 * L))) := by
-    have h1 := pow_le_pow_left₀ (by positivity) hq (t + 1)
+  have hpow : ((1 + r)⁻¹) ^ n ≤ Real.exp (-((n : ℝ) * μ / (17 * L))) := by
+    have h1 := pow_le_pow_left₀ (by positivity) hq n
     rw [← Real.exp_nat_mul] at h1
-    have h2 : ((t + 1 : ℕ) : ℝ) * -(μ / (17 * L)) = -(((t : ℝ) + 1) * μ / (17 * L)) := by
-      push_cast
-      ring
+    have h2 : (n : ℝ) * -(μ / (17 * L)) = -((n : ℝ) * μ / (17 * L)) := by ring
     rwa [h2] at h1
-  have hlog : B / ε ≤ Real.exp (((t : ℝ) + 1) * μ / (17 * L)) := by
-    have h1 : Real.log (B / ε) ≤ ((t : ℝ) + 1) * μ / (17 * L) := by
+  have hlog : B / ε ≤ Real.exp ((n : ℝ) * μ / (17 * L)) := by
+    have h1 : Real.log (B / ε) ≤ (n : ℝ) * μ / (17 * L) := by
       rw [le_div_iff₀ (by positivity)]
       linarith
     calc B / ε = Real.exp (Real.log (B / ε)) := (Real.exp_log (by positivity)).symm
       _ ≤ _ := Real.exp_le_exp.mpr h1
-  have h3 : ((1 + r)⁻¹) ^ (t + 1) * B ≤ ε := by
-    have h4 : Real.exp (-(((t : ℝ) + 1) * μ / (17 * L))) * (B / ε) ≤ 1 := by
-      calc Real.exp (-(((t : ℝ) + 1) * μ / (17 * L))) * (B / ε)
-          ≤ Real.exp (-(((t : ℝ) + 1) * μ / (17 * L))) *
-              Real.exp (((t : ℝ) + 1) * μ / (17 * L)) :=
-            mul_le_mul_of_nonneg_left hlog (Real.exp_pos _).le
-        _ = 1 := by rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
-    have h5 : ((1 + r)⁻¹) ^ (t + 1) * (B / ε) ≤ 1 :=
-      (mul_le_mul_of_nonneg_right hpow (by positivity)).trans h4
-    have h6 : ((1 + r)⁻¹) ^ (t + 1) * B = ((1 + r)⁻¹) ^ (t + 1) * (B / ε) * ε := by
+  have h4 : Real.exp (-((n : ℝ) * μ / (17 * L))) * (B / ε) ≤ 1 := by
+    calc Real.exp (-((n : ℝ) * μ / (17 * L))) * (B / ε)
+        ≤ Real.exp (-((n : ℝ) * μ / (17 * L))) * Real.exp ((n : ℝ) * μ / (17 * L)) :=
+          mul_le_mul_of_nonneg_left hlog (Real.exp_pos _).le
+      _ = 1 := by rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
+  have h5 : ((1 + r)⁻¹) ^ n * (B / ε) ≤ 1 :=
+    (mul_le_mul_of_nonneg_right hpow (by positivity)).trans h4
+  have h6 : ((1 + r)⁻¹) ^ n * B = ((1 + r)⁻¹) ^ n * (B / ε) * ε := by
+    field_simp
+  rw [h6]
+  exact mul_le_of_le_one_left hε.le h5
+
+/-- **The linear rate with one round less.** For `0 < μ ≤ L`, `log (B / ε) ≥ 2 μ / L` and
+`(n + 1) μ ≥ 17 L log (B / ε)`, `(1 + μ / (16 L))⁻ⁿ B ≤ ε`. The proof uses
+`(1 + r)⁻¹ ≤ exp (-32 r / 33)` for `0 ≤ r ≤ 1/16`. -/
+theorem rate_pow_le_of_log_succ {μ L B ε : ℝ} (hμ : 0 < μ) (hμL : μ ≤ L) (hB : 0 ≤ B)
+    (hε : 0 < ε) (hBε : 2 * μ / L ≤ Real.log (B / ε)) (n : ℕ)
+    (hn : 17 * L * Real.log (B / ε) ≤ ((n : ℝ) + 1) * μ) :
+    ((1 + μ / (16 * L))⁻¹) ^ n * B ≤ ε := by
+  have hL : 0 < L := lt_of_lt_of_le hμ hμL
+  rcases hB.eq_or_lt with hB0 | hB0
+  · rw [← hB0, mul_zero]
+    exact hε.le
+  obtain ⟨r, hr⟩ : ∃ r, r = μ / (16 * L) := ⟨_, rfl⟩
+  have hr0 : 0 < r := by rw [hr]; positivity
+  have hr1 : r ≤ 1 / 16 := by
+    rw [hr, div_le_div_iff₀ (by positivity) (by norm_num)]
+    linarith
+  have hkey : Real.log (B / ε) ≤ (n : ℝ) * (32 * r / 33) := by
+    have e : (n : ℝ) * (32 * r / 33) = (n : ℝ) * μ * 2 / (33 * L) := by
+      rw [hr]
       field_simp
-    rw [h6]
-    exact mul_le_of_le_one_left hε.le h5
+      ring
+    have h4 : 2 * μ ≤ Real.log (B / ε) * L := by rwa [div_le_iff₀ hL] at hBε
+    rw [e, le_div_iff₀ (by positivity)]
+    nlinarith
+  rw [← hr]
+  have hlog1 : 32 * r / 33 ≤ Real.log (1 + r) := by
+    have h1 := Real.le_log_one_add_of_nonneg hr0.le
+    have h2 : 32 * r / 33 ≤ 2 * r / (r + 2) := by
+      rw [div_le_div_iff₀ (by norm_num) (by positivity)]
+      nlinarith
+    linarith
+  have hq : (1 + r)⁻¹ ≤ Real.exp (-(32 * r / 33)) := by
+    have h3 : (1 + r)⁻¹ = Real.exp (-Real.log (1 + r)) := by
+      rw [Real.exp_neg, Real.exp_log (by positivity)]
+    rw [h3]
+    exact Real.exp_le_exp.mpr (by linarith)
+  have hpow : ((1 + r)⁻¹) ^ n ≤ Real.exp (-((n : ℝ) * (32 * r / 33))) := by
+    have h1 := pow_le_pow_left₀ (by positivity) hq n
+    rw [← Real.exp_nat_mul] at h1
+    have h2 : (n : ℝ) * -(32 * r / 33) = -((n : ℝ) * (32 * r / 33)) := by ring
+    rwa [h2] at h1
+  have hlog : B / ε ≤ Real.exp ((n : ℝ) * (32 * r / 33)) := by
+    calc B / ε = Real.exp (Real.log (B / ε)) := (Real.exp_log (by positivity)).symm
+      _ ≤ _ := Real.exp_le_exp.mpr hkey
+  have h4 : Real.exp (-((n : ℝ) * (32 * r / 33))) * (B / ε) ≤ 1 := by
+    calc Real.exp (-((n : ℝ) * (32 * r / 33))) * (B / ε)
+        ≤ Real.exp (-((n : ℝ) * (32 * r / 33))) * Real.exp ((n : ℝ) * (32 * r / 33)) :=
+          mul_le_mul_of_nonneg_left hlog (Real.exp_pos _).le
+      _ = 1 := by rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
+  have h5 : ((1 + r)⁻¹) ^ n * (B / ε) ≤ 1 :=
+    (mul_le_mul_of_nonneg_right hpow (by positivity)).trans h4
+  have h6 : ((1 + r)⁻¹) ^ n * B = ((1 + r)⁻¹) ^ n * (B / ε) * ε := by
+    field_simp
+  rw [h6]
+  exact mul_le_of_le_one_left hε.le h5
+
+/-- For `(t + 1) μ ≥ 17 L log (B / ε)`, `(1 + μ / (16 L))⁻ᵗ B ≤ 17 ε / 16`. -/
+theorem rate_pow_le {μ L B ε : ℝ} (hμ : 0 < μ) (hμL : μ ≤ L) (hB : 0 ≤ B) (hε : 0 < ε) (t : ℕ)
+    (ht : 17 * L * Real.log (B / ε) ≤ ((t : ℝ) + 1) * μ) :
+    ((1 + μ / (16 * L))⁻¹) ^ t * B ≤ 17 / 16 * ε := by
+  have hL : 0 < L := lt_of_lt_of_le hμ hμL
+  have h3 := rate_pow_le_of_log hμ hμL hB hε (t + 1) (by push_cast; exact ht)
+  obtain ⟨r, hr⟩ : ∃ r, r = μ / (16 * L) := ⟨_, rfl⟩
+  have hr0 : 0 < r := by rw [hr]; positivity
+  have hr1 : r ≤ 1 / 16 := by
+    rw [hr, div_le_div_iff₀ (by positivity) (by norm_num)]
+    linarith
+  rw [← hr] at h3 ⊢
   have h7 : ((1 + r)⁻¹) ^ t = ((1 + r)⁻¹) ^ (t + 1) * (1 + r) := by
     rw [pow_succ, mul_assoc, inv_mul_cancel₀ (by positivity), mul_one]
   rw [h7]

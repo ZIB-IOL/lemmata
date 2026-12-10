@@ -409,6 +409,178 @@ def RIODAExactSaddle : Prop :=
         ∀ t, f (a t) ys - f xs (b t) ≤
           1 / (2 * η) * (((1 + μ * η)⁻¹) ^ t * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2))
 
+/-! ### Min-max problems without constraints -/
+
+/-- **A proximal point and a minimizer of a nearby function.** Let `q` be a proximal point of
+`x` over `X` for a smooth function `h` with the gradient `gh`, and let `xs` minimize over `X` a
+convex function `hs` with the gradient `gs`. If `‖gh q - gs q‖ ≤ δ`, then
+`d(q, x)² + d(q, xs)² ≤ d(x, xs)² + 2 η δ d(q, xs)`, and therefore
+`d(q, xs) ≤ d(x, xs) + 2 η δ` and `d(q, x)² ≤ d(x, xs)² + (η δ)²`. -/
+def ProxNearMinimizer : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ), CosineUpper M κmin →
+    CosineLower M κmax → κmax ≤ 0 →
+    ∀ (X : Set M) (h hs : M → ℝ) (gh gs : ∀ x, T x) (Lh η δ : ℝ) (x q xs : M), GConvexSet X →
+      0 < η → GSmoothOn X h gh Lh → GConvexOn X hs gs → xs ∈ X → (∀ z ∈ X, hs xs ≤ hs z) →
+      IsProximalPoint X h η x q → ‖gh q - gs q‖ ≤ δ →
+      dist q x ^ 2 + dist q xs ^ 2 ≤ dist x xs ^ 2 + 2 * η * δ * dist q xs ∧
+        dist q xs ≤ dist x xs + 2 * (η * δ) ∧ dist q x ^ 2 ≤ dist x xs ^ 2 + (η * δ) ^ 2
+
+/-- **The gradient at an interior proximal point.** In a space with an exponential map, let `q`
+be a proximal point of `x` over `X` for a smooth function `h` with the gradient `gh`. If a
+closed ball of positive radius around `q` lies in `X`, then `gh q = η⁻¹ • logMap q x`. -/
+def ProxGradientInterior : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] [HasExpMap M T] (κ : ℝ),
+    CosineUpper M κ →
+    ∀ (X : Set M) (h : M → ℝ) (gh : ∀ x, T x) (Lh η r : ℝ) (x q : M), GConvexSet X →
+      GSmoothOn X h gh Lh → 0 < η → IsProximalPoint X h η x q → 0 < r →
+      Metric.closedBall q r ⊆ X → gh q = η⁻¹ • logMap q x
+
+/-- **Proposition 9, the points of a step and a saddle point.** Let `f` be strongly
+convex-concave with modulus `μ ≥ 0`, with `L`-Lipschitz partial gradients and a saddle point
+`(xs, ys)`, and let `4 η L ≤ 1`. For a step of RIODA from `(x, y)` with relative precision
+`2 η ε ≤ 1/16`, with `dx = d(x, xs)` and `dy = d(y, ys)`:
+`d(qx, xs) ≤ dx + dy/2`, `d(qx, x)² ≤ dx² + dy²/16`, `d(a, qx) ≤ d(qx, x)/4`,
+`d(a, xs) ≤ (3/2) dx + (5/8) dy`, `d(px, xs) ≤ (21/16) dx + (3/4) dy` and
+`d(x', xs) ≤ (121/64) dx + (15/16) dy`, and the same for the other player. -/
+def RIODADistances : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (κmin κmax : ℝ), CosineUpper M κmin → CosineLower M κmax →
+    CosineUpper N κmin → CosineLower N κmax → κmax ≤ 0 →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (gx : ∀ x : M, N → T x) (gy : M → ∀ y : N, S y)
+      (μ L η ε : ℝ) (xs : M) (ys : N) (x : M) (y : N) (qx px : M) (qy py : N) (a : M) (b : N)
+      (x' : M) (y' : N), GConvexSet X → GConvexSet Y → 0 < η → 0 ≤ μ → 0 ≤ L →
+      4 * η * L ≤ 1 → StronglyConvexConcaveOn X Y f gx gy μ → SaddleLipschitzOn X Y gx gy L →
+      IsSaddlePointOn X Y f xs ys → x ∈ X → y ∈ Y →
+      IsRIODAStep X Y f η ε x y qx px qy py a b x' y' → 2 * η * ε ≤ 1 / 16 →
+      (dist qx xs ≤ dist x xs + dist y ys / 2 ∧ dist qy ys ≤ dist y ys + dist x xs / 2) ∧
+        (dist qx x ^ 2 ≤ dist x xs ^ 2 + dist y ys ^ 2 / 16 ∧
+          dist qy y ^ 2 ≤ dist y ys ^ 2 + dist x xs ^ 2 / 16) ∧
+        (dist a qx ≤ dist qx x / 4 ∧ dist b qy ≤ dist qy y / 4) ∧
+        (dist a xs ≤ 3 / 2 * dist x xs + 5 / 8 * dist y ys ∧
+          dist b ys ≤ 3 / 2 * dist y ys + 5 / 8 * dist x xs) ∧
+        (dist px xs ≤ 21 / 16 * dist x xs + 3 / 4 * dist y ys ∧
+          dist py ys ≤ 21 / 16 * dist y ys + 3 / 4 * dist x xs) ∧
+        (dist x' xs ≤ 121 / 64 * dist x xs + 15 / 16 * dist y ys ∧
+          dist y' ys ≤ 121 / 64 * dist y ys + 15 / 16 * dist x xs)
+
+/-- **The precision of RIODA for unconstrained problems covers the errors.** For `L > 0`,
+`κ ≤ 0`, `c ≥ 1` and `η = 1 / (4 L)`, the precision `ε = riodaPrecisionUnconstrained L κ R c`
+satisfies `0 ≤ ε` and `2 η ε ≤ 1/16`. If `Δ⁻¹ ≤ 2 c`, `d² ≤ 2 R²` and `0 ≤ G ≤ (17/4) L d`,
+then for every `e > 0` the constant of the error terms for `Δ`, `E = (L/2) d² + e` and a
+gradient of norm `G` is at most `1/4`. -/
+def RIODAUnconstrainedPrecision : Prop :=
+  ∀ (L κ R c Δ e d G : ℝ), 0 < L → κ ≤ 0 → 1 ≤ c → Δ⁻¹ ≤ 2 * c → 0 < e → d ^ 2 ≤ 2 * R ^ 2 →
+    0 ≤ G → G ≤ 17 / 4 * L * d →
+    0 ≤ riodaPrecisionUnconstrained L κ R c ∧
+      2 * (1 / (4 * L)) * riodaPrecisionUnconstrained L κ R c ≤ 1 / 16 ∧
+      riodConstant (1 / (4 * L)) L κ (2 * (1 / (4 * L)) * riodaPrecisionUnconstrained L κ R c) Δ
+        (L / 2 * d ^ 2 + e) G ≤ 1 / 4
+
+/-- **One step of RIODA on an unconstrained problem.** Let both spaces have exponential maps.
+Let `f` be strongly convex-concave on `X × Y` with modulus `0 ≤ μ ≤ 4 L`, with `L`-Lipschitz
+partial gradients and a saddle point `(xs, ys)`, and let `X` and `Y` contain the closed balls
+of radius `3 R` around `xs` and `ys`. Consider a step of RIODA from `(x, y)` with
+`d(x, xs)² + d(y, ys)² ≤ 2 R²`, with `η = 1 / (4 L)` and the precision of the algorithm for a
+number `c ≥ 1`, and let `(2 c)⁻¹ ≤ Δ ≤ 1`. Then `d(a, xs) ≤ 3 R` and `d(b, ys) ≤ 3 R`, and for
+all `(u, v) ∈ X × Y`,
+`f(a, v) - f(u, b) ≤ 2 L (d(x, u)² + d(y, v)² + (Δ - 1 - μ / (8 L)) (d(x', u)² + d(y', v)²))`. -/
+def RIODAUnconstrainedStep : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] [HasExpMap M T] {N : Type u'}
+    [MetricSpace N] {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)]
+    [∀ x, InnerProductSpace ℝ (S x)] [GeodesicSpace N S] [HasExpMap N S] (κmin κmax : ℝ),
+    CosineUpper M κmin → CosineLower M κmax → HessianBound M κmin κmax → CosineUpper N κmin →
+    CosineLower N κmax → HessianBound N κmin κmax → κmin ≤ 0 → κmax ≤ 0 →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (gx : ∀ x : M, N → T x) (gy : M → ∀ y : N, S y)
+      (μ L R c Δ : ℝ) (xs : M) (ys : N) (x : M) (y : N) (qx px : M) (qy py : N) (a : M) (b : N)
+      (x' : M) (y' : N), GConvexSet X → GConvexSet Y → 0 < L → 0 < R → 0 ≤ μ → μ ≤ 4 * L →
+      StronglyConvexConcaveOn X Y f gx gy μ → SaddleLipschitzOn X Y gx gy L →
+      IsSaddlePointOn X Y f xs ys → Metric.closedBall xs (3 * R) ⊆ X →
+      Metric.closedBall ys (3 * R) ⊆ Y → x ∈ X → y ∈ Y →
+      IsRIODAStep X Y f (1 / (4 * L)) (riodaPrecisionUnconstrained L κmin R c) x y qx px qy py
+        a b x' y' →
+      1 ≤ c → 0 < Δ → Δ ≤ 1 → Δ⁻¹ ≤ 2 * c → dist x xs ^ 2 + dist y ys ^ 2 ≤ 2 * R ^ 2 →
+      dist a xs ≤ 3 * R ∧ dist b ys ≤ 3 * R ∧ ∀ u ∈ X, ∀ v ∈ Y, f a v - f u b ≤
+        2 * L * (dist x u ^ 2 + dist y v ^ 2 +
+          (Δ - 1 - μ / (8 * L)) * (dist x' u ^ 2 + dist y' v ^ 2))
+
+/-- **Theorem 5 for convex-concave functions.** Let both spaces have exponential maps. Let `f`
+be convex-concave on `X × Y` with `L`-Lipschitz partial gradients and a saddle point
+`(xs, ys)`, let `A₀ = d(x_0, xs)² + d(y_0, ys)² ≤ R²`, and let `X` and `Y` contain the closed
+balls of radius `3 R` around `xs` and `ys`. For a run of RIODA with `η = 1 / (4 L)` and the
+precisions `riodaPrecisionUnconstrained L κmin R (2 (t + 2)²)`:
+`d(x_t, xs)² + d(y_t, ys)² ≤ 2 A₀`, the played points satisfy `d(a_t, xs) ≤ 3 R` and
+`d(b_t, ys) ≤ 3 R`, their uniform geodesic averages satisfy
+`(t + 1) (f(ā_t, ys) - f(xs, b̄_t)) ≤ 4 L A₀`, and `f(ā_t, ys) - f(xs, b̄_t) ≤ ε₀` as soon as
+`t + 1 ≥ 4 L A₀ / ε₀`. -/
+def RIODAUnconstrainedConvex : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] [HasExpMap M T] {N : Type u'}
+    [MetricSpace N] {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)]
+    [∀ x, InnerProductSpace ℝ (S x)] [GeodesicSpace N S] [HasExpMap N S] (κmin κmax : ℝ),
+    CosineUpper M κmin → CosineLower M κmax → HessianBound M κmin κmax → CosineUpper N κmin →
+    CosineLower N κmax → HessianBound N κmin κmax → κmin ≤ 0 → κmax ≤ 0 →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (gx : ∀ x : M, N → T x) (gy : M → ∀ y : N, S y)
+      (L R : ℝ) (xs : M) (ys : N) (x : ℕ → M) (y : ℕ → N) (qx px : ℕ → M) (qy py : ℕ → N)
+      (a : ℕ → M) (b : ℕ → N), GConvexSet X → GConvexSet Y → 0 < L → 0 < R →
+      StronglyConvexConcaveOn X Y f gx gy 0 → SaddleLipschitzOn X Y gx gy L →
+      IsSaddlePointOn X Y f xs ys → Metric.closedBall xs (3 * R) ⊆ X →
+      Metric.closedBall ys (3 * R) ⊆ Y →
+      IsRIODARun X Y f (1 / (4 * L))
+        (fun t => riodaPrecisionUnconstrained L κmin R (2 * ((t : ℝ) + 2) ^ 2)) x y qx px qy py
+        a b →
+      dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2 ≤ R ^ 2 →
+      (∀ t, dist (x t) xs ^ 2 + dist (y t) ys ^ 2 ≤
+          2 * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2)) ∧
+        (∀ t, dist (a t) xs ≤ 3 * R ∧ dist (b t) ys ≤ 3 * R) ∧
+        (∀ t : ℕ, ((t : ℝ) + 1) * (f (geodesicAverage (fun _ => 1) a t) ys -
+            f xs (geodesicAverage (fun _ => 1) b t)) ≤
+          4 * L * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2)) ∧
+        ∀ (ε₀ : ℝ) (t : ℕ),
+          4 * L * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2) ≤ ε₀ * ((t : ℝ) + 1) →
+          f (geodesicAverage (fun _ => 1) a t) ys - f xs (geodesicAverage (fun _ => 1) b t) ≤
+            ε₀
+
+/-- **Theorem 5 for strongly convex-concave functions.** In the setting of Theorem 5, let `f`
+be strongly convex-concave with modulus `0 < μ ≤ L`. For a run of RIODA with `η = 1 / (4 L)`
+and the precision `riodaPrecisionUnconstrained L κmin R (8 L / μ)` in every round:
+`d(x_t, xs)² + d(y_t, ys)² ≤ (1 + μ / (16 L))⁻ᵗ A₀`, the played points satisfy
+`d(a_t, xs) ≤ 3 R`, `d(b_t, ys) ≤ 3 R` and
+`f(a_t, ys) - f(xs, b_t) ≤ 2 L (1 + μ / (16 L))⁻ᵗ A₀`. In particular
+`f(a_t, ys) - f(xs, b_t) ≤ ε₀` as soon as `t ≥ (17 L / μ) log (2 L A₀ / ε₀)`, and, if
+`log (2 L R² / ε₀) ≥ 2 μ / L`, as soon as `t + 1 ≥ (17 L / μ) log (2 L R² / ε₀)`. -/
+def RIODAUnconstrainedStronglyConvex : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] [HasExpMap M T] {N : Type u'}
+    [MetricSpace N] {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)]
+    [∀ x, InnerProductSpace ℝ (S x)] [GeodesicSpace N S] [HasExpMap N S] (κmin κmax : ℝ),
+    CosineUpper M κmin → CosineLower M κmax → HessianBound M κmin κmax → CosineUpper N κmin →
+    CosineLower N κmax → HessianBound N κmin κmax → κmin ≤ 0 → κmax ≤ 0 →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (gx : ∀ x : M, N → T x) (gy : M → ∀ y : N, S y)
+      (μ L R : ℝ) (xs : M) (ys : N) (x : ℕ → M) (y : ℕ → N) (qx px : ℕ → M) (qy py : ℕ → N)
+      (a : ℕ → M) (b : ℕ → N), GConvexSet X → GConvexSet Y → 0 < μ → μ ≤ L → 0 < R →
+      StronglyConvexConcaveOn X Y f gx gy μ → SaddleLipschitzOn X Y gx gy L →
+      IsSaddlePointOn X Y f xs ys → Metric.closedBall xs (3 * R) ⊆ X →
+      Metric.closedBall ys (3 * R) ⊆ Y →
+      IsRIODARun X Y f (1 / (4 * L))
+        (fun _ => riodaPrecisionUnconstrained L κmin R (8 * L / μ)) x y qx px qy py a b →
+      dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2 ≤ R ^ 2 →
+      (∀ t, dist (x t) xs ^ 2 + dist (y t) ys ^ 2 ≤
+          ((1 + μ / (16 * L))⁻¹) ^ t * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2)) ∧
+        (∀ t, dist (a t) xs ≤ 3 * R ∧ dist (b t) ys ≤ 3 * R) ∧
+        (∀ t, f (a t) ys - f xs (b t) ≤
+          2 * L * (((1 + μ / (16 * L))⁻¹) ^ t * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2))) ∧
+        (∀ (ε₀ : ℝ) (t : ℕ), 0 < ε₀ →
+          17 * L * Real.log (2 * L * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2) / ε₀) ≤
+            (t : ℝ) * μ → f (a t) ys - f xs (b t) ≤ ε₀) ∧
+        ∀ (ε₀ : ℝ) (t : ℕ), 0 < ε₀ → 2 * μ / L ≤ Real.log (2 * L * R ^ 2 / ε₀) →
+          17 * L * Real.log (2 * L * R ^ 2 / ε₀) ≤ ((t : ℝ) + 1) * μ →
+          f (a t) ys - f xs (b t) ≤ ε₀
+
 /-! ### In hyperbolic space -/
 
 /-- **Theorem 3 in hyperbolic spaces.** Let `V` and `W` be real inner product spaces and
@@ -444,5 +616,39 @@ def RIODAHyperbolicSpace : Prop :=
         ∀ t : ℕ, 8 * L * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2) ≤ ε₀ * ((t : ℝ) + 1) →
           f (geodesicAverage (fun _ => 1) a t) ys - f xs (geodesicAverage (fun _ => 1) b t) ≤
             ε₀
+
+/-- **Theorem 5 in hyperbolic spaces.** Let `V` and `W` be real inner product spaces,
+`s, s' > 0`, and let `κ` be at most the curvatures `-1/s²` and `-1/s'²` of the hyperbolic
+spaces `Scaled s (Hyperbolic V)` and `Scaled s' (Hyperbolic W)`. Let `X` and `Y` be
+geodesically convex sets in them, for instance the whole spaces, let `f` be convex-concave on
+`X × Y` with `L`-Lipschitz partial gradients and a saddle point `(xs, ys)`, let
+`A₀ = d(x_0, xs)² + d(y_0, ys)² ≤ R²`, and let `X` and `Y` contain the closed balls of radius
+`3 R` around `xs` and `ys`. For a run of RIODA with `η = 1 / (4 L)` and the precisions of the
+algorithm for unconstrained problems, the played points satisfy `d(a_t, xs) ≤ 3 R` and
+`d(b_t, ys) ≤ 3 R`, and their uniform geodesic averages satisfy
+`(t + 1) (f(ā_t, ys) - f(xs, b̄_t)) ≤ 4 L A₀`. There is no hypothesis on the geometry. -/
+def RIODAUnconstrainedHyperbolicSpace : Prop :=
+  ∀ {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {W : Type u'}
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] (s s' : ℝ) [Fact (0 < s)] [Fact (0 < s')]
+    (κ : ℝ), κ ≤ -(1 / s ^ 2) → κ ≤ -(1 / s' ^ 2) →
+    ∀ (X : Set (Scaled s (Hyperbolic V))) (Y : Set (Scaled s' (Hyperbolic W)))
+      (f : Scaled s (Hyperbolic V) → Scaled s' (Hyperbolic W) → ℝ)
+      (gx : Scaled s (Hyperbolic V) → Scaled s' (Hyperbolic W) → V)
+      (gy : Scaled s (Hyperbolic V) → Scaled s' (Hyperbolic W) → W) (L R : ℝ)
+      (xs : Scaled s (Hyperbolic V)) (ys : Scaled s' (Hyperbolic W))
+      (x : ℕ → Scaled s (Hyperbolic V)) (y : ℕ → Scaled s' (Hyperbolic W))
+      (qx px : ℕ → Scaled s (Hyperbolic V)) (qy py : ℕ → Scaled s' (Hyperbolic W))
+      (a : ℕ → Scaled s (Hyperbolic V)) (b : ℕ → Scaled s' (Hyperbolic W)),
+      GConvexSet X → GConvexSet Y → 0 < L → 0 < R → StronglyConvexConcaveOn X Y f gx gy 0 →
+      SaddleLipschitzOn X Y gx gy L → IsSaddlePointOn X Y f xs ys →
+      Metric.closedBall xs (3 * R) ⊆ X → Metric.closedBall ys (3 * R) ⊆ Y →
+      IsRIODARun X Y f (1 / (4 * L))
+        (fun t => riodaPrecisionUnconstrained L κ R (2 * ((t : ℝ) + 2) ^ 2)) x y qx px qy py a
+        b →
+      dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2 ≤ R ^ 2 →
+      (∀ t, dist (a t) xs ≤ 3 * R ∧ dist (b t) ys ≤ 3 * R) ∧
+        ∀ t : ℕ, ((t : ℝ) + 1) * (f (geodesicAverage (fun _ => 1) a t) ys -
+            f xs (geodesicAverage (fun _ => 1) b t)) ≤
+          4 * L * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2)
 
 end Lemmata.RiemannianOptimism

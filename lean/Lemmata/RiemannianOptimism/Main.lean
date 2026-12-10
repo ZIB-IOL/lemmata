@@ -2,6 +2,7 @@ module
 
 public import Lemmata.RiemannianOptimism.Statement
 public import Lemmata.RiemannianOptimism.Proof.RiodaExact
+public import Lemmata.RiemannianOptimism.Proof.Unconstrained
 
 @[expose] public section
 
@@ -133,6 +134,68 @@ theorem rioda_hyperbolic_space : RIODAHyperbolicSpace := by
   have h := rioda_convex κ 0 hM.1 hM.2.1 hM.2.2 hN.1 hN.2.1 hN.2.2 (hs.trans h0) le_rfl X Y f
     gx gy L G ε₀ xs ys x y qx px qy py a b hX hY hL hε₀ hf hlip hsad hrun hGx hGy
   exact h.2
+
+theorem prox_near_minimizer : ProxNearMinimizer := by
+  intro M _ T _ _ _ κmin κmax hU hL hκ X h hs gh gs Lh η δ x q xs hX hη hh hc hxs hmin hq hδ
+  have h1 := prox_near_minimizer_aux hU hL hκ hX hη hh hc hxs hmin hq hδ
+  have hδ0 : 0 ≤ δ := (norm_nonneg _).trans hδ
+  exact ⟨h1, sq_add_sq_le_real dist_nonneg (by positivity) (by linarith)⟩
+
+theorem prox_gradient_interior : ProxGradientInterior := by
+  intro M _ T _ _ _ _ κ hU X h gh Lh η r x q hX hh hη hq hr hball
+  exact prox_gradient_of_ball_subset hU hX hh hη hq hr hball
+
+theorem rioda_distances : RIODADistances := by
+  intro M _ T _ _ _ N _ S _ _ _ κmin κmax hUM hLM hUN hLN hκ X Y f gx gy μ L η ε xs ys x y qx px
+    qy py a b x' y' hX hY hη hμ hL0 hηL hf hlip hs hx hy hstep hε16
+  exact rioda_distances_aux hUM hLM hUN hLN hκ hX hY hη hμ hL0 hηL hf hlip hs hx hy hstep hε16
+
+theorem rioda_unconstrained_precision : RIODAUnconstrainedPrecision :=
+  fun _ _ R _ _ _ _ _ hL hκ hc hΔc he hd hG0 hG =>
+    ⟨riodaPrecisionUnconstrained_nonneg hL hκ hc,
+      two_mul_riodaPrecisionUnconstrained_le hL hκ hc,
+      unconstrained_constant_le (R := R) hL hκ hc hΔc he hd hG0 hG⟩
+
+theorem rioda_unconstrained_step : RIODAUnconstrainedStep := by
+  intro M _ T _ _ _ _ N _ S _ _ _ _ κmin κmax hUM hLM hHM hUN hLN hHN hκmin hκ X Y f gx gy μ L R
+    c Δ xs ys x y qx px qy py a b x' y' hX hY hL hR hμ hμL hf hlip hs hBX hBY hx hy hstep hc hΔ
+    hΔ1 hΔc hA
+  exact rioda_unconstrained_round hUM hLM hHM hUN hLN hHN hκmin hκ hX hY hL hR hμ hμL hf hlip
+    hs hBX hBY hx hy hstep hc hΔ hΔ1 hΔc hA
+
+theorem rioda_unconstrained_convex : RIODAUnconstrainedConvex := by
+  intro M _ T _ _ _ _ N _ S _ _ _ _ κmin κmax hUM hLM hHM hUN hLN hHN hκmin hκ X Y f gx gy L R
+    xs ys x y qx px qy py a b hX hY hL hR hf hlip hs hBX hBY hrun h0
+  have h := rioda_unconstrained_convex_aux hUM hLM hHM hUN hLN hHN hκmin hκ hX hY hL hR hf hlip
+    hs hBX hBY hrun h0
+  refine ⟨h.1, h.2.1, h.2.2, fun ε₀ t ht => ?_⟩
+  have h1 := h.2.2 t
+  have ht0 : (0 : ℝ) ≤ t := Nat.cast_nonneg t
+  by_contra hcon
+  rw [not_le] at hcon
+  nlinarith [mul_lt_mul_of_pos_left hcon (by positivity : (0 : ℝ) < (t : ℝ) + 1)]
+
+theorem rioda_unconstrained_stronglyConvex : RIODAUnconstrainedStronglyConvex := by
+  intro M _ T _ _ _ _ N _ S _ _ _ _ κmin κmax hUM hLM hHM hUN hLN hHN hκmin hκ X Y f gx gy μ L R
+    xs ys x y qx px qy py a b hX hY hμ hμL hR hf hlip hs hBX hBY hrun h0
+  exact rioda_unconstrained_stronglyConvex_aux hUM hLM hHM hUN hLN hHN hκmin hκ hX hY hμ hμL hR
+    hf hlip hs hBX hBY hrun h0
+
+theorem rioda_unconstrained_hyperbolic_space : RIODAUnconstrainedHyperbolicSpace := by
+  intro V _ _ W _ _ s s' _ _ κ hs hs' X Y f gx gy L R xs ys x y qx px qy py a b hX hY hL hR hf
+    hlip hsad hBX hBY hrun h0
+  have h0s : -(1 / s ^ 2) ≤ (0 : ℝ) := by
+    have : (0 : ℝ) ≤ 1 / s ^ 2 := by positivity
+    linarith
+  have h0s' : -(1 / s' ^ 2) ≤ (0 : ℝ) := by
+    have : (0 : ℝ) ≤ 1 / s' ^ 2 := by positivity
+    linarith
+  have hM := ConstantCurvature.hyperbolic_curvature (V := V) s κ 0 hs h0s
+  have hN := ConstantCurvature.hyperbolic_curvature (V := W) s' κ 0 hs' h0s'
+  have h := rioda_unconstrained_convex κ 0 hM.1 hM.2.1 hM.2.2 hN.1 hN.2.1 hN.2.2
+    (hs.trans h0s) le_rfl X Y f gx gy L R xs ys x y qx px qy py a b hX hY hL hR hf hlip hsad
+    hBX hBY hrun h0
+  exact ⟨h.2.1, h.2.2.1⟩
 -- DOCS_END_MAIN
 
 end Lemmata.RiemannianOptimism
