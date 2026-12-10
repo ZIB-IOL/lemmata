@@ -1,7 +1,7 @@
 module
 
 public import Lemmata.RiemannianOptimism.Statement
-public import Lemmata.RiemannianOptimism.Proof.Regret
+public import Lemmata.RiemannianOptimism.Proof.RiodaExact
 
 @[expose] public section
 
@@ -60,6 +60,79 @@ theorem riod_regret : RIODRegret :=
     simp only [zero_div, zero_mul, add_zero, dist_self, Finset.sum_const_zero, mul_zero,
       zero_add] at h
     exact h
+
+theorem online_to_minmax : OnlineToMinMax := by
+  intro M _ T _ _ _ N _ S _ _ _ κmin κmax hUM hLM hHM hUN hLN hHN hκmin hκ X Y f gx gy μ L η ε
+    Δ Ex Ey x y qx px qy py a b x' y' u v hX hY hη hμ hμη hL0 hf hlip hx hy hstep hε hε4 hΔ hΔ1
+    hEx hEy hu hv
+  exact reduction_aux hUM hLM hHM hUN hLN hHN hκmin hκ hX hY hη hμ hμη hL0 hf hlip hx hy hstep
+    hε hε4 hΔ hΔ1 hEx hEy hu hv
+
+theorem rioda_step : RIODAStep := by
+  intro M _ T _ _ _ N _ S _ _ _ κmin κmax hUM hLM hHM hUN hLN hHN hκmin hκ X Y f gx gy μ L η ε
+    Δ Ex Ey x y qx px qy py a b x' y' u v hX hY hη hμ hμη hL0 hηL hf hlip hx hy hstep hε hε4 hΔ
+    hΔ1 hEx hEy hu hv hCx hCy
+  exact rioda_step_aux hUM hLM hHM hUN hLN hHN hκmin hκ hX hY hη hμ hμη hL0 hηL hf hlip hx hy
+    hstep hε hε4 hΔ hΔ1 hEx hEy hu hv hCx hCy
+
+theorem rioda_precision : RIODAPrecision := fun _ _ _ _ _ _ hL hκ hE hΔ hΔ1 hγ0 hγ =>
+  ⟨riodaPrecision_nonneg hL hκ hE hΔ hΔ1, two_mul_riodaPrecision_lt hL hκ hE hΔ hΔ1,
+    riodaConstant_le hL hκ hE hΔ hΔ1 hγ0 hγ⟩
+
+theorem rioda_convex : RIODAConvex := by
+  intro M _ T _ _ _ N _ S _ _ _ κmin κmax hUM hLM hHM hUN hLN hHN hκmin hκ X Y f gx gy L G ε₀
+    xs ys x y qx px qy py a b hX hY hL hε₀ hf hlip hs hrun hGx hGy
+  have h := rioda_convex_aux hUM hLM hHM hUN hLN hHN hκmin hκ hX hY hL hε₀ hf hlip hs hrun hGx
+    hGy
+  refine ⟨h.1, h.2, fun t ht => ?_⟩
+  have h1 := h.2 t
+  have ht0 : (0 : ℝ) ≤ t := Nat.cast_nonneg t
+  by_contra hcon
+  rw [not_le] at hcon
+  nlinarith [mul_lt_mul_of_pos_left hcon (by positivity : (0 : ℝ) < (t : ℝ) + 1)]
+
+theorem rioda_duality_gap : RIODADualityGap := by
+  intro M _ T _ _ _ N _ S _ _ _ κmin κmax hUM hLM hHM hUN hLN hHN hκmin hκ X Y DX DY f gx gy L
+    G ε₀ x y qx px qy py a b hX hY hDX hDY hL hε₀ hf hlip hrun hGx hGy t
+  exact rioda_duality_gap_aux hUM hLM hHM hUN hLN hHN hκmin hκ hX hY hDX hDY hL hε₀ hf hlip
+    hrun hGx hGy t
+
+theorem rioda_stronglyConvex : RIODAStronglyConvex := by
+  intro M _ T _ _ _ N _ S _ _ _ κmin κmax hUM hLM hHM hUN hLN hHN hκmin hκ X Y f gx gy μ L G
+    ε₀ xs ys x y qx px qy py a b hX hY hμ hμL hε₀ hf hlip hs hrun hGx hGy
+  exact rioda_stronglyConvex_aux hUM hLM hHM hUN hLN hHN hκmin hκ hX hY hμ hμL hε₀ hf hlip hs
+    hrun hGx hGy
+
+theorem rioda_exact_step : RIODAExactStep := by
+  intro M _ T _ _ _ N _ S _ _ _ κmin κmax hUM hLM hUN hLN hκ X Y f gx gy μ L η x y a b x' y' u
+    v hX hY hη hμ hL0 hηL hf hlip hx hy ha hb hx' hy' hu hv
+  exact rioda_exact_step_aux hUM hLM hUN hLN hκ hX hY hη hμ hL0 hηL hf hlip hx hy ha hb hx'
+    hy' hu hv
+
+theorem rioda_exact_convex : RIODAExactConvex := by
+  intro M _ T _ _ _ N _ S _ _ _ κmin κmax hUM hLM hUN hLN hκ X Y f gx gy L η x y a b u v hX hY
+    hη hL0 hηL hf hlip hrun hu hv t
+  exact rioda_exact_convex_aux hUM hLM hUN hLN hκ hX hY hη hL0 hηL hf hlip hrun hu hv t
+
+theorem rioda_exact_saddle : RIODAExactSaddle := by
+  intro M _ T _ _ _ N _ S _ _ _ κmin κmax hUM hLM hUN hLN hκ X Y f gx gy μ L η xs ys x y a b
+    hX hY hη hμ hL0 hηL hf hlip hs hrun
+  exact rioda_exact_saddle_aux hUM hLM hUN hLN hκ hX hY hη hμ hL0 hηL hf hlip hs hrun
+
+theorem rioda_hyperbolic_space : RIODAHyperbolicSpace := by
+  intro V _ _ W _ _ s s' _ _ κ hs hs' X Y f gx gy L G ε₀ xs ys x y qx px qy py a b hX hY hL
+    hε₀ hf hlip hsad hrun hGx hGy
+  have h0 : -(1 / s ^ 2) ≤ (0 : ℝ) := by
+    have : (0 : ℝ) ≤ 1 / s ^ 2 := by positivity
+    linarith
+  have h0' : -(1 / s' ^ 2) ≤ (0 : ℝ) := by
+    have : (0 : ℝ) ≤ 1 / s' ^ 2 := by positivity
+    linarith
+  have hM := ConstantCurvature.hyperbolic_curvature (V := V) s κ 0 hs h0
+  have hN := ConstantCurvature.hyperbolic_curvature (V := W) s' κ 0 hs' h0'
+  have h := rioda_convex κ 0 hM.1 hM.2.1 hM.2.2 hN.1 hN.2.1 hN.2.2 (hs.trans h0) le_rfl X Y f
+    gx gy L G ε₀ xs ys x y qx px qy py a b hX hY hL hε₀ hf hlip hsad hrun hGx hGy
+  exact h.2
 -- DOCS_END_MAIN
 
 end Lemmata.RiemannianOptimism

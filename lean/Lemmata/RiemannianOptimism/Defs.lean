@@ -13,6 +13,11 @@ loss. The method RIOD keeps a secondary point `x`. In a round it plays an approx
 point `a` of `x` for the hint, and after the loss is revealed it moves `x` to an approximate
 proximal point `b` of `x` for the loss. Both proximal problems are over a set `X`, and the
 points are accurate relative to the distance from `x` to the exact proximal points `q` and `p`.
+
+For a min-max problem `min_x max_y f(x, y)` the method RIODA runs RIOD for both players. The
+player of `x` has the loss `f(·, b)` and the hint `f(·, y)`, where `y` is the secondary point
+of the other player and `b` the point that the other player plays; the player of `y` has the
+loss `-f(a, ·)` and the hint `-f(x, ·)`.
 -/
 
 namespace Lemmata.RiemannianOptimism
@@ -20,7 +25,7 @@ namespace Lemmata.RiemannianOptimism
 open Lemmata.Riemannian
 open scoped RealInnerProductSpace
 
-universe u v
+universe u v u' v'
 
 variable {M : Type u} [MetricSpace M]
 
@@ -59,5 +64,69 @@ the diameter of the set and a bound `G` on the gradients of the hints. -/
 noncomputable def riodPrecision (η L κ D G : ℝ) (t : ℕ) : ℝ :=
   (8 * η * max 4 (((t : ℝ) + 2) ^ 2 *
     (15 + 8 * η ^ 2 * L ^ 2 + 2 * η ^ 2 * G ^ 2 * ((D ^ 2)⁻¹ + 48 * -κ))))⁻¹
+
+/-! ### Min-max problems -/
+
+section MinMax
+
+variable {N : Type u'} [MetricSpace N]
+
+/-- **A step of RIODA** from the secondary points `x`, `y`: a step of RIOD for the player of
+`x`, with the loss `f(·, b)` and the hint `f(·, y)`, and a step of RIOD for the player of `y`,
+with the loss `-f(a, ·)` and the hint `-f(x, ·)`. The pair `(a, b)` is played, and `(x', y')`
+are the next secondary points. -/
+def IsRIODAStep (X : Set M) (Y : Set N) (f : M → N → ℝ) (η ε : ℝ) (x : M) (y : N)
+    (qx px : M) (qy py : N) (a : M) (b : N) (x' : M) (y' : N) : Prop :=
+  IsRIODStep X (fun z => f z b) (fun z => f z y) η ε x qx px a x' ∧
+    IsRIODStep Y (fun w => -f a w) (fun w => -f x w) η ε y qy py b y'
+
+/-- **A run of RIODA**: secondary points `(x t, y t)`, exact proximal points, and played points
+`(a t, b t)`. -/
+def IsRIODARun (X : Set M) (Y : Set N) (f : M → N → ℝ) (η : ℝ) (ε : ℕ → ℝ) (x : ℕ → M)
+    (y : ℕ → N) (qx px : ℕ → M) (qy py : ℕ → N) (a : ℕ → M) (b : ℕ → N) : Prop :=
+  x 0 ∈ X ∧ y 0 ∈ Y ∧ ∀ t, IsRIODAStep X Y f η (ε t) (x t) (y t) (qx t) (px t) (qy t) (py t)
+    (a t) (b t) (x (t + 1)) (y (t + 1))
+
+/-- **A run of RIODA with exact updates**: the played points are proximal points for the hints
+`f(·, y t)` and `-f(x t, ·)`, and the next secondary points are proximal points for the losses
+`f(·, b t)` and `-f(a t, ·)`. -/
+def IsExactRIODARun (X : Set M) (Y : Set N) (f : M → N → ℝ) (η : ℝ) (x : ℕ → M) (y : ℕ → N)
+    (a : ℕ → M) (b : ℕ → N) : Prop :=
+  x 0 ∈ X ∧ y 0 ∈ Y ∧ ∀ t,
+    IsProximalPoint X (fun z => f z (y t)) η (x t) (a t) ∧
+    IsProximalPoint Y (fun w => -f (x t) w) η (y t) (b t) ∧
+    IsProximalPoint X (fun z => f z (b t)) η (x t) (x (t + 1)) ∧
+    IsProximalPoint Y (fun w => -f (a t) w) η (y t) (y (t + 1))
+
+variable {T : M → Type v} [∀ x, NormedAddCommGroup (T x)] [∀ x, InnerProductSpace ℝ (T x)]
+  [GeodesicSpace M T] {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)]
+  [∀ x, InnerProductSpace ℝ (S x)] [GeodesicSpace N S]
+
+/-- **Strongly convex-concave function with gradients**: `f(·, y)` is strongly convex on `X`
+with modulus `μ` and the gradient `gx(·, y)` for every `y ∈ Y`, and `-f(x, ·)` is strongly
+convex on `Y` with modulus `μ` and the gradient `-gy(x, ·)` for every `x ∈ X`. -/
+def StronglyConvexConcaveOn (X : Set M) (Y : Set N) (f : M → N → ℝ) (gx : ∀ x : M, N → T x)
+    (gy : M → ∀ y : N, S y) (μ : ℝ) : Prop :=
+  (∀ y ∈ Y, StronglyGConvexOn X (fun x => f x y) (fun x => gx x y) μ) ∧
+    ∀ x ∈ X, StronglyGConvexOn Y (fun y => -f x y) (fun y => -gy x y) μ
+
+/-- **Lipschitz gradients of a function of two variables**: on `X × Y`, each of the two partial
+gradients is `L`-Lipschitz in each of the two variables. -/
+def SaddleLipschitzOn (X : Set M) (Y : Set N) (gx : ∀ x : M, N → T x) (gy : M → ∀ y : N, S y)
+    (L : ℝ) : Prop :=
+  (∀ y ∈ Y, GLipschitzGradOn X (fun x => gx x y) L) ∧
+    (∀ x ∈ X, GLipschitzGradOn Y (fun y => gy x y) L) ∧
+    (∀ x ∈ X, ∀ y ∈ Y, ∀ y' ∈ Y, ‖gx x y - gx x y'‖ ≤ L * dist y y') ∧
+    ∀ y ∈ Y, ∀ x ∈ X, ∀ x' ∈ X, ‖gy x y - gy x' y‖ ≤ L * dist x x'
+
+end MinMax
+
+/-- **The precision of RIODA** with the proximal parameter `η = 1 / (4 L)`, for the parameters
+`Δ` and `E` of the analysis and a bound `G` on the partial gradients:
+`L · min {1/8, (Δ⁻¹ (40 + (G²/L) (E⁻¹ + 12 |κ| / L)))⁻¹}`. The convex-concave case uses
+`Δ = (t + 2)⁻²` and `E = ε₀ / 6` in round `t`, the strongly convex-concave case uses
+`Δ = min {(t + 2)⁻², μ / (16 L)}` and `E = ε₀ / 4`, for the target accuracy `ε₀`. -/
+noncomputable def riodaPrecision (L κ G E Δ : ℝ) : ℝ :=
+  L * min (1 / 8) ((Δ⁻¹ * (40 + G ^ 2 / L * (E⁻¹ + 12 * -κ / L)))⁻¹)
 
 end Lemmata.RiemannianOptimism

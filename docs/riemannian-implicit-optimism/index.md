@@ -10,21 +10,46 @@ numbering:
 :::{note}
 This entry formalizes results of the paper *Implicit Riemannian Optimism with Applications to
 Min-Max Problems* by Christophe Roux, David Martínez-Rubio and Sebastian Pokutta
-[@roux2025implicit]. This first part covers the online method RIOD: Theorem 1 (its regret
-against a fixed comparator) and Theorem 7 (its dynamic regret, for strongly convex losses),
-both with the precision of Algorithm 1 for the inexact updates, and the inequality of one
-round on which the min-max method of the paper is built. For exact updates it proves bounds
-with better constants. The entry builds on
+[@roux2025implicit]. For the online method RIOD it covers Theorem 1 (its regret against a
+fixed comparator) and Theorem 7 (its dynamic regret, for strongly convex losses), both with the
+precision of Algorithm 1 for the inexact updates. For the min-max method RIODA on constrained
+problems it covers Lemma 8 (the reduction to online learning) and Theorem 3 (the rates for
+convex-concave and for strongly convex-concave functions), with the precision of Algorithm 2
+in a corrected form. For exact updates it proves bounds with better constants. The entry
+builds on
 [Riemannian optimization: the core](../riemannian-optimization-core/index.md). The Hadamard
 manifolds of the paper are replaced by geodesic spaces that satisfy the comparison
 inequalities for an upper curvature bound that is nonpositive; for hyperbolic spaces these
-inequalities are proved in [Spaces of constant curvature](../constant-curvature-spaces/index.md).
-The min-max method RIODA and the implementation of the updates are the subject of later
+inequalities are proved in [Spaces of constant curvature](../constant-curvature-spaces/index.md),
+and Theorem 3 is also stated for them without a hypothesis on the geometry. The min-max method
+on unconstrained problems and the implementation of the updates are the subject of later
 parts. Numbers refer to the arXiv version.
 :::
 
 :::{admonition} Errata
 :class: warning
+
+**Proof of Theorem 3, convex-concave functions.** Let
+$A_t = d(x_t, x^\ast)^2 + d(y_t, y^\ast)^2$, so that $A_1 \le R^2$ in the numbering of the
+paper. The proof sums its display (25) and bounds $\sum_t \Delta_t A_{t+1}$ by its display
+(26), $A_{t+1} \le 2 A_1 + \epsilon\eta/2$, and by $\sum_t \Delta_t \le 1$. With the first term
+$\tfrac{R^2}{2\eta T}$ this gives $\tfrac{R^2 + 2 A_1}{2 \eta T}$, which is
+$\tfrac{3 R^2}{2\eta T}$ when one of the two initial distances is zero, and not the
+$\tfrac{R^2}{\eta T}$ of the paper. The stated bound holds: by the product formula of
+Proposition 10, $A_{t+1}$ is at most $\tfrac{2(t+1)}{t+2} A_1$ plus a term in $\epsilon$, and
+$\sum_t \Delta_t \tfrac{2(t+1)}{t+2} = \sum_t \tfrac{2}{(t+1)(t+2)} \le 1$. This is how the
+theorem is formalized ([](#thm-riemannian-implicit-optimism-rioda-convex)).
+
+**Proof of Theorem 3, strongly convex-concave functions.** The proof shows
+$A_{t+1} \le e^{-t\mu/(17L)} R^2 + \tfrac{\epsilon}{4L}$ and concludes
+$A_T \le \tfrac{\epsilon}{2L}$ for
+$T = \lceil \tfrac{17 L}{\mu} \log \tfrac{4 L R^2}{\epsilon} \rceil$. For $A_T$ the exponent
+is $T - 1$, so this conclusion needs one more round. The last step then drops the term
+$(E_x + E_y) \Delta_T/2 = \epsilon \Delta_T/4$ of display (25), which is positive. The number
+of rounds of the theorem is nevertheless right: the error of round $t$ in the recursion is at
+most $\tfrac{\epsilon\eta}{2} \Delta_t$, so the errors sum to at most $\tfrac{\epsilon}{8L}$
+instead of $\tfrac{\epsilon}{4L}$, and this leaves room for both corrections. This is how the
+theorem is formalized ([](#thm-riemannian-implicit-optimism-rioda-strongly-convex)).
 
 **Theorem 7.** The theorem is stated for every $\eta \gt 0$ and every $\mu \ge 0$. The proof
 bounds the term $-\tfrac{\mu}{2} d(x_{t+1}^\ast, u_t)^2$ by
@@ -66,6 +91,28 @@ $d(\tilde x_t, \tilde x_t^\ast)^2 \le \bar\epsilon_t\, d(x_t, \tilde x_t^\ast)^2
 display of the paper $\bar\epsilon_t\, d(\tilde x_t, \tilde x_t^\ast)^2$ stands for
 $\bar\epsilon_t\, d(x_t, \tilde x_t^\ast)^2$. This is how the step is formalized
 ([](#lem-riemannian-implicit-optimism-step)).
+
+**Algorithm 2.** For constrained problems the precision is printed as
+
+$$
+\varepsilon_t = L \min\Bigl\{ \frac18 ,\; \Bigl( (t + 1)^2 \Bigl( 40 + \frac{G^2}{L}
+  \Bigl( \frac{\epsilon}{6} + \frac{12\, |\kappa_{\min}|}{L} \Bigr) \Bigr) \Bigr)^{-1} \Bigr\}
+$$
+
+for $\mu = 0$, and with $\max\{(t + 1)^2, 16 L/\mu\}$ and $\epsilon/4$ for $\mu \gt 0$. The
+proof of Theorem 3 sets $E_x = E_y = \epsilon/6$, respectively $\epsilon/4$, and the constants
+$C_t^x$, $C_t^y$ of Lemma 8 contain $E_x^{-1}$ and $E_y^{-1}$. So $6/\epsilon$ and $4/\epsilon$
+have to stand in the place of $\epsilon/6$ and $\epsilon/4$. With the printed values the claim
+$\max\{C_t^x, C_t^y\} + 5 \bar\epsilon_t \le \tfrac14$ of the proof does not hold in general:
+for $L = G = 1$, $\kappa_{\min} = 0$, $\epsilon = \tfrac{1}{100}$ and a gradient of norm $1$,
+the printed precision of the first round gives $C_t^x \approx 3.88$. This example is a
+computation and is not formalized. Formalized here: the precision with $E^{-1}$
+([](#def-riemannian-implicit-optimism-rioda-precision)), for which both constants are at most
+$\tfrac14$ ([](#lem-riemannian-implicit-optimism-rioda-precision)). In the same algorithm, the
+last of the exact solutions is $y_{t+1}^\ast = \arg\max_{y \in Y} H_t(\tilde x_t, y)$; it is
+printed as $x_{t+1}^\ast = \arg\min_{x \in X} H_t(\tilde x_t, y)$. In the proof of Theorem 3
+the display of $C_t^x$ and $C_t^y$ has a second division by $\Delta_t$; the constants are
+those of Lemma 8.
 :::
 
 In online learning a learner plays a point $\tilde x_t$ in every round $t$ and then sees a loss
@@ -78,7 +125,8 @@ linearization of a geodesically convex function is not geodesically convex, so t
 the paper is *implicit*: it does not linearize, and every update is a proximal step for a whole
 function. Its regret bound has no constant that depends on the curvature. The second half of
 the paper applies the method to both players of a min-max problem; the hint of each player is
-the function seen with the previous point of the other player.
+the function with the secondary point of the other player, in the place of the point that the
+other player is about to play.
 
 Throughout, $M$ is a geodesic space in the sense of the core, with the logarithm $\log_x y$,
 the distance $d$ and the transport $\Gamma_x^y$. It satisfies the upper cosine inequality for a
@@ -406,6 +454,370 @@ $3 D^2/(2\eta)$. The bound has no constant that depends on the curvature: the cu
 enters only the precision that the updates need. Theorem 1 is the case $\mu = 0$ with a fixed
 comparator.
 
+## Min-max problems
+
+Now let $N$ be a second geodesic space with the same three comparison inequalities, let
+$Y \subseteq N$ be geodesically convex, and let $f : M \times N \to \mathbb{R}$. The problem is
+
+$$
+\min_{x \in X} \max_{y \in Y} f(x, y) .
+$$
+
+The function $f$ comes with two fields of partial gradients, $\nabla_x f(x, y)$ in the tangent
+space of $M$ at $x$ and $\nabla_y f(x, y)$ in the tangent space of $N$ at $y$. A *saddle point*
+is a pair $(x^\ast, y^\ast) \in X \times Y$ with
+$f(x^\ast, y) \le f(x^\ast, y^\ast) \le f(x, y^\ast)$ for all $(x, y) \in X \times Y$.
+
+```{prf:definition} Strongly convex-concave functions
+:label: def-riemannian-implicit-optimism-convex-concave
+:nonumber:
+
+The function $f$ is *strongly convex-concave* on $X \times Y$ with modulus $\mu \ge 0$ if for
+every $y \in Y$ the function $f(\cdot, y)$ is strongly g-convex on $X$ with modulus $\mu$ and
+the gradient $\nabla_x f(\cdot, y)$, and for every $x \in X$ the function $-f(x, \cdot)$ is
+strongly g-convex on $Y$ with modulus $\mu$ and the gradient $-\nabla_y f(x, \cdot)$. For
+$\mu = 0$ the function is *convex-concave*.
+```
+
+```{prf:definition} Lipschitz gradients in two variables
+:label: def-riemannian-implicit-optimism-saddle-lipschitz
+:nonumber:
+
+The partial gradients of $f$ are *$L$-Lipschitz* on $X \times Y$ if for all $x, x' \in X$ and
+$y, y' \in Y$
+
+$$
+\begin{aligned}
+\|\nabla_x f(x, y) - \Gamma_{x'}^{x} \nabla_x f(x', y)\| & \le L\, d(x, x') , \\
+\|\nabla_y f(x, y) - \Gamma_{y'}^{y} \nabla_y f(x, y')\| & \le L\, d(y, y') , \\
+\|\nabla_x f(x, y) - \nabla_x f(x, y')\| & \le L\, d(y, y') , \\
+\|\nabla_y f(x, y) - \nabla_y f(x', y)\| & \le L\, d(x, x') .
+\end{aligned}
+$$
+```
+
+The method RIODA of the paper runs RIOD for both players at once. The player of $x$ has the
+secondary point $x_t$, and the player of $y$ the secondary point $y_t$. The hint of each player
+is the function with the secondary point of the other player, and the loss is the function
+with the point that the other player plays.
+
+```{prf:definition} A step of RIODA
+:label: def-riemannian-implicit-optimism-rioda-step
+:nonumber:
+
+A *step of RIODA* from $(x, y)$ with the precision $\varepsilon$ consists of a step of RIOD from
+$x$ over $X$ with the loss $f(\cdot, \tilde y)$ and the hint $f(\cdot, y)$, and of a step of
+RIOD from $y$ over $Y$ with the loss $-f(\tilde x, \cdot)$ and the hint $-f(x, \cdot)$. Here
+$\tilde x$ and $\tilde y$ are the played points of the two steps. Their exact proximal points
+are written $\tilde x^\ast$, $x^{+\ast}$ and $\tilde y^\ast$, $y^{+\ast}$, and the next
+secondary points $x^+$, $y^+$.
+```
+
+```{prf:definition} A run of RIODA
+:label: def-riemannian-implicit-optimism-rioda-run
+:nonumber:
+
+A *run of RIODA* with precisions $\varepsilon_t$ consists of points $x_t$, $\tilde x_t^\ast$,
+$x_{t+1}^\ast$, $\tilde x_t$ of $M$ and $y_t$, $\tilde y_t^\ast$, $y_{t+1}^\ast$, $\tilde y_t$
+of $N$ with $(x_0, y_0) \in X \times Y$ such that for every $t$ they are a step of RIODA from
+$(x_t, y_t)$ to $(x_{t+1}, y_{t+1})$ with the precision $\varepsilon_t$.
+```
+
+```{prf:definition} A run of RIODA with exact updates
+:label: def-riemannian-implicit-optimism-rioda-exact-run
+:nonumber:
+
+A *run of RIODA with exact updates* consists of points $x_t, \tilde x_t$ and $y_t, \tilde y_t$
+with $(x_0, y_0) \in X \times Y$ such that for every $t$ the points $\tilde x_t$ and $x_{t+1}$
+are proximal points of $x_t$ over $X$ for $f(\cdot, y_t)$ and for $f(\cdot, \tilde y_t)$, and
+$\tilde y_t$ and $y_{t+1}$ are proximal points of $y_t$ over $Y$ for $-f(x_t, \cdot)$ and for
+$-f(\tilde x_t, \cdot)$.
+```
+
+In a step, every player solves two minimization problems, each for a strongly g-convex
+function of its own variable. No min-max problem is solved.
+
+## From online learning to min-max problems
+
+```{prf:lemma} The online-to-min-max reduction
+:label: lem-riemannian-implicit-optimism-reduction
+:enumerator: 8
+
+Let $f$ be strongly convex-concave on $X \times Y$ with modulus $\mu \ge 0$, $\mu\eta \le 1$,
+with $L$-Lipschitz partial gradients. Consider a step of RIODA from $(x, y) \in X \times Y$ with
+the precision $\varepsilon \ge 0$, $\bar\epsilon = 2\eta\varepsilon \lt \tfrac14$. Let
+$0 \lt \Delta \le 1$ and $E_x, E_y \gt 0$, and let $C^x$ and $C^y$ be the constants of the error
+terms for $\bar\epsilon$, $\Delta$ and, respectively, $E_x$ with
+$G = \|\nabla_x f(\tilde x, y)\|$ and $E_y$ with $G = \|\nabla_y f(x, \tilde y)\|$. Then for all
+$(u, v) \in X \times Y$
+
+$$
+\begin{aligned}
+& f(\tilde x, v) - f(u, \tilde y) \\
+& \quad \le \frac{1}{2\eta} \Bigl( d(x, u)^2 + d(y, v)^2
+  + \bigl( \Delta - 1 - \tfrac{\mu\eta}{2} \bigr) \bigl( d(x^+, u)^2 + d(y^+, v)^2 \bigr)
+  \Bigr) \\
+& \qquad + \Bigl( L + \frac{C^x - 3/4}{2\eta} \Bigr)\, d(\tilde x^\ast, x^+)^2
+  + \Bigl( L + \frac{C^y - 3/4}{2\eta} \Bigr)\, d(\tilde y^\ast, y^+)^2 \\
+& \qquad + \Bigl( L (1 + 2\bar\epsilon) + \frac{C^x - 1}{2\eta} \Bigr)\, d(\tilde x^\ast, x)^2
+  + \Bigl( L (1 + 2\bar\epsilon) + \frac{C^y - 1}{2\eta} \Bigr)\, d(\tilde y^\ast, y)^2 \\
+& \qquad + \frac{(E_x + E_y)\, \Delta}{2} .
+\end{aligned}
+$$
+```
+
+```{prf:lemma} One step of RIODA
+:label: lem-riemannian-implicit-optimism-rioda-step
+:nonumber:
+
+In the same situation let $4 \eta L \le 1$ and $C^x \le \tfrac14$, $C^y \le \tfrac14$. Then for
+all $(u, v) \in X \times Y$
+
+$$
+\begin{aligned}
+& f(\tilde x, v) - f(u, \tilde y) \\
+& \quad \le \frac{1}{2\eta} \Bigl( d(x, u)^2 + d(y, v)^2
+  + \bigl( \Delta - 1 - \tfrac{\mu\eta}{2} \bigr) \bigl( d(x^+, u)^2 + d(y^+, v)^2 \bigr)
+  \Bigr) \\
+& \qquad + \frac{(E_x + E_y)\, \Delta}{2} .
+\end{aligned}
+$$
+```
+
+The inequality of one round of RIOD ([](#lem-riemannian-implicit-optimism-step)) is used for
+the player of $x$ with the comparator $u$ and for the player of $y$ with the comparator $v$.
+The left sides add up to $f(\tilde x, v) - f(u, \tilde y)$, because the value
+$f(\tilde x, \tilde y)$ cancels. The optimism term of the player of $x$ is
+
+$$
+\langle \nabla_x f(\tilde x, \tilde y) - \nabla_x f(\tilde x, y),
+  -\log_{\tilde x} x^+ \rangle \le L\, d(\tilde y, y)\, d(\tilde x, x^+) ,
+$$
+
+by the Lipschitz condition in the other variable, and likewise for the player of $y$. So in a
+min-max problem the hints are good because the other player moves little. By Young's
+inequality and the accuracy of the played points,
+
+$$
+d(\tilde x, x^+)^2 + d(\tilde x, x)^2 \le (2 + 4\bar\epsilon)\, d(\tilde x^\ast, x)^2
+  + 2\, d(\tilde x^\ast, x^+)^2 ,
+$$
+
+the two optimism terms are bounded by multiples of the four squared distances that the steps
+leave over with negative sign. For $4\eta L \le 1$ the four coefficients of the lemma are at
+most $\tfrac{1}{2\eta} (C - \tfrac14)$ and $\tfrac{1}{2\eta} (C + \bar\epsilon - \tfrac12)$,
+which are nonpositive for $C \le \tfrac14$.
+
+```{prf:definition} The precision of RIODA
+:label: def-riemannian-implicit-optimism-rioda-precision
+:nonumber:
+
+For $L \gt 0$, a bound $G$ on the norms of the partial gradients, and parameters $E \gt 0$ and
+$0 \lt \Delta \le 1$,
+
+$$
+\varepsilon(E, \Delta) = L\, \min\Bigl\{ \frac18 ,\; \Bigl( \Delta^{-1} \Bigl( 40
+  + \frac{G^2}{L} \Bigl( E^{-1} + \frac{12\, |\kappa_{\min}|}{L} \Bigr) \Bigr) \Bigr)^{-1}
+  \Bigr\} .
+$$
+
+For a target accuracy $\epsilon \gt 0$, the precision of round $t = 0, 1, \dots$ is
+$\varepsilon_t = \varepsilon(\epsilon/6, \Delta_t)$ with $\Delta_t = (t + 2)^{-2}$ for
+convex-concave functions, and $\varepsilon_t = \varepsilon(\epsilon/4, \Delta_t)$ with
+$\Delta_t = \min\{ (t + 2)^{-2}, \mu/(16 L) \}$ for strongly convex-concave functions with
+modulus $\mu \gt 0$.
+```
+
+```{prf:lemma} The precision of RIODA covers the errors
+:label: lem-riemannian-implicit-optimism-rioda-precision
+:nonumber:
+
+Let $L \gt 0$, $\eta = 1/(4L)$, $E \gt 0$ and $0 \lt \Delta \le 1$. Then
+$0 \le \varepsilon(E, \Delta)$ and $2\eta\, \varepsilon(E, \Delta) \lt \tfrac14$, and for every
+$\gamma \in [0, G]$ the constant $C$ of the error terms for
+$\bar\epsilon = 2\eta\, \varepsilon(E, \Delta)$, $\Delta$, $E$ and $\gamma$ is at most
+$\tfrac14$.
+```
+
+With $\eta = 1/(4L)$ the constant is
+
+$$
+C = \frac{\bar\epsilon}{1 - 4\bar\epsilon} \Bigl( \frac{19}{2} + \Delta^{-1} \Bigl( 4
+  + \frac{\gamma^2}{2L} \Bigl( E^{-1} + \frac{12\, |\kappa_{\min}|}{L} \Bigr) \Bigr) \Bigr) ,
+$$
+
+and $\bar\epsilon = 1/(2m)$, where $m$ is the number whose inverse stands in the precision. So
+$C \le \tfrac14$ follows from $m \ge 40$ and $\Delta \le 1$.
+
+## Rates for the min-max method
+
+In this section $\eta = 1/(4L)$, the precisions are those of the definition above, and $G$ is
+a bound on the partial gradients of the hints at the played points:
+$\|\nabla_x f(\tilde x_t, y_t)\| \le G$ and $\|\nabla_y f(x_t, \tilde y_t)\| \le G$ for all $t$.
+The uniform geodesic averages of the played points are $(\bar x_t, \bar y_t)$: they start
+with $(\tilde x_0, \tilde y_0)$, and $\bar x_{t+1}$ is the point at the parameter $1/(t + 2)$ of
+the geodesic from $\bar x_t$ to $\tilde x_{t+1}$, and likewise $\bar y_{t+1}$.
+
+```{prf:theorem} RIODA for convex-concave functions
+:label: thm-riemannian-implicit-optimism-rioda-convex
+:enumerator: 3
+
+Let $M$ and $N$ satisfy the three comparison inequalities for $\kappa_{\min} \le 0$ and
+$\kappa_{\max} \le 0$. Let $f$ be convex-concave on $X \times Y$ with $L$-Lipschitz partial
+gradients, let $(x^\ast, y^\ast)$ be a saddle point, and let
+$A_t = d(x_t, x^\ast)^2 + d(y_t, y^\ast)^2$. For a run of RIODA with the precisions for the
+target accuracy $\epsilon \gt 0$ and all $t$,
+
+$$
+A_t \le 2 A_0 + \frac{\epsilon}{12 L} , \qquad
+(t + 1) \bigl( f(\bar x_t, y^\ast) - f(x^\ast, \bar y_t) \bigr)
+  \le 4 L A_0 + \frac{\epsilon}{4} .
+$$
+
+In particular $f(\bar x_t, y^\ast) - f(x^\ast, \bar y_t) \le \epsilon$ as soon as
+$t + 1 \ge 8 L A_0/\epsilon$.
+```
+
+```{prf:theorem} An approximate saddle point on bounded sets
+:label: thm-riemannian-implicit-optimism-rioda-duality-gap
+:nonumber:
+
+In the same situation, without a saddle point, let any two points of $X$ have distance at
+most $D_X$ and any two points of $Y$ distance at most $D_Y$. Then for all $t$ and all
+$(u, v) \in X \times Y$
+
+$$
+f(\bar x_t, v) - f(u, \bar y_t) \le \frac{4 L\, (D_X^2 + D_Y^2) + \epsilon/6}{t + 1} .
+$$
+```
+
+```{prf:theorem} RIODA for strongly convex-concave functions
+:label: thm-riemannian-implicit-optimism-rioda-strongly-convex
+:enumerator: 3
+
+Let $M$ and $N$ be as before. Let $f$ be strongly convex-concave on $X \times Y$ with modulus
+$\mu$, $0 \lt \mu \le L$, with $L$-Lipschitz partial gradients, and let $(x^\ast, y^\ast)$ be a
+saddle point. For a run of RIODA with the precisions for the target accuracy $\epsilon \gt 0$
+and all $t$,
+
+$$
+\begin{aligned}
+A_t & \le \Bigl( 1 + \frac{\mu}{16 L} \Bigr)^{-t} A_0 + \frac{\epsilon}{8 L} , \\
+f(\tilde x_t, y^\ast) - f(x^\ast, \tilde y_t)
+  & \le 2 L \Bigl( 1 + \frac{\mu}{16 L} \Bigr)^{-t} A_0 + \frac{5\, \epsilon}{16} .
+\end{aligned}
+$$
+
+In particular $f(\tilde x_t, y^\ast) - f(x^\ast, \tilde y_t) \le \epsilon$ as soon as
+$t + 1 \ge \tfrac{17 L}{\mu} \ln \tfrac{4 L A_0}{\epsilon}$.
+```
+
+By the lemmas of the last section, every round satisfies, for all $(u, v) \in X \times Y$ and
+with $A_t(u, v) = d(x_t, u)^2 + d(y_t, v)^2$,
+
+$$
+f(\tilde x_t, v) - f(u, \tilde y_t) \le 2 L \Bigl( A_t(u, v)
+  + \bigl( \Delta_t - 1 - \tfrac{\mu}{8 L} \bigr) A_{t+1}(u, v) \Bigr) + E \Delta_t ,
+$$
+
+with $E = \epsilon/6$ or $E = \epsilon/4$. Against a saddle point the left side is
+nonnegative, so this is a recursion for $A_t$.
+
+For $\mu = 0$ and $\Delta_t = (t + 2)^{-2}$ the recursion reads
+$(t + 1)(t + 3) A_{t+1} \le (t + 2)^2 A_t + \tfrac{E}{2L}$, and by induction
+$(t + 2) A_t \le 2 (t + 1) A_0 + t\, \tfrac{E}{2L}$. Hence
+$\Delta_t A_{t+1} \le (2 A_0 + \tfrac{E}{2L}) / ((t + 2)(t + 3))$, and these terms sum to at
+most $A_0 + \tfrac{E}{4L}$. The sum of the gaps of the played points is therefore at most
+$4 L A_0 + \tfrac32 E$, and Jensen's inequality for geodesic averages
+([core](../riemannian-optimization-core/index.md)) passes this to the averages. On bounded
+sets the same sum is bounded for every comparator by $A_t(u, v) \le D_X^2 + D_Y^2$, which
+gives the second theorem.
+
+For $\mu \gt 0$ and $\Delta_t \le \tfrac{\mu}{16 L}$ the recursion gives
+$A_{t+1} \le (1 + \tfrac{\mu}{16 L})^{-1} A_t + \tfrac{E}{2L} \Delta_t$, and the errors sum to
+at most $\tfrac{E}{2L}$ because $\sum_t (t + 2)^{-2} \le 1$. The gap of the played points of
+round $t$ is at most $2 L A_t + E \Delta_t$ with $\Delta_t \le \tfrac14$. The number of rounds
+follows from $(1 + r)^{-1} \le e^{-16 r/17}$ for $r = \tfrac{\mu}{16 L} \le \tfrac1{16}$.
+
+### In hyperbolic space
+
+```{prf:corollary} RIODA in hyperbolic spaces
+:label: cor-riemannian-implicit-optimism-rioda-hyperbolic-space
+:nonumber:
+
+Let $H$ and $H'$ be hyperbolic spaces of curvature $-1/s^2$ and $-1/s'^2$, of any dimensions,
+in the model of [Spaces of constant curvature](../constant-curvature-spaces/index.md), and let
+$\kappa \le \min\{ -1/s^2, -1/s'^2 \}$. Let $X \subseteq H$ and $Y \subseteq H'$ be
+geodesically convex, and let $f$ be convex-concave on $X \times Y$ with $L$-Lipschitz partial
+gradients and a saddle point $(x^\ast, y^\ast)$. For a run of RIODA with $\eta = 1/(4L)$ and
+the precisions for $\kappa_{\min} = \kappa$ and the target accuracy $\epsilon$, and all $t$,
+
+$$
+(t + 1) \bigl( f(\bar x_t, y^\ast) - f(x^\ast, \bar y_t) \bigr) \le 4 L A_0
+  + \frac{\epsilon}{4} ,
+$$
+
+and $f(\bar x_t, y^\ast) - f(x^\ast, \bar y_t) \le \epsilon$ as soon as
+$t + 1 \ge 8 L A_0/\epsilon$.
+```
+
+This statement has no hypothesis on the geometry: the three comparison inequalities are
+theorems for hyperbolic spaces. The two spaces may have different curvatures and dimensions.
+
+## The min-max method with exact updates
+
+```{prf:lemma} One step of RIODA with exact updates
+:label: lem-riemannian-implicit-optimism-rioda-exact-step
+:nonumber:
+
+Let $M$ and $N$ satisfy the two cosine inequalities. Let $f$ be strongly convex-concave on
+$X \times Y$ with modulus $\mu \ge 0$, with $L$-Lipschitz partial gradients, and let
+$\eta L \le 1$. Let $(x, y) \in X \times Y$, let $\tilde x$ and $x^+$ be proximal points of $x$
+over $X$ for $f(\cdot, y)$ and for $f(\cdot, \tilde y)$, and let $\tilde y$ and $y^+$ be
+proximal points of $y$ over $Y$ for $-f(x, \cdot)$ and for $-f(\tilde x, \cdot)$. Then for all
+$(u, v) \in X \times Y$
+
+$$
+f(\tilde x, v) - f(u, \tilde y) \le \frac{1}{2\eta} \Bigl( d(x, u)^2 + d(y, v)^2
+  - (1 + \mu\eta) \bigl( d(x^+, u)^2 + d(y^+, v)^2 \bigr) \Bigr) .
+$$
+```
+
+```{prf:theorem} Exact updates, convex-concave functions
+:label: thm-riemannian-implicit-optimism-rioda-exact-convex
+:nonumber:
+
+Let $f$ be convex-concave on $X \times Y$ with $L$-Lipschitz partial gradients, and let
+$\eta L \le 1$. For a run of RIODA with exact updates, all $(u, v) \in X \times Y$ and all $t$,
+
+$$
+(t + 1) \bigl( f(\bar x_t, v) - f(u, \bar y_t) \bigr)
+  \le \frac{d(x_0, u)^2 + d(y_0, v)^2}{2\eta} .
+$$
+```
+
+```{prf:theorem} Exact updates, against a saddle point
+:label: thm-riemannian-implicit-optimism-rioda-exact-saddle
+:nonumber:
+
+Let $f$ be strongly convex-concave on $X \times Y$ with modulus $\mu \ge 0$, with
+$L$-Lipschitz partial gradients, let $\eta L \le 1$, and let $(x^\ast, y^\ast)$ be a saddle
+point. For a run of RIODA with exact updates and all $t$,
+
+$$
+A_t \le (1 + \mu\eta)^{-t} A_0 , \qquad
+f(\tilde x_t, y^\ast) - f(x^\ast, \tilde y_t) \le \frac{(1 + \mu\eta)^{-t} A_0}{2\eta} .
+$$
+```
+
+With exact updates the inequality of a step ([](#lem-riemannian-implicit-optimism-step-exact))
+leaves over $-\tfrac{1}{2\eta} ( d(\tilde x, x^+)^2 + d(\tilde x, x)^2 )$ for the player of $x$
+and the same for the player of $y$. The two optimism terms are at most
+$\tfrac{L}{2}$ times the sum of these four squared distances, so they are absorbed as soon as
+$\eta \le 1/L$. There are no error terms, the squared distance to a saddle point contracts by
+the factor $(1 + \mu\eta)^{-1}$ in every round, and the sum of the gaps telescopes for every
+comparator.
+
 :::{admonition} Stronger than the paper
 :class: tip
 
@@ -416,15 +828,37 @@ comparator.
   ([](#thm-riemannian-implicit-optimism-exact-regret)). The paper states
   $\tfrac{3 D^2}{2\eta} + \eta \sum_t \|v_t\|^2$ for the method with inexact updates, which
   includes exact ones.
-- **Theorem 7 with exact updates.** Likewise the dynamic regret with exact updates has
-  $d(x_0, u_0)^2$ in place of $3 D^2$, $\tfrac{\eta}{2}$ in place of $\eta$ and
-  $\tfrac{\mu}{2}$ in place of $\tfrac{\mu}{4}$, for every $\mu \ge 0$ and $\eta \gt 0$
-  ([](#thm-riemannian-implicit-optimism-exact-dynamic)).
 - **Theorems 1 and 7.** The losses need not be smooth: only their strong convexity with a
   gradient is used ([](#thm-riemannian-implicit-optimism-dynamic-regret)). The paper assumes
   that losses and hints are $L$-smooth.
+- **Theorem 3.** The bounds are stated for every round, with
+  $A_0 = d(x_0, x^\ast)^2 + d(y_0, y^\ast)^2$ where the paper has the square $R^2$ of the sum of
+  the two distances, and $A_0 \le R^2$
+  ([](#thm-riemannian-implicit-optimism-rioda-convex),
+  [](#thm-riemannian-implicit-optimism-rioda-strongly-convex)). The paper states the numbers
+  of rounds; they follow.
+- **Theorem 3, all comparators.** On sets of diameters $D_X$ and $D_Y$ the averages satisfy
+  $f(\bar x_t, v) - f(u, \bar y_t) \le (4 L (D_X^2 + D_Y^2) + \epsilon/6)/(t + 1)$ for all
+  $(u, v) \in X \times Y$, and no saddle point is assumed
+  ([](#thm-riemannian-implicit-optimism-rioda-duality-gap)). The paper bounds the gap against
+  a saddle point.
+- **Theorem 3 with exact updates.** With exact updates every $\eta \le 1/L$ is allowed, where
+  the paper has $\eta = 1/(4L)$. The averages satisfy
+  $f(\bar x_t, v) - f(u, \bar y_t) \le \tfrac{d(x_0, u)^2 + d(y_0, v)^2}{2\eta (t + 1)}$ for all
+  comparators, and the squared distance to a saddle point contracts by $(1 + \mu\eta)^{-1}$
+  per round, where the paper has $(1 + \tfrac{\mu}{16 L})^{-1}$ for the method with inexact
+  updates, which includes exact ones. Only the two cosine inequalities are used ([](#thm-riemannian-implicit-optimism-rioda-exact-convex),
+  [](#thm-riemannian-implicit-optimism-rioda-exact-saddle)).
+- **Theorem 7 with exact updates.** The dynamic regret with exact updates has
+  $d(x_0, u_0)^2$ in place of $3 D^2$, $\tfrac{\eta}{2}$ in place of $\eta$ and
+  $\tfrac{\mu}{2}$ in place of $\tfrac{\mu}{4}$, for every $\mu \ge 0$ and $\eta \gt 0$
+  ([](#thm-riemannian-implicit-optimism-exact-dynamic)).
 - **Theorem 7.** The path length is $\sum_{t \lt N - 1} d(u_t, u_{t+1})$; the paper has one
   more term, $d(u_N, u_{N+1})$ in its numbering, for a comparator after the last round.
+- **Lemma 8.** The inequality holds for every $(u, v) \in X \times Y$, where the paper has the
+  saddle point, and the coefficients of $d(\tilde x^\ast, x)^2$ and $d(\tilde y^\ast, y)^2$ are
+  smaller by $4 \bar\epsilon/(2\eta)$ than in the statement of the paper
+  ([](#lem-riemannian-implicit-optimism-reduction)). The proof of the paper gives this.
 :::
 
 :::{note}
@@ -451,20 +885,41 @@ comparator.
   inequalities. The optimality condition of a proximal point for the loss is used in the form
   with a subgradient of the constrained problem, so no gradient of the loss at the exact
   proximal point is needed.
+- *Min-max problems.* The function $f$ comes with two fields of partial gradients. The
+  conditions of the paper on $f$ are the first-order inequalities for $f(\cdot, y)$ and
+  $-f(x, \cdot)$ and the four Lipschitz conditions of the definition above. Both spaces
+  satisfy the comparison inequalities for the same $\kappa_{\min}$ and $\kappa_{\max}$.
+- *Lemma 8.* It has the hypothesis $\mu\eta \le 1$ of the inequality of one round. In RIODA
+  $\eta = 1/(4L)$, and $\mu \le 4L$ is used. Both players have the same precision
+  $\varepsilon$; the paper allows two precisions and works with the larger one.
+- *The precision of Algorithm 2.* It is one function of the two parameters $E$ and $\Delta$
+  of the analysis. The paper has the Lipschitz constant of $f$ in the place of $G$; the
+  hypothesis here is the bound $G$ on the two partial gradients of the hints at the played
+  points, which is what the proof uses. The paper requires
+  $\max\{C_t^x, C_t^y\} + 5\bar\epsilon_t \le \tfrac14$; here $C_t^x, C_t^y \le \tfrac14$ is
+  enough.
+- *Theorem 3.* A saddle point is assumed to exist, as in the paper. The strongly
+  convex-concave case has the hypothesis $\mu \le L$, which the paper uses in its display
+  (27). The statements bound the gap for every round; the numbers of rounds of the paper are
+  the last sentences of the two theorems, with the natural logarithm.
 :::
 
 ## Coverage
 
-Covered in this part: Algorithm 1 as a relation, Theorem 1 and Theorem 7 with the precision of
-the algorithm, the inequality of one round with exact and with inexact updates, and the
-regret bounds for exact updates. Of the auxiliary results, Propositions 10, 12, 14 and 18,
-Fact 15 and Corollary 16 are in the [core](../riemannian-optimization-core/index.md), in the
-forms stated there.
+Covered: Algorithm 1 as a relation, Theorem 1 and Theorem 7 with the precision of the
+algorithm, the inequality of one round with exact and with inexact updates, and the regret
+bounds for exact updates. For min-max problems: Algorithm 2 as a relation, Lemma 8, and
+Theorem 3 for convex-concave and for strongly convex-concave functions, with the precision of
+the algorithm for constrained problems in the corrected form; the bound against all
+comparators on bounded sets; the method with exact updates; and Theorem 3 for problems on two
+hyperbolic spaces. Of the auxiliary results, Propositions 10, 12, 14 and 18, Facts 15 and 19
+and Corollary 16 are in the [core](../riemannian-optimization-core/index.md), in the forms
+stated there.
 
-Not covered yet: the min-max method RIODA (Lemma 8, Theorems 3 and 5, Proposition 9), and the
-number of gradient evaluations that the updates need (Corollaries 2, 4 and 6, with
-Propositions 11 and 22 to 24). Not covered: the existence of proximal points, and the
-experiments.
+Not covered yet: the min-max method on unconstrained problems (Theorem 5, Proposition 9), and
+the number of gradient evaluations that the updates need (Corollaries 2, 4 and 6, with
+Propositions 11 and 22 to 24). Not covered: the existence of proximal points and of saddle
+points, and the experiments.
 
 ## The formal statements at a glance
 
