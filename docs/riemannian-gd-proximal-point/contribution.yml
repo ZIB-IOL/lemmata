@@ -1,0 +1,135 @@
+schema_version: 1
+id: riemannian-gd-proximal-point
+lean_namespace: Lemmata.RiemannianGD
+subject: math.OC
+cross_lists: [math.DG, cs.LG]
+topics: [riemannian-optimization]
+arxiv: "2403.10429"
+note: >-
+  Formalizes the results of @martinezrubio2024convergence on Riemannian gradient descent: Theorem 1
+  (the iterates stay in a ball around the minimizer), Proposition 2 (rates), Theorem 3 (the step
+  size $1/(\zeta L)$) and Theorem 4 (the subgradient method), with explicit constants, for geodesic
+  spaces that satisfy the cosine inequality of Zhang and Sra. The statement of Theorem 1 for
+  hyperbolic space is replaced by one with a hypothesis on the initial gap. Built on the shared
+  entry on Riemannian optimization. Numbers refer to the arXiv version.
+abstract: >-
+  Martínez-Rubio, Roux and Pokutta show that the iterates of Riemannian gradient descent stay in a
+  ball around the minimizer whose radius is determined by the initial distance $R$ and the
+  curvature, so that geodesic convexity and smoothness are needed on this ball only and the rates
+  are fully quantified. This entry formalizes the results of the paper on gradient descent, for
+  geodesic spaces with the cosine inequality of Zhang and Sra and its constant $\zeta_r =
+  r\sqrt{|\kappa|}\coth(r\sqrt{|\kappa|})$, and for sequences with $\log_{x_t} x_{t+1} = -\eta
+  \nabla f(x_t)$. One theorem covers every step size: if $\zeta_\rho \le \lambda(2 - L\eta)$ for
+  some $\lambda \ge 1$ and $2\eta(\lambda - 1)(f(x_0) - f(x^\ast)) + d(x_0, x^\ast)^2 \lt \rho^2$,
+  the iterates stay in the ball of radius $\rho$, the function values decrease, and $\eta(t +
+  \lambda - 1)(f(x_t) - f(x^\ast)) + d(x_t, x^\ast)^2/2$ is at most its initial value. Theorem 1 is
+  the case $\eta = 1/L$, $\rho = \varphi R \zeta_R$ with the golden ratio $\varphi$; it gives
+  $f(x_t) - f(x^\ast) \le \varphi^2 \zeta_R^2 L R^2/(2t)$ and, under strong convexity, the
+  contraction factor $1 - \mu/L$ (Proposition 2). Theorem 3 is the case $\eta = 1/(\zeta L)$, $\rho
+  = \sqrt{3/2}\,R$, with $f(x_t) - f(x^\ast) \le 3\zeta L R^2/(4t)$ and the factor $1 - \mu/(\zeta
+  L)$. Theorem 4: the subgradient method with step size $R/(G\sqrt{\zeta N})$ stays in the ball of
+  radius $\sqrt{2} R$, and the geodesic average of its iterates has gap at most $\sqrt{\zeta}\, G
+  R/\sqrt{N}$. The statement of Theorem 1 for hyperbolic space, with the radius $\varphi R$, rests
+  on a bound for the initial gap that the proof quotes with the constant $\varphi$ where its source
+  has $8$. Here the radius $cR$ is proved from the hypothesis $\zeta_R (f(x_0) - f(x^\ast)) \le C L
+  R^2/2$ whenever $Cc + 1 \le c^2$.
+contributors:
+  - name: Sebastian Pokutta
+    orcid: "0000-0001-7365-3000"
+ai_use: >-
+  The formalization and this page were developed with Claude (Anthropic) under the author's
+  direction and review, on top of the shared entry Riemannian optimization: the core.
+acknowledgements: >-
+  This research was conducted in the context of the Agentic AI in Mathematics
+  (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$
+  (EXC-2046/2, project ID 390685689), funded by the Deutsche Forschungsgemeinschaft
+  (DFG, German Research Foundation) under Germany's Excellence Strategy.
+  This work has been partially supported by OpenAI's Academic Researchers program.
+license: CC-BY-4.0
+pages:
+  - index.md
+exports:
+  - name: Lemmata.RiemannianGD.IsRGDRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-gd-proximal-point-run
+  - name: Lemmata.RiemannianGD.rgd_run_exists
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-run-exists
+  - name: Lemmata.RiemannianGD.step_inequality
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-gd-proximal-point-step
+  - name: Lemmata.RiemannianGD.rgd_bounded
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-bounded
+  - name: Lemmata.RiemannianGD.rgd_linear_rate
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-linear
+  - name: Lemmata.RiemannianGD.rgd_fejer_monotone
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-fejer
+  - name: Lemmata.RiemannianGD.zeta_golden
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-gd-proximal-point-zeta-golden
+  - name: Lemmata.RiemannianGD.rgd_iterates
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-iterates
+  - name: Lemmata.RiemannianGD.rgd_rate_convex
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-rate
+  - name: Lemmata.RiemannianGD.rgd_complexity
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-complexity
+  - name: Lemmata.RiemannianGD.rgd_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-strongly-convex
+  - name: Lemmata.RiemannianGD.rgd_stronglyConvex_complexity
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-strongly-convex-complexity
+  - name: Lemmata.RiemannianGD.rgd_initialGap
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-initial-gap
+  - name: Lemmata.RiemannianGD.rgd_initialGap_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-initial-gap-strongly-convex
+  - name: Lemmata.RiemannianGD.rgd_hyperbolic
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-gd-proximal-point-hyperbolic
+  - name: Lemmata.RiemannianGD.rgd_zeta
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-zeta
+  - name: Lemmata.RiemannianGD.rgd_zeta_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-zeta-strongly-convex
+  - name: Lemmata.RiemannianGD.rgd_zeta_steps
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-zeta-steps
+  - name: Lemmata.RiemannianGD.subgradient_method
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-subgradient
+  - name: Lemmata.RiemannianGD.subgradient_rate_average
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-subgradient-rate
+  - name: Lemmata.RiemannianGD.subgradient_steps
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-subgradient-steps

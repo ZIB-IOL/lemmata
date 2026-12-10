@@ -1,0 +1,322 @@
+module
+
+public import Lemmata.RiemannianGD.Defs
+public import Mathlib.NumberTheory.Real.GoldenRatio
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
+
+/-!
+# Riemannian gradient descent: the results, as statements without proofs
+
+The setting of all statements: a geodesic space `M` with the upper cosine inequality for a lower
+curvature bound `κ`, a function `f` with a field `grad`, a point `xs`, and a run `x` of gradient
+descent that starts at distance at most `R` from `xs`. Convexity and smoothness are assumed on a
+closed ball around `xs` only, and the statements say that the run stays in this ball. Numbers of
+theorems are those of the paper.
+-/
+
+namespace Lemmata.RiemannianGD
+
+open Lemmata.Riemannian
+open scoped RealInnerProductSpace
+
+universe u v
+
+/-! ### Runs -/
+
+/-- **Runs exist.** In a space with an exponential map, there is a run of gradient descent with
+any step size from every starting point. -/
+def RGDRunExists : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] [HasExpMap M T]
+    (grad : ∀ x : M, T x) (η : ℝ) (x₀ : M), ∃ x : ℕ → M, x 0 = x₀ ∧ IsRGDRun grad η x
+
+/-! ### One step -/
+
+/-- **The inequality of one step.** For a step `logMap y y' = -σ • grad y` with `σ ≥ 0` between
+two points of a ball around `xs` on which `f` is convex and `L`-smooth, and `λ ≥ 0` with
+`ζ_ρ ≤ λ (2 - L σ)`:
+`σ (λ (f(y') - f(xs)) - (λ - 1) (f(y) - f(xs))) ≤ (d(y, xs)² - d(y', xs)²) / 2`. -/
+def StepInequality : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L ρ lam σ : ℝ) (xs y y' : M),
+      GConvexOn (Metric.closedBall xs ρ) f grad → GSmoothOn (Metric.closedBall xs ρ) f grad L →
+      y ∈ Metric.closedBall xs ρ → y' ∈ Metric.closedBall xs ρ → 0 ≤ σ →
+      logMap y y' = -(σ • grad y) → 0 ≤ lam → zeta κ ρ ≤ lam * (2 - L * σ) →
+      σ * (lam * (f y' - f xs) - (lam - 1) * (f y - f xs)) ≤
+        (dist y xs ^ 2 - dist y' xs ^ 2) / 2
+
+/-! ### The general statement -/
+
+/-- **Gradient descent stays in a ball: the general statement.** Let `f` be convex and
+`L`-smooth on the closed ball of radius `ρ` around `xs`, which `xs` minimizes `f` over. Let
+`η ≥ 0`, `λ ≥ 1` and `ζ_ρ ≤ λ (2 - L η)`. If a run of gradient descent with step size `η`
+starts in the ball with
+`2 η (λ - 1) (f(x₀) - f(xs)) + d(x₀, xs)² < ρ²`, then for all `t`:
+the point `x t` lies in the ball, `f(x (t + 1)) ≤ f(x t)`, and
+`η (t + λ - 1) (f(x_t) - f(xs)) + d(x_t, xs)² / 2 ≤ η (λ - 1) (f(x₀) - f(xs)) + d(x₀, xs)² / 2`. -/
+def RGDBounded : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L ρ lam η : ℝ) (xs : M) (x : ℕ → M),
+      GConvexOn (Metric.closedBall xs ρ) f grad → GSmoothOn (Metric.closedBall xs ρ) f grad L →
+      (∀ y ∈ Metric.closedBall xs ρ, f xs ≤ f y) → 0 ≤ L → 0 ≤ η → 1 ≤ lam →
+      zeta κ ρ ≤ lam * (2 - L * η) → IsRGDRun grad η x → x 0 ∈ Metric.closedBall xs ρ →
+      2 * η * (lam - 1) * (f (x 0) - f xs) + dist (x 0) xs ^ 2 < ρ ^ 2 →
+      ∀ t : ℕ, x t ∈ Metric.closedBall xs ρ ∧ f (x (t + 1)) ≤ f (x t) ∧
+        η * (((t : ℝ) + lam - 1) * (f (x t) - f xs)) + dist (x t) xs ^ 2 / 2 ≤
+          η * (lam - 1) * (f (x 0) - f xs) + dist (x 0) xs ^ 2 / 2
+
+/-- **The linear rate: the general statement.** In the setting of `RGDBounded`, if `f` is also
+strongly convex with modulus `μ > 0` on the ball, then
+`f(x_t) - f(xs) ≤ (1 - μ η (2 - L η))^t (f(x₀) - f(xs))`. -/
+def RGDLinear : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L ρ lam η μ : ℝ) (xs : M) (x : ℕ → M),
+      GConvexOn (Metric.closedBall xs ρ) f grad → GSmoothOn (Metric.closedBall xs ρ) f grad L →
+      (∀ y ∈ Metric.closedBall xs ρ, f xs ≤ f y) → 0 ≤ L → 0 ≤ η → 1 ≤ lam →
+      zeta κ ρ ≤ lam * (2 - L * η) → IsRGDRun grad η x → x 0 ∈ Metric.closedBall xs ρ →
+      2 * η * (lam - 1) * (f (x 0) - f xs) + dist (x 0) xs ^ 2 < ρ ^ 2 → 0 < μ →
+      StronglyGConvexOn (Metric.closedBall xs ρ) f grad μ →
+      ∀ t : ℕ, f (x t) - f xs ≤ (1 - μ * η * (2 - L * η)) ^ t * (f (x 0) - f xs)
+
+/-- **Monotone distances.** In the setting of `RGDBounded` with `λ = 1`: if
+`ζ_ρ ≤ 2 - L η` and `d(x₀, xs) < ρ`, then for all `t` the distance to `xs` does not increase,
+`d(x (t + 1), xs) ≤ d(x t, xs)`, and `2 η t (f(x_t) - f(xs)) + d(x_t, xs)² ≤ d(x₀, xs)²`. For
+`κ ≥ 0` the condition is `L η ≤ 1`. -/
+def RGDFejer : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L ρ η : ℝ) (xs : M) (x : ℕ → M),
+      GConvexOn (Metric.closedBall xs ρ) f grad → GSmoothOn (Metric.closedBall xs ρ) f grad L →
+      (∀ y ∈ Metric.closedBall xs ρ, f xs ≤ f y) → 0 ≤ L → 0 ≤ η →
+      zeta κ ρ ≤ 2 - L * η → IsRGDRun grad η x → dist (x 0) xs < ρ →
+      ∀ t : ℕ, dist (x (t + 1)) xs ≤ dist (x t) xs ∧
+        2 * η * (t * (f (x t) - f xs)) + dist (x t) xs ^ 2 ≤ dist (x 0) xs ^ 2
+
+/-! ### Step size `1 / L` -/
+
+/-- **The constant of the radius `φ R ζ_R`.** For `R ≥ 0`,
+`ζ_{φ R ζ_R} ≤ 1 + φ ζ_R² ≤ φ² ζ_R²`. -/
+def ZetaGolden : Prop :=
+  ∀ κ R : ℝ, 0 ≤ R →
+    zeta κ (Real.goldenRatio * R * zeta κ R) ≤ 1 + Real.goldenRatio * zeta κ R ^ 2 ∧
+      1 + Real.goldenRatio * zeta κ R ^ 2 ≤ Real.goldenRatio ^ 2 * zeta κ R ^ 2
+
+/-- **Theorem 1.** Let `f` be convex and `L`-smooth on the closed ball of radius `φ R ζ_R`
+around a point `xs` with `grad xs = 0`. The points of gradient descent with step size `1 / L`
+from a point at distance at most `R` from `xs` stay in this ball. -/
+def RGDIterates : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L R : ℝ) (xs : M) (x : ℕ → M), 0 < L →
+      GConvexOn (Metric.closedBall xs (Real.goldenRatio * R * zeta κ R)) f grad →
+      GSmoothOn (Metric.closedBall xs (Real.goldenRatio * R * zeta κ R)) f grad L →
+      grad xs = 0 → IsRGDRun grad (1 / L) x → dist (x 0) xs ≤ R →
+      ∀ t : ℕ, dist (x t) xs ≤ Real.goldenRatio * R * zeta κ R
+
+/-- **Proposition 2, the convex case.** In the setting of Theorem 1, with `ρ = φ R ζ_R`:
+`t (f(x_t) - f(xs)) ≤ ζ_ρ L R² / 2`. -/
+def RGDRate : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L R : ℝ) (xs : M) (x : ℕ → M), 0 < L →
+      GConvexOn (Metric.closedBall xs (Real.goldenRatio * R * zeta κ R)) f grad →
+      GSmoothOn (Metric.closedBall xs (Real.goldenRatio * R * zeta κ R)) f grad L →
+      grad xs = 0 → IsRGDRun grad (1 / L) x → dist (x 0) xs ≤ R →
+      ∀ t : ℕ, (t : ℝ) * (f (x t) - f xs) ≤
+        zeta κ (Real.goldenRatio * R * zeta κ R) * L * R ^ 2 / 2
+
+/-- **Proposition 2, the number of steps.** In the setting of Theorem 1, for `ε > 0`:
+`f(x_t) - f(xs) ≤ ε` for all `t ≥ φ² ζ_R² L R² / (2 ε)`. -/
+def RGDComplexity : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L R ε : ℝ) (xs : M) (x : ℕ → M), 0 < L → 0 < ε →
+      GConvexOn (Metric.closedBall xs (Real.goldenRatio * R * zeta κ R)) f grad →
+      GSmoothOn (Metric.closedBall xs (Real.goldenRatio * R * zeta κ R)) f grad L →
+      grad xs = 0 → IsRGDRun grad (1 / L) x → dist (x 0) xs ≤ R →
+      ∀ t : ℕ, Real.goldenRatio ^ 2 * zeta κ R ^ 2 * L * R ^ 2 / (2 * ε) ≤ t →
+        f (x t) - f xs ≤ ε
+
+/-- **Proposition 2, the strongly convex case.** In the setting of Theorem 1, if `f` is also
+strongly convex with modulus `μ > 0` on the ball, then
+`f(x_t) - f(xs) ≤ (1 - μ / L)^t (f(x₀) - f(xs))`. -/
+def RGDStronglyConvex : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L R μ : ℝ) (xs : M) (x : ℕ → M), 0 < L → 0 < μ →
+      GConvexOn (Metric.closedBall xs (Real.goldenRatio * R * zeta κ R)) f grad →
+      GSmoothOn (Metric.closedBall xs (Real.goldenRatio * R * zeta κ R)) f grad L →
+      StronglyGConvexOn (Metric.closedBall xs (Real.goldenRatio * R * zeta κ R)) f grad μ →
+      grad xs = 0 → IsRGDRun grad (1 / L) x → dist (x 0) xs ≤ R →
+      ∀ t : ℕ, f (x t) - f xs ≤ (1 - μ / L) ^ t * (f (x 0) - f xs)
+
+/-- **Proposition 2, the strongly convex case, number of steps.** In the same setting, for
+`ε > 0`: `f(x_t) - f(xs) ≤ ε` for all `t ≥ (L / μ) log (L R² / (2 ε))`. -/
+def RGDStronglyConvexComplexity : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L R μ ε : ℝ) (xs : M) (x : ℕ → M), 0 < L → 0 < μ →
+      0 < ε →
+      GConvexOn (Metric.closedBall xs (Real.goldenRatio * R * zeta κ R)) f grad →
+      GSmoothOn (Metric.closedBall xs (Real.goldenRatio * R * zeta κ R)) f grad L →
+      StronglyGConvexOn (Metric.closedBall xs (Real.goldenRatio * R * zeta κ R)) f grad μ →
+      grad xs = 0 → IsRGDRun grad (1 / L) x → dist (x 0) xs ≤ R →
+      ∀ t : ℕ, L / μ * Real.log (L * R ^ 2 / (2 * ε)) ≤ t → f (x t) - f xs ≤ ε
+
+/-- **Theorem 1 and Proposition 2 with a bound on the initial gap.** Let `c > 1` and
+`C c + 1 ≤ c²`. Let `f` be convex and `L`-smooth on the closed ball of radius `c R` around a
+point `xs` with `grad xs = 0`, and let the starting point have distance at most `R` from `xs`
+and gap `ζ_R (f(x₀) - f(xs)) ≤ C L R² / 2`. Then the points of gradient descent with step size
+`1 / L` stay in this ball, and `t (f(x_t) - f(xs)) ≤ c² L R² / 2`. -/
+def RGDInitialGap : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L R c C : ℝ) (xs : M) (x : ℕ → M), 0 < L → 1 < c →
+      C * c + 1 ≤ c ^ 2 →
+      GConvexOn (Metric.closedBall xs (c * R)) f grad →
+      GSmoothOn (Metric.closedBall xs (c * R)) f grad L →
+      grad xs = 0 → IsRGDRun grad (1 / L) x → dist (x 0) xs ≤ R →
+      zeta κ R * (f (x 0) - f xs) ≤ C * L * R ^ 2 / 2 →
+      ∀ t : ℕ, dist (x t) xs ≤ c * R ∧ (t : ℝ) * (f (x t) - f xs) ≤ c ^ 2 * L * R ^ 2 / 2
+
+/-- **The strongly convex case with a bound on the initial gap.** In the setting of
+`RGDInitialGap`, if `f` is also strongly convex with modulus `μ > 0` on the ball of radius
+`c R`, then `f(x_t) - f(xs) ≤ (1 - μ / L)^t (f(x₀) - f(xs))`. -/
+def RGDInitialGapStronglyConvex : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L R c C μ : ℝ) (xs : M) (x : ℕ → M), 0 < L → 1 < c →
+      C * c + 1 ≤ c ^ 2 → 0 < μ →
+      GConvexOn (Metric.closedBall xs (c * R)) f grad →
+      GSmoothOn (Metric.closedBall xs (c * R)) f grad L →
+      StronglyGConvexOn (Metric.closedBall xs (c * R)) f grad μ →
+      grad xs = 0 → IsRGDRun grad (1 / L) x → dist (x 0) xs ≤ R →
+      zeta κ R * (f (x 0) - f xs) ≤ C * L * R ^ 2 / 2 →
+      ∀ t : ℕ, f (x t) - f xs ≤ (1 - μ / L) ^ t * (f (x 0) - f xs)
+
+/-- **Theorem 1 for hyperbolic space, with the bound of Criscitiello and Boumal as
+hypothesis.** If the initial gap satisfies `ζ_R (f(x₀) - f(xs)) ≤ 4 L R²`, which is the bound
+`f(x₀) - f(xs) ≤ (8 / ζ_R) L R² / 2` of Proposition 13 of Criscitiello and Boumal for hyperbolic
+space, and `f` is convex and `L`-smooth on the closed ball of radius `(4 + √17) R` around a point
+`xs` with `grad xs = 0`, then the points of gradient descent with step size `1 / L` stay in this
+ball, and `t (f(x_t) - f(xs)) ≤ (4 + √17)² L R² / 2`. -/
+def RGDHyperbolic : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L R : ℝ) (xs : M) (x : ℕ → M), 0 < L →
+      GConvexOn (Metric.closedBall xs ((4 + √17) * R)) f grad →
+      GSmoothOn (Metric.closedBall xs ((4 + √17) * R)) f grad L →
+      grad xs = 0 → IsRGDRun grad (1 / L) x → dist (x 0) xs ≤ R →
+      zeta κ R * (f (x 0) - f xs) ≤ 4 * L * R ^ 2 →
+      ∀ t : ℕ, dist (x t) xs ≤ (4 + √17) * R ∧
+        (t : ℝ) * (f (x t) - f xs) ≤ (4 + √17) ^ 2 * L * R ^ 2 / 2
+
+/-! ### Step size `1 / (ζ L)` -/
+
+/-- **Theorem 3.** Let `f` be convex and `L`-smooth on the closed ball of radius `√(3/2) R`
+around a point `xs` with `grad xs = 0`, and let `ζ` be the constant at this radius. The points of
+gradient descent with step size `1 / (ζ L)` from a point at distance at most `R` from `xs` stay
+in this ball, and `t (f(x_t) - f(xs)) ≤ 3 ζ L R² / 4`. -/
+def RGDZeta : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L R : ℝ) (xs : M) (x : ℕ → M), 0 < L →
+      GConvexOn (Metric.closedBall xs (√(3 / 2) * R)) f grad →
+      GSmoothOn (Metric.closedBall xs (√(3 / 2) * R)) f grad L →
+      grad xs = 0 → IsRGDRun grad (1 / (zeta κ (√(3 / 2) * R) * L)) x → dist (x 0) xs ≤ R →
+      ∀ t : ℕ, dist (x t) xs ≤ √(3 / 2) * R ∧
+        (t : ℝ) * (f (x t) - f xs) ≤ 3 * zeta κ (√(3 / 2) * R) * L * R ^ 2 / 4
+
+/-- **Theorem 3, the strongly convex case.** In the same setting, if `f` is also strongly convex
+with modulus `μ > 0` on the ball, then
+`f(x_t) - f(xs) ≤ (1 - μ / (ζ L))^t (f(x₀) - f(xs))`. -/
+def RGDZetaStronglyConvex : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L R μ : ℝ) (xs : M) (x : ℕ → M), 0 < L → 0 < μ →
+      GConvexOn (Metric.closedBall xs (√(3 / 2) * R)) f grad →
+      GSmoothOn (Metric.closedBall xs (√(3 / 2) * R)) f grad L →
+      StronglyGConvexOn (Metric.closedBall xs (√(3 / 2) * R)) f grad μ →
+      grad xs = 0 → IsRGDRun grad (1 / (zeta κ (√(3 / 2) * R) * L)) x → dist (x 0) xs ≤ R →
+      ∀ t : ℕ, f (x t) - f xs ≤
+        (1 - μ / (zeta κ (√(3 / 2) * R) * L)) ^ t * (f (x 0) - f xs)
+
+/-- **Theorem 3, the numbers of steps.** In the setting of Theorem 3, for `ε > 0` and `ζ` the
+constant at the radius `√(3/2) R`: `f(x_t) - f(xs) ≤ ε` for all `t ≥ 3 ζ L R² / (4 ε)`; and if
+`f` is also strongly convex with modulus `μ > 0` on the ball, for all
+`t ≥ (ζ L / μ) log (L R² / (2 ε))`. -/
+def RGDZetaComplexity : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (L R ε : ℝ) (xs : M) (x : ℕ → M), 0 < L → 0 < ε →
+      GConvexOn (Metric.closedBall xs (√(3 / 2) * R)) f grad →
+      GSmoothOn (Metric.closedBall xs (√(3 / 2) * R)) f grad L →
+      grad xs = 0 → IsRGDRun grad (1 / (zeta κ (√(3 / 2) * R) * L)) x → dist (x 0) xs ≤ R →
+      ∀ t : ℕ,
+        (3 * zeta κ (√(3 / 2) * R) * L * R ^ 2 / (4 * ε) ≤ t → f (x t) - f xs ≤ ε) ∧
+        ∀ μ : ℝ, 0 < μ → StronglyGConvexOn (Metric.closedBall xs (√(3 / 2) * R)) f grad μ →
+          zeta κ (√(3 / 2) * R) * L / μ * Real.log (L * R ^ 2 / (2 * ε)) ≤ t →
+          f (x t) - f xs ≤ ε
+
+/-! ### The subgradient method -/
+
+/-- **Theorem 4, the general statement.** Let `f` be convex on the closed ball of radius `√2 R`
+around `xs` with a field of subgradients of norm at most `G` there, let `xs` minimize `f` over
+this ball, and let the ball be geodesically convex. Let `η ≥ 0`, `N ≥ 1` and
+`ζ N (η G)² ≤ R²`, with `ζ` the constant at the radius `√2 R`. If the first `N` steps of `x` are
+subgradient steps with step size `η` and `d(x₀, xs) ≤ R`, then the points `x 0, …, x N` lie in
+the ball, and the uniform geodesic average `x̄` of `x 0, …, x (N - 1)` satisfies
+`2 η N (f(x̄) - f(xs)) ≤ R² + ζ N (η G)²`. -/
+def SubgradientMethod : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (G R η : ℝ) (xs : M) (x : ℕ → M) (N : ℕ),
+      GConvexSet (Metric.closedBall xs (√2 * R)) →
+      GConvexOn (Metric.closedBall xs (√2 * R)) f grad →
+      (∀ y ∈ Metric.closedBall xs (√2 * R), f xs ≤ f y) →
+      (∀ y ∈ Metric.closedBall xs (√2 * R), ‖grad y‖ ≤ G) → 0 ≤ η → 0 < N →
+      (∀ t < N, logMap (x t) (x (t + 1)) = -(η • grad (x t))) → dist (x 0) xs ≤ R →
+      zeta κ (√2 * R) * N * (η * G) ^ 2 ≤ R ^ 2 →
+      (∀ t ≤ N, dist (x t) xs ≤ √2 * R) ∧
+        2 * η * N * (f (geodesicAverage (fun _ => 1) x (N - 1)) - f xs) ≤
+          R ^ 2 + zeta κ (√2 * R) * N * (η * G) ^ 2
+
+/-- **Theorem 4.** In the same setting with `G, R > 0` and the step size
+`η = R / (G √(ζ N))`: the points `x 0, …, x N` lie in the ball of radius `√2 R`, and the uniform
+geodesic average of `x 0, …, x (N - 1)` satisfies `f(x̄) - f(xs) ≤ √ζ G R / √N`. -/
+def SubgradientRate : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (G R : ℝ) (xs : M) (x : ℕ → M) (N : ℕ),
+      GConvexSet (Metric.closedBall xs (√2 * R)) →
+      GConvexOn (Metric.closedBall xs (√2 * R)) f grad →
+      (∀ y ∈ Metric.closedBall xs (√2 * R), f xs ≤ f y) →
+      (∀ y ∈ Metric.closedBall xs (√2 * R), ‖grad y‖ ≤ G) → 0 < G → 0 < R → 0 < N →
+      (∀ t < N, logMap (x t) (x (t + 1)) =
+        -((R / (G * √(zeta κ (√2 * R) * N))) • grad (x t))) →
+      dist (x 0) xs ≤ R →
+      (∀ t ≤ N, dist (x t) xs ≤ √2 * R) ∧
+        f (geodesicAverage (fun _ => 1) x (N - 1)) - f xs ≤
+          √(zeta κ (√2 * R)) * G * R / √N
+
+/-- **Theorem 4, the number of steps.** In the setting of `SubgradientRate`, for `ε > 0`: if
+`N ≥ ζ G² R² / ε²`, then `f(x̄) - f(xs) ≤ ε`. -/
+def SubgradientComplexity : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineUpper M κ →
+    ∀ (f : M → ℝ) (grad : ∀ x, T x) (G R ε : ℝ) (xs : M) (x : ℕ → M) (N : ℕ),
+      GConvexSet (Metric.closedBall xs (√2 * R)) →
+      GConvexOn (Metric.closedBall xs (√2 * R)) f grad →
+      (∀ y ∈ Metric.closedBall xs (√2 * R), f xs ≤ f y) →
+      (∀ y ∈ Metric.closedBall xs (√2 * R), ‖grad y‖ ≤ G) → 0 < G → 0 < R → 0 < N → 0 < ε →
+      (∀ t < N, logMap (x t) (x (t + 1)) =
+        -((R / (G * √(zeta κ (√2 * R) * N))) • grad (x t))) →
+      dist (x 0) xs ≤ R → zeta κ (√2 * R) * G ^ 2 * R ^ 2 / ε ^ 2 ≤ N →
+      f (geodesicAverage (fun _ => 1) x (N - 1)) - f xs ≤ ε
+
+end Lemmata.RiemannianGD

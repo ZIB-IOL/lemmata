@@ -1646,6 +1646,15 @@ public import Lemmata.Riemannian.Proof.Moving
 public import Lemmata.Riemannian.Proof.Proximal
 public import Lemmata.Riemannian.Proof.Sequences
 public import Lemmata.Riemannian.Statement
+public import Lemmata.RiemannianGD.Defs
+public import Lemmata.RiemannianGD.Main
+public import Lemmata.RiemannianGD.Proof.Bounded
+public import Lemmata.RiemannianGD.Proof.Complexity
+public import Lemmata.RiemannianGD.Proof.Sequences
+public import Lemmata.RiemannianGD.Proof.Smooth
+public import Lemmata.RiemannianGD.Proof.Step
+public import Lemmata.RiemannianGD.Proof.Subgradient
+public import Lemmata.RiemannianGD.Statement
 public import Lemmata.SDPHardnessInP.Factorization
 public import Lemmata.SDPHardnessInP.Main
 public import Lemmata.SDPHardnessInP.Statement
