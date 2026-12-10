@@ -34,8 +34,12 @@ but not yet geodesics, the exponential map, parallel transport or curvature, so 
 cannot yet be stated for the manifolds of Mathlib. This entry does not prove them. The
 comparison inequalities are named hypotheses, and every result states which of them it uses. In
 this entry they are proved for Euclidean space
-([](#thm-riemannian-optimization-core-euclidean-curvature-bounds)). Numbers of results in the
-cited papers refer to their arXiv versions.
+([](#thm-riemannian-optimization-core-euclidean-curvature-bounds)). For hyperbolic spaces of
+every dimension and every negative curvature, and for their products with each other and with
+Euclidean spaces, they are proved in the entry
+[Spaces of constant curvature](../constant-curvature-spaces/index.md), which constructs these
+spaces as geodesic spaces in the sense of this entry. Numbers of results in the cited papers
+refer to their arXiv versions.
 
 ## Geodesic spaces
 
@@ -1343,8 +1347,10 @@ $(t + 2)^{-2} \le \tfrac{1}{t+1} - \tfrac{1}{t+2}$.
 
 This entry contains the setting, the geometric lemmas and the convex analysis that the entries
 on single papers share. The comparison inequalities are hypotheses. The only space for which
-the entry proves them is Euclidean space, where they hold with equality; hyperbolic spaces and
-spheres are not treated. Functions have no derivative here: gradients are fields of vectors
+this entry proves them is Euclidean space, where they hold with equality. Hyperbolic spaces are
+treated in [Spaces of constant curvature](../constant-curvature-spaces/index.md), where the
+inequalities are proved for them; spheres are not treated yet. Functions have no derivative
+here: gradients are fields of vectors
 that satisfy first-order inequalities, and the equivalence of the two forms of convexity for
 differentiable functions is not proved. The existence of proximal points and of projections is
 not proved; it needs compactness, which is not part of the setting. For functions of two

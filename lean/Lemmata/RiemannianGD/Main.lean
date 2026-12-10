@@ -82,6 +82,16 @@ theorem rgd_hyperbolic : RGDHyperbolic :=
     exact ⟨rgd_one_mem_of_gap hU hL hc1 hC hc hs hg hrun hx0 hgap' t,
       rgd_one_rate_of_gap hU hL hc1 hC hc hs hg hrun hx0 hgap' t⟩
 
+theorem rgd_hyperbolic_space : RGDHyperbolicSpace := by
+  intro V _ _ s _ f grad L R xs x₀ hL hc hs hg hx0
+  obtain ⟨x, hx, hrun⟩ := rgd_run_exists grad (1 / L) x₀
+  have hU : CosineUpper (ConstantCurvature.Scaled s (ConstantCurvature.Hyperbolic V))
+      (-(1 / s ^ 2)) :=
+    (ConstantCurvature.hyperbolic_curvature s _ _ le_rfl le_rfl).1
+  have hx0' : dist (x 0) xs ≤ R := hx ▸ hx0
+  exact ⟨x, hx, hrun, fun t => ⟨rgd_iterates _ hU f grad L R xs x hL hc hs hg hrun hx0' t,
+    rgd_rate_convex _ hU f grad L R xs x hL hc hs hg hrun hx0' t⟩⟩
+
 theorem rgd_zeta : RGDZeta := fun _ hU _ _ _ _ _ _ hL hc hs hg hrun hx0 t =>
   ⟨rgd_zeta_mem hU hL hc hs hg hrun hx0 t, rgd_zeta_rate hU hL hc hs hg hrun hx0 t⟩
 

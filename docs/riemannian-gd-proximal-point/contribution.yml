@@ -14,7 +14,8 @@ note: >-
   half). Moreau envelope: Theorem 11, and Lemma 10 and Proposition 18 for nonpositive curvature. All
   with explicit constants, for geodesic spaces that satisfy the cosine inequalities. The statement
   of Theorem 1 for hyperbolic space is replaced by one with a hypothesis on the initial gap. Built
-  on the shared entry on Riemannian optimization. Numbers refer to the arXiv version.
+  on the shared entry on Riemannian optimization; Theorem 1 and Proposition 2 are also stated for
+  hyperbolic space itself, without geometric hypotheses. Numbers refer to the arXiv version.
 abstract: >-
   Martínez-Rubio, Roux and Pokutta show that the iterates of Riemannian gradient descent and of the
   Riemannian proximal point method stay in a ball around the minimizer whose radius is determined by
@@ -42,7 +43,8 @@ contributors:
     orcid: "0000-0001-7365-3000"
 ai_use: >-
   The formalization and this page were developed with Claude (Anthropic) under the author's
-  direction and review, on top of the shared entry Riemannian optimization: the core.
+  direction and review, on top of the shared entry Riemannian optimization: the core. The statement
+  for hyperbolic space uses the entry Spaces of constant curvature.
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics
   (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$
@@ -121,6 +123,10 @@ exports:
     kind: theorem
     page: index.md
     label: cor-riemannian-gd-proximal-point-hyperbolic
+  - name: Lemmata.RiemannianGD.rgd_hyperbolic_space
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-gd-proximal-point-hyperbolic-space
   - name: Lemmata.RiemannianGD.rgd_zeta
     kind: theorem
     page: index.md
