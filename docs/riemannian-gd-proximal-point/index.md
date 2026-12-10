@@ -1,5 +1,5 @@
 ---
-title: "Convergence and trade-offs in Riemannian gradient descent and Riemannian proximal point"
+title: "Convergence and trade-offs in Riemannian gradient descent and Riemannian proximal point [formalization]"
 numbering:
   headings: false
 ---
