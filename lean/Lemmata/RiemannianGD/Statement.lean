@@ -674,4 +674,122 @@ def MoreauProximalIsGD : Prop :=
     (z : ℕ → M), η ≠ 0 →
     (IsRGDRun (fun x => -(η⁻¹ • logMap x (prox x))) η z ↔ ∀ t, z (t + 1) = prox (z t))
 
+/-! ### The composite method -/
+
+/-- **One step of the composite method.** Let `X` be geodesically convex, let `f` be convex and
+`L`-smooth on `X` with the gradient `gf`, `L ≥ 0`, let `F = f + g` be strongly geodesically
+convex on `X` with modulus `μ > 0`, and let `xs` minimize `F` over `X`. If `x'` is a step of the
+composite method from `x ∈ X`, then for every `α ∈ [0, 1]`:
+`F(x') - F(xs) ≤ (1 - α + α² L / μ) (F(x) - F(xs))`. -/
+def CompositeStep : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f g : M → ℝ)
+    (gf : ∀ x, T x) (L μ α : ℝ) (xs x x' : M), GConvexSet X → GConvexOn X f gf →
+    GSmoothOn X f gf L → 0 ≤ L → StronglyGeodesicallyConvexOn X (fun y => f y + g y) μ →
+    0 < μ → xs ∈ X → (∀ y ∈ X, f xs + g xs ≤ f y + g y) → x ∈ X →
+    IsCompositeStep X gf g L x x' → α ∈ Set.Icc (0 : ℝ) 1 →
+    f x' + g x' - (f xs + g xs) ≤ (1 - α + α ^ 2 * (L / μ)) * (f x + g x - (f xs + g xs))
+
+/-- **Proposition 5.** In the same situation with `L > 0`, for a sequence in which every point
+is a step of the composite method from the previous one, starting in `X`: with
+`q = min (μ / (4 L)) (1 / 2)`, the gap of `F` satisfies
+`F(x (t + 1)) - F(xs) ≤ (1 - q) (F(x t) - F(xs))` and
+`F(x t) - F(xs) ≤ (1 - q)^t (F(x 0) - F(xs))`; and for `ε > 0`, `F(x t) - F(xs) ≤ ε` as soon
+as `q t ≥ log ((F(x 0) - F(xs)) / ε)`. -/
+def CompositeRate : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f g : M → ℝ)
+    (gf : ∀ x, T x) (L μ : ℝ) (xs : M) (x : ℕ → M), GConvexSet X → GConvexOn X f gf →
+    GSmoothOn X f gf L → 0 < L → StronglyGeodesicallyConvexOn X (fun y => f y + g y) μ →
+    0 < μ → xs ∈ X → (∀ y ∈ X, f xs + g xs ≤ f y + g y) → x 0 ∈ X →
+    (∀ t, IsCompositeStep X gf g L (x t) (x (t + 1))) →
+    ∀ t : ℕ,
+      f (x (t + 1)) + g (x (t + 1)) - (f xs + g xs) ≤
+          (1 - min (μ / (4 * L)) (1 / 2)) * (f (x t) + g (x t) - (f xs + g xs)) ∧
+        f (x t) + g (x t) - (f xs + g xs) ≤
+          (1 - min (μ / (4 * L)) (1 / 2)) ^ t * (f (x 0) + g (x 0) - (f xs + g xs)) ∧
+        ∀ ε : ℝ, 0 < ε →
+          Real.log ((f (x 0) + g (x 0) - (f xs + g xs)) / ε) ≤
+            min (μ / (4 * L)) (1 / 2) * t →
+          f (x t) + g (x t) - (f xs + g xs) ≤ ε
+
+/-! ### Implementing the inexact proximal step -/
+
+/-- **Lemma 14, the error of a point.** Let the Hessian bound hold. Let `p` be a stationary
+point of the proximal problem at `z`, `η • grad p = logMap p z`, with `η ≥ 0`, and let
+`‖grad z' - transport p z' (grad p)‖ ≤ L d(z', p)`. If `D` bounds the distances from `z` along
+the geodesic from `z'` to `p`, with `D √κmax < π` if `κmax > 0`, then
+`‖η • grad z' - logMap z' z‖ ≤ (η L + max ζ_D (-δ_D)) d(z', p)`. -/
+def ProxError : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ),
+    HessianBound M κmin κmax →
+    ∀ (grad : ∀ x, T x) (η L D : ℝ) (z z' p : M), 0 ≤ η → η • grad p = logMap p z →
+      ‖grad z' - transport p z' (grad p)‖ ≤ L * dist z' p →
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, dist z (geodesic z' p t) ≤ D) →
+      (0 < κmax → D * √κmax < Real.pi) →
+      ‖η • grad z' - logMap z' z‖ ≤ (η * L + max (zeta κmin D) (-delta κmax D)) * dist z' p
+
+/-- **Lemma 14.** In the same situation, let `K = η L + max ζ_D (-δ_D)`, let `C, Δ, β ≥ 0` with
+`C (2 K² + 2 Δ β) ≤ Δ β`, and let `d(z', p)² ≤ C d(z, p)²`. Then the second criterion of the
+inexact proximal point method holds for the step from `z` to `z'`,
+`‖η • grad z' - logMap z' z‖² ≤ Δ β d(z', z)²`; and if `C ≤ 1/4`, so does the first,
+`d(z', p) ≤ d(z, p) / 2`. -/
+def ProxCriterion : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ),
+    HessianBound M κmin κmax →
+    ∀ (grad : ∀ x, T x) (η L D Δ β C : ℝ) (z z' p : M), 0 ≤ η → 0 ≤ C → 0 ≤ Δ → 0 ≤ β →
+      η • grad p = logMap p z → ‖grad z' - transport p z' (grad p)‖ ≤ L * dist z' p →
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, dist z (geodesic z' p t) ≤ D) →
+      (0 < κmax → D * √κmax < Real.pi) →
+      C * (2 * (η * L + max (zeta κmin D) (-delta κmax D)) ^ 2 + 2 * (Δ * β)) ≤ Δ * β →
+      dist z' p ^ 2 ≤ C * dist z p ^ 2 →
+      ‖η • grad z' - logMap z' z‖ ^ 2 ≤ Δ * β * dist z' z ^ 2 ∧
+        (C ≤ 1 / 4 → dist z' p ≤ dist z p / 2)
+
+/-- **Proposition 8, the composite method for the proximal problem.** Let the lower cosine
+inequality hold for `κ`. Let `X` be geodesically convex and `z ∈ X`, let `D` bound the distances
+from `z` along the geodesics between points of `X`, with `D √κ < π` if `κ > 0`, and let
+`δ_D > 0`. Let `f` be convex and `L`-smooth on `X` with the gradient `gf`, `L > 0`, and let
+`p ∈ X` minimize `f + (L/2) d(·, z)²` over `X`, with `gf p = L • logMap p z`. For the composite
+method for `f` and `g = (L/2) d(·, z)²` started at `z`:
+`d(y s, p)² ≤ (2 / δ_D) (1 - δ_D / 4)^s d(z, p)²`. -/
+def CompositeProx : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineLower M κ →
+    ∀ (X : Set M) (f : M → ℝ) (gf : ∀ x, T x) (L D : ℝ) (z p : M) (y : ℕ → M), GConvexSet X →
+      0 < L → GConvexOn X f gf → GSmoothOn X f gf L → z ∈ X → p ∈ X →
+      (∀ a ∈ X, ∀ b ∈ X, ∀ t ∈ Set.Icc (0 : ℝ) 1, dist z (geodesic a b t) ≤ D) →
+      (0 < κ → D * √κ < Real.pi) → 0 < delta κ D →
+      (∀ w ∈ X, f p + L * (dist p z ^ 2 / 2) ≤ f w + L * (dist w z ^ 2 / 2)) →
+      gf p = L • logMap p z → y 0 = z →
+      (∀ s, IsCompositeStep X gf (fun w => L * (dist w z ^ 2 / 2)) L (y s) (y (s + 1))) →
+      ∀ s : ℕ, dist (y s) p ^ 2 ≤ 2 / delta κ D * (1 - delta κ D / 4) ^ s * dist z p ^ 2
+
+/-- **Proposition 8, composite gradient descent implements the criteria.** In the same
+situation, with `f` convex on `X` with an `L`-Lipschitz gradient `gf` (which makes `f` an
+`L`-smooth function), let the Hessian bound hold for `[κmin, κ]`. Let `0 < C ≤ 1/4`,
+`Δ, β ≥ 0` and
+`C (2 (1 + ζ_D)² + 2 Δ β) ≤ Δ β`. Then for every `s` with
+`(δ_D / 4) s ≥ log (2 / (δ_D C))`, the point `y s` satisfies the two criteria of the inexact
+proximal point method for the step from `z` with `η = 1 / L`:
+`d(y s, p) ≤ d(z, p) / 2` and `‖(1 / L) • gf (y s) - logMap (y s) z‖² ≤ Δ β d(y s, z)²`. -/
+def CompositeImplements : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κ : ℝ), CosineLower M κ →
+    HessianBound M κmin κ →
+    ∀ (X : Set M) (f : M → ℝ) (gf : ∀ x, T x) (L D C Δ β : ℝ) (z p : M) (y : ℕ → M),
+      GConvexSet X → 0 < L → GConvexOn X f gf → GLipschitzGradOn X gf L → z ∈ X → p ∈ X →
+      (∀ a ∈ X, ∀ b ∈ X, ∀ t ∈ Set.Icc (0 : ℝ) 1, dist z (geodesic a b t) ≤ D) →
+      (0 < κ → D * √κ < Real.pi) → 0 < delta κ D →
+      (∀ w ∈ X, f p + L * (dist p z ^ 2 / 2) ≤ f w + L * (dist w z ^ 2 / 2)) →
+      gf p = L • logMap p z → y 0 = z →
+      (∀ s, IsCompositeStep X gf (fun w => L * (dist w z ^ 2 / 2)) L (y s) (y (s + 1))) →
+      0 < C → C ≤ 1 / 4 → 0 ≤ Δ → 0 ≤ β →
+      C * (2 * (1 + zeta κmin D) ^ 2 + 2 * (Δ * β)) ≤ Δ * β →
+      ∀ s : ℕ, Real.log (2 / delta κ D / C) ≤ delta κ D / 4 * s →
+        dist (y s) p ≤ dist z p / 2 ∧
+          ‖(1 / L) • gf (y s) - logMap (y s) z‖ ^ 2 ≤ Δ * β * dist (y s) z ^ 2
+
 end Lemmata.RiemannianGD

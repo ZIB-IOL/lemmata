@@ -10,11 +10,11 @@ note: >-
   iterates stay in a ball around the minimizer), Proposition 2 (rates), Theorem 3 (the step size
   $1/(\zeta L)$) and Theorem 4 (the subgradient method). Proximal point method: Proposition 6 and
   Theorem 7 (the inexact method), for minimization, saddle point problems and variational
-  inequalities. Moreau envelope: Theorem 11, and Lemma 10 and Proposition 18 for nonpositive
-  curvature. All with explicit constants, for geodesic spaces that satisfy the cosine inequalities.
-  The statement of Theorem 1 for hyperbolic space is replaced by one with a hypothesis on the
-  initial gap. Built on the shared entry on Riemannian optimization. Numbers refer to the arXiv
-  version.
+  inequalities. Composite method and implementation: Proposition 5, Lemma 14, Proposition 8 (first
+  half). Moreau envelope: Theorem 11, and Lemma 10 and Proposition 18 for nonpositive curvature. All
+  with explicit constants, for geodesic spaces that satisfy the cosine inequalities. The statement
+  of Theorem 1 for hyperbolic space is replaced by one with a hypothesis on the initial gap. Built
+  on the shared entry on Riemannian optimization. Numbers refer to the arXiv version.
 abstract: >-
   Martínez-Rubio, Roux and Pokutta show that the iterates of Riemannian gradient descent and of the
   Riemannian proximal point method stay in a ball around the minimizer whose radius is determined by
@@ -32,11 +32,11 @@ abstract: >-
   R/\sqrt{N}$. The exact proximal point method never moves away from a minimizer or saddle point
   (Proposition 6). The inexact method (Theorem 7) with relative errors $(t+2)^{-2}$ stays in the
   ball of radius $\sqrt{2} R$, the average of its iterates has gap at most $3R^2/(2\eta N)$, and
-  under strong convexity the squared distance contracts by $1/(1 + \eta\mu/2)$; this is proved for
-  variational inequalities, minimization and saddle points. The Moreau envelope is
-  $(\zeta_D/\eta)$-smooth (Theorem 11). The statement of Theorem 1 for hyperbolic space, with the
-  radius $\varphi R$, rests on a misquoted bound for the initial gap; here the radius $cR$ is proved
-  from $\zeta_R (f(x_0) - f(x^\ast)) \le C L R^2/2$ whenever $Cc + 1 \le c^2$.
+  under strong convexity the squared distance contracts by $1/(1 + \eta\mu/2)$. The composite method
+  (Proposition 5) implements an inexact step with $O(\delta^{-1})$ gradients up to a logarithm
+  (Proposition 8). The Moreau envelope is $(\zeta_D/\eta)$-smooth (Theorem 11). The statement of
+  Theorem 1 for hyperbolic space rests on a misquoted bound for the initial gap; here a radius $cR$
+  is proved from $\zeta_R (f(x_0) - f(x^\ast)) \le C L R^2/2$ whenever $Cc + 1 \le c^2$.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -61,6 +61,10 @@ exports:
     kind: definition
     page: index.md
     label: def-riemannian-gd-proximal-point-moreau-envelope
+  - name: Lemmata.RiemannianGD.IsCompositeStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-gd-proximal-point-composite-step
   - name: Lemmata.RiemannianGD.rgd_run_exists
     kind: theorem
     page: index.md
@@ -217,3 +221,27 @@ exports:
     kind: theorem
     page: index.md
     label: prop-riemannian-gd-proximal-point-moreau-proximal-gd
+  - name: Lemmata.RiemannianGD.composite_step
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-gd-proximal-point-composite-step
+  - name: Lemmata.RiemannianGD.composite_rate
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-composite-rate
+  - name: Lemmata.RiemannianGD.prox_error
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-gd-proximal-point-prox-error
+  - name: Lemmata.RiemannianGD.prox_criterion
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-gd-proximal-point-prox-criterion
+  - name: Lemmata.RiemannianGD.composite_prox
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-composite-prox
+  - name: Lemmata.RiemannianGD.composite_implements
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-composite-implements

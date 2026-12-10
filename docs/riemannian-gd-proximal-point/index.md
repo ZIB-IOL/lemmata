@@ -16,8 +16,10 @@ minimizer), Proposition 2 (the rates that follow), Theorem 3 (the step size $1/(
 the radius $\sqrt{3/2}\, R$) and Theorem 4 (the subgradient method). For the proximal point
 method: Proposition 6 (the exact method never moves away from a minimizer) and Theorem 7 (the
 inexact method), both for minimization and for saddle point problems on a product of two
-spaces, and Theorem 7 also for variational inequalities. For the Moreau envelope: Theorem 11
-(smoothness) and, for nonpositive curvature, Lemma 10 and Proposition 18 (its gradient). The
+spaces, and Theorem 7 also for variational inequalities. For the implementation of the inexact
+method: Proposition 5 (the composite method), Lemma 14 and the first half of Proposition 8.
+For the Moreau envelope: Theorem 11 (smoothness) and, for nonpositive curvature, Lemma 10 and
+Proposition 18 (its gradient). The
 $O$-notation of the paper is replaced by explicit bounds. The entry builds on
 [Riemannian optimization: the core](../riemannian-optimization-core/index.md). The manifolds of
 the paper are replaced by geodesic spaces that satisfy the cosine inequalities; that the
@@ -68,6 +70,34 @@ sentence before the theorem has and the proof uses. In the proof the induction h
 written as $d(x_t, x^\ast) \le R$ and the constant as $\zeta_R$. The induction gives
 $d(x_t, x^\ast) \le \sqrt2 R$, so the constant has to be $\zeta_{\sqrt2 R}$, as in the step size
 of the statement.
+
+**Proposition 5.** The proposition states that the composite method reaches accuracy
+$\varepsilon$ in $O(\tfrac{L}{\mu} \log \tfrac{F(x_0) - F(x^\ast)}{\varepsilon})$ iterations. The
+proof takes $\alpha = \mu/(2L)$ in a minimum over $\alpha \in [0, 1]$, which needs
+$\mu \le 2L$, and obtains the factor $1 - \mu/(4L)$, which is negative for $\mu \gt 4L$. The
+hypotheses allow $\mu \gt 2L$, because $\mu$ is the modulus of $F = f + g$ and not of $f$, and
+the stated bound does not hold uniformly in $\mu/L$. On the real line let $f = 0$, which is
+convex and $L$-smooth for every $L \gt 0$, and $g(x) = \tfrac{\mu}{2} x^2$. The update is
+$x_{t+1} = \tfrac{L}{L + \mu} x_t$, so the gap contracts by exactly $(L/(L + \mu))^2$ per step.
+For $\varepsilon = (F(x_0) - F(x^\ast))\, e^{-\mu/L}$ the quantity
+$\tfrac{L}{\mu} \log \tfrac{F(x_0) - F(x^\ast)}{\varepsilon}$ is $1$, and the method needs
+$\tfrac{\mu/L}{2 \ln(1 + \mu/L)}$ steps, which is unbounded as $\mu/L \to \infty$. This example is
+a computation and is not formalized. Formalized here: the
+factor $1 - \min\{\mu/(4L), 1/2\}$ for every $\mu \gt 0$
+([](#prop-riemannian-gd-proximal-point-composite-rate)). In Proposition 8, where the paper
+applies the method, $\mu \le L$.
+
+**Proofs of Propositions 5 and 8.** Both proofs give the number of iterations as
+$T \ge \tfrac{L}{4\mu} \log(\cdot)$. The contraction factor $1 - \mu/(4L)$ gives
+$T \ge \tfrac{4L}{\mu} \log(\cdot)$. In the proof of Proposition 8 the modulus of strong
+convexity of $\tfrac{L}{2} d(x_t, \cdot)^2$ is written $L/\delta_{2R}$; it is $L\, \delta_{2R}$.
+
+**Lemma 14.** The constant $C_t$ of the lemma is defined with $\delta_{3R}$, and the proof shows
+$\|r_{t+1}\|^2 \le \Delta_{t+1} \delta_{3R}\, d(x_t, x_{t+1})^2$, with the stated aim of the
+bound with $\delta_{5R/2}$. The criterion of Algorithm 1, which the lemma claims, has
+$\delta_{5R}$, and $\delta_{5R} \lt \delta_{3R}$ if $\kappa_{\max} \gt 0$. With $\delta_{5R}$ in
+the definition of $C_t$ the proof gives the criterion. Here the lemma has an arbitrary constant
+in this place ([](#lem-riemannian-gd-proximal-point-prox-criterion)).
 
 **Proof of Proposition 6.** The last step drops the term
 $-\tfrac12 \delta_{2R}\, d(z_{t+1}, z_t)^2$ as negative. It is negative only if
@@ -958,6 +988,168 @@ radius $5R/\sqrt2$ around $x^\ast$ and $y^\ast$ lies in the ball of radius $5R$ 
 and contains the ball of radius $\sqrt2 R$, in which the iterates lie; for this set
 $\rho = 5R$, and the bound is less than $39 R^2/(\eta N)$.
 
+## The composite method
+
+Gradient descent minimizes, in every step, the quadratic upper bound of a smooth function. If
+the objective is a sum $F = f + h$ in which only $f$ is smooth, the composite method replaces
+only $f$ by its upper bound and keeps $h$:
+
+$$
+x_{t+1} \in \operatorname*{arg\,min}_{y \in X}
+  \Bigl\{ \langle g(x_t), \log_{x_t} y \rangle + \frac{L}{2}\, d(x_t, y)^2 + h(y) \Bigr\} ,
+$$
+
+where $g$ is the gradient of $f$. A step uses one gradient of $f$; the minimization itself may
+be a hard problem. The paper introduces the method to bound the number of gradients that an
+implementation of the inexact proximal point method needs.
+
+```{prf:definition} Step of the composite method
+:label: def-riemannian-gd-proximal-point-composite-step
+:nonumber:
+
+A point $x' \in X$ is a *step of the composite method* from $x$, for the field $g$, the
+function $h$ and the constant $L$, if it minimizes
+$y \mapsto \langle g(x), \log_x y \rangle + \tfrac{L}{2} d(x, y)^2 + h(y)$ over $X$.
+```
+
+```{prf:lemma} One step of the composite method
+:label: lem-riemannian-gd-proximal-point-composite-step
+:nonumber:
+
+Let $X$ be geodesically convex, let $f$ be g-convex and $L$-smooth on $X$ with the gradient
+$g$, $L \ge 0$, let $F = f + h$ be strongly geodesically convex on $X$ with modulus
+$\mu \gt 0$, and let $x^\ast$ minimize $F$ over $X$. Let $x'$ be a step of the composite method
+from $x \in X$. Then for every $\alpha \in [0, 1]$
+
+$$
+F(x') - F(x^\ast) \le \Bigl( 1 - \alpha + \alpha^2\, \frac{L}{\mu} \Bigr) (F(x) - F(x^\ast)) .
+$$
+```
+
+```{prf:proposition} The composite method
+:label: prop-riemannian-gd-proximal-point-composite-rate
+:enumerator: 5
+
+In the same situation with $L \gt 0$, let $x_0 \in X$ and let $x_{t+1}$ be a step of the
+composite method from $x_t$ for all $t$. With $q = \min\{\mu/(4L), 1/2\}$, for all $t$
+
+$$
+\begin{aligned}
+F(x_{t+1}) - F(x^\ast) & \le (1 - q)\, (F(x_t) - F(x^\ast)) , \\
+F(x_t) - F(x^\ast) & \le (1 - q)^t\, (F(x_0) - F(x^\ast)) ,
+\end{aligned}
+$$
+
+and for $\varepsilon \gt 0$, $F(x_t) - F(x^\ast) \le \varepsilon$ for all
+$t \ge \max\{4L/\mu, 2\}\, \ln \tfrac{F(x_0) - F(x^\ast)}{\varepsilon}$.
+```
+
+By the smoothness of $f$ and the minimality of the step,
+$F(x') \le f(x) + \langle g(x), \log_x y \rangle + \tfrac{L}{2} d(x, y)^2 + h(y)$ for every
+$y \in X$, and by the convexity of $f$ the right side is at most $F(y) + \tfrac{L}{2} d(x, y)^2$.
+For the point $y$ at the parameter $\alpha$ of the geodesic from $x$ to $x^\ast$, the convexity
+of $F$ gives $F(y) \le (1 - \alpha) F(x) + \alpha F(x^\ast)$, and
+$d(x, y)^2 = \alpha^2 d(x, x^\ast)^2 \le \alpha^2 \tfrac{2}{\mu} (F(x) - F(x^\ast))$ by quadratic
+growth ([core](../riemannian-optimization-core/index.md)). This is the lemma. For
+$\mu \le 2L$ the choice $\alpha = \mu/(2L)$ gives the factor $1 - \mu/(4L)$, and for
+$\mu \gt 2L$ the choice $\alpha = 1$ gives $L/\mu \lt 1/2$.
+
+## Implementing the inexact method
+
+Theorem 7 does not say how a point that satisfies its two criteria is found. For a smooth
+function the paper shows that it is enough to solve the proximal problem up to a relative error
+in the distance to its solution (Lemma 14), and that the composite method reaches this accuracy
+in a number of steps that does not depend on $L$ (Proposition 8). In this section $f$ has the
+gradient $g$, the current point is $z$, and $p$ is the exact proximal point of $z$.
+
+```{prf:lemma} The error of an approximate proximal point
+:label: lem-riemannian-gd-proximal-point-prox-error
+:nonumber:
+
+Let $M$ satisfy the Hessian bound for $[\kappa_{\min}, \kappa_{\max}]$. Let $\eta \ge 0$, let
+$p$ be a point with $\eta\, g(p) = \log_p z$, and let $z'$ be a point with
+$\|g(z') - \Gamma_p^{z'} g(p)\| \le L\, d(z', p)$. Let $D$ bound the distance from $z$ along the
+geodesic from $z'$ to $p$, with $D \sqrt{\kappa_{\max}} \lt \pi$ if $\kappa_{\max} \gt 0$. Then
+
+$$
+\|\eta\, g(z') - \log_{z'} z\| \le \bigl( \eta L + \max\{\zeta_D, -\delta_D\} \bigr)\, d(z', p) .
+$$
+```
+
+```{prf:lemma} Accuracy in distance gives the criteria
+:label: lem-riemannian-gd-proximal-point-prox-criterion
+:enumerator: 14
+
+In the same situation, let $K = \eta L + \max\{\zeta_D, -\delta_D\}$, let
+$C, \Delta, \beta \ge 0$ with $C\, (2 K^2 + 2 \Delta \beta) \le \Delta \beta$, and let
+$d(z', p)^2 \le C\, d(z, p)^2$. Then
+
+$$
+\|\eta\, g(z') - \log_{z'} z\|^2 \le \Delta \beta\, d(z', z)^2 ,
+$$
+
+and if $C \le 1/4$, then $d(z', p) \le \tfrac12 d(z, p)$.
+```
+
+The vector $\eta\, g(z') - \log_{z'} z$ is the gradient at $z'$ of $\eta f + \Phi_z$, the
+proximal function multiplied by $\eta$, and the condition on $p$ says that this gradient
+vanishes at $p$. Between $p$ and $z'$ the gradient of $\eta f$ changes by at most
+$\eta L\, d(z', p)$ and that of $\Phi_z$ by at most $\max\{\zeta_D, -\delta_D\}\, d(z', p)$
+([core](../riemannian-optimization-core/index.md)). For the second lemma,
+$d(z, p)^2 \le 2 d(z, z')^2 + 2 d(z', p)^2$ turns the assumption into
+$(1 - 2C)\, d(z', p)^2 \le 2C\, d(z', z)^2$, and the condition on $C$ is
+$\tfrac{2C}{1 - 2C} K^2 \le \Delta \beta$. With $\Delta = \Delta_{t+1}$ and
+$\beta = \delta_{5R}$ these are the two criteria of the method. The paper takes
+$C = \min\{1/4, \Delta \delta/(2 (\eta L + \zeta)^2 + 2 \Delta \delta)\}$.
+
+```{prf:proposition} The composite method for the proximal problem
+:label: prop-riemannian-gd-proximal-point-composite-prox
+:nonumber:
+
+Let $M$ satisfy the lower cosine inequality for $\kappa_{\max}$. Let $X$ be geodesically convex
+and $z \in X$, let $D$ bound the distance from $z$ along the geodesics between points of $X$,
+with $D \sqrt{\kappa_{\max}} \lt \pi$ if $\kappa_{\max} \gt 0$, and let $\delta_D \gt 0$. Let
+$f$ be g-convex and $L$-smooth on $X$ with the gradient $g$, $L \gt 0$, and let $p \in X$
+minimize $f + \tfrac{L}{2} d(\cdot, z)^2$ over $X$, with $g(p) = L \log_p z$. Let $y_0 = z$, and
+let $y_{s+1}$ be a step of the composite method from $y_s$ for $f$, $h = \tfrac{L}{2}
+d(\cdot, z)^2$ and $L$. Then for all $s$
+
+$$
+d(y_s, p)^2 \le \frac{2}{\delta_D} \Bigl( 1 - \frac{\delta_D}{4} \Bigr)^{s} d(z, p)^2 .
+$$
+```
+
+```{prf:proposition} The composite method implements the inexact step
+:label: prop-riemannian-gd-proximal-point-composite-implements
+:enumerator: 8
+
+In the same situation, let $M$ also satisfy the Hessian bound for
+$[\kappa_{\min}, \kappa_{\max}]$, and let $f$ be g-convex on $X$ with a gradient $g$ that is
+$L$-Lipschitz on $X$. Let $0 \lt C \le 1/4$ and $\Delta, \beta \ge 0$ with
+$C\, (2 (1 + \zeta_D)^2 + 2 \Delta \beta) \le \Delta \beta$. Then for all
+
+$$
+s \ge \frac{4}{\delta_D}\, \ln \frac{2}{\delta_D\, C}
+$$
+
+the point $y_s$ satisfies the two criteria for the step from $z$ with $\eta = 1/L$:
+$d(y_s, p) \le \tfrac12 d(z, p)$ and
+$\|\tfrac1L g(y_s) - \log_{y_s} z\|^2 \le \Delta \beta\, d(y_s, z)^2$.
+```
+
+The function $F = f + \tfrac{L}{2} d(\cdot, z)^2$ is strongly geodesically convex on $X$ with
+modulus $\mu = L\, \delta_D$, because the squared distance is $\delta_D$-strongly g-convex
+([core](../riemannian-optimization-core/index.md)). So Proposition 5 applies with
+$\mu/(4L) = \delta_D/4$. The initial gap is $F(z) - F(p) \le L\, d(z, p)^2$, by the smoothness
+of $f$ at $p$ with $g(p) = L \log_p z$, and quadratic growth gives
+$\tfrac{L \delta_D}{2} d(y_s, p)^2 \le F(y_s) - F(p)$. This proves the first proposition; the
+second follows with the lemma above for $\eta = 1/L$, where $K = 1 + \zeta_D$, and a Lipschitz
+gradient gives smoothness ([core](../riemannian-optimization-core/index.md)). The number of
+steps, hence of gradients of $f$ per step of the proximal point method, depends on the
+curvature and on the tolerance only. For $\kappa_{\max} \le 0$ it is $4 \ln(2/C)$. For a ball
+$X$ of radius $2R$ around $z$ that is geodesically convex, $D = 2R$; the paper states
+$\tilde O(1/\delta_{4R})$ gradient evaluations.
+
 ## The Moreau envelope
 
 The value of the proximal problem, as a function of the point, is the Moreau envelope of $f$.
@@ -1100,6 +1292,10 @@ proved directly above.
   ([](#prop-riemannian-gd-proximal-point-rppa-rate)). The paper obtains the rates of the exact
   method from Theorem 7: for the average of the iterates, and with the factor
   $1/(1 + \eta \mu/2)$.
+- **Proposition 8.** The number of steps of the composite method is explicit,
+  $\tfrac{4}{\delta_D} \ln \tfrac{2}{\delta_D C}$ for the relative accuracy $C$
+  ([](#prop-riemannian-gd-proximal-point-composite-implements)); the paper has
+  $\tilde O(1/\delta_{4R})$.
 - **Theorem 7.** The gap of the average is at most $3 R^2/(2 \eta N)$, for minimization and
   for the gap against the saddle point ([](#thm-riemannian-gd-proximal-point-rippa-convex),
   [](#thm-riemannian-gd-proximal-point-rippa-saddle)); the proof in the paper gives
@@ -1160,6 +1356,18 @@ proved directly above.
   problems the conclusion of Theorem 7 is the bound for the gap against the saddle point, and
   the $\varepsilon$-saddle point property is proved for $\kappa_{\max} \le 0$ only; see the
   errata.
+- *The composite method.* The paper assumes that the second function is proper, lower
+  semicontinuous and g-convex, and proves that the minimizer in the update rule exists. Here a
+  step of the method is a relation, its existence is not proved, and the second function is an
+  arbitrary real function; the hypothesis is that the sum is strongly geodesically convex.
+- *Lemma 14 and Proposition 8.* The paper bounds the gradient of the proximal function at the
+  new point through the smoothness of this function and the minimality of the exact proximal
+  point. Here the gradient of $f$ is assumed to be $L$-Lipschitz, and the exact proximal point
+  $p$ enters through $\eta\, g(p) = \log_p z$; in Proposition 8 it also minimizes the proximal
+  function over $X$. Both hold for the proximal point over the whole space when it lies in $X$,
+  which is the situation of the paper. The constants are $\zeta_D$ and $\delta_D$ for a bound
+  $D$ on the distances from $z$, in place of $\zeta_{3R}$ and $\delta_{2R}$, and the initial
+  gap is bounded by $L\, d(z, p)^2$, where the paper has $\tfrac{L (1 + \zeta_{2R})}{2} d(z, p)^2$.
 - *The Moreau envelope.* The envelope is an infimum over $X$, and the statements assume
   proximal points at the points involved. The paper proves Lemma 10, the formula for the
   gradient, on uniquely geodesic manifolds from a Riemannian version of Danskin's theorem (its
@@ -1169,7 +1377,9 @@ proved directly above.
   $D \ge d(x, q), d(y, q)$.
 - *Additions.* The proposition on monotone distances
   ([](#prop-riemannian-gd-proximal-point-fejer)), the rate of the exact proximal point method
-  ([](#prop-riemannian-gd-proximal-point-rppa-rate)), the bound against a comparator
+  ([](#prop-riemannian-gd-proximal-point-rppa-rate)), the lemma on one step of the composite
+  method for every $\alpha$ ([](#lem-riemannian-gd-proximal-point-composite-step)), the bound
+  against a comparator
   ([](#prop-riemannian-gd-proximal-point-rippa-comparator)) and the theorem on approximate
   saddle points ([](#thm-riemannian-gd-proximal-point-rippa-saddle-approx)) are not in the
   paper.
@@ -1178,18 +1388,23 @@ proved directly above.
 ## Coverage
 
 Covered: the results of the paper on gradient descent (Theorem 1, Proposition 2, Theorem 3,
-Theorem 4, and Remark 12 through the descent of a gradient step); on the proximal point
-method (Proposition 6, Theorem 7), for minimization and for saddle point problems, with
-Theorem 7 also in the form for variational inequalities; and on the Moreau envelope
-(Theorem 11, and for nonpositive curvature Lemma 10 and Proposition 18). Of the auxiliary
-results of the paper, Proposition 20, Lemmas 17, 24, 25, 27 and 29, Corollaries 26 and 28 and
-Definition 15 are in the [core](../riemannian-optimization-core/index.md), in the forms stated
-there; Lemma 21, Remark 22 and Lemma 23 are the comparison inequalities that the core takes as
-hypotheses. Not covered: the composite method (Proposition 5) and the implementations of the
-inexact method (Propositions 8 and 9, Lemma 14), which are the subject of a later part;
-Lemma 10 in positive curvature and the version of Danskin's theorem behind it
-(Proposition 31); Proposition 19, which the paper obtains by differentiating the optimality
-condition; the examples of Remark 16 and Proposition 30; and the reduction of Remark 13.
+Theorem 4, and Remark 12 through the descent of a gradient step); on the composite method
+(Proposition 5); on the proximal point method (Proposition 6, Theorem 7), for minimization and
+for saddle point problems, with Theorem 7 also in the form for variational inequalities; on
+the implementation of the inexact method by the composite method (Lemma 14 and the first half
+of Proposition 8); and on the Moreau envelope (Theorem 11, and for nonpositive curvature
+Lemma 10 and Proposition 18). Of the auxiliary results of the paper, Proposition 20, Lemmas 17,
+24, 25, 27 and 29, Corollaries 26 and 28 and Definition 15 are in the
+[core](../riemannian-optimization-core/index.md), in the forms stated there; Lemma 21,
+Remark 22 and Lemma 23 are the comparison inequalities that the core takes as hypotheses.
+
+Not covered: the second half of Proposition 8 (projected gradient descent on Hadamard
+manifolds) and Proposition 9 (gradient descent ascent for min-max problems), which rest on
+rates proved in other papers; the existence of the minimizers in the composite method and in
+the proximal problem; Lemma 10 in positive curvature and the version of Danskin's theorem
+behind it (Proposition 31); Proposition 19, which the paper obtains by differentiating the
+optimality condition; the examples of Remark 16 and Proposition 30; and the reduction of
+Remark 13.
 
 ## The formal statements at a glance
 
