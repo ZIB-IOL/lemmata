@@ -1,5 +1,5 @@
 ---
-title: "Exponential lower bounds for polytopes in combinatorial optimization"
+title: "Exponential lower bounds for polytopes in combinatorial optimization [formalization]"
 numbering:
   headings: false
 ---

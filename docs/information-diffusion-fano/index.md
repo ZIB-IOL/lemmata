@@ -1,5 +1,5 @@
 ---
-title: "An information diffusion Fano inequality"
+title: "An information diffusion Fano inequality [formalization]"
 numbering:
   headings: false
 ---

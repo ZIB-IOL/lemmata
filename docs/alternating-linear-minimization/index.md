@@ -1,5 +1,5 @@
 ---
-title: "Alternating linear minimization"
+title: "Alternating linear minimization [formalization]"
 numbering:
   headings: false
 ---

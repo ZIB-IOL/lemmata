@@ -1,5 +1,5 @@
 ---
-title: "Conditional gradient methods: smoothness, scaling and linear rates"
+title: "Conditional gradient methods: smoothness, scaling and linear rates [formalization]"
 numbering:
   headings: false
 ---

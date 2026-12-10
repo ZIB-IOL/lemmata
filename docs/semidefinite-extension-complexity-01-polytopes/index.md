@@ -1,5 +1,5 @@
 ---
-title: "On the existence of 0/1 polytopes with high semidefinite extension complexity"
+title: "On the existence of 0/1 polytopes with high semidefinite extension complexity [formalization]"
 numbering:
   headings: false
 ---

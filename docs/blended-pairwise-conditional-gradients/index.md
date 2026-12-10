@@ -1,5 +1,5 @@
 ---
-title: "Blended pairwise conditional gradients: BPCG and LazyBPCG"
+title: "Blended pairwise conditional gradients: BPCG and LazyBPCG [formalization]"
 numbering:
   headings: false
 ---

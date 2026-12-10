@@ -1,5 +1,5 @@
 ---
-title: "Conditional gradient methods: AdaFW, LazyFW, LazyAFW, NEP-FW and BCG"
+title: "Conditional gradient methods: AdaFW, LazyFW, LazyAFW, NEP-FW and BCG [formalization]"
 numbering:
   headings: false
 ---

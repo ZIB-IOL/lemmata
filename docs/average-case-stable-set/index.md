@@ -1,5 +1,5 @@
 ---
-title: "Average case polyhedral complexity of the maximum stable set problem"
+title: "Average case polyhedral complexity of the maximum stable set problem [formalization]"
 numbering:
   headings: false
 ---

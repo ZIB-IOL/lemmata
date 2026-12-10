@@ -1,5 +1,5 @@
 ---
-title: "Linear convergence of Frank–Wolfe over product polytopes"
+title: "Linear convergence of Frank–Wolfe over product polytopes [formalization]"
 numbering:
   headings: false
 ---

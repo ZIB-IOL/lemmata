@@ -1,5 +1,5 @@
 ---
-title: "Common information and unique disjointness"
+title: "Common information and unique disjointness [formalization]"
 numbering:
   headings: false
 ---

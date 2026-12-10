@@ -1,5 +1,5 @@
 ---
-title: "Log-adaptive open-loop step-sizes for Frank–Wolfe"
+title: "Log-adaptive open-loop step-sizes for Frank–Wolfe [formalization]"
 numbering:
   headings: false
 ---
