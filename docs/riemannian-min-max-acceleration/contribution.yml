@@ -6,11 +6,12 @@ cross_lists: [cs.LG]
 topics: [riemannian-optimization]
 arxiv: "2305.16186"
 note: >-
-  Formalizes the value functions, best-response bounds and comparisons between optimality
-  criteria (Lemmas 11, 36 and 40) from David Martínez-Rubio, Christophe Roux, Christopher
-  Criscitiello and Sebastian Pokutta [@martinezrubio2025accelerated]. It assumes a saddle
-  point where needed and gives a counterexample to the attainment argument from compact
-  superlevels in one slice. Numbering follows the arXiv version.
+  Formalizes results of David Martínez-Rubio, Christophe Roux, Christopher Criscitiello and
+  Sebastian Pokutta [@martinezrubio2025accelerated]: projected Riemannian gradient descent
+  (Proposition 6 and Lemma 25), and the value functions, best-response bounds and comparisons
+  between optimality criteria (Lemmas 11, 36 and 40). It gives a stronger projected-gradient
+  contraction and a counterexample to the attainment argument from compact superlevels in one
+  slice. Numbering follows the arXiv version.
 abstract: >-
   For a min-max objective on a product of geodesic spaces, the upper and lower value functions
   inherit the strong convexity and strong concavity of the slices. A compact, nonempty superlevel
@@ -18,7 +19,10 @@ abstract: >-
   suffice on other slices. Where responses exist, their sensitivity is bounded by the cross-gradient
   Lipschitz constant divided by the strong convexity or concavity modulus. Given a saddle point,
   explicit bounds pass between the two one-sided gaps, the full duality gap and the distances to
-  the saddle, including when only one response is computed approximately.
+  the saddle, including when only one response is computed approximately. For projected
+  gradient descent with step size $\eta\le1/L$ and trial displacement at most $R$, the
+  strongly convex objective gap contracts by $1-\min\{1,\eta\mu/\zeta_R\}$. This gives
+  finite iteration budgets from the initial gap or the distance to the minimizer.
 contributors:
   - name: Sebastian Pokutta
     orcid: 0000-0001-7365-3000
@@ -93,3 +97,39 @@ exports:
     kind: theorem
     page: index.md
     label: lem-riemannian-min-max-acceleration-distance-to-gap
+  - name: Lemmata.RiemannianMinMax.IsPRGDStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-prgd-step
+  - name: Lemmata.RiemannianMinMax.IsPRGDRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-prgd-run
+  - name: Lemmata.RiemannianMinMax.prgd_step_model
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-prgd-model
+  - name: Lemmata.RiemannianMinMax.prgd_warm_start
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-prgd-warm-start
+  - name: Lemmata.RiemannianMinMax.prgd_step_contract
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-prgd-round
+  - name: Lemmata.RiemannianMinMax.prgd_rate
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-prgd-rate
+  - name: Lemmata.RiemannianMinMax.prgd_accuracy
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-prgd-accuracy
+  - name: Lemmata.RiemannianMinMax.prgd_trial_radius
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-prgd-radius
+  - name: Lemmata.RiemannianMinMax.prgd_exists
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-prgd-exists

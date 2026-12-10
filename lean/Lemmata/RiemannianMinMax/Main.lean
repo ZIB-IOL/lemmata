@@ -3,6 +3,7 @@ module
 public import Lemmata.RiemannianMinMax.Proof.BestResponse
 public import Lemmata.RiemannianMinMax.Proof.Gaps
 public import Lemmata.RiemannianMinMax.Proof.Examples
+public import Lemmata.RiemannianMinMax.Proof.ProjectedRate
 
 public section
 
@@ -43,6 +44,27 @@ theorem approx_min_response_distance : ApproxMinResponseDistance := Proof.approx
 /-- **Lemma 11(iv).** The distances to a saddle point bound the gap under slice Lipschitz bounds
 and response sensitivity estimates. -/
 theorem distance_controls_gap : DistanceControlsGap := Proof.distance_controls_gap
+
+/-- The projected step comparison includes the squared projection residual. -/
+theorem prgd_step_model : PRGDStepModel := Proof.projected_step_model
+
+/-- **Lemma 25.** The warm-start bound depends on the unprojected displacement. -/
+theorem prgd_warm_start : PRGDWarmStart := Proof.projected_step_gap
+
+/-- **Proposition 6.** A projected round contracts by `1 - min{1, η μ/ζ_R}`. -/
+theorem prgd_step_contract : PRGDStepContract := Proof.projected_step_contract
+
+/-- **Proposition 6.** The finite-horizon geometric rate, from either gap or distance. -/
+theorem prgd_rate : PRGDRate := Proof.prgd_run_rate
+
+/-- **Proposition 6.** Two sufficient iteration budgets for a given accuracy. -/
+theorem prgd_accuracy : PRGDAccuracy := Proof.prgd_run_accuracy
+
+/-- A radius bound from the initial gradient, the feasible radius and gradient Lipschitzness. -/
+theorem prgd_trial_radius : PRGDTrialRadius := Proof.prgd_trial_radius_of_lipGrad
+
+/-- Every finite projected run can be realized on a compact set if the exponential map exists. -/
+theorem prgd_exists : PRGDExists := Proof.prgd_run_exists
 -- DOCS_END_MAIN
 
 end Lemmata.RiemannianMinMax

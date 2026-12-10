@@ -12,6 +12,8 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-10
 
+- **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now covers projected Riemannian gradient descent (Proposition 6 and Lemma 25). It gives the stronger per-round contraction $1-\min\{1,\eta\mu/\zeta_R\}$, budgets based on the initial gap or distance, and a trial-radius bound from the initial gradient. The errata separate the displacement before projection from the length of the projected step and explain why a restricted objective Lipschitz constant is not an ambient gradient bound.
+
 - **New entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) starts with Lemmas 11, 36 and 40: sensitivity of best responses, strong convexity and concavity of the value functions, and explicit conversions between duality gaps and distances. It corrects the slice-attainment argument of Lemma 36, with a counterexample to inferring attainment at all slices from compact superlevels on one slice.
 
 - **Errata:** [Accelerated Riemannian optimization: handling constraints with a prox to bound geometric penalties [formalization]](riemannian-acceleration-prox/index.md) now puts the proof correction for Proposition 3 in its Errata box and notes two slips in the paper: the restart logarithm in the proof of Theorem 4 and the missing square root in the curvature bound after Theorem 6. The page lists the checked strengthenings separately. The Lean statements and proofs are unchanged.

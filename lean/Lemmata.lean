@@ -1754,9 +1754,12 @@ public import Lemmata.RiemannianGD.Proof.Subgradient
 public import Lemmata.RiemannianGD.Statement
 public import Lemmata.RiemannianMinMax.Defs
 public import Lemmata.RiemannianMinMax.Main
+public import Lemmata.RiemannianMinMax.ProjectedStatement
 public import Lemmata.RiemannianMinMax.Proof.BestResponse
 public import Lemmata.RiemannianMinMax.Proof.Examples
 public import Lemmata.RiemannianMinMax.Proof.Gaps
+public import Lemmata.RiemannianMinMax.Proof.Projected
+public import Lemmata.RiemannianMinMax.Proof.ProjectedRate
 public import Lemmata.RiemannianMinMax.Proof.Values
 public import Lemmata.RiemannianMinMax.Statement
 public import Lemmata.RiemannianOptimism.Defs
