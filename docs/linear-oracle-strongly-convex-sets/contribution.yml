@@ -1,0 +1,138 @@
+schema_version: 1
+id: linear-oracle-strongly-convex-sets
+lean_namespace: Lemmata.LinearOracleStronglyConvex
+subject: math.OC
+cross_lists: [cs.LG]
+topics: [frank-wolfe]
+note: >-
+  Formalizes the main results of the accompanying manuscript by Sebastian Pokutta, which is being
+  submitted to arXiv; its arXiv identifier will be added here once it is available. Builds on the
+  hard family of @grimmer2026lower and the estimation bound of @pokutta2026lower.
+abstract: >-
+  Minimize an $L$-smooth and $\mu$-strongly convex function over a compact $\alpha$-strongly convex
+  set of diameter $D$, with access to the set only through linear minimization. For $\alpha$ and $D$
+  fixed independently of the horizon, with $0<\alpha D<2$, the optimal error after $T$ gradient
+  evaluations and linear minimizations is of order $T^{-4}$: a deterministic algorithm, projected
+  gradient descent whose projections are computed by accelerated steps on the dual, attains
+  $O(T^{-4})$ with only $O(\kappa\log T)$ gradient evaluations, $\kappa=L/\mu$, and every
+  randomized method has expected error $\Omega(T^{-4})$ on one distribution of instances for each
+  $T$. The horizon-dependent complexity is $\Theta_{\kappa,\alpha D}(L/(\alpha^2T^4))$, an
+  accelerated outer loop improves the dependence on $\kappa$, and one distribution, fixed before
+  $T$, gives the lower bound up to a factor $(\log T)^2$. Even exact fully-corrective Frank–Wolfe
+  can leave error $\Omega(T^{-2})$ after $T$ atom additions. For $(\alpha,q)$-uniformly convex sets
+  with $q\ge2$ and $2^q\alpha D^{q-1}\le1$ the optimal rate is $T^{-(q+2)/(q-1)}$, which improves
+  the Frank–Wolfe rate $T^{-q/(q-1)}$ by the factor $T^{-2/(q-1)}$.
+contributors:
+  - name: Sebastian Pokutta
+    orcid: "0000-0001-7365-3000"
+license: CC-BY-4.0
+ai_use: >-
+  Generative AI tools assisted throughout the research process with formulation and revision of
+  mathematical arguments, implementation of verification and plotting scripts, formalization, and
+  manuscript editing. None of the claims were obtained zero-shot: they emerged through sustained
+  back-and-forth discussion, including failed attempts, counterexamples, audits, and repairs. The
+  associated checks include symbolic calculations, numerical and adversarial tests, and
+  machine-checked proofs for the results covered by the formalization. The Lean formalization was
+  developed by AI agents under the direction of and in interaction with the author; the agents
+  included GPT-6.2 Astra (OpenAI), Claude Opus 5.5 and Claude Fable 5.2 (Anthropic). Its port to
+  this archive, the restatement on top of the shared entry Frank–Wolfe: the core, and this page were
+  developed with the help of Claude Fable 5.2. All claims have been independently verified by the
+  author, who takes responsibility for the final content, including text, claims or artifacts
+  produced with the aid of generative AI.
+acknowledgements: >-
+  This research was conducted in the context of the Agentic AI in Mathematics
+  (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$
+  (EXC-2046/2, project ID 390685689), funded by the Deutsche Forschungsgemeinschaft
+  (DFG, German Research Foundation) under Germany's Excellence Strategy.
+  This work has been partially supported by OpenAI's Academic Researchers program.
+pages:
+  - index.md
+exports:
+  - name: Lemmata.LinearOracleStronglyConvex.IsStronglyConvexSet
+    kind: definition
+    page: index.md
+    label: def-linear-oracle-strongly-convex-sets-set
+  - name: Lemmata.LinearOracleStronglyConvex.stronglyConvexSet_balls
+    kind: theorem
+    page: index.md
+    label: lem-linear-oracle-strongly-convex-sets-balls
+  - name: Lemmata.LinearOracleStronglyConvex.IsObjective
+    kind: definition
+    page: index.md
+    label: def-linear-oracle-strongly-convex-sets-objective
+  - name: Lemmata.LinearOracleStronglyConvex.support_points
+    kind: theorem
+    page: index.md
+    label: lem-linear-oracle-strongly-convex-sets-support
+  - name: Lemmata.LinearOracleStronglyConvex.ball_from_two_minimizations
+    kind: theorem
+    page: index.md
+    label: lem-linear-oracle-strongly-convex-sets-inball
+  - name: Lemmata.LinearOracleStronglyConvex.intersections_and_averages
+    kind: theorem
+    page: index.md
+    label: lem-linear-oracle-strongly-convex-sets-averages
+  - name: Lemmata.LinearOracleStronglyConvex.projection_accuracy
+    kind: theorem
+    page: index.md
+    label: prop-linear-oracle-strongly-convex-sets-model
+  - name: Lemmata.LinearOracleStronglyConvex.inexact_projected_gradient
+    kind: theorem
+    page: index.md
+    label: prop-linear-oracle-strongly-convex-sets-inexact
+  - name: Lemmata.LinearOracleStronglyConvex.upper_bound
+    kind: theorem
+    page: index.md
+    label: thm-linear-oracle-strongly-convex-sets-upper
+  - name: Lemmata.LinearOracleStronglyConvex.accelerated_outer_loop
+    kind: theorem
+    page: index.md
+    label: prop-linear-oracle-strongly-convex-sets-accelerated
+  - name: Lemmata.LinearOracleStronglyConvex.duality_gap_stopping
+    kind: theorem
+    page: index.md
+    label: prop-linear-oracle-strongly-convex-sets-gap
+  - name: Lemmata.LinearOracleStronglyConvex.estimation
+    kind: theorem
+    page: index.md
+    label: lem-linear-oracle-strongly-convex-sets-estimation
+  - name: Lemmata.LinearOracleStronglyConvex.hard_family
+    kind: theorem
+    page: index.md
+    label: lem-linear-oracle-strongly-convex-sets-family
+  - name: Lemmata.LinearOracleStronglyConvex.one_query_suffices
+    kind: theorem
+    page: index.md
+    label: lem-linear-oracle-strongly-convex-sets-simulate
+  - name: Lemmata.LinearOracleStronglyConvex.lower_bound
+    kind: theorem
+    page: index.md
+    label: thm-linear-oracle-strongly-convex-sets-lower
+  - name: Lemmata.LinearOracleStronglyConvex.horizon_free_lower_bound
+    kind: theorem
+    page: index.md
+    label: prop-linear-oracle-strongly-convex-sets-horizon
+  - name: Lemmata.LinearOracleStronglyConvex.matching_complexity
+    kind: theorem
+    page: index.md
+    label: cor-linear-oracle-strongly-convex-sets-complexity
+  - name: Lemmata.LinearOracleStronglyConvex.fully_corrective_lower_bound
+    kind: theorem
+    page: index.md
+    label: thm-linear-oracle-strongly-convex-sets-fcfw
+  - name: Lemmata.LinearOracleStronglyConvex.uc_upper_bound
+    kind: theorem
+    page: index.md
+    label: thm-linear-oracle-strongly-convex-sets-uc-upper
+  - name: Lemmata.LinearOracleStronglyConvex.uc_lower_bound
+    kind: theorem
+    page: index.md
+    label: thm-linear-oracle-strongly-convex-sets-uc-lower
+  - name: Lemmata.LinearOracleStronglyConvex.uc_matching_complexity
+    kind: theorem
+    page: index.md
+    label: cor-linear-oracle-strongly-convex-sets-uc-complexity
+  - name: Lemmata.LinearOracleStronglyConvex.small_curvature_lower_bound
+    kind: theorem
+    page: index.md
+    label: cor-linear-oracle-strongly-convex-sets-small
