@@ -94,6 +94,13 @@ theorem geodesic_intermediate : GeodesicIntermediate := fun x y p _ h0 h1 =>
 theorem quadrilateral_inequality : QuadrilateralInequality := fun _ hL hκ a b c d =>
   hL.quadrilateral hκ a b c d
 
+theorem constants_curvature : ConstantsCurvature := fun _ _ _ hκ hr =>
+  ⟨zeta_anti_curvature hκ hr, fun hπ => delta_anti_curvature hκ hr hπ⟩
+
+theorem curvatureBounds_mono : CurvatureBoundsMono := fun _ _ _ _ hmin hmax =>
+  ⟨fun h => h.mono hmin, fun h => h.mono hmax, fun h => h.mono hmin hmax,
+    fun h => h.mono hmin hmax⟩
+
 theorem closedBall_gConvex : ClosedBallGConvex := fun _ hL hκ p r =>
   hL.gConvexSet_closedBall hκ p r
 
@@ -136,8 +143,11 @@ theorem lipschitzGrad_smooth : LipschitzGradSmooth := fun _ _ _ _ _ hX hf hg =>
 theorem gradient_unique : GradientUnique := fun _ _ _ _ _ hc hs _ hx hdir =>
   grad_eq_of_gConvexOn_of_gSmoothOn hc hs hx hdir
 
-theorem geodesicAverage_jensen : GeodesicAverageJensen := fun _ _ _ _ hX hf hw hx t =>
-  ⟨geodesicAverage_mem hX hw hx t, hf.sum_mul_geodesicAverage_le hX hw hx t⟩
+theorem geodesicAverage_jensen : GeodesicAverageJensen := fun _ _ _ _ hX hf hw t hx =>
+  ⟨geodesicAverage_mem hX hw t hx, hf.sum_mul_geodesicAverage_le hX hw t hx⟩
+
+theorem geodesicAverage_uniform : GeodesicAverageUniform := fun _ _ _ hX hf t hx =>
+  hf.geodesicAverage_uniform_le hX t hx
 
 theorem prox_fejer : ProxFejer := fun _ _ _ _ _ _ hη hp hzs hmin => hp.dist_le hη hzs hmin
 

@@ -531,27 +531,43 @@ theorem weight_div_sum_mem {w : ℕ → ℝ} (hw : ∀ i, 0 < w i) (t : ℕ) :
   have h0 : 0 ≤ ∑ i ∈ Finset.range (t + 1), w i := Finset.sum_nonneg fun i _ => (hw i).le
   linarith
 
-/-- The geodesic averages of points of a geodesically convex set lie in the set. -/
+/-- The geodesic average of points `x 0, …, x t` of a geodesically convex set lies in the
+set. -/
 theorem geodesicAverage_mem {X : Set M} (hX : GConvexSet X) {w : ℕ → ℝ} (hw : ∀ i, 0 < w i)
-    {x : ℕ → M} (hx : ∀ i, x i ∈ X) : ∀ t, geodesicAverage w x t ∈ X
-  | 0 => hx 0
-  | t + 1 => hX _ (geodesicAverage_mem hX hw hx t) _ (hx (t + 1)) _ (weight_div_sum_mem hw t)
+    {x : ℕ → M} : ∀ t, (∀ i ≤ t, x i ∈ X) → geodesicAverage w x t ∈ X
+  | 0, hx => hx 0 le_rfl
+  | t + 1, hx => hX _ (geodesicAverage_mem hX hw t fun i hi => hx i (Nat.le_succ_of_le hi)) _
+      (hx (t + 1) le_rfl) _ (weight_div_sum_mem hw t)
+
+/-- The geodesic average at `t` depends only on the first `t + 1` points and weights. -/
+theorem geodesicAverage_congr {w w' : ℕ → ℝ} {x x' : ℕ → M} :
+    ∀ t, (∀ i ≤ t, w i = w' i) → (∀ i ≤ t, x i = x' i) →
+      geodesicAverage w x t = geodesicAverage w' x' t
+  | 0, _, hx => hx 0 le_rfl
+  | t + 1, hw, hx => by
+    rw [geodesicAverage_succ, geodesicAverage_succ,
+      geodesicAverage_congr t (fun i hi => hw i (Nat.le_succ_of_le hi))
+        (fun i hi => hx i (Nat.le_succ_of_le hi)),
+      hx (t + 1) le_rfl, hw (t + 1) le_rfl,
+      Finset.sum_congr rfl fun i hi => hw i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))]
 
 /-- **Jensen's inequality for geodesic averages.** For a geodesically convex function on a
 geodesically convex set and positive weights,
 `(w 0 + … + w t) f(x̄_t) ≤ w 0 f(x 0) + … + w t f(x t)`. -/
 theorem GeodesicallyConvexOn.sum_mul_geodesicAverage_le {X : Set M} {f : M → ℝ}
     (hf : GeodesicallyConvexOn X f) (hX : GConvexSet X) {w : ℕ → ℝ} (hw : ∀ i, 0 < w i)
-    {x : ℕ → M} (hx : ∀ i, x i ∈ X) (t : ℕ) :
+    {x : ℕ → M} (t : ℕ) (hx : ∀ i ≤ t, x i ∈ X) :
     (∑ i ∈ Finset.range (t + 1), w i) * f (geodesicAverage w x t) ≤
       ∑ i ∈ Finset.range (t + 1), w i * f (x i) := by
   induction t with
   | zero => simp [geodesicAverage_zero]
   | succ t ih =>
+    have hx' : ∀ i ≤ t, x i ∈ X := fun i hi => hx i (Nat.le_succ_of_le hi)
+    have ih := ih hx'
     have hs := weight_div_sum_mem hw t
     have hpos : 0 < ∑ i ∈ Finset.range (t + 2), w i :=
       Finset.sum_pos (fun i _ => hw i) ⟨0, Finset.mem_range.mpr (by omega)⟩
-    have h1 := hf _ (geodesicAverage_mem hX hw hx t) _ (hx (t + 1)) _ hs
+    have h1 := hf _ (geodesicAverage_mem hX hw t hx') _ (hx (t + 1) le_rfl) _ hs
     rw [← geodesicAverage_succ] at h1
     have h2 := mul_le_mul_of_nonneg_left h1 hpos.le
     have h3 : (∑ i ∈ Finset.range (t + 2), w i) *
@@ -571,11 +587,11 @@ theorem GeodesicallyConvexOn.sum_mul_geodesicAverage_le {X : Set M} {f : M → �
 /-- **Uniform geodesic averages.** With all weights `1`,
 `(t + 1) f(x̄_t) ≤ f(x 0) + … + f(x t)`. -/
 theorem GeodesicallyConvexOn.geodesicAverage_uniform_le {X : Set M} {f : M → ℝ}
-    (hf : GeodesicallyConvexOn X f) (hX : GConvexSet X) {x : ℕ → M} (hx : ∀ i, x i ∈ X)
-    (t : ℕ) :
+    (hf : GeodesicallyConvexOn X f) (hX : GConvexSet X) {x : ℕ → M} (t : ℕ)
+    (hx : ∀ i ≤ t, x i ∈ X) :
     ((t : ℝ) + 1) * f (geodesicAverage (fun _ => 1) x t) ≤
       ∑ i ∈ Finset.range (t + 1), f (x i) := by
-  have h := hf.sum_mul_geodesicAverage_le hX (w := fun _ => (1 : ℝ)) (fun _ => zero_lt_one) hx t
+  have h := hf.sum_mul_geodesicAverage_le hX (w := fun _ => (1 : ℝ)) (fun _ => zero_lt_one) t hx
   simpa using h
 
 end Lemmata.Riemannian

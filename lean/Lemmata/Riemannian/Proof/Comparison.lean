@@ -223,4 +223,61 @@ theorem HessianBound.norm_transport_logMap_sub_le {κmin κmax : ℝ}
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith), norm_logMap]
   nlinarith
 
+/-! ### Weaker curvature bounds -/
+
+/-- The condition on `D` for a larger upper curvature bound implies the one for a smaller
+bound. -/
+theorem mul_sqrt_lt_pi_of_le {κ κ' D : ℝ} (hκ : κ ≤ κ') (hD : 0 ≤ D)
+    (hπ : 0 < κ' → D * √κ' < Real.pi) : 0 < κ → D * √κ < Real.pi := fun h =>
+  (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hκ) hD).trans_lt (hπ (lt_of_lt_of_le h hκ))
+
+/-- The upper cosine inequality for a lower curvature bound holds for every smaller bound. -/
+theorem CosineUpper.mono {κ κ' : ℝ} (hU : CosineUpper M κ) (hκ : κ' ≤ κ) :
+    CosineUpper M κ' := fun x y p => by
+  have h := hU x y p
+  have hz := zeta_anti_curvature hκ (dist_nonneg (x := x) (y := p))
+  nlinarith [sq_nonneg (dist x y)]
+
+/-- The lower cosine inequality for an upper curvature bound holds for every larger bound. -/
+theorem CosineLower.mono {κ κ' : ℝ} (hL : CosineLower M κ) (hκ : κ ≤ κ') :
+    CosineLower M κ' := fun x y p D hD hπ => by
+  have hD0 := bound_nonneg hD
+  have h := hL x y p D hD (mul_sqrt_lt_pi_of_le hκ hD0 hπ)
+  have hd := delta_anti_curvature hκ hD0 hπ
+  nlinarith [sq_nonneg (dist x y)]
+
+/-- The Hessian bound with any constants `β ≤ δ_D` and `ξ ≥ ζ_D` in place of `δ_D` and `ζ_D`. -/
+theorem HessianBound.of_le_of_le {κmin κmax : ℝ} (hH : HessianBound M κmin κmax) (x y p : M)
+    {D ξ β : ℝ} (hD : ∀ t ∈ Set.Icc (0 : ℝ) 1, dist p (geodesic x y t) ≤ D)
+    (hπ : 0 < κmax → D * √κmax < Real.pi) (hξ : zeta κmin D ≤ ξ) (hβ : β ≤ delta κmax D) :
+    ‖transport y x (logMap y p) - logMap x p + ((ξ + β) / 2) • logMap x y‖ ≤
+      (ξ - β) / 2 * dist x y := by
+  have h := hH x y p D hD hπ
+  have h1 : transport y x (logMap y p) - logMap x p + ((ξ + β) / 2) • logMap x y =
+      (transport y x (logMap y p) - logMap x p +
+        ((zeta κmin D + delta κmax D) / 2) • logMap x y) +
+          ((ξ - zeta κmin D - (delta κmax D - β)) / 2) • logMap x y := by
+    module
+  rw [h1]
+  refine (norm_add_le _ _).trans ?_
+  rw [norm_smul, Real.norm_eq_abs, norm_logMap]
+  have h2 : |(ξ - zeta κmin D - (delta κmax D - β)) / 2| ≤
+      (ξ - zeta κmin D + (delta κmax D - β)) / 2 := by
+    rw [abs_le]
+    constructor <;> linarith
+  nlinarith [mul_le_mul_of_nonneg_right h2 (dist_nonneg (x := x) (y := y))]
+
+/-- The Hessian bound for curvature in an interval holds for every larger interval. -/
+theorem HessianBound.mono {κmin κmax κmin' κmax' : ℝ} (hH : HessianBound M κmin κmax)
+    (hmin : κmin' ≤ κmin) (hmax : κmax ≤ κmax') : HessianBound M κmin' κmax' :=
+  fun x y p D hD hπ => by
+    have hD0 := bound_nonneg hD
+    exact hH.of_le_of_le x y p hD (mul_sqrt_lt_pi_of_le hmax hD0 hπ)
+      (zeta_anti_curvature hmin hD0) (delta_anti_curvature hmax hD0 hπ)
+
+/-- Curvature bounds for an interval hold for every larger interval. -/
+theorem CurvatureBounds.mono {κmin κmax κmin' κmax' : ℝ} (h : CurvatureBounds M κmin κmax)
+    (hmin : κmin' ≤ κmin) (hmax : κmax ≤ κmax') : CurvatureBounds M κmin' κmax' :=
+  ⟨h.1.mono hmin, h.2.1.mono hmax, h.2.2.mono hmin hmax⟩
+
 end Lemmata.Riemannian
