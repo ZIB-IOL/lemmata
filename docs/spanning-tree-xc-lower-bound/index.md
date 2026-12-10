@@ -6,12 +6,13 @@ title: Superquadratic extension complexity of the spanning tree polytope
 ```
 
 :::{note}
-This entry formalizes the main results of the accompanying manuscript *A Superquadratic Lower
-Bound on the Extension Complexity of the Spanning Tree Polytope* by Nico Pelleriti and Sebastian
-Pokutta: the lower bound on the extension complexity of the spanning tree polytope, the uniform
-cap on positive rectangles of the subtour slack matrix, and the lower bound on the nonnegative rank
-of the full slack matrix. The manuscript has been submitted to arXiv; its arXiv identifier will be
-added here once it is available.
+This entry formalizes results of the paper *A Superquadratic Lower Bound on the Extension
+Complexity of the Spanning Tree Polytope* by Nico Pelleriti and Sebastian Pokutta
+[@pelleriti2026superquadratic]: the extension-complexity lower bound (Theorem 1.1), the
+uniform cap on positive rectangles of the subtour slack matrix (Theorem 4.1), the
+nonnegative-rank lower bound for the full slack matrix (Corollary 5.1), and the sharp
+order of the self-scaled bound for the subtour slack matrix (Proposition 6.1).
+The numbering follows the arXiv version.
 :::
 
 The spanning tree polytope of the complete graph $K_n$ is described by the subtour inequalities
