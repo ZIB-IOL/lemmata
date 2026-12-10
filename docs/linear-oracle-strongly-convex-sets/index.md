@@ -611,8 +611,8 @@ fits. A numerical illustration on a finite range, not part of the formalization.
 
 ## Uniformly convex sets
 
-Both bounds extend to $(\alpha,q)$-uniformly convex sets with $q\ge2$ ([](#def-frank-wolfe-core-uc)),
-which for $q=2$ are the $2\alpha$-strongly convex sets. On such sets Frank–Wolfe with short steps
+Both bounds extend to convex $(\alpha,q)$-uniformly convex sets with $q\ge2$
+([](#def-frank-wolfe-core-uc)), which for $q=2$ are the $2\alpha$-strongly convex sets. On such sets Frank–Wolfe with short steps
 has error $O(T^{-q/(q-1)})$ for strongly convex objectives
 ([](#thm-frank-wolfe-uniformly-convex-sets-heb-rate), @kerdreux2021projection), and this order is
 attained on planar $\ell_q$-balls ([](#thm-sharp-frank-wolfe-rates-sharp-heb)). The optimal rate
@@ -753,7 +753,7 @@ $$
 This is the case $q=2$ of [](#thm-linear-oracle-strongly-convex-sets-uc-lower) with $\alpha/2$ as
 uniform convexity constant. It improves the first term $D^2/(T+1)^2$ of
 [](#thm-linear-oracle-strongly-convex-sets-lower) to order $D^2/(T+1)$: for
-$\alpha D\le(T+1)^{-3/2}$ every method has error of order $LD^2/T$ after $T$ calls.
+$\alpha D\le(T+1)^{-3/2}$ every method has error at least of order $LD^2/(T+1)$ after $T$ calls.
 
 (sec-linear-oracle-strongly-convex-sets-coverage)=
 ## Coverage
