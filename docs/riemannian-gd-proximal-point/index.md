@@ -16,7 +16,8 @@ minimizer), Proposition 2 (the rates that follow), Theorem 3 (the step size $1/(
 the radius $\sqrt{3/2}\, R$) and Theorem 4 (the subgradient method). For the proximal point
 method: Proposition 6 (the exact method never moves away from a minimizer) and Theorem 7 (the
 inexact method), both for minimization and for saddle point problems on a product of two
-spaces, and Theorem 7 also for variational inequalities. The
+spaces, and Theorem 7 also for variational inequalities. For the Moreau envelope: Theorem 11
+(smoothness) and, for nonpositive curvature, Lemma 10 and Proposition 18 (its gradient). The
 $O$-notation of the paper is replaced by explicit bounds. The entry builds on
 [Riemannian optimization: the core](../riemannian-optimization-core/index.md). The manifolds of
 the paper are replaced by geodesic spaces that satisfy the cosine inequalities; that the
@@ -110,6 +111,10 @@ $d(z_{t+1}, z^\ast)^2 \le 2 R^2$ have the inner product
 $\langle v_{t+1}, \operatorname{Log}_{z_{t+1}}(z^\ast) \rangle$ where its negative is meant:
 g-convexity gives
 $f(x_{t+1}) - f(x^\ast) \le -\langle v_{t+1}, \operatorname{Log}_{x_{t+1}}(x^\ast) \rangle$.
+
+**Proof of Theorem 11.** In the line of the display that is marked 3, the inner product
+$\langle \operatorname{Log}_x(\operatorname{prox}(x)), \operatorname{Log}_x(y) \rangle$ lacks
+the factor $1/\eta$, which the cosine inequality gives and the next line uses.
 
 **Remark 12.** The display has the factor $-\eta + L \eta^2$. It should be
 $-\eta + L \eta^2/2$, which is negative exactly for $\eta \lt 2/L$, as the remark says.
@@ -953,6 +958,125 @@ radius $5R/\sqrt2$ around $x^\ast$ and $y^\ast$ lies in the ball of radius $5R$ 
 and contains the ball of radius $\sqrt2 R$, in which the iterates lie; for this set
 $\rho = 5R$, and the bound is less than $39 R^2/(\eta N)$.
 
+## The Moreau envelope
+
+The value of the proximal problem, as a function of the point, is the Moreau envelope of $f$.
+The proximal point method is gradient descent on it, so its smoothness explains why the method
+works for every $\eta$.
+
+```{prf:definition} Moreau envelope
+:label: def-riemannian-gd-proximal-point-moreau-envelope
+:nonumber:
+
+The *Moreau envelope* of $f$ on $X$ with the parameter $\eta \gt 0$ is
+
+$$
+M(x) = \inf_{z \in X} \Bigl\{ f(z) + \frac{1}{2\eta}\, d(z, x)^2 \Bigr\} .
+$$
+```
+
+```{prf:proposition} The value of the Moreau envelope
+:label: prop-riemannian-gd-proximal-point-moreau-value
+:nonumber:
+
+If $p$ is a proximal point of $x$, then $M(x) = f(p) + \tfrac{1}{2\eta} d(p, x)^2$.
+```
+
+In Lean the infimum of a set of real numbers that is empty or not bounded below is $0$ by
+convention. The statements below are about points that have a proximal point, where the infimum
+is attained.
+
+```{prf:theorem} The Moreau envelope is smooth
+:label: thm-riemannian-gd-proximal-point-moreau-smooth
+:enumerator: 11
+
+Let $M$ satisfy the upper cosine inequality for $\kappa_{\min}$. Let $p$ be a proximal point
+of $x$ and $q$ a proximal point of $y$. Then
+
+$$
+M(y) \le M(x) + \Bigl\langle -\frac1\eta \log_x p, \log_x y \Bigr\rangle
+  + \frac{\zeta_{d(x, p)}}{2\eta}\, d(x, y)^2 .
+$$
+```
+
+```{prf:theorem} The Moreau envelope is smooth on a set
+:label: thm-riemannian-gd-proximal-point-moreau-smooth-on
+:enumerator: 11
+
+Let $M$ satisfy the upper cosine inequality for $\kappa_{\min}$. Let every point $x$ of a set
+$X'$ have the proximal point $\operatorname{prox}(x)$, with
+$d(x, \operatorname{prox}(x)) \le D$. Then the Moreau envelope is $(\zeta_D/\eta)$-smooth on
+$X'$ with the gradient $g(x) = -\tfrac1\eta \log_x \operatorname{prox}(x)$.
+```
+
+The point $p$ is feasible for the proximal problem of $y$, so
+$M(y) \le f(p) + \tfrac{1}{2\eta} d(p, y)^2 = M(x) + \tfrac{1}{2\eta} (d(p, y)^2 - d(p, x)^2)$,
+and the upper cosine inequality at $x$ for the points $y$ and $p$ bounds the difference of
+the squared distances. Only the upper cosine inequality is used, so the theorem holds in
+positive curvature, where the envelope need not be g-convex (Remark 16 of the paper); for
+$\kappa_{\min} \ge 0$ the envelope is $(1/\eta)$-smooth. If $X$ has diameter $D$ and every
+point of $X$ has a proximal point, the second form applies with $X' = X$, because proximal
+points lie in $X$.
+
+The field $g$ in the theorem is the gradient of the envelope. The paper states this for
+uniquely geodesic manifolds (Lemma 10) and derives it from a Riemannian version of Danskin's
+theorem. This entry has no derivatives. For nonpositive curvature it proves that the envelope
+agrees with its first-order model at $x$, with the vector $g(x)$, up to a multiple of
+$d(x, y)^2$, and that $g$ is Lipschitz.
+
+```{prf:proposition} The gradient of the Moreau envelope is Lipschitz
+:label: prop-riemannian-gd-proximal-point-moreau-grad-lipschitz
+:enumerator: 18
+
+Let $M$ satisfy the upper cosine inequality for $\kappa_{\min}$, the lower cosine inequality
+for some $\kappa_{\max} \le 0$ and the Hessian bound for $[\kappa_{\min}, \kappa_{\max}]$. Let
+$X$ be geodesically convex and $f$ geodesically convex on $X$. Let $p$ and $q$ be proximal
+points of $x$ and $y$, and let $d(x, q) \le D$ and $d(y, q) \le D$. Then
+
+$$
+\Bigl\| \frac1\eta \log_x p - \Gamma_y^x \Bigl( \frac1\eta \log_y q \Bigr) \Bigr\|
+  \le \frac{1 + \zeta_D}{\eta}\, d(x, y) .
+$$
+```
+
+```{prf:lemma} The gradient of the Moreau envelope
+:label: lem-riemannian-gd-proximal-point-moreau-gradient
+:enumerator: 10
+
+In the same situation, let also $d(x, p) \le D$. Then
+
+$$
+\Bigl| M(y) - M(x) - \Bigl\langle -\frac1\eta \log_x p, \log_x y \Bigr\rangle \Bigr|
+  \le \frac{3 \zeta_D + 2}{2 \eta}\, d(x, y)^2 .
+$$
+```
+
+For the proposition, the vector $\log_x p - \Gamma_y^x \log_y q$ is the sum of
+$\log_x p - \log_x q$ and $\log_x q - \Gamma_y^x \log_y q$. The first has norm at most
+$d(p, q) \le d(x, y)$, because the logarithm and the proximal map do not increase distances for
+$\kappa_{\max} \le 0$, and the second has norm at most $\zeta_D\, d(x, y)$ by the Hessian bound
+([core](../riemannian-optimization-core/index.md)). For the lemma, the upper bound is
+Theorem 11. Theorem 11 with the roles of $x$ and $y$ exchanged gives
+$M(x) \le M(y) + \langle g(y), \log_y x \rangle + \tfrac{\zeta_D}{2\eta} d(x, y)^2$, the transport
+turns $\langle g(y), \log_y x \rangle$ into $-\langle \Gamma_y^x g(y), \log_x y \rangle$, and the
+proposition replaces $\Gamma_y^x g(y)$ by $g(x)$ at the cost
+$\tfrac{1 + \zeta_D}{\eta} d(x, y)^2$.
+
+```{prf:proposition} The proximal point method is gradient descent on the envelope
+:label: prop-riemannian-gd-proximal-point-moreau-proximal-gd
+:nonumber:
+
+Let $\eta \ne 0$, and let $\operatorname{prox}$ be any map from $M$ to $M$. A sequence
+$z_0, z_1, \dots$ is a run of gradient descent with step size $\eta$ for the field
+$g(x) = -\tfrac1\eta \log_x \operatorname{prox}(x)$ if and only if
+$z_{t+1} = \operatorname{prox}(z_t)$ for all $t$.
+```
+
+With the step size $\eta$ and the smoothness constant $\zeta_D/\eta$ the product $L \eta$ is
+$\zeta_D$, which is less than $2$ only for small $D$. So the theorem on gradient descent of
+this entry applies to the envelope only then, and the results on the proximal point method are
+proved directly above.
+
 :::{admonition} Stronger than the paper
 :class: tip
 
@@ -1036,6 +1160,13 @@ $\rho = 5R$, and the bound is less than $39 R^2/(\eta N)$.
   problems the conclusion of Theorem 7 is the bound for the gap against the saddle point, and
   the $\varepsilon$-saddle point property is proved for $\kappa_{\max} \le 0$ only; see the
   errata.
+- *The Moreau envelope.* The envelope is an infimum over $X$, and the statements assume
+  proximal points at the points involved. The paper proves Lemma 10, the formula for the
+  gradient, on uniquely geodesic manifolds from a Riemannian version of Danskin's theorem (its
+  Proposition 31), which is not formalized. Here the lemma is proved for
+  $\kappa_{\max} \le 0$ only, as a two-sided bound with an explicit constant. In Proposition 18
+  the paper writes the constant as $\zeta$ without a distance; here it is $\zeta_D$ for
+  $D \ge d(x, q), d(y, q)$.
 - *Additions.* The proposition on monotone distances
   ([](#prop-riemannian-gd-proximal-point-fejer)), the rate of the exact proximal point method
   ([](#prop-riemannian-gd-proximal-point-rppa-rate)), the bound against a comparator
@@ -1047,15 +1178,18 @@ $\rho = 5R$, and the bound is less than $39 R^2/(\eta N)$.
 ## Coverage
 
 Covered: the results of the paper on gradient descent (Theorem 1, Proposition 2, Theorem 3,
-Theorem 4, and Remark 12 through the descent of a gradient step), and on the proximal point
+Theorem 4, and Remark 12 through the descent of a gradient step); on the proximal point
 method (Proposition 6, Theorem 7), for minimization and for saddle point problems, with
-Theorem 7 also in the form for variational inequalities. Of the auxiliary results of the
-paper, Proposition 20, Lemmas 17, 24, 25, 27 and 29, Corollaries 26 and 28 and Definition 15
-are in the [core](../riemannian-optimization-core/index.md), in the forms stated there;
-Lemma 21, Remark 22 and Lemma 23 are the comparison inequalities that the core takes as
-hypotheses. Not covered yet: the composite method (Proposition 5), the implementations of the
-inexact method (Propositions 8 and 9, Lemma 14), the Moreau envelope (Lemma 10, Theorem 11,
-Proposition 19), and the reduction of Remark 13.
+Theorem 7 also in the form for variational inequalities; and on the Moreau envelope
+(Theorem 11, and for nonpositive curvature Lemma 10 and Proposition 18). Of the auxiliary
+results of the paper, Proposition 20, Lemmas 17, 24, 25, 27 and 29, Corollaries 26 and 28 and
+Definition 15 are in the [core](../riemannian-optimization-core/index.md), in the forms stated
+there; Lemma 21, Remark 22 and Lemma 23 are the comparison inequalities that the core takes as
+hypotheses. Not covered: the composite method (Proposition 5) and the implementations of the
+inexact method (Propositions 8 and 9, Lemma 14), which are the subject of a later part;
+Lemma 10 in positive curvature and the version of Danskin's theorem behind it
+(Proposition 31); Proposition 19, which the paper obtains by differentiating the optimality
+condition; the examples of Remark 16 and Proposition 30; and the reduction of Remark 13.
 
 ## The formal statements at a glance
 
