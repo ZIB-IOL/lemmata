@@ -16,15 +16,18 @@ precision of Algorithm 1 for the inexact updates. For the min-max method RIODA i
 Lemma 8 (the reduction to online learning), Theorem 3 (the rates on constrained problems, for
 convex-concave and for strongly convex-concave functions, with the precision of Algorithm 2
 in a corrected form), and Proposition 9 and Theorem 5 (problems without constraints, where
-the points of the method stay in a ball around a saddle point). For exact updates it proves
-bounds with better constants. The entry builds on
+the points of the method stay in a ball around a saddle point). It covers the implementation
+of the updates by the composite method (Corollaries 2, 4 and 6), with stopping rules that need
+neither a bound on the gradients nor the distance to the saddle point. For exact updates it
+proves bounds with better constants. The entry builds on
 [Riemannian optimization: the core](../riemannian-optimization-core/index.md). The Hadamard
 manifolds of the paper are replaced by geodesic spaces that satisfy the comparison
 inequalities for an upper curvature bound that is nonpositive; for hyperbolic spaces these
 inequalities are proved in [Spaces of constant curvature](../constant-curvature-spaces/index.md),
 and Theorems 3 and 5 are also stated for them without a hypothesis on the geometry. The
-implementation of the updates is the subject of a later part. Numbers refer to the arXiv
-version.
+composite method is taken from
+[Convergence and trade-offs in Riemannian gradient descent and Riemannian proximal point](../riemannian-gd-proximal-point/index.md).
+Numbers refer to the arXiv version.
 :::
 
 :::{admonition} Errata
@@ -99,6 +102,41 @@ $\tfrac{3 A_1}{2 \eta T}$ is meant; the final $\tfrac{6 L R^2}{T}$ agrees with t
 strongly convex-concave functions the contraction of one round is printed with the factor
 $e^{-t\mu/(17L)}$; it is $e^{-\mu/(17L)}$.
 
+**Corollary 6.** The corollary says that the points of the composite method stay in
+$\bar B(x^\ast, 8R) \times \bar B(y^\ast, 8R)$. Its proof bounds the points of the runs for
+the losses by $d(x_t^\tau, x^\ast) \le (\tfrac{57}{16} + \tfrac{41}{8}) R$, which is
+$\tfrac{139}{16} R$ and more than $8R$. The claim holds: all points of the composite method are
+within $5R$ of the saddle point
+([](#cor-riemannian-implicit-optimism-rioda-composite-iterates)).
+
+**Proof of Corollary 6, the precision without $R$.** The precision that adapts to the
+distance is given as
+
+$$
+\varepsilon_t = L \min\Bigl\{ \frac18 ,\; \bigl( \Delta_t^{-1} ( 32
+  + 327\, d(x_t, \tilde x_t^\tau)^2\, |\kappa_{\min}| ) \bigr)^{-1} \Bigr\} ,
+$$
+
+and it is said to ensure $C_t^x + 5 \bar\epsilon_t \le \tfrac18$. This does not hold in
+general: for $\kappa_{\min} = 0$ and $\Delta_t = \tfrac14$ it gives
+$\bar\epsilon_t = \tfrac{1}{256}$, and for an exact played point
+$C_t^x = \tfrac{1}{252} (\tfrac{19}{2} + 4 \cdot 20) \approx 0.36$. This example is a
+computation and is not formalized. Compared with the precision of Algorithm 2 a factor of
+$16$ is missing in the denominator. The stopping rule $2^{-\tau} \le \varepsilon_t$ lacks the
+factor $L$ on its left side, and for $\mu \gt 0$ it is printed with $4L/\mu$ where
+$\mu/(16L)$ is meant. The bound $2^{-\tau} L\, d(x_t, \tilde x_t^\ast)^2$ for the gap, which
+the proof takes from display (39), does not follow from that display, because
+$e^{-1/2} \gt \tfrac12$; it follows from Corollaries 23 and 24
+([](#prop-riemannian-implicit-optimism-composite-prox-rate)). Formalized here: the stopping
+rule with the precision of Algorithm 2 and the distance to the played point in the place of
+$R$ ([](#thm-riemannian-implicit-optimism-rioda-unconstrained-composite)).
+
+**Proof of Corollary 6, the criterion with the gradient.** Step ③ of display (49) reads
+$d(x_t, \tilde x_t)^2 \le 2 (1 + \eta\varepsilon_t)\, d(x_t, \tilde x_t^\ast)^2$. The factor
+is $2 (1 + 2\eta\varepsilon_t)$, and with it the last display of the proof is an equality, so
+the criterion holds as stated
+([](#lem-riemannian-implicit-optimism-prox-gradient-criterion)).
+
 **Theorem 7.** The theorem is stated for every $\eta \gt 0$ and every $\mu \ge 0$. The proof
 bounds the term $-\tfrac{\mu}{2} d(x_{t+1}^\ast, u_t)^2$ by
 $-\tfrac{\mu}{4} d(x_{t+1}, u_t)^2 + \tfrac{\mu}{2} \bar\epsilon_t\, d(x_t, x_{t+1}^\ast)^2$ and
@@ -171,6 +209,23 @@ $\tfrac{23}{8}$ and not $\tfrac{41}{16}$ in the second bound of the proposition.
 bound holds, with the constant $\tfrac{33}{16}$, when the relative precision of the played
 points is at most $\tfrac1{16}$, as it is in Theorem 5
 ([](#prop-riemannian-implicit-optimism-rioda-distances)).
+
+**Proof of Proposition 22.** The value of $\alpha$ that minimizes the expression is
+$\min\{1, \mu/(2L)\}$; it is printed as $\max\{1, \mu/2L\}$. The number of iterations that the
+contraction factor gives is $T \ge \max\{\tfrac{4L}{\mu}, 2\} \log(\cdot)$; it is printed as
+$\max\{\tfrac{L}{4\mu}, 2\} \log(\cdot)$.
+
+**Corollary 24.** The corollary assumes the properties of $f$ and $g$ in the ball
+$X = \bar B(x^\ast, (1 + c)\, d(x, x^\ast))$ and takes the step $x^+$ as the minimizer over the
+whole manifold. As in Theorem 5, the hypotheses do not restrict $g$ outside the ball. On
+$M = \mathbb{R}$ let $f = 0$, $L = \mu = 1$, $x = 1$, $c = \tfrac{1}{10}$, and let
+$g(y) = \tfrac12 y^2$ for $|y| \le \tfrac{11}{10}$, $g(y) = \tfrac{1}{100}$ for
+$|y| \ge \tfrac65$, and $g$ linear in between. Then $x^\ast = 0$, the hypotheses hold, and
+$x^+ = \tfrac65$, so $d(x^+, x^\ast)^2 = \tfrac{36}{25}$ exceeds
+$\tfrac{L}{\mu} d(x, x^\ast)^2 = 1$. This example is a computation and is not formalized.
+Formalized here: the statement for a step over the set $X$
+([](#cor-riemannian-implicit-optimism-composite-nonexpansive)), which is how the proof of the
+corollary argues and how it is used.
 :::
 
 In online learning a learner plays a point $\tilde x_t$ in every round $t$ and then sees a loss
@@ -1074,6 +1129,411 @@ $\eta \le 1/L$. There are no error terms, the squared distance to a saddle point
 the factor $(1 + \mu\eta)^{-1}$ in every round, and the sum of the gaps telescopes for every
 comparator.
 
+## Implementing the updates
+
+An update of RIOD or of RIODA asks for a point of $X$ at which the value of a proximal problem
+is within $\varepsilon\, d(x, q)^2$ of its minimum, where $q$ is the exact proximal point. The
+paper computes such points with the composite method of @martinezrubio2024convergence, which
+is formalized in
+[Convergence and trade-offs in Riemannian gradient descent and Riemannian proximal point](../riemannian-gd-proximal-point/index.md).
+For a function $h$ that is $L$-smooth with the gradient $\tilde g$, and a function $\psi$, a
+*step of the composite method* for $h + \psi$ from $z \in X$ is a minimizer over $X$ of
+
+$$
+w \mapsto \langle \tilde g(z), \log_z w \rangle + \tfrac{L}{2}\, d(z, w)^2 + \psi(w) .
+$$
+
+A step uses one gradient of $h$. It is itself a minimization problem, for a function in which
+$h$ no longer occurs; that such a minimizer exists is not proved here.
+
+```{prf:corollary} The warm start of the composite method
+:label: cor-riemannian-implicit-optimism-composite-warm-start
+:enumerator: 23
+
+Let $h$ be g-convex and $L$-smooth on $X$, and let $z'$ be a step of the composite method for
+$F = h + \psi$ from $z \in X$. Then for every $w \in X$
+
+$$
+F(z') - F(w) \le \tfrac{L}{2}\, d(z, w)^2 .
+$$
+```
+
+```{prf:corollary} Distance to the minimizer after a composite step
+:label: cor-riemannian-implicit-optimism-composite-nonexpansive
+:enumerator: 24
+
+In the same situation let $X$ be geodesically convex, let $F$ be strongly geodesically convex
+on $X$ with modulus $\mu$, and let $x^\ast$ minimize $F$ over $X$. Then
+
+$$
+\mu\, d(z', x^\ast)^2 \le L\, d(z, x^\ast)^2 .
+$$
+
+In particular, for $0 \lt L \le \mu$ a step does not increase the distance to $x^\ast$.
+```
+
+```{prf:proof} of [](#cor-riemannian-implicit-optimism-composite-warm-start) and [](#cor-riemannian-implicit-optimism-composite-nonexpansive)
+:nonumber:
+
+By smoothness, $F(z')$ is bounded above by the value of the composite model at $z'$ plus
+$h(z)$. By minimality we can replace the model value by its value at $w$, and convexity bounds
+$h(z) + \langle \tilde g(z), \log_z w \rangle$ by $h(w)$. For the second assertion take $w = x^\ast$
+and use quadratic growth $F(z') - F(x^\ast) \ge (\mu/2) d(z', x^\ast)^2$.
+```
+
+```{prf:definition} The composite method for a proximal problem
+:label: def-riemannian-implicit-optimism-composite-prox-run
+:nonumber:
+
+A *run of the composite method for the proximal problem* of $x$ for $h$ is a sequence
+$z_0, z_1, \dots$ with $z_0 = x$ in which $z_{s+1}$ is a step of the composite method from
+$z_s$ for $h$ and $\psi = \tfrac{1}{2\eta} d(\cdot, x)^2$.
+```
+
+```{prf:proposition} The composite method for a proximal problem
+:label: prop-riemannian-implicit-optimism-composite-prox-rate
+:nonumber:
+
+Let $M$ satisfy the lower cosine inequality for $\kappa_{\max} \le 0$. Let $h$ be g-convex and
+$L$-smooth on $X$, $L \gt 0$, let $x \in X$, and let $q$ be the proximal point of $x$ for $h$.
+For a run $z_0, z_1, \dots$ of the composite method for this proximal problem and all $s$,
+the point $z_s$ lies in $X$,
+
+$$
+d(z_s, q)^2 \le (L\eta)^s\, d(x, q)^2 ,
+$$
+
+and with $H = h + \tfrac{1}{2\eta} d(\cdot, x)^2$ and
+$\theta = \min\{ \tfrac{1}{4 L \eta}, \tfrac12 \}$
+
+$$
+H(z_{s+1}) - H(q) \le \frac{L}{2}\, \min\bigl\{ (1 - \theta)^s ,\; (L\eta)^s \bigr\}\, d(x, q)^2 .
+$$
+```
+
+```{prf:proof} of [](#prop-riemannian-implicit-optimism-composite-prox-rate)
+:nonumber:
+
+For $\kappa_{\max} \le 0$ the function $H$ is strongly geodesically convex with modulus $1/\eta$,
+whatever the lower curvature bound is. Iterating the distance bound of Corollary 24 with
+$\mu = 1/\eta$ gives the first inequality. The first step from $x$ gives
+$H(z_1) - H(q) \le \tfrac{L}{2} d(x, q)^2$ by Corollary 23. From there the gap contracts by
+$1 - \theta$ per step, by Proposition 5 of @martinezrubio2024convergence in the
+[corrected form](../riemannian-gd-proximal-point/index.md#prop-riemannian-gd-proximal-point-composite-rate).
+The other bound follows by applying Corollary 23 at $z_s$ and using the distance estimate.
+```
+
+In contrast, gradient descent on all of $H$ would incur the geometric factor $\zeta$ in the
+smoothness constant.
+
+```{prf:lemma} A criterion with the gradient
+:label: lem-riemannian-implicit-optimism-prox-gradient-criterion
+:nonumber:
+
+Let $M$ satisfy the two cosine inequalities, with $\kappa_{\max} \le 0$. Let $h$ be g-convex on
+$X$ with the gradient $\tilde g$, let $q$ be the proximal point of $x$, and let
+$\varepsilon \ge 0$. If $a \in X$ and
+
+$$
+\bigl\| \tilde g(a) - \tfrac1\eta \log_a x \bigr\|^2
+  \le \frac{\varepsilon\, d(x, a)^2}{\eta + 2 \eta^2 \varepsilon} ,
+$$
+
+then $H(a) \le H(q) + \varepsilon\, d(x, q)^2$.
+```
+
+```{prf:proof} of [](#lem-riemannian-implicit-optimism-prox-gradient-criterion)
+:nonumber:
+
+Write $w = \tilde g(a) - \eta^{-1} \log_a x$ and $\gamma = H(a) - H(q)$. The strong convexity
+inequality at $a$ and Young's inequality give $\gamma \le (\eta/2) \|w\|^2$. Quadratic growth
+at $q$ gives $d(a,q)^2 \le 2\eta\gamma$. The hypothesis thus gives
+
+$$
+2(1 + 2\eta\varepsilon)\gamma \le \varepsilon\,d(x,a)^2
+ \le 2\varepsilon\,d(x,q)^2 + 4\eta\varepsilon\gamma .
+$$
+
+Subtracting the common term gives the claim.
+```
+
+This test is sufficient even with constraints; it evaluates the gradient of $H$ at the
+candidate and does not ask for its minimizer. The step-count tests below are different:
+they certify accuracy for the composite method without requiring the proximal gradient to
+vanish at a constrained minimizer.
+
+```{prf:corollary} Implementing RIOD
+:label: cor-riemannian-implicit-optimism-riod-implement
+:enumerator: 2
+
+Let $M$ satisfy the lower cosine inequality for $\kappa_{\max} \le 0$. Let the loss $\ell$ and
+the hint $\tilde\ell$ be g-convex and $L$-smooth on $X$, $L \gt 0$, let $x \in X$, and let
+$z_0, z_1, \dots$ and $z'_0, z'_1, \dots$ be runs of the composite method for the proximal
+problems of $x$ for $\tilde\ell$ and for $\ell$. Let $\varepsilon \gt 0$ and
+$\theta = \min\{ \tfrac{1}{4L\eta}, \tfrac12 \}$. If
+
+$$
+\theta\, \tau \ge \ln \frac{L}{2\varepsilon} \qquad\text{and}\qquad
+\theta\, \tau' \ge \ln \frac{L}{2\varepsilon} ,
+$$
+
+then the points $z_{\tau + 1}$ and $z'_{\tau' + 1}$, with the two exact proximal points, are a
+step of RIOD from $x$ with the precision $\varepsilon$.
+```
+
+Indeed, $(1-\theta)^\tau \le e^{-\theta\tau}$ in the proximal rate bound. Thus an update takes
+$\tau + 1$ steps with $\tau = \max\{0, \lceil \max\{4 L \eta, 2\} \ln \tfrac{L}{2\varepsilon}
+\rceil\}$, and every step uses one gradient. The lower curvature bound enters only through
+the precision $\varepsilon_t$, inside the logarithm.
+
+```{prf:definition} A round of RIODA with the composite method
+:label: def-riemannian-implicit-optimism-composite-round
+:nonumber:
+
+Let $\eta = 1/(4L)$. A *round of RIODA with the composite method* from $(x, y)$, with
+$\tau + 1$ steps, consists of runs $z^a$ and $z^b$ of the composite method for the proximal
+problems of $x$ for $f(\cdot, y)$ and of $y$ for $-f(x, \cdot)$, with the points
+$\tilde x = z^a_{\tau + 1}$ and $\tilde y = z^b_{\tau + 1}$; of runs $z^x$ and $z^y$ for the
+proximal problems of $x$ for $f(\cdot, \tilde y)$ and of $y$ for $-f(\tilde x, \cdot)$; and of
+the exact proximal points of these four problems.
+```
+
+```{prf:corollary} Implementing RIODA
+:label: cor-riemannian-implicit-optimism-rioda-implement
+:enumerator: 4
+
+Let $M$ and $N$ satisfy the lower cosine inequality for $\kappa_{\max} \le 0$. Let $f$ be
+strongly convex-concave on $X \times Y$ with modulus $\mu \ge 0$, with $L$-Lipschitz partial
+gradients, $L \gt 0$. For a round of RIODA with the composite method from
+$(x, y) \in X \times Y$ with $\tau + 1$ steps, the points $\tilde x$, $\tilde y$,
+$x^+ = z^x_{\tau+1}$ and $y^+ = z^y_{\tau+1}$ are a step of RIODA with $\eta = 1/(4L)$ and the
+precision $\varepsilon$, as soon as
+
+$$
+\frac{L}{2}\, 4^{-\tau} \le \varepsilon .
+$$
+```
+
+```{prf:lemma} The numbers of steps for the precisions of RIODA
+:label: lem-riemannian-implicit-optimism-rioda-precision-steps
+:nonumber:
+
+Let $L \gt 0$ and $\kappa_{\min} \le 0$. For $E \gt 0$ and $0 \lt \Delta \le 1$, the condition
+$\tfrac{L}{2} 4^{-\tau} \le \varepsilon(E, \Delta)$ holds as soon as
+
+$$
+4^{\tau} \ge \frac{1}{2\Delta} \Bigl( 40 + \frac{G^2}{L} \Bigl( E^{-1}
+  + \frac{12\, |\kappa_{\min}|}{L} \Bigr) \Bigr) ,
+$$
+
+and for $c \ge 1$ the condition $\tfrac{L}{2} 4^{-\tau} \le \varepsilon^{\mathrm u}(c)$ holds as
+soon as $4^{\tau} \ge 4 c\, ( 37 + 2385\, R^2 |\kappa_{\min}| )$. Call the right sides of
+these tests $B_{\mathrm c}(G)$ and $B_{\mathrm u}(R)$, respectively, holding the other parameters fixed.
+```
+
+With $\eta = 1/(4L)$ the proximal problems have $L\eta = \tfrac14$, so the gap is bounded by
+$\tfrac L2\,4^{-\tau} d(x,q)^2$ after $\tau+1$ steps. The number of steps is logarithmic in
+the right side of the test. This is a geometric upper bound on the gap, not a claim that the
+ratio of consecutive gaps is always at most $1/4$.
+
+```{prf:corollary} The points of the composite method stay near the saddle point
+:label: cor-riemannian-implicit-optimism-rioda-composite-iterates
+:enumerator: 6
+
+Let $M$ and $N$ satisfy the two cosine inequalities, with $\kappa_{\max} \le 0$. Let $f$ be
+strongly convex-concave on $X \times Y$ with modulus $\mu \ge 0$, with $L$-Lipschitz partial
+gradients, $L \gt 0$, and a saddle point $(x^\ast, y^\ast)$. Consider a round of RIODA with the
+composite method from $(x, y) \in X \times Y$ with $R \ge 0$ and
+$d(x, x^\ast)^2 + d(y, y^\ast)^2 \le 2 R^2$. Then for all $s$
+
+$$
+d(z^a_s, x^\ast) \le 4R , \quad d(z^b_s, y^\ast) \le 4R , \qquad
+d(z^x_s, x^\ast) \le 5R , \quad d(z^y_s, y^\ast) \le 5R .
+$$
+```
+
+The points of a run are at most as far from the exact proximal point as the starting point,
+by the proposition on the rate, and the exact proximal point is near the saddle point by the
+first lemma of the last section. This is the part of Corollary 6 of the paper that says that
+the points of the subroutine stay in a ball.
+
+The next results put the pieces together: the methods with all updates computed by the
+composite method. The numbers of steps are given by stopping rules that the method can check.
+They use the gradients of the hints at the played points, or the distances from the secondary
+points to the played points, in the place of the bounds $G$ and $R$, which the method does not
+need to know.
+
+```{prf:theorem} RIOD with the composite method
+:label: thm-riemannian-implicit-optimism-riod-composite
+:nonumber:
+
+In the situation of Theorem 1 let the losses $\ell_t$ also be $L$-smooth on $X$, $L \gt 0$. In
+round $t$ let $z^t$ and $z'^t$ be runs of the composite method for the proximal problems of
+$x_t$ for $\tilde\ell_t$ and for $\ell_t$, let $\tilde x_t = z^t_{\tau_t + 1}$ be played and
+$x_{t+1} = z'^t_{\tau_t + 1}$, where
+
+$$
+\theta\, \tau_t \ge \ln\Bigl( 4 L \eta\, \max\bigl\{ 4 ,\; (t + 2)^2 \bigl( 15 + 8\eta^2 L^2
+  + 2 \eta^2\, \|\tilde g_t(\tilde x_t)\|^2\, ( D^{-2} + 48\, |\kappa_{\min}| ) \bigr) \bigr\}
+  \Bigr)
+$$
+
+with $\theta = \min\{ \tfrac{1}{4L\eta}, \tfrac12 \}$. Then for every $u \in X$ and every $n$
+
+$$
+\sum_{t \lt n} \bigl( \ell_t(\tilde x_t) - \ell_t(u) \bigr)
+  \le \frac{3 D^2}{2\eta} + \eta \sum_{t \lt n} \|g_t(\tilde x_t) - \tilde g_t(\tilde x_t)\|^2 .
+$$
+```
+
+```{prf:theorem} RIODA with the composite method
+:label: thm-riemannian-implicit-optimism-rioda-composite
+:nonumber:
+
+In the situation of Theorem 3 for convex-concave functions, let every round be a round of
+RIODA with the composite method from $(x_t, y_t)$ with $\tau_t + 1$ steps, with
+$x_{t+1} = z^{x,t}_{\tau_t + 1}$ and $y_{t+1} = z^{y,t}_{\tau_t + 1}$, where
+
+$$
+4^{\tau_t} \ge \frac{(t + 2)^2}{2} \Bigl( 40 + \frac{G_t^2}{L} \Bigl( \frac{6}{\epsilon}
+  + \frac{12\, |\kappa_{\min}|}{L} \Bigr) \Bigr) , \qquad
+G_t = \max\bigl\{ \|\nabla_x f(\tilde x_t, y_t)\| ,\; \|\nabla_y f(x_t, \tilde y_t)\| \bigr\} .
+$$
+
+Then for all $t$
+
+$$
+(t + 1) \bigl( f(\bar x_t, y^\ast) - f(x^\ast, \bar y_t) \bigr) \le 4 L A_0 + \frac{\epsilon}{4} .
+$$
+```
+
+```{prf:theorem} RIODA without constraints, with the composite method
+:label: thm-riemannian-implicit-optimism-rioda-unconstrained-composite
+:nonumber:
+
+In the situation of Theorem 5 for convex-concave functions, let every round be a round of
+RIODA with the composite method from $(x_t, y_t)$ with $\tau_t + 1$ steps, with
+$x_{t+1} = z^{x,t}_{\tau_t + 1}$ and $y_{t+1} = z^{y,t}_{\tau_t + 1}$, where
+
+$$
+4^{\tau_t} \ge 8\, (t + 2)^2 \bigl( 37 + 2385\, \rho_t^2\, |\kappa_{\min}| \bigr) , \qquad
+\rho_t = \max\bigl\{ d(x_t, \tilde x_t) ,\; d(y_t, \tilde y_t) \bigr\} .
+$$
+
+Then all points of the runs for the hints are within $4R$ of the saddle point, all points of
+the runs for the losses within $5R$, and for all $t$
+
+$$
+(t + 1) \bigl( f(\bar x_t, y^\ast) - f(x^\ast, \bar y_t) \bigr) \le 4 L A_0 .
+$$
+```
+
+```{prf:theorem} Strongly convex-concave RIODA with the composite method
+:label: thm-riemannian-implicit-optimism-rioda-strongly-convex-composite
+:nonumber:
+
+In the situation of [](#thm-riemannian-implicit-optimism-rioda-strongly-convex), let the updates
+be composite rounds as above, and let $G_t$ be the maximum of the two hint gradient norms at
+the played points. Use $4^{\tau_t} \ge B_{\mathrm c}(G_t)$ with $E=\epsilon/4$ and
+$\Delta=\min\{(t+2)^{-2},\mu/(16L)\}$. Then, with $r=(1+\mu/(16L))^{-1}$ and $A_t$ the squared
+distance of the secondary points to the saddle point,
+
+$$
+A_t \le r^t A_0 + \frac{\epsilon}{8L}, \qquad
+f(\tilde x_t,y^\ast)-f(x^\ast,\tilde y_t) \le 2Lr^t A_0 + \frac{5\epsilon}{16} .
+$$
+
+The played gap is at most $\epsilon$ if $(t+1)\mu \ge 17L\ln(4LA_0/\epsilon)$.
+```
+
+```{prf:theorem} Strongly convex-concave RIODA without constraints, with the composite method
+:label: thm-riemannian-implicit-optimism-rioda-unconstrained-strongly-convex-composite
+:nonumber:
+
+In the situation of [](#thm-riemannian-implicit-optimism-rioda-unconstrained-strongly-convex), let
+the updates be composite rounds and use $4^{\tau_t} \ge B_{\mathrm u}(\rho_t)$ with $c=8L/\mu$,
+where $\rho_t$ is the maximum distance from a secondary point to its played point. The inner
+iterates for the hints stay within $4R$, and for the losses within $5R$, of the corresponding
+saddle point coordinates. For $r=(1+\mu/(16L))^{-1}$,
+
+$$
+A_t \le r^t A_0, \qquad f(\tilde x_t,y^\ast)-f(x^\ast,\tilde y_t) \le 2Lr^t A_0 .
+$$
+
+For $\epsilon\gt0$, the played gap is at most $\epsilon$ if $t\mu\ge17L\ln(2LA_0/\epsilon)$,
+or if $(t+1)\mu\ge17L\ln(2LR^2/\epsilon)$ and $\ln(2LR^2/\epsilon)\ge2\mu/L$.
+```
+
+For RIOD and constrained RIODA the bound $G$ in the precision is replaced by the corresponding
+hint gradient norm bound at the played points; the regret and rate proofs allow it to depend
+on the round. For unconstrained RIODA the played point is within $\tfrac14 d(x_t,\tilde x_t^\ast)$
+of the exact proximal point. Thus $d(x_t,\tilde x_t^\ast)^2 \le 2\rho_t^2$, which is enough to
+use $\rho_t$ in the precision in place of $R$. The next two results show that these tests are
+met after finitely many steps whenever the subroutine steps and exact proximal points exist.
+
+```{prf:lemma} A finite stopping budget for RIOD
+:label: lem-riemannian-implicit-optimism-riod-composite-stopping
+:nonumber:
+
+Let $z$ be a composite proximal run for a hint with $L$-Lipschitz gradient $\tilde g$, starting
+at $x \in X$, with $L, \eta \gt 0$. Let $D$ bound $d(a,x)$ for all $a \in X$. In the step-count
+test of [](#thm-riemannian-implicit-optimism-riod-composite), replace
+$\|\tilde g(z_{\tau+1})\|$ by $\|\tilde g(x)\| + LD$. The resulting right side is a constant
+in $\tau$, so the new test holds for some finite $\tau$. Whenever it holds, the original test holds.
+```
+
+All iterates of the composite run lie in $X$, and the Lipschitz bound on the transported
+gradient gives $\|\tilde g(z_s)\| \le \|\tilde g(x)\| + Ld(z_s,x)$. The right side of the
+test is nondecreasing in the gradient norm.
+
+```{prf:lemma} Finite stopping budgets for RIODA
+:label: lem-riemannian-implicit-optimism-rioda-composite-stopping
+:nonumber:
+
+Let $M$ and $N$ satisfy the lower cosine inequality for $\kappa_{\max}\le 0$, and let $f$ be
+convex-concave with $L$-Lipschitz partial gradients, $L \gt 0$. Start the two hint runs $z^a,z^b$
+from $(x,y)\in X\times Y$, with exact proximal points and $\eta=1/(4L)$. At a candidate step
+$\tau+1$, use the gradient bound $G_\tau$ and displacement $\rho_\tau$ defined as in the
+composite theorems, evaluated at $z^a_{\tau+1},z^b_{\tau+1}$. Write
+$G_0^{\mathrm{start}}=\max\{\|\nabla_x f(x,y)\|,\|\nabla_y f(x,y)\|\}$.
+For $E,\Delta\gt0$ and $c\ge1$, the test $B_{\mathrm c}(G_\tau)\le4^\tau$ holds whenever
+$B_{\mathrm c}(3G_0^{\mathrm{start}}/2)\le4^\tau$, and the test $B_{\mathrm u}(\rho_\tau)\le4^\tau$
+holds whenever $B_{\mathrm u}(G_0^{\mathrm{start}}/(2L))\le4^\tau$. Both sufficient budgets
+are finite and depend only on quantities at the start of the round.
+```
+
+```{prf:proof} of [](#lem-riemannian-implicit-optimism-rioda-composite-stopping)
+:nonumber:
+
+Consider one of the hints, with gradient $\tilde g$, starting point $x$ and proximal point $q$.
+Quadratic growth of its proximal objective at $q$ gives $d(x,q)^2/\eta \le h(x)-h(q)$.
+By convexity this is at most $\|\tilde g(x)\|d(x,q)$, hence $d(x,q) \le \eta\|\tilde g(x)\|$,
+also when $x=q$. The proximal rate gives $d(z_s,q)\le d(x,q)$, so
+$d(x,z_s)\le2\eta\|\tilde g(x)\|$. Lipschitzness of the gradient gives
+$\|\tilde g(z_s)\|\le(1+2L\eta)\|\tilde g(x)\|$. With $\eta=1/(4L)$, the two constants are
+$1/(2L)$ and $3/2$. Apply the bounds to each player and use monotonicity of the tests in the
+nonnegative variables $G$ and $\rho$. The powers $4^\tau$ are unbounded.
+```
+
+Thus the adaptive rules can be checked as the hint runs progress, or given an explicit
+sufficient budget from the first hint gradients. Once the hint points are chosen, the loss
+runs use the same budget. Neither a global gradient bound nor a distance to the saddle
+point is used by these tests.
+
+```{prf:proposition} The gap and the gradient
+:label: prop-riemannian-implicit-optimism-gradient-gap
+:enumerator: 11
+
+Let $\phi$ be $L$-smooth with a gradient $g$ that is $L$-Lipschitz on the closed ball of radius
+$2 d(\bar x, x^\ast)$ around a point $x^\ast$ with $g(x^\ast) = 0$ that minimizes $\phi$ over
+the ball, $L \gt 0$. Let $x^+$ be the gradient step from $\bar x$ with the step size $1/L$,
+$\log_{\bar x} x^+ = -\tfrac1L g(\bar x)$. Then $x^+$ lies in the ball, and
+
+$$
+\frac{1}{2L}\, \|g(\bar x)\|^2 \le \phi(\bar x) - \phi(x^+) \le \phi(\bar x) - \phi(x^\ast) .
+$$
+```
+
 ## In hyperbolic space
 
 The results of this entry assume the comparison inequalities. For hyperbolic spaces they are
@@ -1159,6 +1619,16 @@ The two spaces may have different curvatures and dimensions.
   $6 L R^2/\epsilon$, and the bounds hold for every round, with $A_0 \le R^2$
   ([](#thm-riemannian-implicit-optimism-rioda-unconstrained-convex),
   [](#thm-riemannian-implicit-optimism-rioda-unconstrained-strongly-convex)).
+- **Corollaries 2, 4 and 6.** The numbers of steps of the composite method are explicit. For
+  RIODA the gap bound uses the geometric factor $1/4$, where display (39)
+  of the paper uses $e^{-1/2}$
+  ([](#prop-riemannian-implicit-optimism-composite-prox-rate),
+  [](#cor-riemannian-implicit-optimism-rioda-implement)).
+- **Corollary 6.** All points of the composite method are within $5R$ of the saddle point,
+  where the paper has $8R$ ([](#cor-riemannian-implicit-optimism-rioda-composite-iterates)).
+  The criterion with the gradient holds over every geodesically convex set and needs no
+  exponential map; the paper derives it for the problem without constraints
+  ([](#lem-riemannian-implicit-optimism-prox-gradient-criterion)).
 - **Theorem 7 with exact updates.** The dynamic regret with exact updates has
   $d(x_0, u_0)^2$ in place of $3 D^2$, $\tfrac{\eta}{2}$ in place of $\eta$ and
   $\tfrac{\mu}{2}$ in place of $\tfrac{\mu}{4}$, for every $\mu \ge 0$ and $\eta \gt 0$
@@ -1231,6 +1701,17 @@ The two spaces may have different curvatures and dimensions.
   $\bar\epsilon_t \le \tfrac1{16}$ are enough.
 - *Proposition 9.* The precision of the played points is a hypothesis, because the exact
   proximal points for the losses depend on the played points.
+- *Corollaries 2, 4 and 6.* The paper states numbers of gradient evaluations in $O$-notation,
+  for two subroutines. Here the composite method is covered, with explicit numbers of steps;
+  a step of the composite method is a relation, and that its minimizer exists is not proved.
+  The rate theorems for the composite implementations have the stopping rules of the
+  proofs of the paper as hypotheses on the numbers of steps $\tau_t$. The stopping
+  lemmas give finite sufficient budgets from the hint gradients at the secondary points,
+  under the same run assumptions. In a round of RIODA all four runs have the same number of steps.
+- *Corollaries 23 and 24, Proposition 11.* The steps are taken over the set $X$, and the
+  function $g$ of the composite method is an arbitrary real function for which the sum is
+  strongly geodesically convex. In Proposition 11 the gradient is $L$-Lipschitz and the
+  function is $L$-smooth on the ball; the paper uses both under the name of smoothness.
 :::
 
 ## Coverage
@@ -1242,13 +1723,20 @@ for convex-concave and for strongly convex-concave functions, with the precision
 algorithm for constrained problems in the corrected form; the bound against all comparators
 on bounded sets; Proposition 9 and Theorem 5 for problems without constraints, with the
 precision of the algorithm for this case; the method with exact updates; and Theorems 3 and
-5 for problems on two hyperbolic spaces. Of the auxiliary results, Propositions 10, 12, 14
-and 18, Facts 15 and 19 and Corollary 16 are in the
+5 for problems on two hyperbolic spaces. For the implementation: Corollaries 2, 4 and 6 for
+the composite method, with Corollaries 23 and 24, the criterion with the gradient from the
+proof of Corollary 6, and Theorems 1, 3 and 5 (including the strongly convex-concave rates)
+with adaptive composite updates and finite stopping budgets. Of the auxiliary results,
+Proposition 11 is here,
+Proposition 22 is in
+[Convergence and trade-offs in Riemannian gradient descent and Riemannian proximal point](../riemannian-gd-proximal-point/index.md),
+and Propositions 10, 12, 14 and 18, Facts 15 and 19 and Corollary 16 are in the
 [core](../riemannian-optimization-core/index.md), in the forms stated there.
 
-Not covered yet: the number of gradient evaluations that the updates need (Corollaries 2, 4
-and 6, with Propositions 11 and 22 to 24). Not covered: the existence of proximal points and
-of saddle points, and the experiments.
+Not covered: the implementation of the updates by projected gradient descent and by gradient
+descent in Corollaries 2, 4 and 6, which rests on a rate from another paper (Fact 21); the
+existence of proximal points, of the steps of the composite method and of saddle points; and
+the experiments.
 
 ## The formal statements at a glance
 

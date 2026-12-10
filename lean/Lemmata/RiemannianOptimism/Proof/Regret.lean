@@ -265,15 +265,17 @@ theorem riodConstant_add_le {η L κ D G γ : ℝ} (hη : 0 < η) (hκ : κ ≤ 
   nlinarith [mul_le_mul_of_nonneg_left h2 (by linarith : (0 : ℝ) ≤ ((t : ℝ) + 2) ^ 2),
     mul_nonneg (sub_nonneg.mpr hN) h4]
 
-/-- **The dynamic regret of RIOD** (Theorem 7 of the paper). -/
+/-- **The dynamic regret of RIOD** (Theorem 7 of the paper). The bound `G t` on the gradient of
+the hint at the played point may depend on the round. -/
 theorem riod_regret_aux {κmin κmax : ℝ} (hU : CosineUpper M κmin) (hL : CosineLower M κmax)
     (hH : HessianBound M κmin κmax) (hκmin : κmin ≤ 0) (hκ : κmax ≤ 0) {X : Set M}
     (hX : GConvexSet X) {D : ℝ} (hD0 : 0 < D) (hD : ∀ y ∈ X, ∀ z ∈ X, dist y z ≤ D)
-    {ℓ h : ℕ → M → ℝ} {g gh : ℕ → ∀ x, T x} {μ L G η : ℝ} (hη : 0 < η) (hμ : 0 ≤ μ)
-    (hμη : μ * η ≤ 1) (hℓ : ∀ t, StronglyGConvexOn X (ℓ t) (g t) μ)
+    {ℓ h : ℕ → M → ℝ} {g gh : ℕ → ∀ x, T x} {μ L η : ℝ} {G : ℕ → ℝ} (hη : 0 < η)
+    (hμ : 0 ≤ μ) (hμη : μ * η ≤ 1) (hℓ : ∀ t, StronglyGConvexOn X (ℓ t) (g t) μ)
     (hh : ∀ t, GConvexOn X (h t) (gh t)) (hlip : ∀ t, GLipschitzGradOn X (gh t) L)
-    {x q p a : ℕ → M} (hrun : IsRIODRun X ℓ h η (riodPrecision η L κmin D G) x q p a)
-    (hG : ∀ t, ‖gh t (a t)‖ ≤ G) {u : ℕ → M} (hu : ∀ t, u t ∈ X) (N : ℕ) :
+    {x q p a : ℕ → M}
+    (hrun : IsRIODRun X ℓ h η (fun t => riodPrecision η L κmin D (G t) t) x q p a)
+    (hG : ∀ t, ‖gh t (a t)‖ ≤ G t) {u : ℕ → M} (hu : ∀ t, u t ∈ X) (N : ℕ) :
     ∑ t ∈ range N, (ℓ t (a t) - ℓ t (u t)) +
         μ / 4 * ∑ t ∈ range N, dist (x (t + 1)) (u t) ^ 2 ≤
       (2 * D * ∑ t ∈ range (N - 1), dist (u t) (u (t + 1)) + 3 * D ^ 2) / (2 * η) +
@@ -294,7 +296,8 @@ theorem riod_regret_aux {κmin κmax : ℝ} (hU : CosineUpper M κmin) (hL : Cos
     have hΔ : 0 < (((t : ℝ) + 2) ^ 2)⁻¹ := by positivity
     have hΔ1 : (((t : ℝ) + 2) ^ 2)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hN
     have h1 := riod_step_norm_aux hU hL hH hκmin hκ hX hη hμ hμη (hℓ t) (hh t) (hlip t)
-      (hrun.2 t) (riodPrecision_nonneg hη t) (two_mul_riodPrecision_lt hη L κmin D G t) hΔ hΔ1
+      (hrun.2 t) (riodPrecision_nonneg hη t) (two_mul_riodPrecision_lt hη L κmin D (G t) t) hΔ
+      hΔ1
       (div_pos (pow_pos hD0 2) hη) (hu t)
       (riodConstant_add_le hη hκmin hD0 (norm_nonneg _) (hG t) t)
     have h2 : dist (x (t + 1)) (u t) ^ 2 ≤ D ^ 2 :=

@@ -517,14 +517,14 @@ theorem rioda_run_step {κmin κmax : ℝ} (hUM : CosineUpper M κmin) (hLM : Co
     (hHM : HessianBound M κmin κmax) (hUN : CosineUpper N κmin) (hLN : CosineLower N κmax)
     (hHN : HessianBound N κmin κmax) (hκmin : κmin ≤ 0) (hκ : κmax ≤ 0) {X : Set M}
     {Y : Set N} (hX : GConvexSet X) (hY : GConvexSet Y) {f : M → N → ℝ}
-    {gx : ∀ x : M, N → T x} {gy : M → ∀ y : N, S y} {μ L G : ℝ} (hL : 0 < L) (hμ : 0 ≤ μ)
-    (hμL : μ ≤ 4 * L) (hf : StronglyConvexConcaveOn X Y f gx gy μ)
+    {gx : ∀ x : M, N → T x} {gy : M → ∀ y : N, S y} {μ L : ℝ} {G : ℕ → ℝ} (hL : 0 < L)
+    (hμ : 0 ≤ μ) (hμL : μ ≤ 4 * L) (hf : StronglyConvexConcaveOn X Y f gx gy μ)
     (hlip : SaddleLipschitzOn X Y gx gy L) {E Δ : ℕ → ℝ} (hE : ∀ t, 0 < E t)
     (hΔ : ∀ t, 0 < Δ t) (hΔ1 : ∀ t, Δ t ≤ 1) {x : ℕ → M} {y : ℕ → N} {qx px : ℕ → M}
     {qy py : ℕ → N} {a : ℕ → M} {b : ℕ → N}
-    (hrun : IsRIODARun X Y f (1 / (4 * L)) (fun t => riodaPrecision L κmin G (E t) (Δ t)) x y
-      qx px qy py a b)
-    (hGx : ∀ t, ‖gx (a t) (y t)‖ ≤ G) (hGy : ∀ t, ‖gy (x t) (b t)‖ ≤ G) {u : M} {v : N}
+    (hrun : IsRIODARun X Y f (1 / (4 * L)) (fun t => riodaPrecision L κmin (G t) (E t) (Δ t))
+      x y qx px qy py a b)
+    (hGx : ∀ t, ‖gx (a t) (y t)‖ ≤ G t) (hGy : ∀ t, ‖gy (x t) (b t)‖ ≤ G t) {u : M} {v : N}
     (hu : u ∈ X) (hv : v ∈ Y) (t : ℕ) :
     f (a t) v - f u (b t) ≤
       2 * L * (dist (x t) u ^ 2 + dist (y t) v ^ 2 +
@@ -582,13 +582,15 @@ theorem rioda_convex_aux {κmin κmax : ℝ} (hUM : CosineUpper M κmin) (hLM : 
     (hHM : HessianBound M κmin κmax) (hUN : CosineUpper N κmin) (hLN : CosineLower N κmax)
     (hHN : HessianBound N κmin κmax) (hκmin : κmin ≤ 0) (hκ : κmax ≤ 0) {X : Set M}
     {Y : Set N} (hX : GConvexSet X) (hY : GConvexSet Y) {f : M → N → ℝ}
-    {gx : ∀ x : M, N → T x} {gy : M → ∀ y : N, S y} {L G ε₀ : ℝ} (hL : 0 < L) (hε₀ : 0 < ε₀)
-    (hf : StronglyConvexConcaveOn X Y f gx gy 0) (hlip : SaddleLipschitzOn X Y gx gy L)
-    {xs : M} {ys : N} (hs : IsSaddlePointOn X Y f xs ys) {x : ℕ → M} {y : ℕ → N}
-    {qx px : ℕ → M} {qy py : ℕ → N} {a : ℕ → M} {b : ℕ → N}
+    {gx : ∀ x : M, N → T x} {gy : M → ∀ y : N, S y} {L ε₀ : ℝ} {G : ℕ → ℝ} (hL : 0 < L)
+    (hε₀ : 0 < ε₀) (hf : StronglyConvexConcaveOn X Y f gx gy 0)
+    (hlip : SaddleLipschitzOn X Y gx gy L) {xs : M} {ys : N}
+    (hs : IsSaddlePointOn X Y f xs ys) {x : ℕ → M} {y : ℕ → N} {qx px : ℕ → M}
+    {qy py : ℕ → N} {a : ℕ → M} {b : ℕ → N}
     (hrun : IsRIODARun X Y f (1 / (4 * L))
-      (fun t => riodaPrecision L κmin G (ε₀ / 6) ((((t : ℝ) + 2) ^ 2)⁻¹)) x y qx px qy py a b)
-    (hGx : ∀ t, ‖gx (a t) (y t)‖ ≤ G) (hGy : ∀ t, ‖gy (x t) (b t)‖ ≤ G) :
+      (fun t => riodaPrecision L κmin (G t) (ε₀ / 6) ((((t : ℝ) + 2) ^ 2)⁻¹)) x y qx px qy py a
+      b)
+    (hGx : ∀ t, ‖gx (a t) (y t)‖ ≤ G t) (hGy : ∀ t, ‖gy (x t) (b t)‖ ≤ G t) :
     (∀ t, dist (x t) xs ^ 2 + dist (y t) ys ^ 2 ≤
         2 * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2) + ε₀ / (12 * L)) ∧
       ∀ t : ℕ, ((t : ℝ) + 1) * (f (geodesicAverage (fun _ => 1) a t) ys -
@@ -627,12 +629,13 @@ theorem rioda_duality_gap_aux {κmin κmax : ℝ} (hUM : CosineUpper M κmin)
     (hκ : κmax ≤ 0) {X : Set M} {Y : Set N} (hX : GConvexSet X) (hY : GConvexSet Y)
     {DX DY : ℝ} (hDX : ∀ u ∈ X, ∀ u' ∈ X, dist u u' ≤ DX)
     (hDY : ∀ v ∈ Y, ∀ v' ∈ Y, dist v v' ≤ DY) {f : M → N → ℝ} {gx : ∀ x : M, N → T x}
-    {gy : M → ∀ y : N, S y} {L G ε₀ : ℝ} (hL : 0 < L) (hε₀ : 0 < ε₀)
+    {gy : M → ∀ y : N, S y} {L ε₀ : ℝ} {G : ℕ → ℝ} (hL : 0 < L) (hε₀ : 0 < ε₀)
     (hf : StronglyConvexConcaveOn X Y f gx gy 0) (hlip : SaddleLipschitzOn X Y gx gy L)
     {x : ℕ → M} {y : ℕ → N} {qx px : ℕ → M} {qy py : ℕ → N} {a : ℕ → M} {b : ℕ → N}
     (hrun : IsRIODARun X Y f (1 / (4 * L))
-      (fun t => riodaPrecision L κmin G (ε₀ / 6) ((((t : ℝ) + 2) ^ 2)⁻¹)) x y qx px qy py a b)
-    (hGx : ∀ t, ‖gx (a t) (y t)‖ ≤ G) (hGy : ∀ t, ‖gy (x t) (b t)‖ ≤ G) (t : ℕ) :
+      (fun t => riodaPrecision L κmin (G t) (ε₀ / 6) ((((t : ℝ) + 2) ^ 2)⁻¹)) x y qx px qy py a
+      b)
+    (hGx : ∀ t, ‖gx (a t) (y t)‖ ≤ G t) (hGy : ∀ t, ‖gy (x t) (b t)‖ ≤ G t) (t : ℕ) :
     IsApproxSaddlePointOn X Y f ((4 * L * (DX ^ 2 + DY ^ 2) + ε₀ / 6) / ((t : ℝ) + 1))
       (geodesicAverage (fun _ => 1) a t) (geodesicAverage (fun _ => 1) b t) := by
   have hΔ : ∀ t : ℕ, (0 : ℝ) < (((t : ℝ) + 2) ^ 2)⁻¹ := fun t => by positivity
@@ -666,15 +669,15 @@ theorem rioda_stronglyConvex_aux {κmin κmax : ℝ} (hUM : CosineUpper M κmin)
     (hLM : CosineLower M κmax) (hHM : HessianBound M κmin κmax) (hUN : CosineUpper N κmin)
     (hLN : CosineLower N κmax) (hHN : HessianBound N κmin κmax) (hκmin : κmin ≤ 0)
     (hκ : κmax ≤ 0) {X : Set M} {Y : Set N} (hX : GConvexSet X) (hY : GConvexSet Y)
-    {f : M → N → ℝ} {gx : ∀ x : M, N → T x} {gy : M → ∀ y : N, S y} {μ L G ε₀ : ℝ}
-    (hμ : 0 < μ) (hμL : μ ≤ L) (hε₀ : 0 < ε₀) (hf : StronglyConvexConcaveOn X Y f gx gy μ)
-    (hlip : SaddleLipschitzOn X Y gx gy L) {xs : M} {ys : N}
-    (hs : IsSaddlePointOn X Y f xs ys) {x : ℕ → M} {y : ℕ → N} {qx px : ℕ → M}
-    {qy py : ℕ → N} {a : ℕ → M} {b : ℕ → N}
+    {f : M → N → ℝ} {gx : ∀ x : M, N → T x} {gy : M → ∀ y : N, S y} {μ L ε₀ : ℝ}
+    {G : ℕ → ℝ} (hμ : 0 < μ) (hμL : μ ≤ L) (hε₀ : 0 < ε₀)
+    (hf : StronglyConvexConcaveOn X Y f gx gy μ) (hlip : SaddleLipschitzOn X Y gx gy L)
+    {xs : M} {ys : N} (hs : IsSaddlePointOn X Y f xs ys) {x : ℕ → M} {y : ℕ → N}
+    {qx px : ℕ → M} {qy py : ℕ → N} {a : ℕ → M} {b : ℕ → N}
     (hrun : IsRIODARun X Y f (1 / (4 * L))
-      (fun t => riodaPrecision L κmin G (ε₀ / 4) (min ((((t : ℝ) + 2) ^ 2)⁻¹) (μ / (16 * L))))
-      x y qx px qy py a b)
-    (hGx : ∀ t, ‖gx (a t) (y t)‖ ≤ G) (hGy : ∀ t, ‖gy (x t) (b t)‖ ≤ G) :
+      (fun t => riodaPrecision L κmin (G t) (ε₀ / 4)
+        (min ((((t : ℝ) + 2) ^ 2)⁻¹) (μ / (16 * L)))) x y qx px qy py a b)
+    (hGx : ∀ t, ‖gx (a t) (y t)‖ ≤ G t) (hGy : ∀ t, ‖gy (x t) (b t)‖ ≤ G t) :
     (∀ t, dist (x t) xs ^ 2 + dist (y t) ys ^ 2 ≤
         ((1 + μ / (16 * L))⁻¹) ^ t * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2) + ε₀ / (8 * L)) ∧
       (∀ t, f (a t) ys - f xs (b t) ≤
