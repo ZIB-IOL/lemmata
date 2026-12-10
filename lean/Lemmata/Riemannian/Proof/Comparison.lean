@@ -223,6 +223,32 @@ theorem HessianBound.norm_transport_logMap_sub_le {κmin κmax : ℝ}
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith), norm_logMap]
   nlinarith
 
+/-- **The transported logarithm is Lipschitz**, for any curvature bounds, with the constant
+`max ζ_D (-δ_D)`. If `δ_D ≥ -ζ_D`, in particular if `δ_D ≥ 0`, the constant is `ζ_D`. -/
+theorem HessianBound.norm_transport_logMap_sub_le_max {κmin κmax : ℝ}
+    (hH : HessianBound M κmin κmax) (x y p : M) {D : ℝ}
+    (hD : ∀ t ∈ Set.Icc (0 : ℝ) 1, dist p (geodesic x y t) ≤ D)
+    (hπ : 0 < κmax → D * √κmax < Real.pi) :
+    ‖transport y x (logMap y p) - logMap x p‖ ≤
+      max (zeta κmin D) (-delta κmax D) * dist x y := by
+  have h := hH x y p D hD hπ
+  have h1 : transport y x (logMap y p) - logMap x p =
+      (transport y x (logMap y p) - logMap x p +
+        ((zeta κmin D + delta κmax D) / 2) • logMap x y) -
+          ((zeta κmin D + delta κmax D) / 2) • logMap x y := by
+    module
+  rw [h1]
+  refine (norm_sub_le _ _).trans ?_
+  rw [norm_smul, Real.norm_eq_abs, norm_logMap]
+  have h2 : (zeta κmin D - delta κmax D) / 2 + |(zeta κmin D + delta κmax D) / 2| ≤
+      max (zeta κmin D) (-delta κmax D) := by
+    rcases abs_cases ((zeta κmin D + delta κmax D) / 2) with ⟨he, _⟩ | ⟨he, _⟩
+    · rw [he]
+      exact le_max_of_le_left (by linarith)
+    · rw [he]
+      exact le_max_of_le_right (by linarith)
+  nlinarith [mul_le_mul_of_nonneg_right h2 (dist_nonneg (x := x) (y := y))]
+
 /-! ### Weaker curvature bounds -/
 
 /-- The condition on `D` for a larger upper curvature bound implies the one for a smaller

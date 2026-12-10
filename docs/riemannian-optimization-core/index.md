@@ -17,7 +17,8 @@ entry fixes this setting once, for the entries of the archive on Riemannian opti
 defines geodesic spaces with tangent spaces, the geometric constants $\zeta$ and $\delta$ and
 three comparison inequalities, and it proves the geometric lemmas that the analyses share. It
 then defines geodesically convex sets, geodesic convexity and smoothness of functions, proximal
-points and projections, and proves the facts of convex analysis that hold in this setting.
+points and projections, and proves the facts of convex analysis that hold in this setting. For
+min-max problems it defines the product of two geodesic spaces and saddle functions on it.
 
 What is assumed and what is proved has to be said precisely. Consider a Riemannian manifold in
 which every two points are joined by exactly one geodesic, this geodesic is a shortest path, and
@@ -567,11 +568,27 @@ $$
 $$
 ```
 
+```{prf:proposition} The transported logarithm is Lipschitz, for any curvature bounds
+:label: prop-riemannian-optimization-core-transport-logmap-lipschitz-general
+:nonumber:
+
+Let the Hessian bound hold for $[\kappa_{\min}, \kappa_{\max}]$, and let $D$ bound the distance
+from $p$ along the geodesic from $x$ to $y$, with $D \sqrt{\kappa_{\max}} \lt \pi$ if
+$\kappa_{\max} \gt 0$. Then
+
+$$
+\|\Gamma_y^x \log_y p - \log_x p\| \le \max\{\zeta_D, -\delta_D\}\, d(x, y) .
+$$
+```
+
 This is the Lipschitz continuity of the gradient of $\Phi_p$ with the constant $\zeta_D$. The
 first form follows from the Hessian bound by the triangle inequality, since $\delta_D = 1$. The
 second is Proposition 18 of @roux2025implicit; it follows from the first because for
 $\kappa_{\max} \le 0$ the distance from $p$ along a geodesic is at most its larger value at the
-ends ([](#prop-riemannian-optimization-core-sq-dist-geodesic)).
+ends ([](#prop-riemannian-optimization-core-sq-dist-geodesic)). The third form is the same
+triangle inequality without a sign condition: the constant is the largest absolute value of an
+eigenvalue of a Hessian between $\delta_D$ and $\zeta_D$, and it is $\zeta_D$ whenever
+$\delta_D \ge -\zeta_D$, in particular for $D \sqrt{\kappa_{\max}} \le \pi/2$.
 
 ## Sets and functions
 
@@ -1069,6 +1086,230 @@ rule, such as $\log_{x_t} x_{t+1} = -\eta\, g(x_t)$ for gradient descent. Such a
 exponential map, and it applies to every sequence that an implementation may produce. The
 proposition says that on a space with an exponential map the runs of explicit methods exist.
 
+## Products
+
+In a min-max problem $\min_x \max_y f(x, y)$ the two variables are points of two spaces $M$ and
+$N$, and the analyses treat the pair $z = (x, y)$ as one point of the product.
+
+```{prf:definition} The product metric
+:label: def-riemannian-optimization-core-product-metric
+:nonumber:
+
+The product of two metric spaces $M$ and $N$ consists of the pairs $(x, y)$ with $x \in M$ and
+$y \in N$, with the distance given by
+$d((x, y), (x', y'))^2 = d(x, x')^2 + d(y, y')^2$.
+```
+
+```{prf:definition} The tangent spaces of a product
+:label: def-riemannian-optimization-core-product-tangent
+:nonumber:
+
+The tangent space of the product at $z = (x, y)$ is $T_x M \times T_y N$ with the inner product
+$\langle (a, b), (a', b') \rangle = \langle a, a' \rangle + \langle b, b' \rangle$.
+```
+
+```{prf:definition} The product of two geodesic spaces
+:label: def-riemannian-optimization-core-product
+:nonumber:
+
+The product of two geodesic spaces is a geodesic space with the logarithm
+$\log_{(x, y)} (x', y') = (\log_x x', \log_y y')$, the geodesics
+$\gamma_{z z'}(t) = (\gamma_{x x'}(t), \gamma_{y y'}(t))$ and the transport
+$\Gamma_z^{z'} (a, b) = (\Gamma_x^{x'} a, \Gamma_y^{y'} b)$.
+```
+
+```{prf:definition} The exponential map of a product
+:label: def-riemannian-optimization-core-product-exp
+:nonumber:
+
+If both factors have an exponential map, so does the product:
+$\exp_{(x, y)} (a, b) = (\exp_x a, \exp_y b)$.
+```
+
+```{prf:definition} The product of two sets
+:label: def-riemannian-optimization-core-product-set
+:nonumber:
+
+For $X \subseteq M$ and $Y \subseteq N$, the set $X \times Y$ consists of the pairs $(x, y)$
+with $x \in X$ and $y \in Y$.
+```
+
+In Lean the product is a type of its own, `GProd M N`, a structure with the two components
+`fst` and `snd`, and its tangent spaces are `ProdTangent T S z`. It is not the type
+`WithLp 2 (M × N)` that Mathlib uses for products with this distance: for two inner product
+spaces that type is again an inner product space, hence already a geodesic space by the
+Euclidean instance, and two instances on one type must be avoided.
+
+```{prf:proposition} The components in a product
+:label: prop-riemannian-optimization-core-product-spec
+:nonumber:
+
+In the product of two geodesic spaces, for points $z = (x, y)$, $z' = (x', y')$ and tangent
+vectors at $z$: the squared distance $d(z, z')^2$ is $d(x, x')^2 + d(y, y')^2$, the inner
+product is the sum of the inner products of the components, and the components of
+$\log_z z'$, $\gamma_{z z'}(t)$ and $\Gamma_z^{z'} a$ are those of the definition.
+```
+
+```{prf:theorem} Curvature bounds of a product
+:label: thm-riemannian-optimization-core-product-curvature
+:nonumber:
+
+If two geodesic spaces satisfy the upper cosine inequality for $\kappa_{\min}$, so does their
+product. The same holds for the lower cosine inequality for $\kappa_{\max}$ and for the Hessian
+bound for $[\kappa_{\min}, \kappa_{\max}]$. So the product of two spaces with curvature in
+$[\kappa_{\min}, \kappa_{\max}]$ has curvature in $[\kappa_{\min}, \kappa_{\max}]$.
+```
+
+The eight laws hold in each component. For the cosine inequalities, add the inequalities of the
+two factors: the distances $d(x, p_1)$ and $d(y, p_2)$ of the components are at most the
+distance $d(z, p)$ in the product, $\zeta$ is increasing and $\delta$ is decreasing in the
+distance, and a bound $D$ for the distance from $p$ along a geodesic of the product bounds the
+distances in both components. For the Hessian bound, the vector on the left is the pair of the
+vectors of the factors, so its squared norm is the sum of two squared norms, each at most
+$\tfrac14 (\zeta_D - \delta_D)^2$ times the squared distance of the components. If the factors
+have different bounds, the weaker ones hold for both
+([](#prop-riemannian-optimization-core-curvature-bounds-mono)). As a Riemannian manifold the
+product has planes of curvature zero, spanned by one vector of each factor. This is consistent:
+the constant $\zeta$ depends only on $\min\{\kappa_{\min}, 0\}$ and $\delta$ only on
+$\max\{\kappa_{\max}, 0\}$.
+
+```{prf:proposition} Sets and averages in a product
+:label: prop-riemannian-optimization-core-product-sets
+:nonumber:
+
+The product of two geodesically convex sets is geodesically convex. The components of a
+geodesic average of points of the product are the geodesic averages of the components, for the
+same weights.
+```
+
+## Saddle functions
+
+Let $f \colon M \times N \to \mathbb{R}$, to be minimized in the first variable over
+$X \subseteq M$ and maximized in the second over $Y \subseteq N$.
+
+```{prf:definition} Saddle point
+:label: def-riemannian-optimization-core-saddle-point
+:nonumber:
+
+A pair $(x^\ast, y^\ast)$ with $x^\ast \in X$ and $y^\ast \in Y$ is a *saddle point* of $f$ on
+$X \times Y$ if $f(x^\ast, y) \le f(x^\ast, y^\ast) \le f(x, y^\ast)$ for all $x \in X$ and
+$y \in Y$.
+```
+
+```{prf:definition} Approximate saddle point
+:label: def-riemannian-optimization-core-approx-saddle-point
+:nonumber:
+
+A pair $(x, y)$ with $x \in X$ and $y \in Y$ is an *$\varepsilon$-saddle point* of $f$ on
+$X \times Y$ if $f(x, b) - f(a, y) \le \varepsilon$ for all $a \in X$ and $b \in Y$.
+```
+
+```{prf:definition} Convex-concave function
+:label: def-riemannian-optimization-core-convex-concave
+:nonumber:
+
+The function $f$ is *convex-concave* on $X \times Y$ if $f(\cdot, y)$ is geodesically convex on
+$X$ for every $y \in Y$, and $-f(x, \cdot)$ is geodesically convex on $Y$ for every $x \in X$.
+```
+
+```{prf:definition} Saddle subgradient
+:label: def-riemannian-optimization-core-saddle-subgradient
+:nonumber:
+
+A tangent vector $w = (w_1, w_2)$ of the product at $z = (x, y)$ is a *saddle subgradient with
+modulus $\mu$* of $f$ on $X \times Y$ if $w_1$ is a subgradient with modulus $\mu$ of
+$f(\cdot, y)$ at $x$ on $X$, and $w_2$ is a subgradient with modulus $\mu$ of $-f(x, \cdot)$ at
+$y$ on $Y$.
+```
+
+```{prf:definition} Saddle proximal point
+:label: def-riemannian-optimization-core-saddle-proximal-point
+:nonumber:
+
+Let $\eta \gt 0$. A pair $p = (p_1, p_2)$ is a *saddle proximal point* of $z = (x, y)$ if $p_1$
+is a proximal point of $x$ for $f(\cdot, p_2)$ on $X$, and $p_2$ is a proximal point of $y$ for
+$-f(p_1, \cdot)$ on $Y$.
+```
+
+For a differentiable function the saddle subgradient is $(\nabla_x f, -\nabla_y f)$, the
+operator whose zeros are the saddle points; a method for a saddle point problem is a method for
+this operator on the product. By the definitions, a saddle proximal point of $(x, y)$ is the
+same as a saddle point on $X \times Y$ of the function
+$f(a, b) + \tfrac{1}{2\eta} d(a, x)^2 - \tfrac{1}{2\eta} d(b, y)^2$ of $(a, b)$; the papers
+define the proximal operator of a min-max problem through the min-max problem for this
+function.
+
+```{prf:proposition} Saddle points and approximate saddle points
+:label: prop-riemannian-optimization-core-saddle-point-iff
+:nonumber:
+
+A pair is a saddle point of $f$ on $X \times Y$ if and only if it is a $0$-saddle point.
+```
+
+```{prf:proposition} The gap inequality
+:label: prop-riemannian-optimization-core-saddle-gap
+:nonumber:
+
+Let $w$ be a saddle subgradient with modulus $\mu$ of $f$ at $z = (x, y)$, and let
+$c = (a, b)$ with $a \in X$ and $b \in Y$. Then
+
+$$
+f(x, b) - f(a, y) + \frac{\mu}{2}\, d(z, c)^2 \le \langle -w, \log_z c \rangle .
+$$
+```
+
+The two subgradient inequalities, for $f(\cdot, y)$ at the point $a$ and for $-f(x, \cdot)$ at
+the point $b$, add up to the claim; the terms $f(x, y)$ cancel. For $c$ a saddle point the left
+side is at least $\tfrac{\mu}{2} d(z, c)^2$. This is the inequality
+$\mu\, d(z, z^\ast)^2 \le \langle -v(z), \log_z z^\ast \rangle$ that the analyses of min-max
+methods start from, here with the gap on the left and for every comparator.
+
+```{prf:proposition} A saddle proximal point is not farther than a saddle point
+:label: prop-riemannian-optimization-core-saddle-prox-fejer
+:nonumber:
+
+Let $p$ be a saddle proximal point of $z$, and let $z^\ast$ be a saddle point of $f$ on
+$X \times Y$. Then $d(p, z) \le d(z^\ast, z)$.
+```
+
+```{prf:proposition} The optimality condition of a saddle proximal point
+:label: prop-riemannian-optimization-core-saddle-prox-optimality
+:nonumber:
+
+Let both factors satisfy an upper cosine inequality, let $X$ and $Y$ be geodesically convex and
+$f$ convex-concave on $X \times Y$, and let $p$ be a saddle proximal point of $z$. Then
+$\tfrac1\eta \log_p z$ is a saddle subgradient of $f$ at $p$, and
+$\langle \log_p z, \log_p z^\ast \rangle \le 0$ for every saddle point $z^\ast$ of $f$ on
+$X \times Y$.
+```
+
+The first is Lemma 29 of @martinezrubio2024convergence for min-max problems, and Lemma 37 of
+@martinezrubio2025accelerated. It needs no geometry: add the two minimality properties of $p$,
+evaluated at the components of $z^\ast$, and use the two inequalities of the saddle point. The
+second is the optimality condition of the proximal problem
+([](#prop-riemannian-optimization-core-prox-optimality)) in each variable, followed by the gap
+inequality for $c = z^\ast$.
+
+```{prf:proposition} Jensen's inequality for geodesic averages in two variables
+:label: prop-riemannian-optimization-core-saddle-jensen
+:nonumber:
+
+Let $X$ and $Y$ be geodesically convex and $f$ convex-concave on $X \times Y$. Let
+$z_0, \dots, z_t$ with $z_i = (x_i, y_i)$ and $c = (a, b)$ be points of $X \times Y$, and let
+$(\bar x, \bar y)$ be the uniform geodesic average of $z_0, \dots, z_t$. Then
+$(\bar x, \bar y) \in X \times Y$ and
+
+$$
+(t + 1) \bigl( f(\bar x, b) - f(a, \bar y) \bigr)
+  \le \sum_{i=0}^{t} \bigl( f(x_i, b) - f(a, y_i) \bigr) .
+$$
+```
+
+This is Jensen's inequality ([](#cor-riemannian-optimization-core-geodesic-average-uniform))
+for $f(\cdot, b)$ and for $-f(a, \cdot)$, with the averages taken in each component. The papers
+use it to pass from the iterates of a min-max method to one point
+[@roux2025implicit, Fact 19].
+
 ## Two bounds for sequences
 
 Inexact methods allow an error of relative size $(t + c)^{-2}$ in step $t$. Two elementary
@@ -1106,8 +1347,9 @@ the entry proves them is Euclidean space, where they hold with equality; hyperbo
 spheres are not treated. Functions have no derivative here: gradients are fields of vectors
 that satisfy first-order inequalities, and the equivalence of the two forms of convexity for
 differentiable functions is not proved. The existence of proximal points and of projections is
-not proved; it needs compactness, which is not part of the setting. Products of geodesic spaces
-and functions of two variables, for min-max problems, are not part of the entry yet.
+not proved; it needs compactness, which is not part of the setting. For functions of two
+variables the entry has the definitions and the facts above; a minimax theorem, which would
+give the existence of saddle points, is not part of it.
 
 ## The formal statements at a glance
 

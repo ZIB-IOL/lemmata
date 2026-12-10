@@ -15,17 +15,17 @@ abstract: >-
   the upper cosine inequality of Zhang and Sra for a lower curvature bound, the lower cosine
   inequality for an upper curvature bound, and a bound on the transported logarithm that expresses
   the bounds on the Hessian of the squared distance. These are theorems of Riemannian geometry that
-  are not available in Mathlib; here they are named hypotheses of the results that use them, and
-  they are proved for Euclidean space. From them the entry derives the lemmas that move an analysis
-  from one tangent space to the next: moving hyperplanes, moving quadratics, and their form for
-  transported vectors, by algebra, without integration along the geodesic. It defines geodesically
+  are not available in Mathlib; here they are named hypotheses of the results that use them, proved
+  for Euclidean space and inherited by products. From them the entry derives the lemmas that move an
+  analysis from one tangent space to the next (moving hyperplanes and moving quadratics, also for
+  transported vectors) by algebra, without integration along geodesics. It defines geodesically
   convex sets, convexity and smoothness of functions through first-order inequalities with a field
   of (sub)gradients, proximal points, projections and geodesic averages, and proves the shared
   convex analysis: smoothness and strong convexity of the squared distance, first-order optimality,
-  quadratic growth, gradient domination, that a Lipschitz gradient gives smoothness, Jensen's
-  inequality for geodesic averages, and both directions of the optimality condition of the proximal
-  problem. For nonpositive curvature, balls are geodesically convex, the logarithm and the proximal
-  map do not increase distances, and projections onto convex sets are unique.
+  quadratic growth, that a Lipschitz gradient gives smoothness, Jensen's inequality for geodesic
+  averages, and the optimality condition of the proximal problem in both directions. For nonpositive
+  curvature the logarithm and the proximal map do not increase distances. For min-max problems it
+  defines products of geodesic spaces, saddle points and their proximal points.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -122,6 +122,46 @@ exports:
     kind: definition
     page: index.md
     label: def-riemannian-optimization-core-euclidean-exp
+  - name: Lemmata.Riemannian.prodMetricSpace
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-product-metric
+  - name: Lemmata.Riemannian.ProdTangent
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-product-tangent
+  - name: Lemmata.Riemannian.prodGeodesicSpace
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-product
+  - name: Lemmata.Riemannian.prodExp
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-product-exp
+  - name: Lemmata.Riemannian.prodSet
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-product-set
+  - name: Lemmata.Riemannian.IsSaddlePointOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-saddle-point
+  - name: Lemmata.Riemannian.IsApproxSaddlePointOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-approx-saddle-point
+  - name: Lemmata.Riemannian.ConvexConcaveOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-convex-concave
+  - name: Lemmata.Riemannian.IsSaddleSubgradientOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-saddle-subgradient
+  - name: Lemmata.Riemannian.IsSaddleProximalPoint
+    kind: definition
+    page: index.md
+    label: def-riemannian-optimization-core-saddle-proximal-point
   - name: Lemmata.Riemannian.geodesic_endpoints
     kind: theorem
     page: index.md
@@ -330,6 +370,42 @@ exports:
     kind: theorem
     page: index.md
     label: prop-riemannian-optimization-core-gradient-unique-interior
+  - name: Lemmata.Riemannian.transport_logMap_lipschitz_general
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-transport-logmap-lipschitz-general
+  - name: Lemmata.Riemannian.product_spec
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-product-spec
+  - name: Lemmata.Riemannian.product_curvature
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-optimization-core-product-curvature
+  - name: Lemmata.Riemannian.product_sets
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-product-sets
+  - name: Lemmata.Riemannian.saddlePoint_iff
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-saddle-point-iff
+  - name: Lemmata.Riemannian.saddle_gap
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-saddle-gap
+  - name: Lemmata.Riemannian.saddleProx_fejer
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-saddle-prox-fejer
+  - name: Lemmata.Riemannian.saddleProx_optimality
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-saddle-prox-optimality
+  - name: Lemmata.Riemannian.saddle_jensen
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-optimization-core-saddle-jensen
   - name: Lemmata.Riemannian.product_bound
     kind: theorem
     page: index.md

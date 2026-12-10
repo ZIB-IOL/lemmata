@@ -1634,6 +1634,8 @@ public import Lemmata.Riemannian.Defs.Constants
 public import Lemmata.Riemannian.Defs.Euclidean
 public import Lemmata.Riemannian.Defs.Exponential
 public import Lemmata.Riemannian.Defs.Functions
+public import Lemmata.Riemannian.Defs.Product
+public import Lemmata.Riemannian.Defs.Saddle
 public import Lemmata.Riemannian.Defs.Space
 public import Lemmata.Riemannian.Main
 public import Lemmata.Riemannian.Proof.Comparison
@@ -1643,7 +1645,9 @@ public import Lemmata.Riemannian.Proof.Exponential
 public import Lemmata.Riemannian.Proof.Functions
 public import Lemmata.Riemannian.Proof.Geodesics
 public import Lemmata.Riemannian.Proof.Moving
+public import Lemmata.Riemannian.Proof.Product
 public import Lemmata.Riemannian.Proof.Proximal
+public import Lemmata.Riemannian.Proof.Saddle
 public import Lemmata.Riemannian.Proof.Sequences
 public import Lemmata.Riemannian.Statement
 public import Lemmata.RiemannianGD.Defs

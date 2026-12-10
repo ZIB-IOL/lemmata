@@ -4,6 +4,7 @@ public import Lemmata.Riemannian.Defs.Comparison
 public import Lemmata.Riemannian.Defs.Euclidean
 public import Lemmata.Riemannian.Defs.Functions
 public import Lemmata.Riemannian.Defs.Exponential
+public import Lemmata.Riemannian.Defs.Saddle
 
 @[expose] public section
 
@@ -18,7 +19,7 @@ namespace Lemmata.Riemannian
 
 open scoped RealInnerProductSpace
 
-universe u v
+universe u v u' v'
 
 /-! ### The geometric constants -/
 
@@ -510,6 +511,118 @@ def GradientUniqueInterior : Prop :=
     [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] [HasExpMap M T] (X : Set M)
     (f : M → ℝ) (g g' : ∀ x, T x) (L : ℝ), GConvexOn X f g → GSmoothOn X f g' L →
     ∀ x ∈ interior X, g x = g' x
+
+/-- **The transported logarithm is Lipschitz, for any curvature bounds.** If `D` bounds the
+distances from `p` along the geodesic from `x` to `y`, with `D √κmax < π` if `κmax > 0`, then
+`‖transport y x (logMap y p) - logMap x p‖ ≤ max ζ_D (-δ_D) d(x, y)`. -/
+def TransportLogMapLipschitzGeneral : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ),
+    HessianBound M κmin κmax →
+    ∀ (x y p : M) (D : ℝ), (∀ t ∈ Set.Icc (0 : ℝ) 1, dist p (geodesic x y t) ≤ D) →
+      (0 < κmax → D * √κmax < Real.pi) →
+      ‖transport y x (logMap y p) - logMap x p‖ ≤
+        max (zeta κmin D) (-delta κmax D) * dist x y
+
+/-! ### Products -/
+
+/-- **The product of two geodesic spaces.** In `GProd M N` the squared distance and the inner
+product are the sums over the two components, and the logarithm, the points of geodesics and
+the transport are taken in each component. -/
+def ProductSpec : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (z w : GProd M N) (a b : ProdTangent T S z) (t : ℝ),
+    dist z w ^ 2 = dist z.fst w.fst ^ 2 + dist z.snd w.snd ^ 2 ∧
+      ⟪a, b⟫ = ⟪a.fst, b.fst⟫ + ⟪a.snd, b.snd⟫ ∧
+      (logMap z w).fst = logMap z.fst w.fst ∧ (logMap z w).snd = logMap z.snd w.snd ∧
+      (geodesic z w t).fst = geodesic z.fst w.fst t ∧
+      (geodesic z w t).snd = geodesic z.snd w.snd t ∧
+      (transport z w a).fst = transport z.fst w.fst a.fst ∧
+      (transport z w a).snd = transport z.snd w.snd a.snd
+
+/-- **Curvature bounds of a product.** Each of the three comparison inequalities holds in the
+product of two geodesic spaces if it holds in both factors, for the same curvature bounds. -/
+def ProductCurvature : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (κmin κmax : ℝ),
+    (CosineUpper M κmin → CosineUpper N κmin → CosineUpper (GProd M N) κmin) ∧
+    (CosineLower M κmax → CosineLower N κmax → CosineLower (GProd M N) κmax) ∧
+    (HessianBound M κmin κmax → HessianBound N κmin κmax →
+      HessianBound (GProd M N) κmin κmax) ∧
+    (CurvatureBounds M κmin κmax → CurvatureBounds N κmin κmax →
+      CurvatureBounds (GProd M N) κmin κmax)
+
+/-- **Sets and averages in a product.** The product of two geodesically convex sets is
+geodesically convex, and the components of a geodesic average in the product are the geodesic
+averages of the components. -/
+def ProductSets : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (X : Set M) (Y : Set N) (w : ℕ → ℝ) (z : ℕ → GProd M N) (t : ℕ),
+    (GConvexSet X → GConvexSet Y → GConvexSet (prodSet X Y)) ∧
+      (geodesicAverage w z t).fst = geodesicAverage w (fun i => (z i).fst) t ∧
+      (geodesicAverage w z t).snd = geodesicAverage w (fun i => (z i).snd) t
+
+/-! ### Saddle functions -/
+
+/-- **Saddle points and `ε`-saddle points.** A saddle point is exactly a `0`-saddle point. -/
+def SaddlePointIff : Prop :=
+  ∀ {M : Type u} {N : Type u'} (X : Set M) (Y : Set N) (f : M → N → ℝ) (xs : M) (ys : N),
+    IsSaddlePointOn X Y f xs ys ↔ IsApproxSaddlePointOn X Y f 0 xs ys
+
+/-- **The gap inequality.** For a saddle subgradient `w` with modulus `μ` at `z` and a point `c`
+of `X × Y`: `f(z.fst, c.snd) - f(c.fst, z.snd) + (μ/2) d(z, c)² ≤ ⟪-w, logMap z c⟫`. -/
+def SaddleGap : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (X : Set M) (Y : Set N) (f : M → N → ℝ) (μ : ℝ) (z c : GProd M N)
+    (w : ProdTangent T S z), IsSaddleSubgradientOn X Y f μ z w → c ∈ prodSet X Y →
+      f z.fst c.snd - f c.fst z.snd + μ / 2 * dist z c ^ 2 ≤ ⟪-w, logMap z c⟫
+
+/-- **A saddle proximal point is not farther than a saddle point.** If `p` is a saddle proximal
+point of `z` and `zs` is a saddle point of `f` on `X × Y`, then `d(p, z) ≤ d(zs, z)`. -/
+def SaddleProxFejer : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {N : Type u'} [MetricSpace N] (X : Set M) (Y : Set N)
+    (f : M → N → ℝ) (η : ℝ) (z p zs : GProd M N), 0 < η → IsSaddleProximalPoint X Y f η z p →
+    IsSaddlePointOn X Y f zs.fst zs.snd → dist p z ≤ dist zs z
+
+/-- **The optimality condition of a saddle proximal point.** Under the upper cosine inequality
+in both factors, let `f` be convex-concave on the product of the geodesically convex sets `X`
+and `Y`, and let `p` be a saddle proximal point of `z`. Then `η⁻¹ • logMap p z` is a saddle
+subgradient at `p`, and `⟪logMap p z, logMap p zs⟫ ≤ 0` for every saddle point `zs`. -/
+def SaddleProxOptimality : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (κ κ' : ℝ), CosineUpper M κ → CosineUpper N κ' →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (η : ℝ) (z p : GProd M N), GConvexSet X →
+      GConvexSet Y → ConvexConcaveOn X Y f → 0 < η → IsSaddleProximalPoint X Y f η z p →
+      IsSaddleSubgradientOn X Y f 0 p (η⁻¹ • logMap p z) ∧
+        ∀ zs : GProd M N, IsSaddlePointOn X Y f zs.fst zs.snd →
+          ⟪logMap p z, logMap p zs⟫ ≤ 0
+
+/-- **Jensen's inequality for geodesic averages in two variables.** For a convex-concave
+function on the product of two geodesically convex sets, points `z 0, …, z t` of `X × Y` and a
+point `c` of `X × Y`, the uniform geodesic average `z̄` lies in `X × Y` and
+`(t + 1) (f(z̄.fst, c.snd) - f(c.fst, z̄.snd)) ≤
+Σ_{i ≤ t} (f((z i).fst, c.snd) - f(c.fst, (z i).snd))`. -/
+def SaddleJensen : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (X : Set M) (Y : Set N) (f : M → N → ℝ) (z : ℕ → GProd M N)
+    (c : GProd M N) (t : ℕ), GConvexSet X → GConvexSet Y → ConvexConcaveOn X Y f →
+      (∀ i ≤ t, z i ∈ prodSet X Y) → c ∈ prodSet X Y →
+      geodesicAverage (fun _ => (1 : ℝ)) z t ∈ prodSet X Y ∧
+        ((t : ℝ) + 1) * (f (geodesicAverage (fun _ => 1) z t).fst c.snd -
+            f c.fst (geodesicAverage (fun _ => 1) z t).snd) ≤
+          ∑ i ∈ Finset.range (t + 1), (f (z i).fst c.snd - f c.fst (z i).snd)
 
 /-! ### Two bounds for sequences -/
 
