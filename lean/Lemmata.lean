@@ -1742,6 +1742,12 @@ public import Lemmata.RiemannianGD.Proof.Smooth
 public import Lemmata.RiemannianGD.Proof.Step
 public import Lemmata.RiemannianGD.Proof.Subgradient
 public import Lemmata.RiemannianGD.Statement
+public import Lemmata.RiemannianOptimism.Defs
+public import Lemmata.RiemannianOptimism.Main
+public import Lemmata.RiemannianOptimism.Proof.Inexact
+public import Lemmata.RiemannianOptimism.Proof.Regret
+public import Lemmata.RiemannianOptimism.Proof.Step
+public import Lemmata.RiemannianOptimism.Statement
 public import Lemmata.SDPHardnessInP.Factorization
 public import Lemmata.SDPHardnessInP.Main
 public import Lemmata.SDPHardnessInP.Statement
