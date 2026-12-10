@@ -22,6 +22,7 @@ of hyperbolic spaces and has no hypothesis on the geometry.
 namespace Lemmata.RiemannianOptimism
 
 open Lemmata.Riemannian
+open Lemmata.RiemannianGD (IsCompositeStep)
 open Lemmata.ConstantCurvature (Scaled Hyperbolic)
 open scoped RealInnerProductSpace
 open Finset
@@ -580,6 +581,347 @@ def RIODAUnconstrainedStronglyConvex : Prop :=
         ∀ (ε₀ : ℝ) (t : ℕ), 0 < ε₀ → 2 * μ / L ≤ Real.log (2 * L * R ^ 2 / ε₀) →
           17 * L * Real.log (2 * L * R ^ 2 / ε₀) ≤ ((t : ℝ) + 1) * μ →
           f (a t) ys - f xs (b t) ≤ ε₀
+
+/-! ### Implementing the updates -/
+
+/-- **Corollary 23, the warm start of the composite method.** Let `f` be convex and `L`-smooth
+on `X` with the gradient `gf`. After a step of the composite method for `F = f + g` from
+`x ∈ X`, for every `z ∈ X`: `F(x') - F(z) ≤ (L/2) d(x, z)²`. -/
+def CompositeWarmStart : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f g : M → ℝ)
+    (gf : ∀ x, T x) (L : ℝ) (x x' z : M), GConvexOn X f gf → GSmoothOn X f gf L → x ∈ X →
+    IsCompositeStep X gf g L x x' → z ∈ X → f x' + g x' - (f z + g z) ≤ L / 2 * dist x z ^ 2
+
+/-- **Corollary 24.** In the same situation let `X` be geodesically convex, let `F = f + g` be
+strongly geodesically convex on `X` with modulus `μ`, and let `xs` minimize `F` over `X`. Then
+`μ d(x', xs)² ≤ L d(x, xs)²`. In particular a step does not increase the distance to the
+minimizer if `L ≤ μ`. -/
+def CompositeNonexpansive : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (f g : M → ℝ)
+    (gf : ∀ x, T x) (L μ : ℝ) (xs x x' : M), GConvexSet X → GConvexOn X f gf →
+    GSmoothOn X f gf L → StronglyGeodesicallyConvexOn X (fun y => f y + g y) μ → xs ∈ X →
+    (∀ y ∈ X, f xs + g xs ≤ f y + g y) → x ∈ X → IsCompositeStep X gf g L x x' →
+    μ * dist x' xs ^ 2 ≤ L * dist x xs ^ 2
+
+/-- **The composite method for a proximal problem.** Let the lower cosine inequality hold for
+`κ ≤ 0`. Let `h` be convex and `L`-smooth on the geodesically convex set `X`, and let `q` be
+the proximal point of `x ∈ X`. For a run `y` of the composite method for the proximal problem
+and all `s`: `y s ∈ X`, `d(y s, q)² ≤ (L η)ˢ d(x, q)²`, and the value of the proximal problem
+at `y (s + 1)` exceeds its minimum by at most
+`(L/2) min {(1 - min {1/(4 L η), 1/2})ˢ, (L η)ˢ} d(x, q)²`. -/
+def CompositeProxRate : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineLower M κ → κ ≤ 0 →
+    ∀ (X : Set M) (h : M → ℝ) (gh : ∀ x, T x) (L η : ℝ) (x q : M) (y : ℕ → M), GConvexSet X →
+      0 < η → 0 < L → GConvexOn X h gh → GSmoothOn X h gh L → x ∈ X →
+      IsProximalPoint X h η x q → IsCompositeProxRun X gh L η x y →
+      ∀ s : ℕ, y s ∈ X ∧ dist (y s) q ^ 2 ≤ (L * η) ^ s * dist x q ^ 2 ∧
+        h (y (s + 1)) + dist (y (s + 1)) x ^ 2 / (2 * η) - (h q + dist q x ^ 2 / (2 * η)) ≤
+          L / 2 * min ((1 - min (1 / (4 * L * η)) (1 / 2)) ^ s) ((L * η) ^ s) * dist x q ^ 2
+
+/-- **A criterion with the gradient.** Let `κmax ≤ 0`, let `h` be convex on the geodesically
+convex set `X` with the gradient `gh`, and let `q` be the proximal point of `x`. If `a ∈ X` and
+`‖gh a - η⁻¹ • logMap a x‖² ≤ ε d(x, a)² / (η + 2 η² ε)`, then `a` satisfies the criterion of
+an update with the precision `ε`:
+`h(a) + d(a, x)² / (2η) ≤ h(q) + d(q, x)² / (2η) + ε d(x, q)²`. -/
+def ProxGradientCriterion : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ), CosineUpper M κmin →
+    CosineLower M κmax → κmax ≤ 0 →
+    ∀ (X : Set M) (h : M → ℝ) (gh : ∀ x, T x) (η ε : ℝ) (x q a : M), GConvexSet X → 0 < η →
+      0 ≤ ε → GConvexOn X h gh → IsProximalPoint X h η x q → a ∈ X →
+      ‖gh a - η⁻¹ • logMap a x‖ ^ 2 ≤ ε * dist x a ^ 2 / (η + 2 * η ^ 2 * ε) →
+      h a + dist a x ^ 2 / (2 * η) ≤ h q + dist q x ^ 2 / (2 * η) + ε * dist x q ^ 2
+
+/-- **Corollary 2, with the composite method.** Let the loss `ℓ` and the hint `h` be convex and
+`L`-smooth on `X`, and let `q` and `p` be the proximal points of `x ∈ X` for the hint and for
+the loss. Let `y` and `y'` be runs of the composite method for the two proximal problems. For
+`ε > 0`, the points `y (τ + 1)` and `y' (τ' + 1)` are a step of RIOD with the precision `ε` as
+soon as `min {1/(4 L η), 1/2} · τ ≥ log (L / (2 ε))` and the same for `τ'`. -/
+def RIODImplement : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ), CosineLower M κ → κ ≤ 0 →
+    ∀ (X : Set M) (ℓ h : M → ℝ) (g gh : ∀ x, T x) (L η ε : ℝ) (x q p : M) (y y' : ℕ → M)
+      (τ τ' : ℕ), GConvexSet X → 0 < L → 0 < η → GConvexOn X ℓ g → GSmoothOn X ℓ g L →
+      GConvexOn X h gh → GSmoothOn X h gh L → x ∈ X → IsProximalPoint X h η x q →
+      IsProximalPoint X ℓ η x p → IsCompositeProxRun X gh L η x y →
+      IsCompositeProxRun X g L η x y' → 0 < ε →
+      Real.log (L / (2 * ε)) ≤ min (1 / (4 * L * η)) (1 / 2) * τ →
+      Real.log (L / (2 * ε)) ≤ min (1 / (4 * L * η)) (1 / 2) * τ' →
+      IsRIODStep X ℓ h η ε x q p (y (τ + 1)) (y' (τ' + 1))
+
+/-- **Corollaries 4 and 6, with the composite method.** Let `f` be strongly convex-concave on
+`X × Y` with modulus `μ ≥ 0`, with `L`-Lipschitz partial gradients. For a round of RIODA with
+the composite method from `(x, y) ∈ X × Y`, with `τ + 1` steps for each of the four proximal
+problems, the played points `ya (τ + 1)`, `yb (τ + 1)` and the points `yx (τ + 1)`,
+`yy (τ + 1)` are a step of RIODA with `η = 1 / (4 L)` and the precision `ε`, as soon as
+`(L/2) 4^{-τ} ≤ ε`. -/
+def RIODAImplement : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (κ : ℝ), CosineLower M κ → CosineLower N κ → κ ≤ 0 →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (gx : ∀ x : M, N → T x) (gy : M → ∀ y : N, S y)
+      (μ L ε : ℝ) (x : M) (y : N) (qx px : M) (qy py : N) (ya yx : ℕ → M) (yb yy : ℕ → N)
+      (τ : ℕ), GConvexSet X → GConvexSet Y → 0 < L → 0 ≤ μ →
+      StronglyConvexConcaveOn X Y f gx gy μ → SaddleLipschitzOn X Y gx gy L → x ∈ X → y ∈ Y →
+      IsCompositeRIODARound X Y f gx gy L τ x y qx px qy py ya yx yb yy →
+      L / 2 * (1 / 4) ^ τ ≤ ε →
+      IsRIODAStep X Y f (1 / (4 * L)) ε x y qx px qy py (ya (τ + 1)) (yb (τ + 1))
+        (yx (τ + 1)) (yy (τ + 1))
+
+/-- **Corollaries 4 and 6, the numbers of steps.** For the precision of RIODA on constrained
+problems, `(L/2) 4^{-τ} ≤ ε` holds as soon as `4^τ ≥ Δ⁻¹ (40 + (G²/L) (E⁻¹ + 12 |κ| / L)) / 2`.
+For the precision on problems without constraints it holds as soon as
+`4^τ ≥ 4 c (37 + 2385 R² |κ|)`. -/
+def RIODAPrecisionSteps : Prop :=
+  (∀ (L κ G E Δ : ℝ) (τ : ℕ), 0 < L → κ ≤ 0 → 0 < E → 0 < Δ → Δ ≤ 1 →
+      riodaCompositeThreshold L κ G E Δ ≤ 4 ^ τ →
+      L / 2 * (1 / 4) ^ τ ≤ riodaPrecision L κ G E Δ) ∧
+    ∀ (L κ R c : ℝ) (τ : ℕ), 0 < L → κ ≤ 0 → 1 ≤ c →
+      riodaUnconstrainedCompositeThreshold κ R c ≤ 4 ^ τ →
+      L / 2 * (1 / 4) ^ τ ≤ riodaPrecisionUnconstrained L κ R c
+
+/-- **Corollary 6, the points of the composite method stay near the saddle point.** In the
+situation of `RIODAImplement`, let `(xs, ys)` be a saddle point and
+`d(x, xs)² + d(y, ys)² ≤ 2 R²`. Then all points of the two runs for the hints are within `4 R`
+of the saddle point, and all points of the two runs for the losses within `5 R`. -/
+def RIODACompositeIterates : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (κmin κmax : ℝ), CosineUpper M κmin → CosineLower M κmax →
+    CosineUpper N κmin → CosineLower N κmax → κmax ≤ 0 →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (gx : ∀ x : M, N → T x) (gy : M → ∀ y : N, S y)
+      (μ L R : ℝ) (xs : M) (ys : N) (x : M) (y : N) (qx px : M) (qy py : N) (ya yx : ℕ → M)
+      (yb yy : ℕ → N) (τ : ℕ), GConvexSet X → GConvexSet Y → 0 < L → 0 ≤ μ → 0 ≤ R →
+      StronglyConvexConcaveOn X Y f gx gy μ → SaddleLipschitzOn X Y gx gy L →
+      IsSaddlePointOn X Y f xs ys → x ∈ X → y ∈ Y →
+      IsCompositeRIODARound X Y f gx gy L τ x y qx px qy py ya yx yb yy →
+      dist x xs ^ 2 + dist y ys ^ 2 ≤ 2 * R ^ 2 →
+      ∀ s : ℕ, dist (ya s) xs ≤ 4 * R ∧ dist (yb s) ys ≤ 4 * R ∧ dist (yx s) xs ≤ 5 * R ∧
+        dist (yy s) ys ≤ 5 * R
+
+/-- **Corollary 2 with Theorem 1: RIOD with the composite method.** In the setting of Theorem 1
+let the losses also be `L`-smooth. In round `t` let `y t` and `y' t` be runs of the composite
+method for the proximal problems of `x t` for the hint and for the loss, let the point
+`a_t = y t (τ t + 1)` be played and `x (t + 1) = y' t (τ t + 1)`, where
+`min {1/(4 L η), 1/2} · τ_t ≥ log (4 L η m_t)` and
+`m_t = max {4, (t + 2)² (15 + 8 η² L² + 2 η² ‖gh_t(a_t)‖² (D⁻² + 48 |κmin|))}`. Then the regret
+against every `u ∈ X` is at most `3 D² / (2 η) + η ∑ ‖g_t(a_t) - gh_t(a_t)‖²`. The condition on
+`τ_t` uses the gradient of the hint at the played point; no bound on the gradients occurs. -/
+def RIODComposite : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ), CosineUpper M κmin →
+    CosineLower M κmax → HessianBound M κmin κmax → κmin ≤ 0 → κmax ≤ 0 →
+    ∀ (X : Set M) (D : ℝ) (ℓ h : ℕ → M → ℝ) (g gh : ℕ → ∀ x, T x) (L η : ℝ)
+      (x q p : ℕ → M) (y y' : ℕ → ℕ → M) (τ : ℕ → ℕ) (u : M), GConvexSet X → 0 < D →
+      (∀ y ∈ X, ∀ z ∈ X, dist y z ≤ D) → 0 < L → 0 < η → (∀ t, GConvexOn X (ℓ t) (g t)) →
+      (∀ t, GSmoothOn X (ℓ t) (g t) L) → (∀ t, GConvexOn X (h t) (gh t)) →
+      (∀ t, GLipschitzGradOn X (gh t) L) → x 0 ∈ X →
+      (∀ t, IsProximalPoint X (h t) η (x t) (q t)) →
+      (∀ t, IsProximalPoint X (ℓ t) η (x t) (p t)) →
+      (∀ t, IsCompositeProxRun X (gh t) L η (x t) (y t)) →
+      (∀ t, IsCompositeProxRun X (g t) L η (x t) (y' t)) →
+      (∀ t, x (t + 1) = y' t (τ t + 1)) →
+      (∀ t, riodCompositeThreshold η L κmin D ‖gh t (y t (τ t + 1))‖ t ≤
+        min (1 / (4 * L * η)) (1 / 2) * τ t) →
+      u ∈ X →
+      ∀ n : ℕ, ∑ t ∈ range n, (ℓ t (y t (τ t + 1)) - ℓ t u) ≤
+        3 * D ^ 2 / (2 * η) + η * ∑ t ∈ range n,
+          ‖g t (y t (τ t + 1)) - gh t (y t (τ t + 1))‖ ^ 2
+
+/-- **Corollary 4 with Theorem 3: RIODA with the composite method.** In the setting of
+Theorem 3 for convex-concave functions, let every round be a round of RIODA with the composite
+method with `τ_t + 1` steps for each of the four proximal problems, and let the last points of
+the runs for the losses be the next secondary points. Let
+`4^{τ_t} ≥ (t + 2)² (40 + (G_t²/L) (6/ε₀ + 12 |κmin| / L)) / 2`, where `G_t` is the larger of
+the norms of the two partial gradients of the hints at the played points. Then the uniform
+geodesic averages of the played points satisfy
+`(t + 1) (f(ā_t, ys) - f(xs, b̄_t)) ≤ 4 L A₀ + ε₀ / 4`. No bound on the gradients occurs. -/
+def RIODAComposite : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (κmin κmax : ℝ), CosineUpper M κmin → CosineLower M κmax →
+    HessianBound M κmin κmax → CosineUpper N κmin → CosineLower N κmax →
+    HessianBound N κmin κmax → κmin ≤ 0 → κmax ≤ 0 →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (gx : ∀ x : M, N → T x) (gy : M → ∀ y : N, S y)
+      (L ε₀ : ℝ) (xs : M) (ys : N) (x : ℕ → M) (y : ℕ → N) (qx px : ℕ → M) (qy py : ℕ → N)
+      (ya yx : ℕ → ℕ → M) (yb yy : ℕ → ℕ → N) (τ : ℕ → ℕ), GConvexSet X → GConvexSet Y →
+      0 < L → 0 < ε₀ → StronglyConvexConcaveOn X Y f gx gy 0 → SaddleLipschitzOn X Y gx gy L →
+      IsSaddlePointOn X Y f xs ys → x 0 ∈ X → y 0 ∈ Y →
+      (∀ t, IsCompositeRIODARound X Y f gx gy L (τ t) (x t) (y t) (qx t) (px t) (qy t) (py t)
+        (ya t) (yx t) (yb t) (yy t)) →
+      (∀ t, x (t + 1) = yx t (τ t + 1) ∧ y (t + 1) = yy t (τ t + 1)) →
+      (∀ t : ℕ, riodaCompositeThreshold L κmin
+        (max ‖gx (ya t (τ t + 1)) (y t)‖ ‖gy (x t) (yb t (τ t + 1))‖)
+        (ε₀ / 6) ((((t : ℝ) + 2) ^ 2)⁻¹) ≤ 4 ^ τ t) →
+      ∀ t : ℕ, ((t : ℝ) + 1) *
+          (f (geodesicAverage (fun _ => 1) (fun t => ya t (τ t + 1)) t) ys -
+            f xs (geodesicAverage (fun _ => 1) (fun t => yb t (τ t + 1)) t)) ≤
+        4 * L * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2) + ε₀ / 4
+
+/-- **Corollary 6 with Theorem 5: RIODA without constraints, with the composite method.** In
+the setting of Theorem 5 for convex-concave functions, let every round be a round of RIODA with
+the composite method with `τ_t + 1` steps for each of the four proximal problems, and let the
+last points of the runs for the losses be the next secondary points. Let
+`4^{τ_t} ≥ 8 (t + 2)² (37 + 2385 ρ_t² |κmin|)`, where `ρ_t` is the larger of the distances from
+the two secondary points to the played points. Then all points of the runs for the hints are
+within `4 R` of the saddle point and all points of the runs for the losses within `5 R`, and
+the uniform geodesic averages of the played points satisfy
+`(t + 1) (f(ā_t, ys) - f(xs, b̄_t)) ≤ 4 L A₀`. The number `R` does not occur in the method. -/
+def RIODAUnconstrainedComposite : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] [HasExpMap M T] {N : Type u'}
+    [MetricSpace N] {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)]
+    [∀ x, InnerProductSpace ℝ (S x)] [GeodesicSpace N S] [HasExpMap N S] (κmin κmax : ℝ),
+    CosineUpper M κmin → CosineLower M κmax → HessianBound M κmin κmax → CosineUpper N κmin →
+    CosineLower N κmax → HessianBound N κmin κmax → κmin ≤ 0 → κmax ≤ 0 →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (gx : ∀ x : M, N → T x) (gy : M → ∀ y : N, S y)
+      (L R : ℝ) (xs : M) (ys : N) (x : ℕ → M) (y : ℕ → N) (qx px : ℕ → M) (qy py : ℕ → N)
+      (ya yx : ℕ → ℕ → M) (yb yy : ℕ → ℕ → N) (τ : ℕ → ℕ), GConvexSet X → GConvexSet Y →
+      0 < L → 0 < R → StronglyConvexConcaveOn X Y f gx gy 0 → SaddleLipschitzOn X Y gx gy L →
+      IsSaddlePointOn X Y f xs ys → Metric.closedBall xs (3 * R) ⊆ X →
+      Metric.closedBall ys (3 * R) ⊆ Y → x 0 ∈ X → y 0 ∈ Y →
+      (∀ t, IsCompositeRIODARound X Y f gx gy L (τ t) (x t) (y t) (qx t) (px t) (qy t) (py t)
+        (ya t) (yx t) (yb t) (yy t)) →
+      (∀ t, x (t + 1) = yx t (τ t + 1) ∧ y (t + 1) = yy t (τ t + 1)) →
+      (∀ t : ℕ, riodaUnconstrainedCompositeThreshold κmin
+        (max (dist (x t) (ya t (τ t + 1))) (dist (y t) (yb t (τ t + 1))))
+        (2 * ((t : ℝ) + 2) ^ 2) ≤ 4 ^ τ t) →
+      dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2 ≤ R ^ 2 →
+      (∀ t s, dist (ya t s) xs ≤ 4 * R ∧ dist (yb t s) ys ≤ 4 * R ∧
+          dist (yx t s) xs ≤ 5 * R ∧ dist (yy t s) ys ≤ 5 * R) ∧
+        ∀ t : ℕ, ((t : ℝ) + 1) *
+            (f (geodesicAverage (fun _ => 1) (fun t => ya t (τ t + 1)) t) ys -
+              f xs (geodesicAverage (fun _ => 1) (fun t => yb t (τ t + 1)) t)) ≤
+          4 * L * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2)
+
+/-- **Corollary 4 with strong convexity-concavity.** With `0 < μ ≤ L`, use `E = ε₀ / 4` and
+`Δ_t = min {(t + 2)⁻², μ / (16 L)}` in the constrained stopping test. The gap of the played
+points satisfies the strongly convex-concave rate of Theorem 3, with no global gradient
+bound in the rule. -/
+def RIODACompositeStronglyConvex : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (κmin κmax : ℝ), CosineUpper M κmin → CosineLower M κmax →
+    HessianBound M κmin κmax → CosineUpper N κmin → CosineLower N κmax →
+    HessianBound N κmin κmax → κmin ≤ 0 → κmax ≤ 0 →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (gx : ∀ x : M, N → T x) (gy : M → ∀ y : N, S y)
+      (μ L ε₀ : ℝ) (xs : M) (ys : N) (x : ℕ → M) (y : ℕ → N) (qx px : ℕ → M) (qy py : ℕ → N)
+      (za zx : ℕ → ℕ → M) (zb zy : ℕ → ℕ → N) (τ : ℕ → ℕ), GConvexSet X → GConvexSet Y →
+      0 < μ → μ ≤ L → 0 < ε₀ → StronglyConvexConcaveOn X Y f gx gy μ →
+      SaddleLipschitzOn X Y gx gy L → IsSaddlePointOn X Y f xs ys → x 0 ∈ X → y 0 ∈ Y →
+      (∀ t, IsCompositeRIODARound X Y f gx gy L (τ t) (x t) (y t) (qx t) (px t) (qy t) (py t)
+        (za t) (zx t) (zb t) (zy t)) →
+      (∀ t, x (t + 1) = zx t (τ t + 1) ∧ y (t + 1) = zy t (τ t + 1)) →
+      (∀ t : ℕ, riodaCompositeThreshold L κmin
+        (max ‖gx (za t (τ t + 1)) (y t)‖ ‖gy (x t) (zb t (τ t + 1))‖)
+        (ε₀ / 4) (min ((((t : ℝ) + 2) ^ 2)⁻¹) (μ / (16 * L))) ≤ 4 ^ τ t) →
+      let A₀ := dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2
+      let r := (1 + μ / (16 * L))⁻¹
+      let gap := fun t => f (za t (τ t + 1)) ys - f xs (zb t (τ t + 1))
+      (∀ t, dist (x t) xs ^ 2 + dist (y t) ys ^ 2 ≤ r ^ t * A₀ + ε₀ / (8 * L)) ∧
+        (∀ t, gap t ≤ 2 * L * (r ^ t * A₀) + 5 * ε₀ / 16) ∧
+        ∀ t : ℕ, 17 * L * Real.log (4 * L * A₀ / ε₀) ≤ ((t : ℝ) + 1) * μ → gap t ≤ ε₀
+
+/-- **Corollary 6 with strong convexity-concavity.** With `0 < μ ≤ L`, use `c = 8 L / μ` and
+the distance from the secondary points to the played points in the unconstrained stopping
+test. All inner iterates stay within `5 R` of the saddle point and the strongly convex-concave
+rate of Theorem 5 holds. The rule does not need `R`. -/
+def RIODAUnconstrainedCompositeStronglyConvex : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] [HasExpMap M T] {N : Type u'}
+    [MetricSpace N] {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)]
+    [∀ x, InnerProductSpace ℝ (S x)] [GeodesicSpace N S] [HasExpMap N S] (κmin κmax : ℝ),
+    CosineUpper M κmin → CosineLower M κmax → HessianBound M κmin κmax → CosineUpper N κmin →
+    CosineLower N κmax → HessianBound N κmin κmax → κmin ≤ 0 → κmax ≤ 0 →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (gx : ∀ x : M, N → T x) (gy : M → ∀ y : N, S y)
+      (μ L R : ℝ) (xs : M) (ys : N) (x : ℕ → M) (y : ℕ → N) (qx px : ℕ → M) (qy py : ℕ → N)
+      (za zx : ℕ → ℕ → M) (zb zy : ℕ → ℕ → N) (τ : ℕ → ℕ), GConvexSet X → GConvexSet Y →
+      0 < μ → μ ≤ L → 0 < R → StronglyConvexConcaveOn X Y f gx gy μ →
+      SaddleLipschitzOn X Y gx gy L → IsSaddlePointOn X Y f xs ys →
+      Metric.closedBall xs (3 * R) ⊆ X → Metric.closedBall ys (3 * R) ⊆ Y → x 0 ∈ X → y 0 ∈ Y →
+      (∀ t, IsCompositeRIODARound X Y f gx gy L (τ t) (x t) (y t) (qx t) (px t) (qy t) (py t)
+        (za t) (zx t) (zb t) (zy t)) →
+      (∀ t, x (t + 1) = zx t (τ t + 1) ∧ y (t + 1) = zy t (τ t + 1)) →
+      (∀ t, riodaUnconstrainedCompositeThreshold κmin
+        (max (dist (x t) (za t (τ t + 1))) (dist (y t) (zb t (τ t + 1))))
+        (8 * L / μ) ≤ 4 ^ τ t) →
+      let A₀ := dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2
+      let r := (1 + μ / (16 * L))⁻¹
+      let gap := fun t => f (za t (τ t + 1)) ys - f xs (zb t (τ t + 1))
+      A₀ ≤ R ^ 2 →
+      (∀ t s, dist (za t s) xs ≤ 4 * R ∧ dist (zb t s) ys ≤ 4 * R ∧
+          dist (zx t s) xs ≤ 5 * R ∧ dist (zy t s) ys ≤ 5 * R) ∧
+        (∀ t, dist (x t) xs ^ 2 + dist (y t) ys ^ 2 ≤ r ^ t * A₀) ∧
+        (∀ t, gap t ≤ 2 * L * (r ^ t * A₀)) ∧
+        (∀ (ε₀ : ℝ) (t : ℕ), 0 < ε₀ → 17 * L * Real.log (2 * L * A₀ / ε₀) ≤ (t : ℝ) * μ →
+          gap t ≤ ε₀) ∧
+        ∀ (ε₀ : ℝ) (t : ℕ), 0 < ε₀ → 2 * μ / L ≤ Real.log (2 * L * R ^ 2 / ε₀) →
+          17 * L * Real.log (2 * L * R ^ 2 / ε₀) ≤ ((t : ℝ) + 1) * μ → gap t ≤ ε₀
+
+/-- **The stopping test for RIOD is eventually met.** A sufficient threshold is obtained by
+using `‖gh x‖ + L D` in place of `‖gh (z (τ + 1))‖`. It is independent of `τ`, so a finite
+number of steps suffices, without knowing a bound on the gradients on the whole set. -/
+def RIODCompositeStopping : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (gh : ∀ x, T x)
+    (η L κ D : ℝ) (x : M) (z : ℕ → M) (t : ℕ),
+    0 < η → 0 < L → κ ≤ 0 → x ∈ X → (∀ a ∈ X, dist a x ≤ D) →
+    GLipschitzGradOn X gh L → IsCompositeProxRun X gh L η x z →
+    let θ := min (1 / (4 * L * η)) (1 / 2)
+    let B := riodCompositeThreshold η L κ D (‖gh x‖ + L * D) t
+    (∃ τ : ℕ, B ≤ θ * τ) ∧
+      ∀ τ : ℕ, B ≤ θ * τ → riodCompositeThreshold η L κ D ‖gh (z (τ + 1))‖ t ≤ θ * τ
+
+/-- **The stopping tests for RIODA are eventually met.** With `G₀` the larger norm of the
+partial gradients at `(x, y)`, one may use `3 G₀/2` in the constrained threshold and `G₀/(2L)`
+in the unconstrained threshold. These bounds require neither a global gradient bound nor a
+bound on the distance to the saddle point. The loss runs can be taken after the hint runs. -/
+def RIODACompositeStopping : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [MetricSpace N]
+    {S : N → Type v'} [∀ x, NormedAddCommGroup (S x)] [∀ x, InnerProductSpace ℝ (S x)]
+    [GeodesicSpace N S] (κmin κmax : ℝ), CosineLower M κmax → CosineLower N κmax →
+    κmin ≤ 0 → κmax ≤ 0 →
+    ∀ (X : Set M) (Y : Set N) (f : M → N → ℝ) (gx : ∀ x : M, N → T x) (gy : M → ∀ y : N, S y)
+      (L E Δ c : ℝ) (x : M) (y : N) (qx : M) (qy : N) (za : ℕ → M) (zb : ℕ → N),
+      GConvexSet X → GConvexSet Y → 0 < L → 0 < E → 0 < Δ → 1 ≤ c → x ∈ X → y ∈ Y →
+      StronglyConvexConcaveOn X Y f gx gy 0 → SaddleLipschitzOn X Y gx gy L →
+      IsProximalPoint X (fun a => f a y) (1 / (4 * L)) x qx →
+      IsProximalPoint Y (fun b => -f x b) (1 / (4 * L)) y qy →
+      IsCompositeProxRun X (fun a => gx a y) L (1 / (4 * L)) x za →
+      IsCompositeProxRun Y (fun b => -gy x b) L (1 / (4 * L)) y zb →
+      let G₀ := max ‖gx x y‖ ‖gy x y‖
+      let B := riodaCompositeThreshold L κmin (3 / 2 * G₀) E Δ
+      let B' := riodaUnconstrainedCompositeThreshold κmin (G₀ / (2 * L)) c
+      (∃ τ : ℕ, max B B' ≤ (4 : ℝ) ^ τ) ∧
+        (∀ τ : ℕ, B ≤ 4 ^ τ →
+          riodaCompositeThreshold L κmin (max ‖gx (za (τ + 1)) y‖ ‖gy x (zb (τ + 1))‖) E Δ ≤
+            4 ^ τ) ∧
+        (∀ τ : ℕ, B' ≤ 4 ^ τ →
+          riodaUnconstrainedCompositeThreshold κmin (max (dist x (za (τ + 1)))
+            (dist y (zb (τ + 1)))) c ≤ 4 ^ τ)
+
+/-- **Proposition 11.** Let `f` be `L`-smooth with an `L`-Lipschitz gradient on the closed ball
+of radius `2 d(xb, xs)` around a point `xs` with `grad xs = 0` that minimizes `f` over the
+ball. The gradient step `xp` from `xb` with step size `1 / L` lies in the ball, and
+`‖grad xb‖² / (2 L) ≤ f(xb) - f(xp) ≤ f(xb) - f(xs)`. -/
+def GradientGap : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (f : M → ℝ) (grad : ∀ x, T x)
+    (L : ℝ) (xs xb xp : M), 0 < L →
+    GSmoothOn (Metric.closedBall xs (2 * dist xb xs)) f grad L →
+    GLipschitzGradOn (Metric.closedBall xs (2 * dist xb xs)) grad L → grad xs = 0 →
+    (∀ y ∈ Metric.closedBall xs (2 * dist xb xs), f xs ≤ f y) →
+    logMap xb xp = -((1 / L) • grad xb) →
+    xp ∈ Metric.closedBall xs (2 * dist xb xs) ∧
+      1 / (2 * L) * ‖grad xb‖ ^ 2 ≤ f xb - f xp ∧ f xb - f xp ≤ f xb - f xs
 
 /-! ### In hyperbolic space -/
 

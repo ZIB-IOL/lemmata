@@ -1,6 +1,7 @@
 module
 
 public import Lemmata.Riemannian.Main
+public import Lemmata.RiemannianGD.Main
 
 @[expose] public section
 
@@ -18,11 +19,16 @@ For a min-max problem `min_x max_y f(x, y)` the method RIODA runs RIOD for both 
 player of `x` has the loss `f(·, b)` and the hint `f(·, y)`, where `y` is the secondary point
 of the other player and `b` the point that the other player plays; the player of `y` has the
 loss `-f(a, ·)` and the hint `-f(x, ·)`.
+
+The proximal problems can be solved by the composite method of the entry on Riemannian
+gradient descent and proximal point: the function is the smooth part, and the squared distance
+`d(·, x)² / (2η)` is the other part.
 -/
 
 namespace Lemmata.RiemannianOptimism
 
 open Lemmata.Riemannian
+open Lemmata.RiemannianGD (IsCompositeStep)
 open scoped RealInnerProductSpace
 
 universe u v u' v'
@@ -119,6 +125,34 @@ def SaddleLipschitzOn (X : Set M) (Y : Set N) (gx : ∀ x : M, N → T x) (gy : 
     (∀ x ∈ X, ∀ y ∈ Y, ∀ y' ∈ Y, ‖gx x y - gx x y'‖ ≤ L * dist y y') ∧
     ∀ y ∈ Y, ∀ x ∈ X, ∀ x' ∈ X, ‖gy x y - gy x' y‖ ≤ L * dist x x'
 
+/-! ### The composite method for the proximal problems -/
+
+/-- **A run of the composite method for the proximal problem** of `x` with the parameter `η`,
+for a function with the gradient `gh` that is `L`-smooth: the run starts at `x`, and every
+point is a step of the composite method from the previous one, for the function and the
+squared distance `d(·, x)² / (2η)`. So `y (s + 1)` minimizes over `X` the model
+`w ↦ ⟪gh (y s), logMap (y s) w⟫ + (L/2) d(y s, w)² + d(w, x)² / (2η)`. -/
+def IsCompositeProxRun (X : Set M) (gh : ∀ x, T x) (L η : ℝ) (x : M) (y : ℕ → M) : Prop :=
+  y 0 = x ∧ ∀ s, IsCompositeStep X gh (fun w => dist w x ^ 2 / (2 * η)) L (y s) (y (s + 1))
+
+/-- **A round of RIODA with the composite method**, with `η = 1 / (4 L)` and `τ + 1` steps for
+each of the four proximal problems. From `(x, y)`, the runs `ya` and `yb` are for the hints
+`f(·, y)` and `-f(x, ·)`; the points `ya (τ + 1)` and `yb (τ + 1)` are played; the runs `yx`
+and `yy` are for the losses `f(·, yb (τ + 1))` and `-f(ya (τ + 1), ·)`. The exact proximal
+points `qx`, `qy`, `px`, `py` of the four problems are part of the data; the method does not
+compute them. -/
+def IsCompositeRIODARound (X : Set M) (Y : Set N) (f : M → N → ℝ) (gx : ∀ x : M, N → T x)
+    (gy : M → ∀ y : N, S y) (L : ℝ) (τ : ℕ) (x : M) (y : N) (qx px : M) (qy py : N)
+    (ya yx : ℕ → M) (yb yy : ℕ → N) : Prop :=
+  IsProximalPoint X (fun z => f z y) (1 / (4 * L)) x qx ∧
+    IsProximalPoint Y (fun w => -f x w) (1 / (4 * L)) y qy ∧
+    IsCompositeProxRun X (fun z => gx z y) L (1 / (4 * L)) x ya ∧
+    IsCompositeProxRun Y (fun w => -gy x w) L (1 / (4 * L)) y yb ∧
+    IsProximalPoint X (fun z => f z (yb (τ + 1))) (1 / (4 * L)) x px ∧
+    IsProximalPoint Y (fun w => -f (ya (τ + 1)) w) (1 / (4 * L)) y py ∧
+    IsCompositeProxRun X (fun z => gx z (yb (τ + 1))) L (1 / (4 * L)) x yx ∧
+    IsCompositeProxRun Y (fun w => -gy (ya (τ + 1)) w) L (1 / (4 * L)) y yy
+
 end MinMax
 
 /-- **The precision of RIODA** with the proximal parameter `η = 1 / (4 L)`, for the parameters
@@ -134,5 +168,18 @@ distance to the saddle point: `(L/8) · min {1, (c (37 + 2385 R² |κ|))⁻¹}`.
 case uses `c = 2 (t + 2)²` in round `t`, the strongly convex-concave case uses `c = 8 L / μ`. -/
 noncomputable def riodaPrecisionUnconstrained (L κ R c : ℝ) : ℝ :=
   L / 8 * min 1 ((c * (37 + 2385 * R ^ 2 * -κ))⁻¹)
+
+/-- The composite stopping threshold for RIOD, to be compared with `θ * τ`. -/
+noncomputable def riodCompositeThreshold (η L κ D G : ℝ) (t : ℕ) : ℝ :=
+  Real.log (4 * L * η * max 4 (((t : ℝ) + 2) ^ 2 *
+    (15 + 8 * η ^ 2 * L ^ 2 + 2 * η ^ 2 * G ^ 2 * ((D ^ 2)⁻¹ + 48 * -κ))))
+
+/-- The composite stopping threshold for constrained RIODA, to be compared with `4^τ`. -/
+noncomputable def riodaCompositeThreshold (L κ G E Δ : ℝ) : ℝ :=
+  Δ⁻¹ * (40 + G ^ 2 / L * (E⁻¹ + 12 * -κ / L)) / 2
+
+/-- The composite stopping threshold for unconstrained RIODA, to be compared with `4^τ`. -/
+noncomputable def riodaUnconstrainedCompositeThreshold (κ ρ c : ℝ) : ℝ :=
+  4 * (c * (37 + 2385 * ρ ^ 2 * -κ))
 
 end Lemmata.RiemannianOptimism

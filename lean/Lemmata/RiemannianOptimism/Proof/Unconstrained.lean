@@ -117,6 +117,18 @@ theorem le_quarter_of_sq_le {u w e : ℝ} (hw : 0 ≤ w) (he : e ≤ 1 / 16)
   have h1 : (w / 4) ^ 2 < u ^ 2 := pow_lt_pow_left₀ hc (by positivity) two_ne_zero
   nlinarith [mul_le_mul_of_nonneg_right he (sq_nonneg w)]
 
+/-- The played point of a step with relative precision at most `1/16` is within a quarter of
+`d(q, x)` of the exact proximal point `q` of the hint. -/
+theorem played_dist_le {κmin κmax : ℝ} (hU : CosineUpper M κmin) (hL : CosineLower M κmax)
+    (hκ : κmax ≤ 0) {X : Set M} (hX : GConvexSet X) {ℓ h : M → ℝ}
+    (hhc : GeodesicallyConvexOn X h) {η ε : ℝ} (hη : 0 < η) {x q p a b : M}
+    (hstep : IsRIODStep X ℓ h η ε x q p a b) (hε16 : 2 * η * ε ≤ 1 / 16) :
+    dist a q ≤ dist q x / 4 := by
+  have h1 := sq_dist_le_of_isProximalPoint hU hL hκ hX hhc hη hstep.1 hstep.2.2.1
+    hstep.2.2.2.2.1
+  rw [dist_comm x q] at h1
+  exact le_quarter_of_sq_le dist_nonneg hε16 h1
+
 /-! ### The points of a step and a minimizer -/
 
 /-- **The points of a step of RIOD and a minimizer.** Let `xs` minimize over `X` a convex
@@ -369,38 +381,37 @@ theorem unconstrained_assembly {L eb Δ Cx Cy Qx Qy Qx' Qy' e base lhs : ℝ} (h
 
 /-- **One step of RIODA on an unconstrained problem** (display (36) of the paper). Let the
 partial gradients of the hints at the exact proximal points have norms at most `4 L d(qx, x)`
-and `4 L d(qy, y)`, as they do at interior points. With `η = 1 / (4 L)` and the precision of
-the algorithm for `c ≥ 1`, for `(2 c)⁻¹ ≤ Δ ≤ 1` and `d(x, xs)² + d(y, ys)² ≤ 2 R²`, for all
-`(u, v) ∈ X × Y`,
+and `4 L d(qy, y)`, as they do at interior points, and let `d(qx, x)²` and `d(qy, y)²` be at
+most `2 ρ²`. With `η = 1 / (4 L)` and the precision of the algorithm for the radius `ρ` and a
+number `c ≥ 1`, for `(2 c)⁻¹ ≤ Δ ≤ 1` and all `(u, v) ∈ X × Y`,
 `f(a, v) - f(u, b) ≤ 2 L (d(x, u)² + d(y, v)² + (Δ - 1 - μ / (8 L)) (d(x', u)² + d(y', v)²))`. -/
 theorem rioda_unconstrained_step_aux {κmin κmax : ℝ} (hUM : CosineUpper M κmin)
     (hLM : CosineLower M κmax) (hHM : HessianBound M κmin κmax) (hUN : CosineUpper N κmin)
     (hLN : CosineLower N κmax) (hHN : HessianBound N κmin κmax) (hκmin : κmin ≤ 0)
     (hκ : κmax ≤ 0) {X : Set M} {Y : Set N} (hX : GConvexSet X) (hY : GConvexSet Y)
-    {f : M → N → ℝ} {gx : ∀ x : M, N → T x} {gy : M → ∀ y : N, S y} {μ L R c Δ : ℝ}
+    {f : M → N → ℝ} {gx : ∀ x : M, N → T x} {gy : M → ∀ y : N, S y} {μ L ρ c Δ : ℝ}
     (hL : 0 < L) (hμ : 0 ≤ μ) (hμL : μ ≤ 4 * L) (hf : StronglyConvexConcaveOn X Y f gx gy μ)
-    (hlip : SaddleLipschitzOn X Y gx gy L) {xs : M} {ys : N}
-    (hs : IsSaddlePointOn X Y f xs ys) {x : M} {y : N} {qx px : M} {qy py : N} {a : M} {b : N}
-    {x' : M} {y' : N} (hx : x ∈ X) (hy : y ∈ Y)
-    (hstep : IsRIODAStep X Y f (1 / (4 * L)) (riodaPrecisionUnconstrained L κmin R c) x y qx px
+    (hlip : SaddleLipschitzOn X Y gx gy L) {x : M} {y : N} {qx px : M} {qy py : N} {a : M}
+    {b : N} {x' : M} {y' : N} (hx : x ∈ X) (hy : y ∈ Y)
+    (hstep : IsRIODAStep X Y f (1 / (4 * L)) (riodaPrecisionUnconstrained L κmin ρ c) x y qx px
       qy py a b x' y')
     (hgx : ‖gx qx y‖ ≤ 4 * L * dist qx x) (hgy : ‖gy x qy‖ ≤ 4 * L * dist qy y) (hc : 1 ≤ c)
-    (hΔ : 0 < Δ) (hΔ1 : Δ ≤ 1) (hΔc : Δ⁻¹ ≤ 2 * c)
-    (hA : dist x xs ^ 2 + dist y ys ^ 2 ≤ 2 * R ^ 2) {u : M} {v : N} (hu : u ∈ X)
-    (hv : v ∈ Y) :
+    (hΔ : 0 < Δ) (hΔ1 : Δ ≤ 1) (hΔc : Δ⁻¹ ≤ 2 * c) (hdx : dist qx x ^ 2 ≤ 2 * ρ ^ 2)
+    (hdy : dist qy y ^ 2 ≤ 2 * ρ ^ 2) {u : M} {v : N} (hu : u ∈ X) (hv : v ∈ Y) :
     f a v - f u b ≤ 2 * L * (dist x u ^ 2 + dist y v ^ 2 +
       (Δ - 1 - μ / (8 * L)) * (dist x' u ^ 2 + dist y' v ^ 2)) := by
   have hη : (0 : ℝ) < 1 / (4 * L) := by positivity
-  have hε0 := riodaPrecisionUnconstrained_nonneg (R := R) hL hκmin hc
-  have hε16 := two_mul_riodaPrecisionUnconstrained_le (R := R) hL hκmin hc
-  have hηL : 4 * (1 / (4 * L)) * L ≤ 1 := by
-    have : 4 * (1 / (4 * L)) * L = 1 := by field_simp
-    exact this.le
+  have hε0 := riodaPrecisionUnconstrained_nonneg (R := ρ) hL hκmin hc
+  have hε16 := two_mul_riodaPrecisionUnconstrained_le (R := ρ) hL hκmin hc
   have hμη : μ * (1 / (4 * L)) ≤ 1 := by
     rw [mul_one_div, div_le_one (by positivity)]
     exact hμL
-  obtain ⟨-, ⟨sqx, sqy⟩, ⟨aqx, bqy⟩, -, -, -⟩ := rioda_distances_aux hUM hLM hUN hLN hκ hX hY
-    hη hμ hL.le hηL hf hlip hs hx hy hstep hε16
+  have aqx : dist a qx ≤ dist qx x / 4 :=
+    played_dist_le hUM hLM hκ hX (((hf.1 y hy).gConvexOn hμ).geodesicallyConvexOn hX) hη
+      hstep.1 hε16
+  have bqy : dist b qy ≤ dist qy y / 4 :=
+    played_dist_le hUN hLN hκ hY (((hf.2 x hx).gConvexOn hμ).geodesicallyConvexOn hY) hη
+      hstep.2 hε16
   have ha : a ∈ X := hstep.1.2.2.1
   have hb : b ∈ Y := hstep.2.2.2.1
   have hqx : qx ∈ X := hstep.1.1.1
@@ -416,11 +427,9 @@ theorem rioda_unconstrained_step_aux {κmin κmax : ℝ} (hUM : CosineUpper M κ
       norm_grad_le_of_lipschitz (hlip.2.1 x hx) hqy hb
     have h2 := mul_le_mul_of_nonneg_left bqy hL.le
     linarith
-  have hdx : dist qx x ^ 2 ≤ 2 * R ^ 2 := by nlinarith [sq_nonneg (dist y ys)]
-  have hdy : dist qy y ^ 2 ≤ 2 * R ^ 2 := by nlinarith [sq_nonneg (dist x xs)]
   refine le_of_forall_pos_le_add fun e he => ?_
-  have Cx := unconstrained_constant_le (R := R) hL hκmin hc hΔc he hdx (norm_nonneg _) Gx
-  have Cy := unconstrained_constant_le (R := R) hL hκmin hc hΔc he hdy (norm_nonneg _) Gy
+  have Cx := unconstrained_constant_le (R := ρ) hL hκmin hc hΔc he hdx (norm_nonneg _) Gx
+  have Cy := unconstrained_constant_le (R := ρ) hL hκmin hc hΔc he hdy (norm_nonneg _) Gy
   have h := reduction_aux hUM hLM hHM hUN hLN hHN hκmin hκ hX hY hη hμ hμη hL.le hf hlip hx hy
     hstep hε0 (by linarith) hΔ hΔ1 (Ex := L / 2 * dist qx x ^ 2 + e)
     (Ey := L / 2 * dist qy y ^ 2 + e) (by positivity) (by positivity) hu hv
@@ -434,8 +443,64 @@ theorem rioda_unconstrained_step_aux {κmin κmax : ℝ} (hUM : CosineUpper M κ
   exact unconstrained_assembly hL.le Cx Cy hε16 hΔ1 (sq_nonneg _) (sq_nonneg _) (sq_nonneg _)
     (sq_nonneg _) he.le h
 
+/-- With the precision for a bound `R` with `d(x, xs)² + d(y, ys)² ≤ 2 R²`, the distances from
+the exact proximal points of the hints satisfy `d(qx, x)² ≤ 2 R²` and `d(qy, y)² ≤ 2 R²`. -/
+theorem unconstrained_dq_le {κmin κmax : ℝ} (hUM : CosineUpper M κmin)
+    (hLM : CosineLower M κmax) (hUN : CosineUpper N κmin) (hLN : CosineLower N κmax)
+    (hκmin : κmin ≤ 0) (hκ : κmax ≤ 0) {X : Set M} {Y : Set N} (hX : GConvexSet X)
+    (hY : GConvexSet Y) {f : M → N → ℝ} {gx : ∀ x : M, N → T x} {gy : M → ∀ y : N, S y}
+    {μ L R c : ℝ} (hL : 0 < L) (hμ : 0 ≤ μ) (hf : StronglyConvexConcaveOn X Y f gx gy μ)
+    (hlip : SaddleLipschitzOn X Y gx gy L) {xs : M} {ys : N}
+    (hs : IsSaddlePointOn X Y f xs ys) {x : M} {y : N} {qx px : M} {qy py : N} {a : M} {b : N}
+    {x' : M} {y' : N} (hx : x ∈ X) (hy : y ∈ Y)
+    (hstep : IsRIODAStep X Y f (1 / (4 * L)) (riodaPrecisionUnconstrained L κmin R c) x y qx px
+      qy py a b x' y')
+    (hc : 1 ≤ c) (hA : dist x xs ^ 2 + dist y ys ^ 2 ≤ 2 * R ^ 2) :
+    dist qx x ^ 2 ≤ 2 * R ^ 2 ∧ dist qy y ^ 2 ≤ 2 * R ^ 2 := by
+  have hη : (0 : ℝ) < 1 / (4 * L) := by positivity
+  have hηL : 4 * (1 / (4 * L)) * L ≤ 1 := by
+    have : 4 * (1 / (4 * L)) * L = 1 := by field_simp
+    exact this.le
+  obtain ⟨-, ⟨sqx, sqy⟩, -, -, -, -⟩ := rioda_distances_aux hUM hLM hUN hLN hκ hX hY hη hμ hL.le
+    hηL hf hlip hs hx hy hstep (two_mul_riodaPrecisionUnconstrained_le (R := R) hL hκmin hc)
+  exact ⟨by nlinarith [sq_nonneg (dist y ys)], by nlinarith [sq_nonneg (dist x xs)]⟩
+
+/-- If `ρ` is at least the distances from the secondary points to the played points, the
+distances from the exact proximal points of the hints satisfy `d(qx, x)² ≤ 2 ρ²` and
+`d(qy, y)² ≤ 2 ρ²`. -/
+theorem unconstrained_dq_le_of_played {κmin κmax : ℝ} (hUM : CosineUpper M κmin)
+    (hLM : CosineLower M κmax) (hUN : CosineUpper N κmin) (hLN : CosineLower N κmax)
+    (hκmin : κmin ≤ 0) (hκ : κmax ≤ 0) {X : Set M} {Y : Set N} (hX : GConvexSet X)
+    (hY : GConvexSet Y) {f : M → N → ℝ} {gx : ∀ x : M, N → T x} {gy : M → ∀ y : N, S y}
+    {μ L ρ c : ℝ} (hL : 0 < L) (hμ : 0 ≤ μ) (hf : StronglyConvexConcaveOn X Y f gx gy μ)
+    {x : M} {y : N} {qx px : M} {qy py : N} {a : M} {b : N} {x' : M} {y' : N} (hx : x ∈ X)
+    (hy : y ∈ Y)
+    (hstep : IsRIODAStep X Y f (1 / (4 * L)) (riodaPrecisionUnconstrained L κmin ρ c) x y qx px
+      qy py a b x' y')
+    (hc : 1 ≤ c) (hρx : dist x a ≤ ρ) (hρy : dist y b ≤ ρ) :
+    dist qx x ^ 2 ≤ 2 * ρ ^ 2 ∧ dist qy y ^ 2 ≤ 2 * ρ ^ 2 := by
+  have hη : (0 : ℝ) < 1 / (4 * L) := by positivity
+  have hε16 := two_mul_riodaPrecisionUnconstrained_le (R := ρ) hL hκmin hc
+  have aqx : dist a qx ≤ dist qx x / 4 :=
+    played_dist_le hUM hLM hκ hX (((hf.1 y hy).gConvexOn hμ).geodesicallyConvexOn hX) hη
+      hstep.1 hε16
+  have bqy : dist b qy ≤ dist qy y / 4 :=
+    played_dist_le hUN hLN hκ hY (((hf.2 x hx).gConvexOn hμ).geodesicallyConvexOn hY) hη
+      hstep.2 hε16
+  have hρ0 : 0 ≤ ρ := dist_nonneg.trans hρx
+  have t1 := dist_triangle qx a x
+  have t2 := dist_triangle qy b y
+  rw [dist_comm qx a, dist_comm a x] at t1
+  rw [dist_comm qy b, dist_comm b y] at t2
+  have h1 : dist qx x ≤ 4 / 3 * ρ := by linarith
+  have h2 : dist qy y ≤ 4 / 3 * ρ := by linarith
+  have h3 := pow_le_pow_left₀ dist_nonneg h1 2
+  have h4 := pow_le_pow_left₀ dist_nonneg h2 2
+  exact ⟨by nlinarith [sq_nonneg ρ], by nlinarith [sq_nonneg ρ]⟩
+
 /-- **A round of RIODA on an unconstrained problem.** Let the sets contain the closed balls of
-radius `3 R` around the saddle point, and let `d(x, xs)² + d(y, ys)² ≤ 2 R²`. Then the exact
+radius `3 R` around the saddle point, let `d(x, xs)² + d(y, ys)² ≤ 2 R²`, and let the precision
+be that of the algorithm for a radius `ρ` with `d(qx, x)², d(qy, y)² ≤ 2 ρ²`. Then the exact
 proximal points of the hints are interior points, the played points lie in the balls of radius
 `3 R` around the saddle point, and the inequality of the step holds. -/
 theorem rioda_unconstrained_round [HasExpMap M T] [HasExpMap N S] {κmin κmax : ℝ}
@@ -443,21 +508,22 @@ theorem rioda_unconstrained_round [HasExpMap M T] [HasExpMap N S] {κmin κmax :
     (hUN : CosineUpper N κmin) (hLN : CosineLower N κmax) (hHN : HessianBound N κmin κmax)
     (hκmin : κmin ≤ 0) (hκ : κmax ≤ 0) {X : Set M} {Y : Set N} (hX : GConvexSet X)
     (hY : GConvexSet Y) {f : M → N → ℝ} {gx : ∀ x : M, N → T x} {gy : M → ∀ y : N, S y}
-    {μ L R c Δ : ℝ} (hL : 0 < L) (hR : 0 < R) (hμ : 0 ≤ μ) (hμL : μ ≤ 4 * L)
+    {μ L R ρ c Δ : ℝ} (hL : 0 < L) (hR : 0 < R) (hμ : 0 ≤ μ) (hμL : μ ≤ 4 * L)
     (hf : StronglyConvexConcaveOn X Y f gx gy μ) (hlip : SaddleLipschitzOn X Y gx gy L)
     {xs : M} {ys : N} (hs : IsSaddlePointOn X Y f xs ys)
     (hBX : Metric.closedBall xs (3 * R) ⊆ X) (hBY : Metric.closedBall ys (3 * R) ⊆ Y) {x : M}
     {y : N} {qx px : M} {qy py : N} {a : M} {b : N} {x' : M} {y' : N} (hx : x ∈ X)
     (hy : y ∈ Y)
-    (hstep : IsRIODAStep X Y f (1 / (4 * L)) (riodaPrecisionUnconstrained L κmin R c) x y qx px
+    (hstep : IsRIODAStep X Y f (1 / (4 * L)) (riodaPrecisionUnconstrained L κmin ρ c) x y qx px
       qy py a b x' y')
     (hc : 1 ≤ c) (hΔ : 0 < Δ) (hΔ1 : Δ ≤ 1) (hΔc : Δ⁻¹ ≤ 2 * c)
-    (hA : dist x xs ^ 2 + dist y ys ^ 2 ≤ 2 * R ^ 2) :
+    (hA : dist x xs ^ 2 + dist y ys ^ 2 ≤ 2 * R ^ 2)
+    (hdq : dist qx x ^ 2 ≤ 2 * ρ ^ 2 ∧ dist qy y ^ 2 ≤ 2 * ρ ^ 2) :
     dist a xs ≤ 3 * R ∧ dist b ys ≤ 3 * R ∧ ∀ u ∈ X, ∀ v ∈ Y, f a v - f u b ≤
       2 * L * (dist x u ^ 2 + dist y v ^ 2 +
         (Δ - 1 - μ / (8 * L)) * (dist x' u ^ 2 + dist y' v ^ 2)) := by
   have hη : (0 : ℝ) < 1 / (4 * L) := by positivity
-  have hε16 := two_mul_riodaPrecisionUnconstrained_le (R := R) hL hκmin hc
+  have hε16 := two_mul_riodaPrecisionUnconstrained_le (R := ρ) hL hκmin hc
   have hηL : 4 * (1 / (4 * L)) * L ≤ 1 := by
     have : 4 * (1 / (4 * L)) * L = 1 := by field_simp
     exact this.le
@@ -488,8 +554,8 @@ theorem rioda_unconstrained_round [HasExpMap M T] [HasExpMap N S] {κmin κmax :
   have hdx0 : 0 ≤ dist x xs := dist_nonneg
   have hdy0 : 0 ≤ dist y ys := dist_nonneg
   exact ⟨by linarith, by linarith, fun u hu v hv => rioda_unconstrained_step_aux hUM hLM hHM
-    hUN hLN hHN hκmin hκ hX hY hL hμ hμL hf hlip hs hx hy hstep hgx.le hgy.le hc hΔ hΔ1 hΔc hA
-    hu hv⟩
+    hUN hLN hHN hκmin hκ hX hY hL hμ hμL hf hlip hx hy hstep hgx.le hgy.le hc hΔ hΔ1 hΔc hdq.1
+    hdq.2 hu hv⟩
 
 /-! ### Theorem 5 -/
 
@@ -516,20 +582,24 @@ theorem convex_invariant_step {A A' A0 c g : ℝ} {t : ℕ} (hc : 0 < c) (hg : 0
     nlinarith
   exact le_of_mul_le_mul_left h7 (by positivity)
 
-/-- **Theorem 5 for convex-concave functions.** -/
+/-- **Theorem 5 for convex-concave functions.** The radius `ρ t` of the precision of round `t`
+has to satisfy `d(qx_t, x_t)², d(qy_t, y_t)² ≤ 2 ρ_t²` whenever
+`d(x_t, xs)² + d(y_t, ys)² ≤ 2 R²`. -/
 theorem rioda_unconstrained_convex_aux [HasExpMap M T] [HasExpMap N S] {κmin κmax : ℝ}
     (hUM : CosineUpper M κmin) (hLM : CosineLower M κmax) (hHM : HessianBound M κmin κmax)
     (hUN : CosineUpper N κmin) (hLN : CosineLower N κmax) (hHN : HessianBound N κmin κmax)
     (hκmin : κmin ≤ 0) (hκ : κmax ≤ 0) {X : Set M} {Y : Set N} (hX : GConvexSet X)
     (hY : GConvexSet Y) {f : M → N → ℝ} {gx : ∀ x : M, N → T x} {gy : M → ∀ y : N, S y}
-    {L R : ℝ} (hL : 0 < L) (hR : 0 < R) (hf : StronglyConvexConcaveOn X Y f gx gy 0)
-    (hlip : SaddleLipschitzOn X Y gx gy L) {xs : M} {ys : N}
-    (hs : IsSaddlePointOn X Y f xs ys) (hBX : Metric.closedBall xs (3 * R) ⊆ X)
-    (hBY : Metric.closedBall ys (3 * R) ⊆ Y) {x : ℕ → M} {y : ℕ → N} {qx px : ℕ → M}
-    {qy py : ℕ → N} {a : ℕ → M} {b : ℕ → N}
+    {L R : ℝ} {ρ : ℕ → ℝ} (hL : 0 < L) (hR : 0 < R)
+    (hf : StronglyConvexConcaveOn X Y f gx gy 0) (hlip : SaddleLipschitzOn X Y gx gy L)
+    {xs : M} {ys : N} (hs : IsSaddlePointOn X Y f xs ys)
+    (hBX : Metric.closedBall xs (3 * R) ⊆ X) (hBY : Metric.closedBall ys (3 * R) ⊆ Y)
+    {x : ℕ → M} {y : ℕ → N} {qx px : ℕ → M} {qy py : ℕ → N} {a : ℕ → M} {b : ℕ → N}
     (hrun : IsRIODARun X Y f (1 / (4 * L))
-      (fun t => riodaPrecisionUnconstrained L κmin R (2 * ((t : ℝ) + 2) ^ 2)) x y qx px qy py
-      a b)
+      (fun t => riodaPrecisionUnconstrained L κmin (ρ t) (2 * ((t : ℝ) + 2) ^ 2)) x y qx px qy
+      py a b)
+    (hρ : ∀ t, dist (x t) xs ^ 2 + dist (y t) ys ^ 2 ≤ 2 * R ^ 2 →
+      dist (qx t) (x t) ^ 2 ≤ 2 * ρ t ^ 2 ∧ dist (qy t) (y t) ^ 2 ≤ 2 * ρ t ^ 2)
     (h0 : dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2 ≤ R ^ 2) :
     (∀ t, dist (x t) xs ^ 2 + dist (y t) ys ^ 2 ≤
         2 * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2)) ∧
@@ -548,7 +618,7 @@ theorem rioda_unconstrained_convex_aux [HasExpMap M T] [HasExpMap N S] {κmin κ
     exact rioda_unconstrained_round hUM hLM hHM hUN hLN hHN hκmin hκ hX hY hL hR le_rfl
       (by linarith) hf hlip hs hBX hBY (hrun.mem t).1 (hrun.mem t).2.1 (hrun.2.2 t)
       (by nlinarith) (by positivity) (inv_le_one_of_one_le₀ (by nlinarith))
-      (by rw [inv_inv]; nlinarith) hA
+      (by rw [inv_inv]; nlinarith) hA (hρ t hA)
   have hgap : ∀ t, 0 ≤ f (a t) ys - f xs (b t) := fun t =>
     saddle_gap_nonneg hs (hrun.mem t).2.2.1 (hrun.mem t).2.2.2
   -- the invariant
@@ -595,20 +665,24 @@ theorem rioda_unconstrained_convex_aux [HasExpMap M T] [HasExpMap N S] {κmin κ
   have h2 := hrec.2 (t + 1)
   linarith
 
-/-- **Theorem 5 for strongly convex-concave functions.** -/
+/-- **Theorem 5 for strongly convex-concave functions.** The radius `ρ t` of the precision of
+round `t` has to satisfy `d(qx_t, x_t)², d(qy_t, y_t)² ≤ 2 ρ_t²` whenever
+`d(x_t, xs)² + d(y_t, ys)² ≤ 2 R²`. -/
 theorem rioda_unconstrained_stronglyConvex_aux [HasExpMap M T] [HasExpMap N S]
     {κmin κmax : ℝ} (hUM : CosineUpper M κmin) (hLM : CosineLower M κmax)
     (hHM : HessianBound M κmin κmax) (hUN : CosineUpper N κmin) (hLN : CosineLower N κmax)
     (hHN : HessianBound N κmin κmax) (hκmin : κmin ≤ 0) (hκ : κmax ≤ 0) {X : Set M}
     {Y : Set N} (hX : GConvexSet X) (hY : GConvexSet Y) {f : M → N → ℝ}
-    {gx : ∀ x : M, N → T x} {gy : M → ∀ y : N, S y} {μ L R : ℝ} (hμ : 0 < μ) (hμL : μ ≤ L)
-    (hR : 0 < R) (hf : StronglyConvexConcaveOn X Y f gx gy μ)
+    {gx : ∀ x : M, N → T x} {gy : M → ∀ y : N, S y} {μ L R : ℝ} {ρ : ℕ → ℝ} (hμ : 0 < μ)
+    (hμL : μ ≤ L) (hR : 0 < R) (hf : StronglyConvexConcaveOn X Y f gx gy μ)
     (hlip : SaddleLipschitzOn X Y gx gy L) {xs : M} {ys : N}
     (hs : IsSaddlePointOn X Y f xs ys) (hBX : Metric.closedBall xs (3 * R) ⊆ X)
     (hBY : Metric.closedBall ys (3 * R) ⊆ Y) {x : ℕ → M} {y : ℕ → N} {qx px : ℕ → M}
     {qy py : ℕ → N} {a : ℕ → M} {b : ℕ → N}
     (hrun : IsRIODARun X Y f (1 / (4 * L))
-      (fun _ => riodaPrecisionUnconstrained L κmin R (8 * L / μ)) x y qx px qy py a b)
+      (fun t => riodaPrecisionUnconstrained L κmin (ρ t) (8 * L / μ)) x y qx px qy py a b)
+    (hρ : ∀ t, dist (x t) xs ^ 2 + dist (y t) ys ^ 2 ≤ 2 * R ^ 2 →
+      dist (qx t) (x t) ^ 2 ≤ 2 * ρ t ^ 2 ∧ dist (qy t) (y t) ^ 2 ≤ 2 * ρ t ^ 2)
     (h0 : dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2 ≤ R ^ 2) :
     (∀ t, dist (x t) xs ^ 2 + dist (y t) ys ^ 2 ≤
         ((1 + μ / (16 * L))⁻¹) ^ t * (dist (x 0) xs ^ 2 + dist (y 0) ys ^ 2)) ∧
@@ -634,7 +708,7 @@ theorem rioda_unconstrained_stronglyConvex_aux [HasExpMap M T] [HasExpMap N S]
     intro t hA
     refine rioda_unconstrained_round hUM hLM hHM hUN hLN hHN hκmin hκ hX hY hL hR hμ.le
       (by linarith) hf hlip hs hBX hBY (hrun.mem t).1 (hrun.mem t).2.1 (hrun.2.2 t) ?_ hr ?_ ?_
-      hA
+      hA (hρ t hA)
     · rw [le_div_iff₀ hμ]
       linarith
     · rw [div_le_one (by positivity)]
