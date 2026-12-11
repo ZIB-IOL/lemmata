@@ -1808,9 +1808,11 @@ public import Lemmata.RiemannianMinMax.SmoothStatement
 public import Lemmata.RiemannianMinMax.Statement
 public import Lemmata.RiemannianOptimism.Defs
 public import Lemmata.RiemannianOptimism.Main
+public import Lemmata.RiemannianOptimism.ProjectedDefs
 public import Lemmata.RiemannianOptimism.Proof.Composite
 public import Lemmata.RiemannianOptimism.Proof.Inexact
 public import Lemmata.RiemannianOptimism.Proof.MinMax
+public import Lemmata.RiemannianOptimism.Proof.ProjectedProx
 public import Lemmata.RiemannianOptimism.Proof.Regret
 public import Lemmata.RiemannianOptimism.Proof.Rioda
 public import Lemmata.RiemannianOptimism.Proof.RiodaExact

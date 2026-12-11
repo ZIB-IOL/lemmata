@@ -10,7 +10,8 @@ note: >-
   Theorem 7 (dynamic regret) with the precision of Algorithm 1; for the min-max method RIODA, Lemma
   8, Theorem 3 (constrained problems, with the precision of Algorithm 2 in a corrected form), and
   Proposition 9 and Theorem 5 (problems without constraints). The composite implementation covers
-  Corollaries 2, 4 and 6. The setting is that of geodesic spaces that satisfy the comparison
+  Corollaries 2, 4 and 6; the projected-gradient alternative of Corollaries 2 and 4 also has
+  certified relative accuracy and finite stopping budgets. The setting is that of geodesic spaces that satisfy the comparison
   inequalities with a nonpositive upper curvature bound. Theorem 7 is proved with the additional
   hypothesis $\mu\eta \le 1$, which its proof uses. Built on the shared entry on Riemannian
   optimization. Numbers refer to the arXiv version.
@@ -31,7 +32,9 @@ abstract: >-
   needed. In Theorem 5, without constraints, the played points stay within $3R$ of the saddle point,
   and $4LR^2/\epsilon$ rounds suffice for convex-concave functions. Both rates are also stated for
   hyperbolic spaces. The composite updates (Corollaries 2, 4 and 6) have explicit step counts and
-  adaptive stopping rules that are met after finitely many steps.
+  adaptive stopping rules that are met after finitely many steps. On bounded feasible regions,
+  projected gradient descent also certifies the relative proximal tests using observed trial
+  displacements, with finite budgets based on the gradient at each proximal center.
 contributors:
   - name: Sebastian Pokutta
     orcid: "0000-0001-7365-3000"
@@ -277,3 +280,55 @@ exports:
     kind: theorem
     page: index.md
     label: prop-riemannian-implicit-optimism-gradient-gap
+  - name: Lemmata.RiemannianOptimism.IsProjectedProxRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-projected-prox
+  - name: Lemmata.RiemannianOptimism.projectedProxCoefficient
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-projected-coefficient
+  - name: Lemmata.RiemannianOptimism.IsCertifiedProjectedProxRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-projected-certification
+  - name: Lemmata.RiemannianOptimism.projected_prox_relative
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-projected-relative
+  - name: Lemmata.RiemannianOptimism.projected_prox_criterion
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-projected-criterion
+  - name: Lemmata.RiemannianOptimism.ProjectedProxLogBudget
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-projected-budget
+  - name: Lemmata.RiemannianOptimism.projected_prox_log_accuracy
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-implicit-optimism-projected-log-accuracy
+  - name: Lemmata.RiemannianOptimism.projected_prox_budget_exists
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-projected-budget-exists
+  - name: Lemmata.RiemannianOptimism.riod_projected_stopping
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-riod-projected-stopping
+  - name: Lemmata.RiemannianOptimism.riod_projected_step
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-implicit-optimism-riod-projected-step
+  - name: Lemmata.RiemannianOptimism.IsCertifiedProjectedRIODARound
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-rioda-projected-round
+  - name: Lemmata.RiemannianOptimism.rioda_projected_stopping
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-rioda-projected-stopping
+  - name: Lemmata.RiemannianOptimism.rioda_projected_step
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-implicit-optimism-rioda-projected-step
