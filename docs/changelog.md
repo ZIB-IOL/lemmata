@@ -26,6 +26,8 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 - **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now checks the absolute-accuracy version of strongly convex Riemacon (Algorithm 4, Lemmas 20 and 21, and Theorem 7). It retains the paper's tolerance and iteration budget with a corrected transport argument and an explicit accumulated error bound. The rate assumes accurate proximal solves; it does not count the gradient or projection calls inside them.
 
+- **Updated entry:** [Implicit Riemannian optimism with applications to min-max problems [formalization]](riemannian-implicit-optimism/index.md) now checks the projected-gradient alternative in Corollaries 2 and 4. The relative proximal test uses observed trial displacements; finite stopping budgets use the gradient at each proximal center, not a global gradient bound or the distance to a saddle point.
+
 ## 2026-12-10
 
 - **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now covers projected Riemannian gradient descent (Proposition 6 and Lemma 25). It gives the stronger per-round contraction $1-\min\{1,\eta\mu/\zeta_R\}$, budgets based on the initial gap or distance, and a trial-radius bound from the initial gradient. The errata separate the displacement before projection from the length of the projected step and explain why a restricted objective Lipschitz constant is not an ambient gradient bound.

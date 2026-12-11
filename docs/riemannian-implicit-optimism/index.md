@@ -17,8 +17,9 @@ Lemma 8 (the reduction to online learning), Theorem 3 (the rates on constrained 
 convex-concave and for strongly convex-concave functions, with the precision of Algorithm 2
 in a corrected form), and Proposition 9 and Theorem 5 (problems without constraints, where
 the points of the method stay in a ball around a saddle point). It covers the implementation
-of the updates by the composite method (Corollaries 2, 4 and 6), with stopping rules that need
-neither a bound on the gradients nor the distance to the saddle point. For exact updates it
+of the updates by the composite method (Corollaries 2, 4 and 6) and by projected gradient
+(Corollaries 2 and 4), with stopping rules that need neither a global gradient bound nor
+the distance to the saddle point. For exact updates it
 proves bounds with better constants. The entry builds on
 [Riemannian optimization: the core](../riemannian-optimization-core/index.md). The Hadamard
 manifolds of the paper are replaced by geodesic spaces that satisfy the comparison
@@ -1534,6 +1535,139 @@ $$
 $$
 ```
 
+### Projected gradient on the proximal objectives
+
+The projected alternative in Corollaries 2 and 4 uses the warm-start bound and contraction
+from [Accelerated methods for Riemannian min-max optimization](../riemannian-min-max-acceleration/index.md).
+Write $F_x(v)=h(v)+d(v,x)^2/(2\eta)$ and let $q$ minimize $F_x$ on $X$. Assume $X$ is
+geodesically convex, $d(v,x)\le D$ on $X$, and the hint or loss $h$ is convex with an
+$L$-transport-Lipschitz gradient $g$. The inner results use the two cosine inequalities
+and a nonpositive upper curvature bound, not the Hessian bound.
+
+```{prf:definition} A projected run for a scalar proximal solve
+:label: def-riemannian-implicit-optimism-projected-prox
+:nonumber:
+
+Use the projected method for $F_x$ with field $g(v)-\eta^{-1}\log_v x$ and inner step
+$s=(L+\zeta_D/\eta)^{-1}$. The first iterate is the center $x$. Denote the projected
+iterates by $u_i$ and the trials before projection by $z_i$.
+```
+
+```{prf:definition} Observed coefficient for relative accuracy
+:label: def-riemannian-implicit-optimism-projected-coefficient
+:nonumber:
+
+Set $R_i=d(u_i,z_i)$ and $\theta(R)=1-\min\{1,s/(\eta\zeta_R)\}$. The coefficient after
+$n+1$ steps is $C_n=\tfrac{\zeta_{R_0}}{2s}\prod_{i=1}^{n}\theta(R_i)$.
+```
+
+```{prf:definition} A certified projected solve
+:label: def-riemannian-implicit-optimism-projected-certification
+:nonumber:
+
+A projected run from the center with $n+1$ rounds passes the test at precision $\varepsilon$
+if $C_n\le\varepsilon$. Neither the proximal minimizer nor its distance to the center
+is used in this test.
+```
+
+```{prf:lemma} Relative proximal gap and a uniform bound on the coefficient
+:label: lem-riemannian-implicit-optimism-projected-relative
+:nonumber:
+
+Let $R=s(\|g(x)\|+LD+D/\eta)$. At every candidate $u_{n+1}$ in the run,
+$$
+0\le C_n\le\theta(R)^n\frac{\zeta_R}{2s},\qquad
+F_x(u_{n+1})-F_x(q)\le C_n d(x,q)^2 .
+$$
+```
+
+The proximal first-order bounds give the moduli $1/\eta$ and $1/s$. The triangle inequality
+and transported Lipschitz bound give $d(u_i,z_i)\le R$. Use the actual radius in the
+warm-start estimate and each contraction, and monotonicity of $\zeta_R$ for the uniform bound.
+
+```{prf:lemma} Soundness of the observed test
+:label: lem-riemannian-implicit-optimism-projected-criterion
+:nonumber:
+
+A certified projected solve returns a feasible point with proximal gap at most
+$\varepsilon d(x,q)^2$. This also works when $x=q$.
+```
+
+```{prf:definition} A logarithmic inner budget
+:label: def-riemannian-implicit-optimism-projected-budget
+:nonumber:
+
+For $G\ge\|g(x)\|$ put $R_G=s(G+LD+D/\eta)$. The logarithmic test on the number $n$ of
+rounds after the warm start is
+$$
+\log\frac{\zeta_{R_G}}{2s\varepsilon}\le \frac{s}{\eta\zeta_{R_G}}n .
+$$
+```
+
+```{prf:proposition} A uniform budget implies certification
+:label: prop-riemannian-implicit-optimism-projected-log-accuracy
+:nonumber:
+
+At positive precision $\varepsilon$, the logarithmic budget implies the observed
+coefficient test. The bound $G$ is only on the gradient at the starting point.
+```
+
+```{prf:lemma} The logarithmic budget is finite
+:label: lem-riemannian-implicit-optimism-projected-budget-exists
+:nonumber:
+
+For $D,L,G\ge0$, $\eta\gt0$ and positive precision, a finite natural number $n$ satisfies
+the budget, since the slope $s/(\eta\zeta_{R_G})$ is strictly positive.
+```
+
+```{prf:lemma} Stopping with the observed precision of RIOD
+:label: lem-riemannian-implicit-optimism-riod-projected-stopping
+:nonumber:
+
+Evaluate the precision of round $t$ at the hint-gradient norm at the current candidate.
+For the finite budget, take $G=\|g(x)\|$ and evaluate the same precision at $G+LD$.
+The budget certifies the observed test because the precision decreases with the norm
+bound. After accepting the hint, the loss solve uses the accepted precision as a fixed tolerance.
+```
+
+```{prf:corollary} A RIOD step from projected solves
+:label: cor-riemannian-implicit-optimism-riod-projected-step
+:nonumber:
+
+Two certified projected solves from the same center, one for the hint and one for the
+loss at the accepted precision, form a step of RIOD. They may take different numbers of rounds.
+```
+
+```{prf:definition} A certified projected round of RIODA
+:label: def-riemannian-implicit-optimism-rioda-projected-round
+:nonumber:
+
+Use one hint solve in each coordinate to produce the played pair, then one loss solve in
+each coordinate against that pair. The four projected runs must pass the same precision
+test and can have independent inner lengths.
+```
+
+```{prf:lemma} Stopping with the observed precision of constrained RIODA
+:label: lem-riemannian-implicit-optimism-rioda-projected-stopping
+:nonumber:
+
+At $\eta=1/(4L)$ use a shared budget with $G$ the maximum of the two partial gradient
+norms at the secondary pair. The corrected constrained precision at $G+LD$ is a positive
+lower bound for the precision observed at the hint candidates. Thus a finite common
+budget certifies the hint pair. The two loss budgets can then use the accepted precision
+and their own starting partial gradients.
+```
+
+```{prf:corollary} A RIODA step from projected solves
+:label: cor-riemannian-implicit-optimism-rioda-projected-step
+:nonumber:
+
+For convex–concave or strongly convex–concave slices with Lipschitz partial gradients,
+a certified projected round with the four exact proximal minimizers as witnesses
+is a step of RIODA. This supplies the inexact-update hypotheses of the outer theorems when
+each round is certified.
+```
+
 ## In hyperbolic space
 
 The results of this entry assume the comparison inequalities. For hyperbolic spaces they are
@@ -1624,6 +1758,12 @@ The two spaces may have different curvatures and dimensions.
   of the paper uses $e^{-1/2}$
   ([](#prop-riemannian-implicit-optimism-composite-prox-rate),
   [](#cor-riemannian-implicit-optimism-rioda-implement)).
+- **Corollaries 2 and 4, projected gradient.** The observed product uses the stronger
+  contraction $1-\min\{1,s/(\eta\zeta_R)\}$, in place of the factor with a denominator
+  four times larger in the decrement. The logarithmic budget needs only the initial
+  gradient and a radius from the proximal center
+  ([](#lem-riemannian-implicit-optimism-projected-relative),
+  [](#prop-riemannian-implicit-optimism-projected-log-accuracy)).
 - **Corollary 6.** All points of the composite method are within $5R$ of the saddle point,
   where the paper has $8R$ ([](#cor-riemannian-implicit-optimism-rioda-composite-iterates)).
   The criterion with the gradient holds over every geodesically convex set and needs no
@@ -1665,6 +1805,9 @@ The two spaces may have different curvatures and dimensions.
 - *The constant $G$.* The precision of Algorithm 1 has a Lipschitz constant of the losses and
   hints on $X$. What the proof uses is a bound on the norm of the gradient of the hint at the
   played point, and this is the hypothesis here.
+- *Projected subroutine.* The proofs check relative accuracy and the outer step for
+  finite projected runs. Points before and after projection are distinct pieces of data.
+  The results neither compute the projection nor bound its evaluation cost.
 - *Rounds.* Rounds are counted from zero, so $(t + 2)^2$ stands where the paper has
   $(t + 1)^2$. The hint of the first round is arbitrary; the paper sets it to zero.
 - *Gradients.* A function comes with a field of tangent vectors that satisfies the first-order
@@ -1726,15 +1869,16 @@ precision of the algorithm for this case; the method with exact updates; and The
 5 for problems on two hyperbolic spaces. For the implementation: Corollaries 2, 4 and 6 for
 the composite method, with Corollaries 23 and 24, the criterion with the gradient from the
 proof of Corollary 6, and Theorems 1, 3 and 5 (including the strongly convex-concave rates)
-with adaptive composite updates and finite stopping budgets. Of the auxiliary results,
+with adaptive composite updates and finite stopping budgets. The projected-gradient
+alternatives in Corollaries 2 and 4 have relative accuracy certificates, finite local
+stopping budgets, and checked connections to the outer step relations. Of the auxiliary results,
 Proposition 11 is here,
 Proposition 22 is in
 [Convergence and trade-offs in Riemannian gradient descent and Riemannian proximal point](../riemannian-gd-proximal-point/index.md),
 and Propositions 10, 12, 14 and 18, Facts 15 and 19 and Corollary 16 are in the
 [core](../riemannian-optimization-core/index.md), in the forms stated there.
 
-Not covered: the implementation of the updates by projected gradient descent and by gradient
-descent in Corollaries 2, 4 and 6, which rests on a rate from another paper (Fact 21); the
+Not covered: the plain gradient descent alternative for unconstrained updates (Corollary 6); the
 existence of proximal points, of the steps of the composite method and of saddle points; and
 the experiments.
 

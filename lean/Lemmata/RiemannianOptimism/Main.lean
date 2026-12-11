@@ -3,6 +3,7 @@ module
 public import Lemmata.RiemannianOptimism.Statement
 public import Lemmata.RiemannianOptimism.Proof.RiodaExact
 public import Lemmata.RiemannianOptimism.Proof.Stopping
+public import Lemmata.RiemannianOptimism.Proof.ProjectedProx
 
 @[expose] public section
 
