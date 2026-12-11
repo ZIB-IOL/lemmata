@@ -11,8 +11,8 @@ numbering:
 This entry formalizes results of the paper *Accelerated Methods for Riemannian Min-Max
 Optimization Ensuring Bounded Geometric Penalties* by David Martínez-Rubio, Christophe Roux,
 Christopher Criscitiello and Sebastian Pokutta [@martinezrubio2025accelerated]. It covers
-saddle-point existence (Theorem 3, Corollary 4 and Lemma 19), strongly convex Riemacon with
-absolute proximal accuracy (Algorithm 4, Lemmas 20 and 21, Theorem 7 and Corollary 8), projected
+saddle-point existence (Theorem 3, Corollary 4 and Lemma 19), corrected extragradient
+(Algorithm 3 and Proposition 5), strongly convex Riemacon with absolute proximal accuracy (Algorithm 4, Lemmas 20 and 21, Theorem 7 and Corollary 8), projected
 Riemannian gradient descent (Proposition 6 and Lemma 25), gap and distance comparisons
 (Lemma 11), value functions and attainment (Lemma 36), and best-response sensitivity
 (Lemma 40). Numbers refer to arXiv v2.
@@ -31,6 +31,10 @@ Riemannian gradient descent (Proposition 6 and Lemma 25), gap and distance compa
   the $\beta$-sublevel for $\alpha\lt\beta$. The proof separates the entire $\beta$-sublevel
   into one of the disjoint endpoint sublevels before using upper semicontinuity and the
   slack between the thresholds ([](#lem-riemannian-min-max-acceleration-finite-separation)).
+- **Algorithm 3.** The uniform geodesic average, initialized at the probe with index $0$,
+  must use weight $1/(t+1)$ for the probe with index $t\ge1$, not $1/t$. With the printed
+  weight the first probe is discarded at $t=1$. The formal gap bound uses the uniform
+  average of all the probes ([](#cor-riemannian-min-max-acceleration-rceg-average)).
 - **Proposition 6.** The proof's factor $1-\mu/(4L\zeta_R)$ yields $4L\zeta_R/\mu$, not
   $2L\zeta_R/\mu$, in front of the logarithm by the stated exponential estimate. The formal
   proof keeps the strong convexity along the comparison geodesic and obtains the sharper factor
@@ -88,9 +92,10 @@ The spaces and their tangent fields are those of
 [Riemannian optimization: the core](../riemannian-optimization-core/index.md). We write $d$
 for the distance in either factor, $\log$ for the logarithm and $\Gamma$ for transport. A saddle
 point $(p,q)$ is a minimizing response to $q$ and a maximizing response to $p$. The min-max
-lemmas below need no curvature comparisons. The two optimization methods use the upper
-and lower cosine inequalities and a nonpositive upper curvature bound. Absolute-accuracy
-Riemacon also uses the Hessian bound for the transported logarithm.
+lemmas below need no curvature comparisons. The optimization methods use the upper and
+lower cosine inequalities. Projected gradient descent and Riemacon require a nonpositive
+upper curvature bound; corrected extragradient uses an explicit comparison radius instead.
+Absolute-accuracy Riemacon also uses the Hessian bound for the transported logarithm.
 
 ## Saddle-point existence
 
@@ -391,6 +396,143 @@ $$
 Split $G$ at $f(x,y)$. The two differences are at most $P_x d(x,a)$ and $P_y d(y,b)$.
 The triangle inequality and the response bounds give the result. For the paper's constants
 use $K_x=L_{xy}/\mu_x$ and $K_y=L_{xy}/\mu_y$.
+
+## Riemannian corrected extragradient
+
+Work on the product with the squared distance equal to the sum of the two squared
+factor distances. Write $G=(\nabla_x f,-\nabla_y f)$ for the signed gradient field and
+$\Phi_p(v)=f(v_x,p_y)-f(p_x,v_y)$ for the gap against a comparator $p$.
+
+```{prf:definition} A corrected extragradient round
+:label: def-riemannian-min-max-acceleration-rceg-step
+:nonumber:
+
+With primary iterate $x$, probe $v$, next primary iterate $y$, and step $\eta$, the
+logarithm equations are $\log_x v=-\eta G(x)$ and
+$\log_v y=\log_v x-\eta G(v)$.
+```
+
+```{prf:definition} A finite corrected extragradient run
+:label: def-riemannian-min-max-acceleration-rceg-run
+:nonumber:
+
+For $k=0,\ldots,K-1$, the primary points $x_k,x_{k+1}$ and probe $v_k$ satisfy the round equations.
+```
+
+```{prf:lemma} A Lipschitz bound for the signed product field
+:label: lem-riemannian-min-max-acceleration-rceg-field
+:nonumber:
+
+On a product region, if the two within-slice transported Lipschitz bounds and the two
+cross-gradient bounds each have constant $L$, the signed field has transported Lipschitz
+constant $2L$ in the product distance. Split each component at a mixed point, use the
+triangle inequality and transport isometry, then sum the squared bounds.
+```
+
+```{prf:lemma} The comparison for one corrected round
+:label: lem-riemannian-min-max-acceleration-rceg-comparison
+:nonumber:
+
+Suppose the segment from $v$ back to $x$ is within $D$ of $p$ and the cosine comparisons
+apply, with constants $\zeta=\zeta_D$ and $\delta=\delta_D$. Use an actual joint-field
+Lipschitz bound $J$ for the pair $(x,v)$. If
+$\Phi_p(v)+\mu d(v,p)^2/2\le-\langle G(v),\log_v p\rangle$, then
+$$
+2\eta\Phi_p(v)+d(y,p)^2+\eta\mu d(v,p)^2+
+(\delta-\zeta(\eta J)^2)d(x,v)^2\le d(x,p)^2.
+$$
+```
+
+```{prf:proof} of [](#lem-riemannian-min-max-acceleration-rceg-comparison)
+:nonumber:
+
+The probe equation and transport of the reversed logarithm give
+$\log_v y=\eta(\Gamma_x^v G(x)-G(v))$, hence $d(v,y)\le\eta Jd(x,v)$. Apply the
+lower cosine bound to the logarithm from $v$ to $x$ and the upper one to the logarithm
+from $v$ to $y$. Subtract them using the correction equation. In a convex–concave
+problem the first-order slice inequalities provide the required model at $v$.
+```
+
+```{prf:lemma} The step sizes in Algorithm 3 meet the product-field condition
+:label: lem-riemannian-min-max-acceleration-rceg-stepsize
+:nonumber:
+
+With $J=2L$, both choices meet $\zeta(\eta J)^2+\eta\mu\le\delta$: for $\mu=0$ take
+$\eta\le\sqrt{\delta/(4L^2\zeta)}$, and for $\mu\gt0$ use
+$\eta\le\min\{\sqrt{\delta/(8L^2\zeta)},\delta/(2\mu)\}$.
+```
+
+```{prf:proposition} Bounded iterates and squared-distance contraction
+:label: prop-riemannian-min-max-acceleration-rceg-rate
+:enumerator: 5
+
+Let $s$ be a saddle with $G(s)=0$, let $r\ge d(x_0,s)$ and $D\ge4r$, and suppose the
+feasible product region contains the radius-$2r$ ball around $s$. Assume the first-order
+slice bounds with modulus $\mu\ge0$, transported $J$-Lipschitzness on the ball, and the
+upper and lower cosine inequalities. For positive upper curvature $\kappa_{\max}$, require
+$D\sqrt{\kappa_{\max}}\lt\pi$. With $\eta\gt0$ and
+$\zeta(\eta J)^2+\eta\mu\le\delta$, every primary iterate is within $r$ of $s$ and
+$$
+d(x_k,s)^2\le(1-\eta\mu/2)^k d(x_0,s)^2 .
+$$
+Each probe satisfies $d(x_k,v_k)\le d(x_k,s)$ and $d(v_k,s)\le2r$.
+```
+
+```{prf:proof} of [](#prop-riemannian-min-max-acceleration-rceg-rate)
+:nonumber:
+
+If $d(x_k,s)\le r$, stationarity and Lipschitzness bound the probe displacement by
+$\eta Jd(x_k,s)\le d(x_k,s)$. The triangle inequality then puts the probe and the
+segment back to $x_k$ within the required radii, so the comparison applies without
+assuming feasible iterates in advance. Use $\Phi_s(v_k)\ge0$ and
+$d(v_k,s)^2\ge d(x_k,s)^2/2-d(x_k,v_k)^2$ to obtain the contraction. Iteration
+preserves the radius and proves the finite-horizon bound.
+```
+
+```{prf:corollary} The convex–concave bound for the probe average
+:label: cor-riemannian-min-max-acceleration-rceg-average
+:nonumber:
+
+With $\mu=0$, a geodesically convex feasible product, and $K\ge1$ rounds, form the uniform
+recursive geodesic average $\bar v$ of the $K$ probes, using weight $1/(k+1)$ at index $k$.
+For every feasible comparator $p$ with $d(p,s)+2r\le D$,
+$$
+\Phi_p(\bar v)\le\frac{d(x_0,p)^2}{2\eta K}.
+$$
+If the comparator radius bound holds on the entire feasible product, this gives a full
+approximate saddle guarantee by bounding the numerator uniformly there.
+```
+
+The round inequality telescopes for each such $p$; geodesic Jensen bounds the gap of
+the average by the mean gap of the probes.
+
+```{prf:lemma} Distance accuracy from a logarithmic budget
+:label: lem-riemannian-min-max-acceleration-rceg-distance-budget
+:nonumber:
+
+For $A\ge0$, $\varepsilon_d\gt0$ and $1-\eta\mu/2\ge0$,
+$\log(A/\varepsilon_d)\le K\eta\mu/2$ implies
+$(1-\eta\mu/2)^K A\le\varepsilon_d$. Use $A=d(x_0,s)^2$ for the squared-distance rate.
+```
+
+```{prf:corollary} A gap guarantee from the last iterate's distance
+:label: cor-riemannian-min-max-acceleration-rceg-last-gap
+:nonumber:
+
+Let $u$ be feasible with $d(u,s)^2\le E$. Suppose the differences
+$f(u_x,b)-f(s_x,b)$ and $f(a,s_y)-f(a,u_y)$ are at most $C d(u_x,s_x)$ and
+$C d(u_y,s_y)$, respectively, for all feasible $a,b$ and $C\ge0$. Then $u$ is a
+$2C\sqrt E$-saddle point. The middle term $f(s_x,b)-f(a,s_y)$ is nonpositive by
+saddle optimality. No response away from $s$ is needed.
+```
+
+```{prf:corollary} Existence of finite corrected extragradient runs
+:label: cor-riemannian-min-max-acceleration-rceg-exists
+:nonumber:
+
+An exponential map realizes both logarithm equations in each round for any starting
+point and finite horizon. This statement does not require the comparisons or a saddle.
+```
 
 ## Projected Riemannian gradient descent
 
@@ -771,6 +913,12 @@ metric projections and exact proximal minimizers and does not require the compar
   corollary, a positive modulus is needed only for a support at the two anchors on the
   noncompact sides ([](#thm-riemannian-min-max-acceleration-sion),
   [](#cor-riemannian-min-max-acceleration-sion-convex-concave)).
+- **Proposition 5.** The round inequality retains both the probe penalty and the unused
+  comparison slack. The radius theorem uses the actual joint-field Lipschitz constant
+  and allows any step satisfying the combined inequality, rather than allocating half
+  of the curvature coefficient to each term
+  ([](#lem-riemannian-min-max-acceleration-rceg-comparison),
+  [](#prop-riemannian-min-max-acceleration-rceg-rate)).
 - **Proposition 6 and Lemma 25.** The one-step comparison keeps a squared projection
   residual, and the geometric rate uses the factor $1-\min\{1,\eta\mu/\zeta_R\}$ in place
   of the proof's $1-\mu/(4L\zeta_R)$ when $\eta=1/L$. It allows every $0\lt\eta\le1/L$ and
@@ -813,18 +961,20 @@ relation with explicit comparison and trial-radius hypotheses; the rate does not
 executable exponential map or projection. Absolute-accuracy Riemacon uses normalized masses,
 a logarithm equation for coupling, and approximate proximal solves as hypotheses. For smooth
 objectives the nested result counts projected steps of a supplied run. It does not implement
-metric projection or assert its evaluation cost.
+metric projection or assert its evaluation cost. Corrected extragradient is also a
+run relation; the comparison radius and the scope of the averaged gap are explicit.
 :::
 
 ## Coverage
 
 Covered: Theorem 3, Corollary 4 and Lemma 19 (saddle-point existence and minimax equality),
+Algorithm 3 and Proposition 5 (RCEG radii, squared-distance rate and comparator-gap bounds),
 Algorithm 4 as a run relation, Lemmas 20 and 21 and Theorem 7 (absolute-accuracy Riemacon-SC),
 the explicit two-level projected-step budget for Corollary 8, Proposition 6 and Lemma 25
 (projected gradient descent and its warm start), Lemma 11, and the value and best-response
 bounds of Lemmas 36 and 40, including the slice-wise attainment condition and a counterexample
-to the one-slice claim. Not yet covered: the asymptotic oracle-cost corollaries, extragradient,
-alternating best response and RAMMA.
+to the one-slice claim. Not yet covered: the asymptotic oracle-cost corollaries, the
+outer regularization reductions, alternating best response and RAMMA.
 
 ## The formal statements at a glance
 

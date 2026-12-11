@@ -12,6 +12,8 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-11
 
+- **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now checks corrected extragradient (Algorithm 3 and Proposition 5), including the iterate radii, the squared-distance contraction, and the gap of the uniform probe average against comparators within the comparison radius.
+
 - **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now checks the generalized geodesic minimax theorem (Theorem 3, Corollary 4 and Lemma 19). Compact anchor levels give an attained saddle point without requiring both domains to be compact or every inner slice to attain its optimum.
 
 - **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now gives an explicit projected-step budget for the smooth Riemacon-SC subroutine (Corollary 8). It bounds the regularizer's smoothness by the radius from the proximal center, which need not be feasible, and checks the combined inner and outer accuracy guarantee.
