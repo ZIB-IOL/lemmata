@@ -13,7 +13,8 @@ Optimization Ensuring Bounded Geometric Penalties* by David Martínez-Rubio, Chr
 Christopher Criscitiello and Sebastian Pokutta [@martinezrubio2025accelerated]. It covers
 saddle-point existence (Theorem 3, Corollary 4 and Lemma 19), alternating best response
 (Algorithm 1 and Theorem 9), the conditional accuracy of RAMMA (Algorithm 2 and
-Theorem 10), the regularization reduction (part of Corollary 12 and Lemma 37), corrected extragradient
+Theorem 10), weakly convex proximal stationarity (Theorems 13 and 34, with supplied
+saddle certificates), the regularization reduction (part of Corollary 12 and Lemma 37), corrected extragradient
 (Algorithm 3 and Proposition 5), strongly convex Riemacon with absolute proximal accuracy (Algorithm 4, Lemmas 20 and 21, Theorem 7 and Corollary 8), projected
 Riemannian gradient descent (Proposition 6 and Lemma 25), gap and distance comparisons
 (Lemma 11), value functions and attainment (Lemma 36), and best-response sensitivity
@@ -1294,6 +1295,109 @@ uses the comparator Lipschitz bounds. The stated precision is conditional on the
 supplied runs and subproblem certificates, not an oracle complexity assertion.
 ```
 
+## Weakly convex proximal stationarity
+
+For the weakly convex variant (Algorithm 5), work with $\rho$-weakly geodesically convex
+functions: the strong convexity inequality along geodesics holds with modulus $-\rho$.
+Take a positive proximal parameter $\gamma$ with $\nu=\gamma^{-1}-\rho\gt0$.
+The proximal residual at a point $x$ with exact witness $p$ is $d(x,p)/\gamma$.
+
+```{prf:lemma} Regularizing a weakly convex function
+:label: lem-riemannian-min-max-acceleration-weak-prox-modulus
+:nonumber:
+
+Under the nonpositive lower cosine comparison, the proximal objective of a
+$\rho$-weakly convex function has strong convexity modulus $\nu$.
+```
+
+```{prf:lemma} A local Hölder bound for weakly convex proximal points
+:label: lem-riemannian-min-max-acceleration-weak-prox-holder
+:nonumber:
+
+If $p,q$ are exact proximal points of $x,y$ and their four distances to both centers
+are at most $D$, then $d(p,q)^2\le 2D\, d(x,y)/(\gamma\nu)$. Add the growth inequalities
+at $p$ and $q$; the unsmoothed function cancels, and the two differences of squared
+penalties are bounded by the triangle inequality.
+```
+
+```{prf:lemma} First-order remainder of the weakly convex Moreau envelope
+:label: lem-riemannian-min-max-acceleration-weak-moreau
+:nonumber:
+
+With those hypotheses and the upper cosine comparison, put $t=d(x,y)$ and
+$G(x)=-\gamma^{-1}\log_x p$. For
+$R=M(y)-M(x)-\langle G(x),\log_x y\rangle$ one has
+$$
+-\frac{t}{\gamma}\sqrt{\frac{2Dt}{\gamma\nu}}
+\le R \le \frac{\zeta_D}{2\gamma}t^2.
+$$
+Here $M$ is the Moreau envelope. The upper bound evaluates the proximal objective at
+$p$; the lower compares with $q$ and uses the Hölder bound and nonexpansiveness of the
+logarithm. Thus in a region with uniformly bounded proximal distances this gives an
+explicit first-order model for the proximal log field.
+```
+
+```{prf:lemma} Sum of squared proximal displacements
+:label: lem-riemannian-min-max-acceleration-weak-prox-residual-sum
+:nonumber:
+
+For $n$ inexact proximal steps with absolute tolerance $\sigma$ and exact witnesses
+$p_k$, one has
+$$
+\sum_{k=0}^{n-1} d(x_k,p_k)^2\le 4\gamma[f(x_0)-f(x_n)]
+   +4n\sigma(\gamma+\nu^{-1}).
+$$
+The test bounds both the objective decrease up to $\sigma$ and the squared distance
+of $x_{k+1}$ from $p_k$ by $2\sigma/\nu$. The squared triangle estimate and telescoping
+then give the sum bound.
+```
+
+```{prf:lemma} Finite counting bound
+:label: lem-riemannian-min-max-acceleration-weak-prox-count
+:nonumber:
+
+For $\gamma,\varepsilon\gt0$, if the sum of squared displacements is at most
+$n(\gamma\varepsilon)^2/3$, then three times the number of indices $k\lt n$ with
+$d(x_k,p_k)\gt\gamma\varepsilon$ is at most $n$. This is the finite counting form of
+Markov's inequality.
+```
+
+```{prf:theorem} A finite stationarity budget for inexact proximal point
+:label: thm-riemannian-min-max-acceleration-weak-prox-budget
+:enumerator: 34
+
+Let $\ell$ be any lower bound on $f$ on the feasible set. At tolerance $\sigma$ and
+positive target $\varepsilon$, if
+$$
+24(f(x_0)-\ell)\le n\gamma\varepsilon^2,\qquad
+24\sigma(\gamma+\nu^{-1})\le (\gamma\varepsilon)^2,
+$$
+then at least two thirds of the residuals are at most $\varepsilon$ for $n\gt0$. No
+existence of a minimizer of $f$ is required; the proximal witnesses are supplied.
+```
+
+```{prf:lemma} Residual threshold in the tangent space
+:label: lem-riemannian-min-max-acceleration-weak-log-count
+:nonumber:
+
+The same bad-index count is obtained by comparing
+$\|-\gamma^{-1}\log_{x_k} p_k\|$ with $\varepsilon$, by the norm law for the logarithm.
+```
+
+```{prf:theorem} Conditional RAMMA-WC residual guarantee
+:label: thm-riemannian-min-max-acceleration-ramma-wc-count
+:enumerator: 13
+
+If the minimizing slices are $\rho$-weakly convex and the upper envelope $\phi$ is finite,
+it inherits the weak modulus. In each round, supply an exact saddle witness of the
+primal proximal payoff and a feasible approximate saddle of that payoff at tolerance
+$\sigma$, with finite slice values for the gap conversion. Use its minimizing coordinate
+as the next iterate. The preceding budget, applied to $\phi$, gives the two-thirds
+residual guarantee. This is a finite count, so it also gives the success fraction for
+uniform sampling of the $n$ indices. It does not bound the gradient or projection calls
+needed to obtain the saddle certificates.
+```
+
 :::{admonition} Stronger than the paper
 :class: tip
 
@@ -1365,6 +1469,9 @@ Alternating best response takes slice solver accuracy as a hypothesis. The slice
 and projected-proximal results supply such certificates without implementing projections.
 For RAMMA, center frames and approximate saddle or slice certificates are separate inputs.
 The statements check the composition of these inputs, not the cost of producing them.
+The weakly convex result counts small proximal log residuals and states the envelope's
+first-order model directly, rather than formalizing a sampling procedure or a smooth
+manifold derivative.
 :::
 
 ## Coverage
@@ -1379,8 +1486,9 @@ to the one-slice claim. Algorithm 1 and Theorem 9 have conditional run and dista
 Corollary 27 has a relative inner budget. The accuracy transfer in Corollary 12, the radius
 bound of Lemma 37, and the weak-coupling check for corrected shifts are covered. Algorithm 2
 and Theorem 10 have conditional gap guarantees with supplied runs, including the transfers
-in Lemmas 29–31. Not yet covered: the uniform oracle budgets for RAMMA, RAMMA-WC and the
-asymptotic oracle-cost bounds.
+in Lemmas 29–31. For Algorithm 5 and Theorems 13 and 34, the conditional residual guarantee,
+finite success count, and weakly convex envelope first-order model are checked. Not yet
+covered: the uniform inner budgets yielding the stated end-to-end oracle complexities.
 
 ## The formal statements at a glance
 

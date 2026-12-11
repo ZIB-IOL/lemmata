@@ -9,7 +9,8 @@ note: >-
   Formalizes results of David Martínez-Rubio, Christophe Roux, Christopher Criscitiello and
   Sebastian Pokutta [@martinezrubio2025accelerated]: generalized Sion minimax (Theorem 3,
   Corollary 4 and Lemma 19), alternating best response (Algorithm 1 and Theorem 9),
-  conditional accuracy of RAMMA (Algorithm 2 and Theorem 10), regularization (part of
+  conditional accuracy of RAMMA (Algorithm 2 and Theorem 10) and the weakly convex
+  proximal residual guarantee (Theorems 13 and 34), regularization (part of
   Corollary 12 and Lemma 37), corrected extragradient (Algorithm 3 and Proposition 5),
   absolute-accuracy Riemacon-SC (Algorithm 4,
   Lemmas 20 and 21, Theorem 7 and Corollary 8), projected Riemannian gradient descent
@@ -18,29 +19,20 @@ note: >-
   The absolute-accuracy theorem preserves the paper's iteration budget and tolerance, with
   accurate proximal solves as hypotheses. Numbering follows the arXiv version.
 abstract: >-
-  On a product of geodesic spaces, semicontinuity and convexity of the slice level sets give
-  a saddle point when the two anchor levels are compact at every threshold. Neither domain
-  must be compact. Corrected extragradient remains in explicitly bounded radii and gives
-  a geometric squared-distance bound or a convex–concave bound on the gap of the probe
-  average. The upper and lower value functions
-  inherit the strong convexity and strong concavity of the slices. A compact, nonempty superlevel
-  gives a maximizing response on that slice; compact superlevels on one slice alone do not
-  suffice on other slices. Where responses exist, their sensitivity is bounded by the cross-gradient
-  Lipschitz constant divided by the strong convexity or concavity modulus. Given a saddle point,
-  explicit bounds pass between the two one-sided gaps, the full duality gap and the distances to
-  the saddle, including when only one response is computed approximately. For projected
-  gradient descent with step size $\eta\le1/L$ and trial displacement at most $R$, the
-  strongly convex objective gap contracts by $1-\min\{1,\eta\mu/\zeta_R\}$. This gives
-  finite iteration budgets from the initial gap or the distance to the minimizer. For strongly
-  convex Riemacon with absolute proximal errors, the perturbed Lyapunov inequality gives an
-  explicit error floor and the paper's accuracy guarantee. Finite projected runs satisfy the
-  inner proximal tolerances with a uniform logarithmic budget, using the radius from the
-  proximal center to the feasible set. Under weak coupling, relative slice solves give a
-  factor $1/2$ contraction of weighted squared distance for alternating best response.
-  Quadratic regularization transfers saddle accuracy with an explicit bias. Projection
-  remains an external operation. For RAMMA the inner saddle certificates, the two accelerated
-  envelope runs and the final slice solve compose to a saddle certificate, with no claim
-  about the cost of producing the supplied solves.
+  Compact anchor levels give an attained saddle on a product of geodesic spaces without
+  requiring compact domains. The entry bounds best-response sensitivity and relates
+  one-sided gaps, duality gaps and distances. Corrected extragradient stays within explicit
+  radii and gives distance and averaged-gap bounds. Projected gradient descent with
+  step $\eta\le1/L$ and trial radius $R$ contracts the strongly convex gap by
+  $1-\min\{1,\eta\mu/\zeta_R\}$. For strongly convex Riemacon, a perturbed Lyapunov inequality
+  gives the absolute-accuracy theorem, with a finite projected budget for the smooth
+  inner solves. Under weak coupling, alternating best response halves weighted squared
+  distance per round. Quadratic regularization transfers saddle accuracy with explicit bias.
+  RAMMA's saddle certificates compose through both envelope solves and the final response.
+  In the weakly convex case the proximal log field has an explicit first-order remainder,
+  and at least two thirds of a run's residuals are small under the stated budgets. The run
+  results assume the supplied subproblem certificates; they do not assign an evaluation
+  cost to projection or to the composed solver.
 contributors:
   - name: Sebastian Pokutta
     orcid: 0000-0001-7365-3000
@@ -415,3 +407,35 @@ exports:
     kind: theorem
     page: index.md
     label: thm-riemannian-min-max-acceleration-ramma-outer-accuracy
+  - name: Lemmata.RiemannianMinMax.weak_prox_modulus
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-weak-prox-modulus
+  - name: Lemmata.RiemannianMinMax.weak_prox_holder
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-weak-prox-holder
+  - name: Lemmata.RiemannianMinMax.weak_moreau_remainder
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-weak-moreau
+  - name: Lemmata.RiemannianMinMax.weak_prox_residual_sum
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-weak-prox-residual-sum
+  - name: Lemmata.RiemannianMinMax.weak_prox_stationarity_count
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-weak-prox-count
+  - name: Lemmata.RiemannianMinMax.weak_prox_stationarity_budget
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-min-max-acceleration-weak-prox-budget
+  - name: Lemmata.RiemannianMinMax.weak_prox_count_log_norm
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-weak-log-count
+  - name: Lemmata.RiemannianMinMax.ramma_wc_residual_budget
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-min-max-acceleration-ramma-wc-count
