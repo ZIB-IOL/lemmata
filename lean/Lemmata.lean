@@ -1752,6 +1752,13 @@ public import Lemmata.RiemannianGD.Proof.Smooth
 public import Lemmata.RiemannianGD.Proof.Step
 public import Lemmata.RiemannianGD.Proof.Subgradient
 public import Lemmata.RiemannianGD.Statement
+public import Lemmata.RiemannianMinMax.Defs
+public import Lemmata.RiemannianMinMax.Main
+public import Lemmata.RiemannianMinMax.Proof.BestResponse
+public import Lemmata.RiemannianMinMax.Proof.Examples
+public import Lemmata.RiemannianMinMax.Proof.Gaps
+public import Lemmata.RiemannianMinMax.Proof.Values
+public import Lemmata.RiemannianMinMax.Statement
 public import Lemmata.RiemannianOptimism.Defs
 public import Lemmata.RiemannianOptimism.Main
 public import Lemmata.RiemannianOptimism.Proof.Composite
