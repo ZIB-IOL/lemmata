@@ -10,18 +10,32 @@ numbering:
 :::{note}
 This entry formalizes results of the paper *Accelerated Methods for Riemannian Min-Max
 Optimization Ensuring Bounded Geometric Penalties* by David Martínez-Rubio, Christophe Roux,
-Christopher Criscitiello and Sebastian Pokutta [@martinezrubio2025accelerated]. This part covers
-the comparisons of gaps and distances (Lemma 11), value functions and attainment (Lemma 36),
-and best-response sensitivity (Lemma 40). Numbers refer to arXiv v2.
+Christopher Criscitiello and Sebastian Pokutta [@martinezrubio2025accelerated]. It covers
+projected Riemannian gradient descent (Proposition 6 and Lemma 25), comparisons of gaps and
+distances (Lemma 11), value functions and attainment (Lemma 36), and best-response sensitivity
+(Lemma 40). Numbers refer to arXiv v2.
 :::
 
 :::{admonition} Errata
 :class: warning
 
+- **Proposition 6.** The proof's factor $1-\mu/(4L\zeta_R)$ yields $4L\zeta_R/\mu$, not
+  $2L\zeta_R/\mu$, in front of the logarithm by the stated exponential estimate. The formal
+  proof keeps the strong convexity along the comparison geodesic and obtains the sharper factor
+  $1-\min\{1,\mu/(L\zeta_R)\}$ for step size $1/L$
+  ([](#prop-riemannian-min-max-acceleration-prgd-round)). Also, a Lipschitz constant of $f$
+  restricted to $X$ need not bound the ambient gradient: on a horizontal unit segment,
+  $f(u,v)=u^2/2+C v$ is $1$-Lipschitz but its gradient has a normal component of size $|C|$.
+  The formal rate uses a trial-radius bound, with one way to supply it in
+  [](#lem-riemannian-min-max-acceleration-prgd-radius).
 - **Proof of Lemma 11(iii).** In the intermediate bound after the squared triangle inequality,
   the error term is $4\hat\varepsilon/\mu_x$, not $4\hat\varepsilon/\mu_x^2$, and the sensitivity
   coefficient is $2L_{xy}^2/\mu_x^2+1$, not $2L_{xy}^2/\mu_x+1$. The statement of the lemma
   already has the correct constants ([](#lem-riemannian-min-max-acceleration-approx-response)).
+- **Lemma 25.** The radius $\|g(x)\|/L$ is the distance from $x$ to the trial point *before*
+  projection, not to the projected point. For example, on $[0,1]$ with $f(x)=x+x^2/2$ and step
+  size $1$, the trial from $0$ is $-1$ and the projection returns to $0$
+  ([](#lem-riemannian-min-max-acceleration-prgd-warm-start)).
 - **Lemma 36, attainment.** The proof claims that compact superlevel sets at one $\tilde x$
   suffice to attain the maximum at every $x$. Compactness of the intersection of different
   slices' superlevel sets does not give compactness of an individual slice's superlevel set.
@@ -40,8 +54,9 @@ only an approximate best response in one variable. The lemmas below connect thes
 The spaces and their tangent fields are those of
 [Riemannian optimization: the core](../riemannian-optimization-core/index.md). We write $d$
 for the distance in either factor, $\log$ for the logarithm and $\Gamma$ for transport. A saddle
-point $(p,q)$ is a minimizing response to $q$ and a maximizing response to $p$. No curvature
-comparison inequalities are needed in this part.
+point $(p,q)$ is a minimizing response to $q$ and a maximizing response to $p$. The min-max
+lemmas below need no curvature comparisons. The projected-gradient section uses the upper
+and lower cosine inequalities and a nonpositive upper curvature bound.
 
 ## Best responses
 
@@ -244,9 +259,146 @@ Split $G$ at $f(x,y)$. The two differences are at most $P_x d(x,a)$ and $P_y d(y
 The triangle inequality and the response bounds give the result. For the paper's constants
 use $K_x=L_{xy}/\mu_x$ and $K_y=L_{xy}/\mu_y$.
 
+## Projected Riemannian gradient descent
+
+For this section $f$ is a one-variable objective on a geodesically convex set $X$.
+It is $L$-smooth and $\mu$-strongly convex in the core's first-order sense, with the same
+field $g$ and $\mu\ge0$. Use step size $\eta\gt0$ with $\eta L\le1$. Write $\zeta_R$ for the
+constant of the lower curvature bound at radius $R$.
+
+```{prf:definition} A projected-gradient step
+:label: def-riemannian-min-max-acceleration-prgd-step
+:nonumber:
+
+From $x$, take a trial point $z$ with $\log_x z=-\eta g(x)$. The next point $x^+$ is a
+metric projection of $z$ onto $X$. The trial need not be feasible. Its displacement is
+$d(x,z)=\eta\|g(x)\|$.
+```
+
+```{prf:definition} A projected-gradient run
+:label: def-riemannian-min-max-acceleration-prgd-run
+:nonumber:
+
+Start at $x_0\in X$. For $k\lt N$, the triple $(x_k,z_k,x_{k+1})$ is a projected-gradient
+step. Only the first $N$ steps and their trials are prescribed.
+```
+
+```{prf:lemma} The projected step comparison
+:label: lem-riemannian-min-max-acceleration-prgd-model
+:nonumber:
+
+For $x,p\in X$, a step $(x,z,x^+)$ and $d(x,z)\le R$,
+$$
+2\eta(f(x^+)-f(p))+d(x^+,p)^2+(1-\eta L)d(x,x^+)^2
+\le (\zeta_R-\eta\mu)d(x,p)^2.
+$$
+```
+
+```{prf:proof} of [](#lem-riemannian-min-max-acceleration-prgd-model)
+:nonumber:
+
+Use the lower cosine inequality to bound the smoothness model at $x^+$ by the difference of
+squared distances to $z$. Projection gives $d(x^+,z)^2+d(x^+,p)^2\le d(p,z)^2$. The upper
+cosine inequality bounds this last square from $x$, with the coefficient $\zeta_R$. Substitute
+$\log_x z=-\eta g(x)$ and use strong convexity to bound the linear term against $f(p)$.
+```
+
+```{prf:lemma} Warm start from distance
+:label: lem-riemannian-min-max-acceleration-prgd-warm-start
+:enumerator: 25
+
+Under the same assumptions, $f(x^+)-f(p)\le (\zeta_R/(2\eta))d(x,p)^2$. This also holds
+for $\mu=0$.
+```
+
+```{prf:proposition} Contraction in one projected round
+:label: prop-riemannian-min-max-acceleration-prgd-round
+:enumerator: 6
+
+For any comparator $p\in X$ and a trial displacement at most $R$,
+$$
+f(x^+)-f(p)\le(1-\alpha)(f(x)-f(p)),\qquad
+\alpha=\min\{1,\eta\mu/\zeta_R\}.
+$$
+```
+
+```{prf:proof} of [](#prop-riemannian-min-max-acceleration-prgd-round)
+:nonumber:
+
+In [](#lem-riemannian-min-max-acceleration-prgd-model), compare with the point at fraction
+$\alpha$ of the geodesic from $x$ to $p$. Strong convexity along that geodesic subtracts
+$(\mu/2)\alpha(1-\alpha)d(x,p)^2$ from the interpolated objective. Combined with the
+$-\eta\mu$ in the step comparison, the remaining squared-distance term has coefficient
+$\alpha(\zeta_R\alpha-\eta\mu)/(2\eta)\le0$.
+```
+
+```{prf:proposition} Rates from an initial gap or distance
+:label: prop-riemannian-min-max-acceleration-prgd-rate
+:enumerator: 6
+
+If $d(x_k,z_k)\le R$ for $k\lt N$, set $Q=1-\min\{1,\eta\mu/\zeta_R\}$,
+$A=f(x_0)-f(p)$ and $B=\zeta_R d(x_0,p)^2/(2\eta)$. Then
+$$
+f(x_n)-f(p)\le Q^n A\quad(n\le N),\qquad
+f(x_{n+1})-f(p)\le Q^n B\quad(n\lt N).
+$$
+```
+
+The first estimate iterates the one-step contraction. The second starts with the
+projected warm start, then applies the same contraction.
+
+```{prf:corollary} A sufficient budget for accuracy
+:label: cor-riemannian-min-max-acceleration-prgd-accuracy
+:nonumber:
+
+In the rate statement let $A\ge0$ (for instance, $p$ minimizes $f$ on $X$), $\mu\gt0$,
+and $\varepsilon\gt0$. It suffices that
+$$
+N\ge \frac{\zeta_R}{\eta\mu}\ln\frac{A}{\varepsilon}
+\quad\text{or}\quad
+N\ge1\quad\text{and}\quad N-1\ge\frac{\zeta_R}{\eta\mu}\ln\frac{B}{\varepsilon}.
+$$
+Then $f(x_N)-f(p)\le\varepsilon$. A zero prefactor needs no decay: zero rounds suffice
+if $A=0$, or one round if $B=0$.
+```
+
+Use $Q\le \exp(-\eta\mu/\zeta_R)$ in the geometric rates. The budgets count projected steps
+of a run, not the cost of computing any projection.
+
+```{prf:lemma} A radius bound from the initial gradient
+:label: lem-riemannian-min-max-acceleration-prgd-radius
+:nonumber:
+
+Suppose $d(u,x_0)\le D$ on $X$ and the gradient field is $G$-Lipschitz under parallel transport.
+Then every trial in the run has $d(x_k,z_k)\le\eta(\|g(x_0)\|+GD)$.
+```
+
+The transport is an isometry, so the change in gradient norm is at most $Gd(x_k,x_0)$. This
+bound does not identify a Lipschitz constant of the objective on $X$ with the ambient
+norm of its gradient.
+
+```{prf:corollary} Existence of finite projected runs
+:label: cor-riemannian-min-max-acceleration-prgd-exists
+:nonumber:
+
+On a compact set $X$ in a space with an exponential map, there is a projected-gradient run
+of any length from any $x_0\in X$. This existence statement does not require the comparison
+inequalities.
+```
+
+Use the exponential map for each trial, then choose a point minimizing distance on the compact
+set. This proves existence, not an implementation of the projection oracle.
+
 :::{admonition} Stronger than the paper
 :class: tip
 
+- **Proposition 6 and Lemma 25.** The one-step comparison keeps a squared projection
+  residual, and the geometric rate uses the factor $1-\min\{1,\eta\mu/\zeta_R\}$ in place
+  of the proof's $1-\mu/(4L\zeta_R)$ when $\eta=1/L$. It allows every $0\lt\eta\le1/L$ and
+  does not need compactness given the run. The one-step estimate applies against any feasible
+  comparator ([](#lem-riemannian-min-max-acceleration-prgd-model),
+  [](#prop-riemannian-min-max-acceleration-prgd-round),
+  [](#prop-riemannian-min-max-acceleration-prgd-rate)).
 - **Lemma 40.** Each distance bound uses strong convexity or concavity on just the first
   slice, and a cross-gradient estimate only at the second response. The parameter space
   of the responses need only be a metric space
@@ -269,15 +421,18 @@ use $K_x=L_{xy}/\mu_x$ and $K_y=L_{xy}/\mu_y$.
 of an implemented solver. The value functions use real suprema and infima with explicit
 nonemptiness and boundedness, or with witnesses of attainment. First-order optimality and
 strong monotonicity used here (Proposition 38 and Lemma 39 of the paper) are results of the
-[core](../riemannian-optimization-core/index.md).
+[core](../riemannian-optimization-core/index.md). Projected gradient descent is a finite run
+relation with explicit comparison and trial-radius hypotheses; the rate does not require an
+executable exponential map or projection.
 :::
 
 ## Coverage
 
-Covered: Lemma 11, the value and best-response bounds of Lemma 40, and Lemma 36 with the
-slice-wise attainment condition and a counterexample to the one-slice claim. Not yet covered:
-the minimax existence theorem, projected gradient descent, acceleration, extragradient and
-RAMMA. No solver costs are asserted.
+Covered: Proposition 6 and Lemma 25 (projected gradient descent and its warm start), Lemma 11,
+the value and best-response bounds of Lemma 40, and Lemma 36 with the slice-wise attainment
+condition and a counterexample to the one-slice claim. Not yet covered: the minimax existence
+theorem, strongly convex acceleration, extragradient, alternating best response and RAMMA.
+No solver costs are asserted.
 
 ## The formal statements at a glance
 
