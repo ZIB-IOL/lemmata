@@ -8,12 +8,36 @@ public import Lemmata.RiemannianMinMax.Proof.Gaps
 public import Lemmata.RiemannianMinMax.Proof.Examples
 public import Lemmata.RiemannianMinMax.Proof.ProjectedRate
 public import Lemmata.RiemannianMinMax.Proof.SmoothProx
+public import Lemmata.RiemannianMinMax.Proof.Sion
 
 public section
 
 namespace Lemmata.RiemannianMinMax
 
 -- DOCS_BEGIN_MAIN
+/-- **Lemma 19.** Compress a finite strict cover to one separating slice. -/
+theorem finite_slice_separation : FiniteSliceSeparation := by
+  intro M _ T _ _ _ N _ S _ _ _ X Y f hY hne hl hq hu hc a b hab s hs h
+  exact Proof.finite_slice_separation_aux hY hne hl hq hu hc hab s hs h
+
+/-- **Theorem 3.** A saddle point exists under compact anchor sublevels and superlevels. -/
+theorem geodesic_sion : GeodesicSion := by
+  intro M _ T _ _ _ N _ S _ _ _ X Y f hY hl hq hu hc x₀ hx₀ y₀ hy₀ hL hU
+  exact Proof.geodesic_sion_aux hY hl hq hu hc hx₀ hy₀ hL hU
+
+/-- The two extended-real minimax values equal the finite payoff at a saddle point. -/
+theorem saddle_ereal_values : SaddleERealValues := fun h => Proof.saddle_ereal_values_aux h
+
+/-- A positive quadratic support bounds closed sublevels in a proper metric space. -/
+theorem compact_sublevel_of_strong_support : CompactSublevelOfStrongSupport := by
+  intro M _ T _ _ _ _ X g μ hμ hX hl a v h b
+  exact Proof.compact_sublevel_of_strong_support_aux hμ hX hl h b
+
+/-- **Corollary 4.** On each side use compactness or a positive quadratic anchor support. -/
+theorem geodesic_sion_convex_concave : GeodesicSionConvexConcave := by
+  intro M _ T _ _ _ N _ S _ _ _ X Y f hX hY hf hl hu x₀ hx₀ y₀ hy₀ h₁ h₂
+  exact Proof.geodesic_sion_convex_concave_aux hX hY hf hl hu hx₀ hy₀ h₁ h₂
+
 /-- **Lemma 20.** A strongly convex lower model from an absolute proximal tolerance. -/
 theorem absolute_prox_model : AbsoluteProxModel := by
   intro M _ T _ _ _ κ hL hκ X f μ γ ε' hX hμ hγ hf x q y p hprox hp

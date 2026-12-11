@@ -7,14 +7,17 @@ topics: [riemannian-optimization]
 arxiv: "2305.16186"
 note: >-
   Formalizes results of David Martínez-Rubio, Christophe Roux, Christopher Criscitiello and
-  Sebastian Pokutta [@martinezrubio2025accelerated]: absolute-accuracy Riemacon-SC (Algorithm 4,
+  Sebastian Pokutta [@martinezrubio2025accelerated]: generalized Sion minimax (Theorem 3,
+  Corollary 4 and Lemma 19), absolute-accuracy Riemacon-SC (Algorithm 4,
   Lemmas 20 and 21, Theorem 7 and Corollary 8), projected Riemannian gradient descent
   (Proposition 6 and Lemma 25),
   and the value functions, best-response bounds and gap comparisons (Lemmas 11, 36 and 40).
   The absolute-accuracy theorem preserves the paper's iteration budget and tolerance, with
   accurate proximal solves as hypotheses. Numbering follows the arXiv version.
 abstract: >-
-  For a min-max objective on a product of geodesic spaces, the upper and lower value functions
+  On a product of geodesic spaces, semicontinuity and convexity of the slice level sets give
+  a saddle point when the two anchor levels are compact at every threshold. Neither domain
+  must be compact. The upper and lower value functions
   inherit the strong convexity and strong concavity of the slices. A compact, nonempty superlevel
   gives a maximizing response on that slice; compact superlevels on one slice alone do not
   suffice on other slices. Where responses exist, their sensitivity is bounded by the cross-gradient
@@ -198,3 +201,31 @@ exports:
     kind: theorem
     page: index.md
     label: cor-riemannian-min-max-acceleration-sc-projected-exists
+  - name: Lemmata.RiemannianMinMax.GeodesicallyQuasiconvexOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-geodesic-quasiconvex
+  - name: Lemmata.RiemannianMinMax.GeodesicallyQuasiconcaveOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-geodesic-quasiconcave
+  - name: Lemmata.RiemannianMinMax.finite_slice_separation
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-finite-separation
+  - name: Lemmata.RiemannianMinMax.geodesic_sion
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-min-max-acceleration-sion
+  - name: Lemmata.RiemannianMinMax.saddle_ereal_values
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-sion-values
+  - name: Lemmata.RiemannianMinMax.compact_sublevel_of_strong_support
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-compact-sublevels
+  - name: Lemmata.RiemannianMinMax.geodesic_sion_convex_concave
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-sion-convex-concave
