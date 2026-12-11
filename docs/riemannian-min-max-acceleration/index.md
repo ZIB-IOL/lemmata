@@ -12,7 +12,7 @@ This entry formalizes results of the paper *Accelerated Methods for Riemannian M
 Optimization Ensuring Bounded Geometric Penalties* by David Martínez-Rubio, Christophe Roux,
 Christopher Criscitiello and Sebastian Pokutta [@martinezrubio2025accelerated]. It covers
 strongly convex Riemacon with absolute proximal accuracy (Algorithm 4, Lemmas 20 and 21,
-Theorem 7), projected Riemannian gradient descent (Proposition 6 and Lemma 25), comparisons
+Theorem 7 and Corollary 8), projected Riemannian gradient descent (Proposition 6 and Lemma 25), comparisons
 of gaps and distances (Lemma 11), value functions and attainment (Lemma 36), and best-response
 sensitivity (Lemma 40). Numbers refer to arXiv v2.
 :::
@@ -37,6 +37,12 @@ sensitivity (Lemma 40). Numbers refer to arXiv v2.
   coefficient. The paper's tolerance and budget still suffice
   ([](#prop-riemannian-min-max-acceleration-sc-rate),
   [](#thm-riemannian-min-max-acceleration-sc-accuracy)).
+- **Proof of Corollary 8.** The proximal center may lie outside $X$. The feasible diameter
+  alone does not bound the smoothness of its squared-distance penalty: the proof uses the
+  radius $2D$ from the center to $X$, giving $L'=L+\zeta_{2D}/\gamma$. The trial radius also
+  uses a bound on the ambient gradient rather than a Lipschitz constant of $f|_X$
+  ([](#lem-riemannian-min-max-acceleration-smooth-prox-fields),
+  [](#lem-riemannian-min-max-acceleration-projected-absolute-prox)).
 - **Proof of Lemma 11(iii).** In the intermediate bound after the squared triangle inequality,
   the error term is $4\hat\varepsilon/\mu_x$, not $4\hat\varepsilon/\mu_x^2$, and the sensitivity
   coefficient is $2L_{xy}^2/\mu_x^2+1$, not $2L_{xy}^2/\mu_x+1$. The statement of the lemma
@@ -581,6 +587,72 @@ absolute tolerance. This existence assertion does not need the curvature compari
 Choose a minimizer of each continuous proximal objective on $X$ and use the exponential map
 for each new center. This does not give a procedure or a cost for computing those minimizers.
 
+### Smooth objectives: projected inner runs
+
+```{prf:lemma} Smoothness and strong convexity of the proximal objective
+:label: lem-riemannian-min-max-acceleration-smooth-prox-fields
+:nonumber:
+
+If $f$ is geodesically convex and $L$-smooth with first-order field $g$, and $d(u,x)\le B$
+for $u\in X$, then $F_x$ has modulus $1/\gamma$ and is $L'=L+\zeta_B/\gamma$-smooth on $X$.
+Both inequalities use $g_x(u)=g(u)-\gamma^{-1}\log_u x$. The center $x$ need not be feasible.
+```
+
+The lower cosine comparison supplies the strong convexity of the penalty. The upper one
+supplies its smoothness on the radius-$B$ ball, and the two inequalities add to those for $f$.
+
+```{prf:lemma} The projected subroutine meets the absolute proximal test
+:label: lem-riemannian-min-max-acceleration-projected-absolute-prox
+:nonumber:
+
+Suppose $q$ minimizes $F_x$ on $X$, the diameter of $X$ is at most $D$, and $\|g\|\le G$
+on $X$. Use PRGD for $F_x$ with step $\eta=1/L'$ from any feasible start. Set
+$R=\eta(G+B/\gamma)$. After $n+1$ steps the output passes the absolute proximal test at
+positive tolerance $\hat\varepsilon$ if
+$$
+\log\frac{\zeta_R D^2}{2\eta\hat\varepsilon} \le \frac{\eta}{\gamma\zeta_R}n .
+$$
+If $D=0$, the warm-start bound is zero and one step suffices.
+```
+
+The norm of $g_x$ bounds the trial displacement by $R$ before projection. The first
+projected step has a gap at most $\zeta_R D^2/(2\eta)$ and the next $n$ reduce it by at least
+the geometric factor from Proposition 6, bounded above by $\exp(-\eta n/(\gamma\zeta_R))$.
+
+```{prf:definition} Riemacon-SC with projected inner runs
+:label: def-riemannian-min-max-acceleration-sc-projected-run
+:nonumber:
+
+The outer coupling and mirror updates are unchanged. At each center, including $x_0$,
+supply a projected run on the proximal objective, and use its last point as the proximal
+output. An exact minimizer is a witness for measuring accuracy, not a computed iterate.
+```
+
+```{prf:corollary} Smooth Riemacon-SC with a two-level budget
+:label: cor-riemannian-min-max-acceleration-sc-projected-accuracy
+:enumerator: 8
+
+For the outer parameters and target of Theorem 7, use the inner budget above with $B=2D$
+and $\hat\varepsilon=\varepsilon c/(4K)$ at every center. Then a nested run with the
+outer budget of Theorem 7 satisfies $f(y_N)-f(p)\le\varepsilon$ for any feasible comparator
+$p$ with that outer budget. For $\gamma=1/L$ with $L\gt0$, the reciprocal inner step is
+$L(1+\zeta_{2D})$. With $N$ outer rounds after initialization, the run contains
+$(N+1)(n+1)$ projected steps in all.
+```
+
+The clipping bounds the distance from each center to the previous output by $D$. Since
+that output belongs to $X$, every point of $X$ is within $2D$ of the center. Apply the inner
+lemma at every center, including the feasible initial center, then apply Theorem 7.
+
+```{prf:corollary} Existence of nested finite runs
+:label: cor-riemannian-min-max-acceleration-sc-projected-exists
+:nonumber:
+
+On a compact set with a continuous objective and an exponential map, the nested run
+relation is realizable for any finite outer and inner lengths. This uses choice of
+metric projections and exact proximal minimizers and does not require the comparisons.
+```
+
 :::{admonition} Stronger than the paper
 :class: tip
 
@@ -610,6 +682,9 @@ for each new center. This does not give a procedure or a cost for computing thos
   absolute tolerance and with $\xi\ge4\zeta_{2D}-3$. Given a run, it needs neither
   compactness nor a minimizer among the comparators
   ([](#prop-riemannian-min-max-acceleration-sc-rate)).
+- **Corollary 8.** The explicit projected-step budget allows every $\gamma\gt0$ and
+  uses the improved contraction, without the factor $2$ in front of the inner logarithmic
+  budget ([](#cor-riemannian-min-max-acceleration-sc-projected-accuracy)).
 :::
 
 :::{note}
@@ -620,18 +695,19 @@ strong monotonicity used here (Proposition 38 and Lemma 39 of the paper) are res
 [core](../riemannian-optimization-core/index.md). Projected gradient descent is a finite run
 relation with explicit comparison and trial-radius hypotheses; the rate does not require an
 executable exponential map or projection. Absolute-accuracy Riemacon uses normalized masses,
-a logarithm equation for coupling, and approximate proximal solves as hypotheses. The number of
-outer rounds is not a count of the gradient or projection calls inside those solves.
+a logarithm equation for coupling, and approximate proximal solves as hypotheses. For smooth
+objectives the nested result counts projected steps of a supplied run. It does not implement
+metric projection or assert its evaluation cost.
 :::
 
 ## Coverage
 
 Covered: Algorithm 4 as a run relation, Lemmas 20 and 21 and Theorem 7 (absolute-accuracy
-Riemacon-SC), Proposition 6 and Lemma 25 (projected gradient descent and its warm start),
-Lemma 11, and the value and best-response bounds of Lemmas 36 and 40, including the slice-wise
-attainment condition and a counterexample to the one-slice claim. Not yet covered: the smooth
-inner-solver costs for Riemacon-SC, the minimax existence theorem, extragradient, alternating
-best response and RAMMA.
+Riemacon-SC), the explicit two-level projected-step budget for Corollary 8, Proposition 6
+and Lemma 25 (projected gradient descent and its warm start), Lemma 11, and the value and
+best-response bounds of Lemmas 36 and 40, including the slice-wise attainment condition and
+a counterexample to the one-slice claim. Not yet covered: the asymptotic oracle-cost corollaries,
+the minimax existence theorem, extragradient, alternating best response and RAMMA.
 
 ## The formal statements at a glance
 

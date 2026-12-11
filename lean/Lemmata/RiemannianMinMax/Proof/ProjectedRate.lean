@@ -33,7 +33,7 @@ theorem prgd_run_rate : PRGDRate := by
       have h := (hstep (n + 1) hn).trans (mul_le_mul_of_nonneg_left (ih (Nat.lt_of_succ_lt hn)) hq)
       simpa only [pow_succ', mul_assoc] using h
 
-private theorem prgd_factor_pow_le_exp {κ η μ R : ℝ} (hη : 0 ≤ η) (hμ : 0 ≤ μ) (hR : 0 ≤ R)
+theorem prgd_factor_pow_le_exp {κ η μ R : ℝ} (hη : 0 ≤ η) (hμ : 0 ≤ μ) (hR : 0 ≤ R)
     (n : ℕ) : (1 - prgdFraction κ R η μ) ^ n ≤ Real.exp (-(η * μ / zeta κ R) * n) := by
   let c := η * μ / zeta κ R
   have hq : 1 - prgdFraction κ R η μ ≤ Real.exp (-c) := by
@@ -46,7 +46,7 @@ private theorem prgd_factor_pow_le_exp {κ η μ R : ℝ} (hη : 0 ≤ η) (hμ 
   have he := pow_le_pow_left₀ (sub_nonneg.mpr (prgdFraction_mem (κ := κ) hη hμ hR).2) hq n
   rwa [← Real.exp_nat_mul, mul_comm] at he
 
-private theorem mul_exp_neg_le_of_log_le {A ε t : ℝ} (hA : 0 ≤ A) (hε : 0 < ε)
+theorem mul_exp_neg_le_of_log_le {A ε t : ℝ} (hA : 0 ≤ A) (hε : 0 < ε)
     (ht : Real.log (A / ε) ≤ t) : A * Real.exp (-t) ≤ ε := by
   rcases hA.eq_or_lt with hA | hA
   · simp [← hA, hε.le]
