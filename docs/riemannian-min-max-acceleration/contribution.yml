@@ -8,7 +8,8 @@ arxiv: "2305.16186"
 note: >-
   Formalizes results of David Martínez-Rubio, Christophe Roux, Christopher Criscitiello and
   Sebastian Pokutta [@martinezrubio2025accelerated]: absolute-accuracy Riemacon-SC (Algorithm 4,
-  Lemmas 20 and 21, Theorem 7), projected Riemannian gradient descent (Proposition 6 and Lemma 25),
+  Lemmas 20 and 21, Theorem 7 and Corollary 8), projected Riemannian gradient descent
+  (Proposition 6 and Lemma 25),
   and the value functions, best-response bounds and gap comparisons (Lemmas 11, 36 and 40).
   The absolute-accuracy theorem preserves the paper's iteration budget and tolerance, with
   accurate proximal solves as hypotheses. Numbering follows the arXiv version.
@@ -24,7 +25,9 @@ abstract: >-
   strongly convex objective gap contracts by $1-\min\{1,\eta\mu/\zeta_R\}$. This gives
   finite iteration budgets from the initial gap or the distance to the minimizer. For strongly
   convex Riemacon with absolute proximal errors, the perturbed Lyapunov inequality gives an
-  explicit error floor and the paper's accuracy guarantee. No inner-solver cost is asserted.
+  explicit error floor and the paper's accuracy guarantee. Finite projected runs satisfy the
+  inner proximal tolerances with a uniform logarithmic budget, using the radius from the
+  proximal center to the feasible set. Projection remains an external operation.
 contributors:
   - name: Sebastian Pokutta
     orcid: 0000-0001-7365-3000
@@ -175,3 +178,23 @@ exports:
     kind: theorem
     page: index.md
     label: cor-riemannian-min-max-acceleration-sc-exact-run
+  - name: Lemmata.RiemannianMinMax.smooth_prox_fields
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-smooth-prox-fields
+  - name: Lemmata.RiemannianMinMax.prgd_absolute_prox
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-projected-absolute-prox
+  - name: Lemmata.RiemannianMinMax.IsRiemaconSCProjectedRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-sc-projected-run
+  - name: Lemmata.RiemannianMinMax.riemacon_sc_projected_accuracy
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-sc-projected-accuracy
+  - name: Lemmata.RiemannianMinMax.riemacon_sc_projected_exists
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-sc-projected-exists

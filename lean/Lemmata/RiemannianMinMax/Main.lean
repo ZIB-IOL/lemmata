@@ -7,6 +7,7 @@ public import Lemmata.RiemannianMinMax.Proof.BestResponse
 public import Lemmata.RiemannianMinMax.Proof.Gaps
 public import Lemmata.RiemannianMinMax.Proof.Examples
 public import Lemmata.RiemannianMinMax.Proof.ProjectedRate
+public import Lemmata.RiemannianMinMax.Proof.SmoothProx
 
 public section
 
@@ -45,6 +46,18 @@ theorem riemacon_sc_accuracy : RiemaconSCAccuracy := by
 theorem riemacon_sc_exact_run : RiemaconSCExists := by
   intro M _ T _ _ _ _ X f γ μ D ξ ε' hX hf hε' x₀ hx₀ N
   exact riemaconSC_exact_run_aux hX hf hε' hx₀ N
+
+/-- The proximal objective's first-order moduli use a radius from the center. -/
+theorem smooth_prox_fields : SmoothProxFields := Proof.smooth_prox_fields_aux
+
+/-- A projected run with the logarithmic inner budget meets the absolute proximal test. -/
+theorem prgd_absolute_prox : PRGDAbsoluteProx := Proof.prgd_absolute_prox_aux
+
+/-- **Corollary 8.** Accuracy for smooth Riemacon-SC with finite projected inner runs. -/
+theorem riemacon_sc_projected_accuracy : RiemaconSCProjectedAccuracy := Proof.riemaconSC_projected_accuracy_aux
+
+/-- Existence of finite projected inner runs nested in Riemacon-SC on compact sets. -/
+theorem riemacon_sc_projected_exists : RiemaconSCProjectedExists := Proof.riemaconSC_projected_exists_aux
 
 /-- **Lemma 40.** The minimizing response is `L/μ`-Lipschitz. -/
 theorem min_response_dist_le : MinResponseDist := Proof.min_response_dist
