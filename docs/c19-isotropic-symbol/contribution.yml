@@ -14,6 +14,7 @@ ai_use: >-
   AI assistant under human direction and review.
 license: CC0-1.0
 related:
+  - {kind: code, title: "Fourteen-stage convergence release", url: "https://github.com/gpartin/LeanKleinGordonDerivation/releases/tag/v0.14.0-research"}
   - {kind: code, title: "LeanKleinGordonDerivation v0.7.0-research", url: "https://github.com/gpartin/LeanKleinGordonDerivation/releases/tag/v0.7.0-research"}
   - {kind: code, title: "Archived software release", url: "https://zenodo.org/records/24287570"}
 pages:
