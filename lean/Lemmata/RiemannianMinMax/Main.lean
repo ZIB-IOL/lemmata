@@ -10,6 +10,9 @@ public import Lemmata.RiemannianMinMax.Proof.ProjectedRate
 public import Lemmata.RiemannianMinMax.Proof.SmoothProx
 public import Lemmata.RiemannianMinMax.Proof.Sion
 public import Lemmata.RiemannianMinMax.Proof.RCEG
+public import Lemmata.RiemannianMinMax.Proof.RABR
+public import Lemmata.RiemannianMinMax.Proof.RelativeProx
+public import Lemmata.RiemannianMinMax.Proof.Regularization
 
 public section
 

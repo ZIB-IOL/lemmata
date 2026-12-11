@@ -8,7 +8,8 @@ arxiv: "2305.16186"
 note: >-
   Formalizes results of David Martínez-Rubio, Christophe Roux, Christopher Criscitiello and
   Sebastian Pokutta [@martinezrubio2025accelerated]: generalized Sion minimax (Theorem 3,
-  Corollary 4 and Lemma 19), corrected extragradient (Algorithm 3 and Proposition 5),
+  Corollary 4 and Lemma 19), alternating best response (Algorithm 1 and Theorem 9),
+  regularization (part of Corollary 12 and Lemma 37), corrected extragradient (Algorithm 3 and Proposition 5),
   absolute-accuracy Riemacon-SC (Algorithm 4,
   Lemmas 20 and 21, Theorem 7 and Corollary 8), projected Riemannian gradient descent
   (Proposition 6 and Lemma 25),
@@ -33,7 +34,10 @@ abstract: >-
   convex Riemacon with absolute proximal errors, the perturbed Lyapunov inequality gives an
   explicit error floor and the paper's accuracy guarantee. Finite projected runs satisfy the
   inner proximal tolerances with a uniform logarithmic budget, using the radius from the
-  proximal center to the feasible set. Projection remains an external operation.
+  proximal center to the feasible set. Under weak coupling, relative slice solves give a
+  factor $1/2$ contraction of weighted squared distance for alternating best response.
+  Quadratic regularization transfers saddle accuracy with an explicit bias. Projection
+  remains an external operation.
 contributors:
   - name: Sebastian Pokutta
     orcid: 0000-0001-7365-3000
@@ -272,3 +276,87 @@ exports:
     kind: theorem
     page: index.md
     label: cor-riemannian-min-max-acceleration-rceg-exists
+  - name: Lemmata.RiemannianMinMax.relative_prox_projected_start
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-relative-start
+  - name: Lemmata.RiemannianMinMax.prgd_relative_riemacon_prox
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-relative-inner
+  - name: Lemmata.RiemannianMinMax.IsRABRStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-rabr-step
+  - name: Lemmata.RiemannianMinMax.IsRABRRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-rabr-run
+  - name: Lemmata.RiemannianMinMax.rabr_sensitivity
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rabr-sensitivity
+  - name: Lemmata.RiemannianMinMax.rabr_step_energy
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rabr-contract
+  - name: Lemmata.RiemannianMinMax.rabr_run_rate
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-min-max-acceleration-rabr-rate
+  - name: Lemmata.RiemannianMinMax.rabr_unweighted
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-rabr-unweighted
+  - name: Lemmata.RiemannianMinMax.rabr_distance_budget
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rabr-distance-budget
+  - name: Lemmata.RiemannianMinMax.rabr_relative_restart
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rabr-restart
+  - name: Lemmata.RiemannianMinMax.rabr_exact_exists
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-rabr-exists
+  - name: Lemmata.RiemannianMinMax.regularizedPayoff
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-regularized-payoff
+  - name: Lemmata.RiemannianMinMax.regularization_min_slice
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-regularized-min-slice
+  - name: Lemmata.RiemannianMinMax.regularization_max_slice
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-regularized-max-slice
+  - name: Lemmata.RiemannianMinMax.regularization_cross_difference
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-regularized-cross
+  - name: Lemmata.RiemannianMinMax.regularization_gap
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-regularized-gap
+  - name: Lemmata.RiemannianMinMax.regularization_accuracy
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-regularized-accuracy
+  - name: Lemmata.RiemannianMinMax.regularization_radius
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-regularized-radius
+  - name: Lemmata.RiemannianMinMax.regularization_common_radius
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-regularized-common-radius
+  - name: Lemmata.RiemannianMinMax.ramma_printed_shift_counterexample
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-printed-shifts
+  - name: Lemmata.RiemannianMinMax.ramma_corrected_shift
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-corrected-shifts

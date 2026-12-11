@@ -11,7 +11,9 @@ numbering:
 This entry formalizes results of the paper *Accelerated Methods for Riemannian Min-Max
 Optimization Ensuring Bounded Geometric Penalties* by David Martínez-Rubio, Christophe Roux,
 Christopher Criscitiello and Sebastian Pokutta [@martinezrubio2025accelerated]. It covers
-saddle-point existence (Theorem 3, Corollary 4 and Lemma 19), corrected extragradient
+saddle-point existence (Theorem 3, Corollary 4 and Lemma 19), alternating best response
+(Algorithm 1 and Theorem 9), the regularization reduction (part of Corollary 12 and
+Lemma 37), corrected extragradient
 (Algorithm 3 and Proposition 5), strongly convex Riemacon with absolute proximal accuracy (Algorithm 4, Lemmas 20 and 21, Theorem 7 and Corollary 8), projected
 Riemannian gradient descent (Proposition 6 and Lemma 25), gap and distance comparisons
 (Lemma 11), value functions and attainment (Lemma 36), and best-response sensitivity
@@ -31,6 +33,12 @@ Riemannian gradient descent (Proposition 6 and Lemma 25), gap and distance compa
   the $\beta$-sublevel for $\alpha\lt\beta$. The proof separates the entire $\beta$-sublevel
   into one of the disjoint endpoint sublevels before using upper semicontinuity and the
   slack between the thresholds ([](#lem-riemannian-min-max-acceleration-finite-separation)).
+- **Algorithm 2.** Its printed shifts can leave the coupling larger than the threshold
+  required by Theorem 9. For example, take $\xi=1$, $L_{xy}=1$ and
+  $\mu_x=\mu_y=1/100$; the product of the shifted moduli is $1.21$, below $4L_{xy}^2=4$.
+  Replacing $L_{xy}$ by $2L_{xy}$ in both shift maxima suffices and increases each shift
+  by at most a factor of two ([](#prop-riemannian-min-max-acceleration-printed-shifts),
+  [](#lem-riemannian-min-max-acceleration-corrected-shifts)).
 - **Algorithm 3.** The uniform geodesic average, initialized at the probe with index $0$,
   must use weight $1/(t+1)$ for the probe with index $t\ge1$, not $1/t$. With the printed
   weight the first probe is discarded at $t=1$. The formal gap bound uses the uniform
@@ -58,10 +66,18 @@ Riemannian gradient descent (Proposition 6 and Lemma 25), gap and distance compa
   uses a bound on the ambient gradient rather than a Lipschitz constant of $f|_X$
   ([](#lem-riemannian-min-max-acceleration-smooth-prox-fields),
   [](#lem-riemannian-min-max-acceleration-projected-absolute-prox)).
+- **Proof of Theorem 9.** The bound on the new maximizing distance has a coefficient
+  $1/16+17^2L_{xy}^2/(16^2\mu_x\mu_y)$. Squaring it cannot drop the cross term. The
+  formal proof bounds the full squared two-coordinate update and obtains contraction
+  by $1/2$ in place of $3/5$ ([](#lem-riemannian-min-max-acceleration-rabr-contract)).
 - **Proof of Lemma 11(iii).** In the intermediate bound after the squared triangle inequality,
   the error term is $4\hat\varepsilon/\mu_x$, not $4\hat\varepsilon/\mu_x^2$, and the sensitivity
   coefficient is $2L_{xy}^2/\mu_x^2+1$, not $2L_{xy}^2/\mu_x+1$. The statement of the lemma
   already has the correct constants ([](#lem-riemannian-min-max-acceleration-approx-response)).
+- **Proof of Corollary 12.** Both slices in the test at tolerance $\varepsilon/2$ must
+  use the regularized payoff. The two regularization-bias terms are bounded using the
+  distances of the *comparators* from the centers, not the distances of a fixed global
+  saddle ([](#cor-riemannian-min-max-acceleration-regularized-accuracy)).
 - **Lemmas 20 and 21.** The last quadratic-growth bound in the proof of Lemma 20 is missing
   a factor $1/2$; the stated model constant is correct
   ([](#lem-riemannian-min-max-acceleration-absolute-model)). The new energy in Lemma 21
@@ -73,6 +89,12 @@ Riemannian gradient descent (Proposition 6 and Lemma 25), gap and distance compa
   projection, not to the projected point. For example, on $[0,1]$ with $f(x)=x+x^2/2$ and step
   size $1$, the trial from $0$ is $-1$ and the projection returns to $0$
   ([](#lem-riemannian-min-max-acceleration-prgd-warm-start)).
+- **Proof of Corollary 27.** The bound with $D^2$ in the warm-start error leaves the
+  proximal distance in the logarithmic budget when the tolerance is relative to that
+  distance. The formal proof projects the possibly infeasible center to initialize
+  the inner run and keeps the distance factor on both sides, so the budget is uniform
+  even when the exact solution and center coincide
+  ([](#cor-riemannian-min-max-acceleration-relative-inner)).
 - **Lemma 36, attainment.** The proof claims that compact superlevel sets at one $\tilde x$
   suffice to attain the maximum at every $x$. Compactness of the intersection of different
   slices' superlevel sets does not give compactness of an individual slice's superlevel set.
@@ -905,6 +927,227 @@ relation is realizable for any finite outer and inner lengths. This uses choice 
 metric projections and exact proximal minimizers and does not require the comparisons.
 ```
 
+## Alternating best responses
+
+The alternating algorithm minimizes the slice at the old maximizing point, then maximizes
+the slice at the new minimizing point. The two subsolvers have distance-relative targets.
+
+```{prf:definition} A round of alternating best responses
+:label: def-riemannian-min-max-acceleration-rabr-step
+:nonumber:
+
+Given a feasible $(x,y)$, let $a$ minimize $f(\cdot,y)$ and let $b$ maximize $f(x',\cdot)$.
+The feasible outputs $(x',y')$ have slice gaps at most $\mu_x d(x,a)^2/512$ and
+$\mu_y d(y,b)^2/512$, respectively. Exact responses are witnesses, not computed iterates.
+```
+
+```{prf:definition} A finite alternating best-response run
+:label: def-riemannian-min-max-acceleration-rabr-run
+:nonumber:
+
+Each successive pair of points up to a finite horizon satisfies the round relation.
+```
+
+```{prf:lemma} Weak coupling supplies normalized response bounds
+:label: lem-riemannian-min-max-acceleration-rabr-sensitivity
+:nonumber:
+
+Let $(p,q)$ be a saddle point and $w=\sqrt{\mu_y/\mu_x}$ for positive slice moduli.
+Under the first-order strong convexity, concavity and smoothness assumptions of Lemma 40,
+if $4L_{xy}^2\le\mu_x\mu_y$ then the minimizing response to $y$ is within
+$(w/2)d(y,q)$ of $p$ and the maximizing response to $x$ is within
+$d(x,p)/(2w)$ of $q$. Apply Lemma 40 with the second response at the saddle.
+```
+
+```{prf:lemma} One round halves the weighted squared distance
+:label: lem-riemannian-min-max-acceleration-rabr-contract
+:nonumber:
+
+With positive slice moduli, geodesically convex domains and the normalized sensitivity
+bounds with weight $w\gt0$, a round gives
+$$
+d(x',p)^2+w^2d(y',q)^2\le\tfrac12\bigl(d(x,p)^2+w^2d(y,q)^2\bigr).
+$$
+```
+
+```{prf:proof} of [](#lem-riemannian-min-max-acceleration-rabr-contract)
+:nonumber:
+
+Growth bounds convert each relative slice gap to a distance from its response of at
+most $1/16$ times the starting distance. Set $A=d(x,p)$, $B=wd(y,q)$,
+$C=d(x',p)$ and $E=wd(y',q)$. The triangle inequality and the response bounds give
+$C\le A/16+17B/32$ and $E\le B/16+17C/32$. Substituting the first in the second gives
+$E\le17A/512+353B/1024$. Cauchy–Schwarz bounds the sum of squares by $A^2+B^2$ times
+$(1/16)^2+(17/32)^2+(17/512)^2+(353/1024)^2\lt1/2$.
+```
+
+```{prf:theorem} Alternating best-response distance rate
+:label: thm-riemannian-min-max-acceleration-rabr-rate
+:enumerator: 9
+
+In a run satisfying the one-round hypotheses, at round $k$ the weighted squared distance
+is at most $2^{-k}$ times its initial value. The proof does not need a curvature comparison.
+```
+
+```{prf:corollary} Ordinary squared distance
+:label: cor-riemannian-min-max-acceleration-rabr-unweighted
+:nonumber:
+
+The ordinary squared distance is at most $2^{-k}\max\{w^2,w^{-2}\}$ times its initial
+value. This conversion does not rescale the metrics or require equal within-slice smoothness.
+```
+
+```{prf:lemma} A round budget for squared-distance accuracy
+:label: lem-riemannian-min-max-acceleration-rabr-distance-budget
+:nonumber:
+
+If the ordinary bound is $2^{-k}A$ with $A\ge0$, then for $\varepsilon\gt0$ the condition
+$k\ge\log_2(A/\varepsilon)$ suffices. When $A=0$, the bound holds without a positive round count.
+```
+
+```{prf:lemma} Relative Riemacon can supply a slice solve
+:label: lem-riemannian-min-max-acceleration-rabr-restart
+:nonumber:
+
+Use the restart theorem of [the relative-error entry](../riemannian-acceleration-prox/index.md).
+Four blocks, each of length $m$ with $\gamma\mu m^2\ge8320\xi^2$ and $m\gt0$, give a
+feasible endpoint with gap at most $\mu/512$ times the initial squared distance to the
+slice minimizer. This assumes the relative proximal tests within those blocks.
+```
+
+```{prf:corollary} Existence with exact responses
+:label: cor-riemannian-min-max-acceleration-rabr-exists
+:nonumber:
+
+On compact domains with continuous slices, exact minimizing and maximizing responses
+supply finite runs from every feasible initial pair. This selects witnesses and asserts no
+algorithm for computing those responses.
+```
+
+### Projected accuracy for a relative proximal solve
+
+```{prf:lemma} Projecting the proximal center gives a feasible warm start
+:label: lem-riemannian-min-max-acceleration-relative-start
+:nonumber:
+
+If $b$ projects $x$ onto $X$, then $d(b,q)^2+d(b,x)^2\le d(q,x)^2$ for every $q\in X$.
+Use quadratic growth of the squared-distance objective at its constrained minimizer.
+```
+
+```{prf:corollary} A uniform budget for the relative inner test
+:label: cor-riemannian-min-max-acceleration-relative-inner
+:enumerator: 27
+
+For the proximal objective of a convex $L$-smooth function, start the inner run at a
+projection of the center $x$. Assume distances from $x$ to $X$ are at most $B$, use
+$s=(L+\zeta_B/\gamma)^{-1}$ and bound each trial displacement by $R$. Given $\Delta\gt0$,
+$n+1$ inner projected steps suffice for $F_x(y)-F_x(q)\le\Delta d(x,q)^2/(78\gamma)$ if
+$$
+\log\frac{78\gamma\zeta_R}{2s\Delta}\le \frac{s}{\gamma\zeta_R}n .
+$$
+```
+
+The rate starts with $d(b,q)^2$ where $b$ is the initial projection. This is bounded by
+$d(x,q)^2$ even when $x=q$, so the budget only needs to bound the relative coefficient.
+The theorem counts a supplied initial projection and projected steps, not the asymptotic
+cost of the whole restarted method.
+
+## Regularization of the saddle problem
+
+```{prf:definition} Two quadratic shifts
+:label: def-riemannian-min-max-acceleration-regularized-payoff
+:nonumber:
+
+From centers $(a,b)$ and weights $\nu_x,\nu_y$ form
+$h(x,y)=f(x,y)+\tfrac{\nu_x}{2}d(x,a)^2-\tfrac{\nu_y}{2}d(y,b)^2$.
+```
+
+```{prf:lemma} Moduli of the minimizing slices
+:label: lem-riemannian-min-max-acceleration-regularized-min-slice
+:nonumber:
+
+For $\nu_x\ge0$, the two cosine comparisons in nonpositive curvature add $\nu_x$ to the
+first-order convexity modulus and $\nu_x\zeta_{R_x}$ to the smoothness bound, with $R_x$ a
+radius from $a$ to $X$. The field changes by $-\nu_x\log_x a$.
+```
+
+```{prf:lemma} Moduli of the maximizing slices
+:label: lem-riemannian-min-max-acceleration-regularized-max-slice
+:nonumber:
+
+Apply the minimizing result to the negative transposed payoff: for $\nu_y\ge0$ the
+modulus of the negative slice increases by $\nu_y$, its smoothness bound by
+$\nu_y\zeta_{R_y}$, and its field changes by $-\nu_y\log_y b$.
+```
+
+```{prf:lemma} Cross-gradient differences are unchanged
+:label: lem-riemannian-min-max-acceleration-regularized-cross
+:nonumber:
+
+The added field in a given tangent space depends only on its own coordinate and center,
+so it cancels from the difference taken in the other coordinate.
+```
+
+```{prf:lemma} Gap transfer with the output's regularization credits
+:label: lem-riemannian-min-max-acceleration-regularized-gap
+:nonumber:
+
+If $(x,y)$ is an $\alpha$-saddle point of $h$, then for every feasible comparator $(p,q)$,
+$$
+f(x,q)-f(p,y)\le\alpha+\tfrac{\nu_x}{2}\bigl(d(p,a)^2-d(x,a)^2\bigr)
+ +\tfrac{\nu_y}{2}\bigl(d(q,b)^2-d(y,b)^2\bigr).
+$$
+```
+
+```{prf:corollary} Reducing convex–concave saddle accuracy to strong convexity–concavity
+:label: cor-riemannian-min-max-acceleration-regularized-accuracy
+:enumerator: 12
+
+If comparator distances from the centers are each at most $D\gt0$, set both weights to
+$\varepsilon/(2D^2)$. An $\varepsilon/2$-saddle of the regularized payoff is then an
+$\varepsilon$-saddle of the original payoff. The transfer does not require that a best
+response is attained in any unregularized slice.
+```
+
+```{prf:lemma} Radius bound for an approximate regularized saddle
+:label: lem-riemannian-min-max-acceleration-regularized-radius
+:enumerator: 37
+
+If $(p,q)$ is a saddle of $f$ and $(x,y)$ is an $\alpha$-saddle of $h$ on the same
+domains, then
+$$
+\nu_x d(x,a)^2+\nu_y d(y,b)^2\le \nu_x d(p,a)^2+\nu_y d(q,b)^2+2\alpha.
+$$
+Use the gap transfer against $(p,q)$ and the nonnegativity of that comparator gap for $f$.
+```
+
+```{prf:corollary} The equal-weight radius bound
+:label: cor-riemannian-min-max-acceleration-regularized-common-radius
+:nonumber:
+
+With common weight $\nu\gt0$, the squared product distance to the centers increases by
+at most $2\alpha/\nu$ relative to the original saddle's squared distance. At $\alpha=0$
+this is the radius of Lemma 37.
+```
+
+```{prf:proposition} The printed shifts can miss the weak-coupling bound
+:label: prop-riemannian-min-max-acceleration-printed-shifts
+:nonumber:
+
+For $\xi=L_{xy}=1$ and $\mu_x=\mu_y=1/100$, the printed shift
+$9\xi\mu_i+\max\{L_{xy},\mu_i\}$ gives shifted moduli $11/10$, whose product is less
+than $4L_{xy}^2$.
+```
+
+```{prf:lemma} Corrected shifts for the weakly coupled subproblem
+:label: lem-riemannian-min-max-acceleration-corrected-shifts
+:nonumber:
+
+For $\xi,L_{xy}\ge0$ and positive moduli, use $\nu_i=9\xi\mu_i+\max\{2L_{xy},\mu_i\}$.
+Each shifted modulus is at least $2L_{xy}$, so the product is at least $4L_{xy}^2$.
+The new shifts are positive and at most twice the printed ones.
+```
+
 :::{admonition} Stronger than the paper
 :class: tip
 
@@ -945,6 +1188,15 @@ metric projections and exact proximal minimizers and does not require the compar
   absolute tolerance and with $\xi\ge4\zeta_{2D}-3$. Given a run, it needs neither
   compactness nor a minimizer among the comparators
   ([](#prop-riemannian-min-max-acceleration-sc-rate)).
+- **Theorem 9.** The weighted squared distance contracts by $1/2$ instead of $3/5$,
+  also at equality in the weak-coupling threshold. The ordinary distance bound needs
+  no equality of the within-slice smoothness constants
+  ([](#lem-riemannian-min-max-acceleration-rabr-sensitivity),
+  [](#thm-riemannian-min-max-acceleration-rabr-rate),
+  [](#cor-riemannian-min-max-acceleration-rabr-unweighted)).
+- **Lemma 37.** The regularized radius bound holds on constrained domains, with distinct
+  weights and an explicit allowance for an approximate saddle
+  ([](#lem-riemannian-min-max-acceleration-regularized-radius)).
 - **Corollary 8.** The explicit projected-step budget allows every $\gamma\gt0$ and
   uses the improved contraction, without the factor $2$ in front of the inner logarithmic
   budget ([](#cor-riemannian-min-max-acceleration-sc-projected-accuracy)).
@@ -963,6 +1215,8 @@ a logarithm equation for coupling, and approximate proximal solves as hypotheses
 objectives the nested result counts projected steps of a supplied run. It does not implement
 metric projection or assert its evaluation cost. Corrected extragradient is also a
 run relation; the comparison radius and the scope of the averaged gap are explicit.
+Alternating best response takes slice solver accuracy as a hypothesis. The slice restart
+and projected-proximal results supply such certificates without implementing projections.
 :::
 
 ## Coverage
@@ -973,8 +1227,10 @@ Algorithm 4 as a run relation, Lemmas 20 and 21 and Theorem 7 (absolute-accuracy
 the explicit two-level projected-step budget for Corollary 8, Proposition 6 and Lemma 25
 (projected gradient descent and its warm start), Lemma 11, and the value and best-response
 bounds of Lemmas 36 and 40, including the slice-wise attainment condition and a counterexample
-to the one-slice claim. Not yet covered: the asymptotic oracle-cost corollaries, the
-outer regularization reductions, alternating best response and RAMMA.
+to the one-slice claim. Algorithm 1 and Theorem 9 have conditional run and distance bounds;
+Corollary 27 has a relative inner budget. The accuracy transfer in Corollary 12, the radius
+bound of Lemma 37, and the weak-coupling check for corrected shifts are covered. Not yet
+covered: the composed RAMMA and RAMMA-WC analyses and the asymptotic oracle-cost bounds.
 
 ## The formal statements at a glance
 

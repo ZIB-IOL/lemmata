@@ -12,6 +12,8 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-11
 
+- **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now checks relative projected proximal accuracy, alternating best response, and the saddle regularization reduction. Its weighted distance contraction is $1/2$; a checked numerical counterexample and corrected shifts clarify the weak-coupling condition used by RAMMA.
+
 - **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now checks corrected extragradient (Algorithm 3 and Proposition 5), including the iterate radii, the squared-distance contraction, and the gap of the uniform probe average against comparators within the comparison radius.
 
 - **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now checks the generalized geodesic minimax theorem (Theorem 3, Corollary 4 and Lemma 19). Compact anchor levels give an attained saddle point without requiring both domains to be compact or every inner slice to attain its optimum.
