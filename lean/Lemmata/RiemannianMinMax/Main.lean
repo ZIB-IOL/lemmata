@@ -14,6 +14,7 @@ public import Lemmata.RiemannianMinMax.Proof.RABR
 public import Lemmata.RiemannianMinMax.Proof.RelativeProx
 public import Lemmata.RiemannianMinMax.Proof.Regularization
 public import Lemmata.RiemannianMinMax.Proof.RammaEnvelopes
+public import Lemmata.RiemannianMinMax.Proof.WeakMoreau
 
 public section
 

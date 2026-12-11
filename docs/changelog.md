@@ -12,6 +12,8 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-11
 
+- **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now checks the weakly convex Moreau first-order remainder and the two-thirds proximal residual guarantee for RAMMA-WC with supplied saddle certificates (Theorems 13 and 34). No cost of the inner solves is asserted.
+
 - **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now checks RAMMA’s saddle-accuracy certificates from the innermost regularized game through the two accelerated envelope calls and final response. The result assumes the supplied inner certificates; it does not assert their oracle cost.
 
 - **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now checks relative projected proximal accuracy, alternating best response, and the saddle regularization reduction. Its weighted distance contraction is $1/2$; a checked numerical counterexample and corrected shifts clarify the weak-coupling condition used by RAMMA.

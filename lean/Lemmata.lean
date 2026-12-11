@@ -1810,6 +1810,8 @@ public import Lemmata.RiemannianMinMax.Proof.RelativeProx
 public import Lemmata.RiemannianMinMax.Proof.Sion
 public import Lemmata.RiemannianMinMax.Proof.SmoothProx
 public import Lemmata.RiemannianMinMax.Proof.Values
+public import Lemmata.RiemannianMinMax.Proof.WeakMoreau
+public import Lemmata.RiemannianMinMax.Proof.WeakStationarity
 public import Lemmata.RiemannianMinMax.RCEGStatement
 public import Lemmata.RiemannianMinMax.RammaDefs
 public import Lemmata.RiemannianMinMax.SionStatement
