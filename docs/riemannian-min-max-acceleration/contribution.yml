@@ -8,7 +8,8 @@ arxiv: "2305.16186"
 note: >-
   Formalizes results of David Martínez-Rubio, Christophe Roux, Christopher Criscitiello and
   Sebastian Pokutta [@martinezrubio2025accelerated]: generalized Sion minimax (Theorem 3,
-  Corollary 4 and Lemma 19), absolute-accuracy Riemacon-SC (Algorithm 4,
+  Corollary 4 and Lemma 19), corrected extragradient (Algorithm 3 and Proposition 5),
+  absolute-accuracy Riemacon-SC (Algorithm 4,
   Lemmas 20 and 21, Theorem 7 and Corollary 8), projected Riemannian gradient descent
   (Proposition 6 and Lemma 25),
   and the value functions, best-response bounds and gap comparisons (Lemmas 11, 36 and 40).
@@ -17,7 +18,9 @@ note: >-
 abstract: >-
   On a product of geodesic spaces, semicontinuity and convexity of the slice level sets give
   a saddle point when the two anchor levels are compact at every threshold. Neither domain
-  must be compact. The upper and lower value functions
+  must be compact. Corrected extragradient remains in explicitly bounded radii and gives
+  a geometric squared-distance bound or a convex–concave bound on the gap of the probe
+  average. The upper and lower value functions
   inherit the strong convexity and strong concavity of the slices. A compact, nonempty superlevel
   gives a maximizing response on that slice; compact superlevels on one slice alone do not
   suffice on other slices. Where responses exist, their sensitivity is bounded by the cross-gradient
@@ -229,3 +232,43 @@ exports:
     kind: theorem
     page: index.md
     label: cor-riemannian-min-max-acceleration-sion-convex-concave
+  - name: Lemmata.RiemannianMinMax.IsRCEGStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-rceg-step
+  - name: Lemmata.RiemannianMinMax.IsRCEGRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-rceg-run
+  - name: Lemmata.RiemannianMinMax.saddle_field_lip
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rceg-field
+  - name: Lemmata.RiemannianMinMax.rceg_step_bound
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rceg-comparison
+  - name: Lemmata.RiemannianMinMax.rceg_paper_stepsize
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rceg-stepsize
+  - name: Lemmata.RiemannianMinMax.rceg_saddle_rate
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-rceg-rate
+  - name: Lemmata.RiemannianMinMax.rceg_saddle_average
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-rceg-average
+  - name: Lemmata.RiemannianMinMax.rceg_log_distance
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rceg-distance-budget
+  - name: Lemmata.RiemannianMinMax.rceg_saddle_last_from_distance
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-rceg-last-gap
+  - name: Lemmata.RiemannianMinMax.rceg_exists
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-rceg-exists

@@ -1802,9 +1802,11 @@ public import Lemmata.RiemannianMinMax.Proof.Examples
 public import Lemmata.RiemannianMinMax.Proof.Gaps
 public import Lemmata.RiemannianMinMax.Proof.Projected
 public import Lemmata.RiemannianMinMax.Proof.ProjectedRate
+public import Lemmata.RiemannianMinMax.Proof.RCEG
 public import Lemmata.RiemannianMinMax.Proof.Sion
 public import Lemmata.RiemannianMinMax.Proof.SmoothProx
 public import Lemmata.RiemannianMinMax.Proof.Values
+public import Lemmata.RiemannianMinMax.RCEGStatement
 public import Lemmata.RiemannianMinMax.SionStatement
 public import Lemmata.RiemannianMinMax.SmoothStatement
 public import Lemmata.RiemannianMinMax.Statement

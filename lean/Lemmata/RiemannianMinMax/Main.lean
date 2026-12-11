@@ -9,6 +9,7 @@ public import Lemmata.RiemannianMinMax.Proof.Examples
 public import Lemmata.RiemannianMinMax.Proof.ProjectedRate
 public import Lemmata.RiemannianMinMax.Proof.SmoothProx
 public import Lemmata.RiemannianMinMax.Proof.Sion
+public import Lemmata.RiemannianMinMax.Proof.RCEG
 
 public section
 
@@ -37,6 +38,28 @@ theorem compact_sublevel_of_strong_support : CompactSublevelOfStrongSupport := b
 theorem geodesic_sion_convex_concave : GeodesicSionConvexConcave := by
   intro M _ T _ _ _ N _ S _ _ _ X Y f hX hY hf hl hu x₀ hx₀ y₀ hy₀ h₁ h₂
   exact Proof.geodesic_sion_convex_concave_aux hX hY hf hl hu hx₀ hy₀ h₁ h₂
+
+/-- The corrected round comparison retains the probe penalty and curvature slack. -/
+theorem rceg_step_bound : RCEGStepBound := by
+  intro M _ T _ _ _ κmin κmax D η L μ hU hL hη hπ g x v y p hD hstep hLip gap hgap
+  exact rceg_step_aux hU hL hη hπ hD hstep hLip hgap
+
+/-- **Proposition 5.** Radius control and squared-distance contraction for RCEG. -/
+theorem rceg_saddle_rate : RCEGSaddleRate := by
+  intro M _ T _ _ _ N _ S _ _ _ κmin κmax D η L μ r hU hL hη hL₀ hμ hr hD hπ ha
+    X Y f gx gy s hs hz hB hLip hcx hcy K x v hinit hrun
+  exact rceg_saddle_rate_aux hU hL hη hL₀ hμ hr hD hπ ha hs hz hB hLip hcx hcy hinit hrun
+
+/-- **Proposition 5, convex case.** The comparator gap of the uniform probe average. -/
+theorem rceg_saddle_average : RCEGSaddleAverage := by
+  intro M _ T _ _ _ N _ S _ _ _ κmin κmax D η L r hU hL hη hL₀ hr hD hπ ha
+    X Y f gx gy s hs hz hB hX hY hLip hcx hcy K x v hinit hrun
+  exact rceg_saddle_average_aux hU hL hη hL₀ hr hD hπ ha hs hz hB hX hY hLip hcx hcy hinit hrun
+
+/-- Finite RCEG runs exist with an exponential map. -/
+theorem rceg_exists : RCEGExists := by
+  intro M _ T _ _ _ _ g η x₀ N
+  exact rceg_exists_aux g η x₀ N
 
 /-- **Lemma 20.** A strongly convex lower model from an absolute proximal tolerance. -/
 theorem absolute_prox_model : AbsoluteProxModel := by
