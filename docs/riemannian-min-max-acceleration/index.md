@@ -11,15 +11,26 @@ numbering:
 This entry formalizes results of the paper *Accelerated Methods for Riemannian Min-Max
 Optimization Ensuring Bounded Geometric Penalties* by David Martínez-Rubio, Christophe Roux,
 Christopher Criscitiello and Sebastian Pokutta [@martinezrubio2025accelerated]. It covers
-strongly convex Riemacon with absolute proximal accuracy (Algorithm 4, Lemmas 20 and 21,
-Theorem 7 and Corollary 8), projected Riemannian gradient descent (Proposition 6 and Lemma 25), comparisons
-of gaps and distances (Lemma 11), value functions and attainment (Lemma 36), and best-response
-sensitivity (Lemma 40). Numbers refer to arXiv v2.
+saddle-point existence (Theorem 3, Corollary 4 and Lemma 19), strongly convex Riemacon with
+absolute proximal accuracy (Algorithm 4, Lemmas 20 and 21, Theorem 7 and Corollary 8), projected
+Riemannian gradient descent (Proposition 6 and Lemma 25), gap and distance comparisons
+(Lemma 11), value functions and attainment (Lemma 36), and best-response sensitivity
+(Lemma 40). Numbers refer to arXiv v2.
 :::
 
 :::{admonition} Errata
 :class: warning
 
+- **Theorem 3.** The two inner extrema in the displayed minimax equality need not exist
+  at every feasible point; away from the optimizing slices use extended-real suprema and
+  infima. The proof obtains finite certificates from the compact anchor levels and shows
+  that the two optimizing slices attain their extrema at a saddle
+  ([](#thm-riemannian-min-max-acceleration-sion),
+  [](#cor-riemannian-min-max-acceleration-sion-values)).
+- **Proof of Lemma 19.** Containment of the $\alpha$-sublevel does not imply containment of
+  the $\beta$-sublevel for $\alpha\lt\beta$. The proof separates the entire $\beta$-sublevel
+  into one of the disjoint endpoint sublevels before using upper semicontinuity and the
+  slack between the thresholds ([](#lem-riemannian-min-max-acceleration-finite-separation)).
 - **Proposition 6.** The proof's factor $1-\mu/(4L\zeta_R)$ yields $4L\zeta_R/\mu$, not
   $2L\zeta_R/\mu$, in front of the logarithm by the stated exponential estimate. The formal
   proof keeps the strong convexity along the comparison geodesic and obtains the sharper factor
@@ -80,6 +91,105 @@ point $(p,q)$ is a minimizing response to $q$ and a maximizing response to $p$. 
 lemmas below need no curvature comparisons. The two optimization methods use the upper
 and lower cosine inequalities and a nonpositive upper curvature bound. Absolute-accuracy
 Riemacon also uses the Hessian bound for the transported logarithm.
+
+## Saddle-point existence
+
+```{prf:definition} Geodesic quasiconvexity
+:label: def-riemannian-min-max-acceleration-geodesic-quasiconvex
+:nonumber:
+
+Each feasible sublevel set $\{x\in X:g(x)\le b\}$ is geodesically convex.
+```
+
+```{prf:definition} Geodesic quasiconcavity
+:label: def-riemannian-min-max-acceleration-geodesic-quasiconcave
+:nonumber:
+
+Each feasible superlevel set $\{y\in Y:g(y)\ge b\}$ is geodesically convex.
+```
+
+```{prf:lemma} A finite cover reduces to a single separating slice
+:label: lem-riemannian-min-max-acceleration-finite-separation
+:enumerator: 19
+
+Let $Y$ be nonempty and geodesically convex. Suppose the slices on $X$ are lower
+semicontinuous and geodesically quasiconvex, and the slices on $Y$ are upper semicontinuous
+and geodesically quasiconcave. If for some $a\lt b$ and finite $F\subseteq Y$ every
+$x\in X$ satisfies $b\lt f(x,y)$ for some $y\in F$, then a single $y_0\in Y$ satisfies
+$a\lt f(x,y_0)$ for all $x\in X$.
+```
+
+```{prf:proof} of [](#lem-riemannian-min-max-acceleration-finite-separation)
+:nonumber:
+
+For two slices, their $b$-sublevels are disjoint and relatively closed. Each $b$-sublevel
+along the joining geodesic is connected and lies in the union of the two endpoint sublevels,
+by quasiconcavity. It therefore lies in just one side if nonempty. If all $a$-sublevels are
+nonempty, the parameter interval is covered by two disjoint open sets: on each side there
+is a point with payoff strictly below $b$. Upper semicontinuity gives openness, and the two
+endpoints witness nonemptiness. This contradicts connectedness. For induction on the finite
+cover, restrict $X$ to the first slice's sublevel at an intermediate threshold strictly between
+$a$ and $b$. The other slices still cover that sublevel at $b$. Apply induction there, then
+combine its separating slice with the first slice by the two-slice argument.
+```
+
+```{prf:theorem} Generalized geodesic Sion theorem
+:label: thm-riemannian-min-max-acceleration-sion
+:enumerator: 3
+
+With the slice assumptions above, suppose that for some $x_0\in X$, $y_0\in Y$ all
+feasible sublevels of $f(\cdot,y_0)$ and all feasible superlevels of $f(x_0,\cdot)$ are
+compact. Then there is a feasible pair $(x_*,y_*)$ such that
+$f(x_*,y)\le f(x_*,y_*)\le f(x,y_*)$ for all $(x,y)\in X\times Y$.
+```
+
+```{prf:proof} of [](#thm-riemannian-min-max-acceleration-sion)
+:nonumber:
+
+An upper certificate is a level $b$ with $f(x,y)\le b$ for some feasible $x$ and all
+feasible $y$. Its least value is finite: the anchor row attains a maximum on a compact
+nonempty superlevel, and the anchor column attains a minimum on a compact nonempty sublevel.
+For each level strictly above the least upper threshold, the set of feasible points meeting
+all slice inequalities is nonempty and closed inside the compact anchor sublevel. These
+sets are nested, so their intersection attains the least threshold. Apply the same argument
+to the negative transposed payoff for the greatest lower certificate.
+
+If the two thresholds differ, choose $a\lt b$ strictly between them. The strict
+$b$-superlevels cover $X$. Cover the compact $b$-sublevel of the anchor column by finitely
+many of them and add the anchor itself to cover the rest of $X$. The finite separation lemma
+then gives a lower certificate at $a$, a contradiction. At the common level, the two
+certificate witnesses form a saddle point.
+```
+
+```{prf:corollary} Finite minimax value with possibly unbounded slices
+:label: cor-riemannian-min-max-acceleration-sion-values
+:nonumber:
+
+At any saddle $(x_*,y_*)$, both $\inf_x\sup_y f(x,y)$ and $\sup_y\inf_x f(x,y)$ equal
+$f(x_*,y_*)$, with the inner extrema taken in the extended reals. The two optimizing
+slices attain their extrema at the saddle.
+```
+
+```{prf:lemma} Compactness from a single quadratic support
+:label: lem-riemannian-min-max-acceleration-compact-sublevels
+:nonumber:
+
+On a closed set in a proper metric space, a lower semicontinuous function with a support
+$g(u)\ge g(a)+\langle v,\log_a u\rangle+\mu d(a,u)^2/2$, with $\mu\gt0$, has compact
+sublevels. Cauchy–Schwarz and a square give $g(u)\ge g(a)-\|v\|^2/\mu+\mu d(a,u)^2/4$.
+```
+
+```{prf:corollary} Saddle existence for convex–concave payoffs
+:label: cor-riemannian-min-max-acceleration-sion-convex-concave
+:enumerator: 4
+
+Suppose the payoff is geodesically convex–concave on geodesically convex domains, with the
+same semicontinuity assumptions as Theorem 3. On each side either the domain is compact,
+or it is closed in a proper space and the anchor slice (with a minus sign on the maximizing
+side) has a positive quadratic support at the anchor. Then there is a saddle point. This
+includes the strongly convex–strongly concave case on closed domains in proper spaces,
+and the case of one compact domain and one strongly convex or concave anchor slice.
+```
 
 ## Best responses
 
@@ -656,6 +766,11 @@ metric projections and exact proximal minimizers and does not require the compar
 :::{admonition} Stronger than the paper
 :class: tip
 
+- **Theorem 3 and Corollary 4.** The existence proof works in the abstract geodesic spaces
+  without any differentiable structure or curvature comparisons. For the convex–concave
+  corollary, a positive modulus is needed only for a support at the two anchors on the
+  noncompact sides ([](#thm-riemannian-min-max-acceleration-sion),
+  [](#cor-riemannian-min-max-acceleration-sion-convex-concave)).
 - **Proposition 6 and Lemma 25.** The one-step comparison keeps a squared projection
   residual, and the geometric rate uses the factor $1-\min\{1,\eta\mu/\zeta_R\}$ in place
   of the proof's $1-\mu/(4L\zeta_R)$ when $\eta=1/L$. It allows every $0\lt\eta\le1/L$ and
@@ -689,8 +804,9 @@ metric projections and exact proximal minimizers and does not require the compar
 
 :::{note}
 **Differences from the paper.** Best responses are point-and-optimality witnesses, not evaluations
-of an implemented solver. The value functions use real suprema and infima with explicit
-nonemptiness and boundedness, or with witnesses of attainment. First-order optimality and
+of an implemented solver. The gap lemmas use real suprema and infima with explicit
+nonemptiness and boundedness, or with witnesses of attainment. The Sion theorem uses
+saddle inequalities directly and states the minimax equality in the extended reals. First-order optimality and
 strong monotonicity used here (Proposition 38 and Lemma 39 of the paper) are results of the
 [core](../riemannian-optimization-core/index.md). Projected gradient descent is a finite run
 relation with explicit comparison and trial-radius hypotheses; the rate does not require an
@@ -702,12 +818,13 @@ metric projection or assert its evaluation cost.
 
 ## Coverage
 
-Covered: Algorithm 4 as a run relation, Lemmas 20 and 21 and Theorem 7 (absolute-accuracy
-Riemacon-SC), the explicit two-level projected-step budget for Corollary 8, Proposition 6
-and Lemma 25 (projected gradient descent and its warm start), Lemma 11, and the value and
-best-response bounds of Lemmas 36 and 40, including the slice-wise attainment condition and
-a counterexample to the one-slice claim. Not yet covered: the asymptotic oracle-cost corollaries,
-the minimax existence theorem, extragradient, alternating best response and RAMMA.
+Covered: Theorem 3, Corollary 4 and Lemma 19 (saddle-point existence and minimax equality),
+Algorithm 4 as a run relation, Lemmas 20 and 21 and Theorem 7 (absolute-accuracy Riemacon-SC),
+the explicit two-level projected-step budget for Corollary 8, Proposition 6 and Lemma 25
+(projected gradient descent and its warm start), Lemma 11, and the value and best-response
+bounds of Lemmas 36 and 40, including the slice-wise attainment condition and a counterexample
+to the one-slice claim. Not yet covered: the asymptotic oracle-cost corollaries, extragradient,
+alternating best response and RAMMA.
 
 ## The formal statements at a glance
 

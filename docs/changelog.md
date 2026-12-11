@@ -12,6 +12,8 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-11
 
+- **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now checks the generalized geodesic minimax theorem (Theorem 3, Corollary 4 and Lemma 19). Compact anchor levels give an attained saddle point without requiring both domains to be compact or every inner slice to attain its optimum.
+
 - **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now gives an explicit projected-step budget for the smooth Riemacon-SC subroutine (Corollary 8). It bounds the regularizer's smoothness by the radius from the proximal center, which need not be feasible, and checks the combined inner and outer accuracy guarantee.
 
 - **Updated entry:** [Superquadratic extension complexity of the spanning tree polytope](spanning-tree-xc-lower-bound/index.md) now checks the transfer through graph minors and the $\Omega(N\log N)$ lower bounds for once-subdivided cliques and subcubic crossbars. It also derives the bound for random regular graphs from cited clique-minor results and explains which linear-size questions these examples answer.
