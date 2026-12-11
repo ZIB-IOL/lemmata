@@ -1752,9 +1752,17 @@ public import Lemmata.RiemannianGD.Proof.Smooth
 public import Lemmata.RiemannianGD.Proof.Step
 public import Lemmata.RiemannianGD.Proof.Subgradient
 public import Lemmata.RiemannianGD.Statement
+public import Lemmata.RiemannianMinMax.AbsoluteDefs
+public import Lemmata.RiemannianMinMax.AbsoluteStatement
 public import Lemmata.RiemannianMinMax.Defs
 public import Lemmata.RiemannianMinMax.Main
 public import Lemmata.RiemannianMinMax.ProjectedStatement
+public import Lemmata.RiemannianMinMax.Proof.AbsoluteExistence
+public import Lemmata.RiemannianMinMax.Proof.AbsoluteLyapunov
+public import Lemmata.RiemannianMinMax.Proof.AbsoluteMirror
+public import Lemmata.RiemannianMinMax.Proof.AbsoluteProx
+public import Lemmata.RiemannianMinMax.Proof.AbsoluteRate
+public import Lemmata.RiemannianMinMax.Proof.AbsoluteTransport
 public import Lemmata.RiemannianMinMax.Proof.BestResponse
 public import Lemmata.RiemannianMinMax.Proof.Examples
 public import Lemmata.RiemannianMinMax.Proof.Gaps

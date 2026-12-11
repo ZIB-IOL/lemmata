@@ -11,9 +11,10 @@ numbering:
 This entry formalizes results of the paper *Accelerated Methods for Riemannian Min-Max
 Optimization Ensuring Bounded Geometric Penalties* by David Martínez-Rubio, Christophe Roux,
 Christopher Criscitiello and Sebastian Pokutta [@martinezrubio2025accelerated]. It covers
-projected Riemannian gradient descent (Proposition 6 and Lemma 25), comparisons of gaps and
-distances (Lemma 11), value functions and attainment (Lemma 36), and best-response sensitivity
-(Lemma 40). Numbers refer to arXiv v2.
+strongly convex Riemacon with absolute proximal accuracy (Algorithm 4, Lemmas 20 and 21,
+Theorem 7), projected Riemannian gradient descent (Proposition 6 and Lemma 25), comparisons
+of gaps and distances (Lemma 11), value functions and attainment (Lemma 36), and best-response
+sensitivity (Lemma 40). Numbers refer to arXiv v2.
 :::
 
 :::{admonition} Errata
@@ -28,10 +29,25 @@ distances (Lemma 11), value functions and attainment (Lemma 36), and best-respon
   $f(u,v)=u^2/2+C v$ is $1$-Lipschitz but its gradient has a normal component of size $|C|$.
   The formal rate uses a trial-radius bound, with one way to supply it in
   [](#lem-riemannian-min-max-acceleration-prgd-radius).
+- **Proof of Theorem 7.** The initial potential includes a nonnegative squared-distance term,
+  so it is not bounded above by the initial objective gap alone. Summing the recurrence gives
+  the bound $2(K+1)(1+c)\hat\varepsilon/c$ on the error term; the smaller printed coefficient
+  $4\sqrt{\xi}K^{3/2}$ does not follow from that sum. The formal proof
+  pays for the initial dual term from the proximal penalty and retains the exact error
+  coefficient. The paper's tolerance and budget still suffice
+  ([](#prop-riemannian-min-max-acceleration-sc-rate),
+  [](#thm-riemannian-min-max-acceleration-sc-accuracy)).
 - **Proof of Lemma 11(iii).** In the intermediate bound after the squared triangle inequality,
   the error term is $4\hat\varepsilon/\mu_x$, not $4\hat\varepsilon/\mu_x^2$, and the sensitivity
   coefficient is $2L_{xy}^2/\mu_x^2+1$, not $2L_{xy}^2/\mu_x+1$. The statement of the lemma
   already has the correct constants ([](#lem-riemannian-min-max-acceleration-approx-response)).
+- **Lemmas 20 and 21.** The last quadratic-growth bound in the proof of Lemma 20 is missing
+  a factor $1/2$; the stated model constant is correct
+  ([](#lem-riemannian-min-max-acceleration-absolute-model)). The new energy in Lemma 21
+  uses the new dual vector in both squared norms. The transport proof must use the mirror
+  coefficient $\gamma+2/\mu$ in Algorithm 4, not $\gamma+4/\mu$. In the first change of base,
+  $\xi-\zeta_{2D}$ gives $3(\xi-1)/4$, not $3(\xi-1)/2$, as the coefficient of the full
+  difference of squared norms ([](#lem-riemannian-min-max-acceleration-sc-transport)).
 - **Lemma 25.** The radius $\|g(x)\|/L$ is the distance from $x$ to the trial point *before*
   projection, not to the projected point. For example, on $[0,1]$ with $f(x)=x+x^2/2$ and step
   size $1$, the trial from $0$ is $-1$ and the projection returns to $0$
@@ -55,8 +71,9 @@ The spaces and their tangent fields are those of
 [Riemannian optimization: the core](../riemannian-optimization-core/index.md). We write $d$
 for the distance in either factor, $\log$ for the logarithm and $\Gamma$ for transport. A saddle
 point $(p,q)$ is a minimizing response to $q$ and a maximizing response to $p$. The min-max
-lemmas below need no curvature comparisons. The projected-gradient section uses the upper
-and lower cosine inequalities and a nonpositive upper curvature bound.
+lemmas below need no curvature comparisons. The two optimization methods use the upper
+and lower cosine inequalities and a nonpositive upper curvature bound. Absolute-accuracy
+Riemacon also uses the Hessian bound for the transported logarithm.
 
 ## Best responses
 
@@ -389,6 +406,181 @@ inequalities.
 Use the exponential map for each trial, then choose a point minimizing distance on the compact
 set. This proves existence, not an implementation of the projection oracle.
 
+## Strongly convex Riemacon with absolute accuracy
+
+Algorithm 4 uses a fixed absolute tolerance for each proximal problem, unlike the relative
+criterion in [the earlier Riemacon entry](../riemannian-acceleration-prox/index.md). Let $X$ be
+geodesically convex with diameter at most $D$, and use proximal parameter $\gamma\gt0$ and
+$\xi\ge4\zeta_{2D}-3$. For a $\bar\mu$-strongly geodesically convex objective, take
+$$
+\mu=\min\{\bar\mu,(9\xi\gamma)^{-1}\},\qquad
+K=(\gamma\mu)^{-1}=\max\{(\gamma\bar\mu)^{-1},9\xi\},\qquad
+c=\frac{1}{2\sqrt{\xi K}}.
+$$
+Thus $\xi c\le1/6$. The paper's masses are $A_k=(1+c)^k$; ratios of successive masses,
+not their sizes, determine the updates.
+
+```{prf:definition} Absolute proximal accuracy
+:label: def-riemannian-min-max-acceleration-absolute-prox
+:nonumber:
+
+Write $F_x(v)=f(v)+d(v,x)^2/(2\gamma)$. An output $y\in X$ satisfies the absolute test with
+witness $q$ if $q$ minimizes $F_x$ on $X$ and $F_x(y)\le F_x(q)+\hat\varepsilon$.
+```
+
+```{prf:definition} A round of absolute-accuracy Riemacon
+:label: def-riemannian-min-max-acceleration-sc-step
+:nonumber:
+
+From output $y_-$ with unprojected dual vector $w$, clip $w$ to the tangent ball of radius $D$
+to get $\bar w$. Choose the center $x$ by $\log_{y_-}x=\frac{\xi c}{1+\xi c}\bar w$ and
+let $u=\Gamma_{y_-}^{x}\bar w+\log_x y_-$ be the carried vector. Take an output $y$ satisfying
+the absolute proximal test at $x$. With $Y=\log_x y$, use
+$$
+m=\frac{u+c(1+2K)Y}{1+c},\qquad w^+=\Gamma_x^y m+\log_y x.
+$$
+The term $(1+2K)Y$ is the paper's $-(\gamma+2/\mu)$ times the approximate subgradient.
+```
+
+```{prf:definition} A finite absolute-accuracy run
+:label: def-riemannian-min-max-acceleration-sc-run
+:nonumber:
+
+Start at $x_0\in X$, obtain $y_0$ by the same absolute proximal test, and set $w_0=0$.
+The next $N$ rounds have the stated coupling, proximal accuracy and dual update.
+```
+
+```{prf:lemma} Strong affine lower model with absolute error
+:label: lem-riemannian-min-max-acceleration-absolute-model
+:enumerator: 20
+
+For an absolute test at $x$ and $p\in X$, put $v=-\gamma^{-1}\log_x y$. Then
+$$
+f(p)\ge f(y)+\langle v,\log_x p-\log_x y\rangle+
+\frac{\mu}{4}\|\log_x p-\log_x y\|^2-2(K+1)\hat\varepsilon.
+$$
+Only the lower cosine inequality with nonpositive upper curvature is needed for this lemma.
+```
+
+```{prf:proof} of [](#lem-riemannian-min-max-acceleration-absolute-model)
+:nonumber:
+
+The proximal objective has modulus $\nu=\mu+1/\gamma$. At its minimizer $q$, quadratic
+growth and the absolute test bound $\|e\|^2\le 2\hat\varepsilon/\nu$, where
+$e=\log_x y-\log_x q$; here the logarithm is nonexpansive. Apply growth again against $p$,
+using $\log_x p-\log_x q=d_0+e$ with $d_0=\log_x p-\log_x y$. After expanding the squares,
+the quadratic contribution besides the affine term is
+$(\mu/2)\|d_0\|^2+\nu\langle d_0,e\rangle+(\nu/2)\|e\|^2-\hat\varepsilon$.
+Young's inequality leaves $(\mu/4)\|d_0\|^2$ and an error at most
+$\hat\varepsilon+(\nu^2/\mu-\nu/2)\|e\|^2\le2(K+1)\hat\varepsilon$.
+```
+
+Write $E(z,P)=\tfrac12\|z-P\|^2+\tfrac{\xi-1}{2}\|z\|^2$ as in the
+[relative-error entry](../riemannian-acceleration-prox/index.md).
+
+```{prf:lemma} The two changes of base
+:label: lem-riemannian-min-max-acceleration-sc-transport
+:enumerator: 21
+
+In the notation of a round, with $p$ within $D$ of both outputs,
+$$
+\begin{aligned}
+E(u,\log_x p)-(1+c)E(m,\log_x p)
+\le E(w,\log_{y_-}p)-(1+c)E(w^+,\log_y p).
+\end{aligned}
+$$
+```
+
+```{prf:proof} of [](#lem-riemannian-min-max-acceleration-sc-transport)
+:nonumber:
+
+Put $s=\xi c$. The first change of base, including clipping, supplies a credit of
+$\frac{\xi-1}{4}\,3s\|u\|^2$, by the same exact moving-quadratic estimate as in the
+relative-error method. For the second change, use $r=(1+c)/(c(1+2K))$ and the offset
+$u/(1+c)$ in the inexact moving-quadratic estimate. Because $4\xi Kc^2=1$ and $s\le1/6$,
+$r\lt1$ and $r/((1-r)(1+c))=2s/(1-2s)\le3s$. Thus the second cost, weighted by $1+c$,
+is at most the first credit.
+```
+
+```{prf:definition} The potential divided by the current mass
+:label: def-riemannian-min-max-acceleration-sc-potential
+:nonumber:
+
+At output $y$ and unprojected vector $w$, the normalized potential for comparator $p$ is
+$P=f(y)-f(p)+(\mu/2)E(w,\log_y p)$.
+```
+
+```{prf:proposition} The perturbed Lyapunov inequality
+:label: prop-riemannian-min-max-acceleration-sc-lyapunov
+:nonumber:
+
+For one round and any $p\in X$, the normalized potentials satisfy
+$(1+c)P_+\le P_-+(1+c)2(K+1)\hat\varepsilon$.
+```
+
+```{prf:proof} of [](#prop-riemannian-min-max-acceleration-sc-lyapunov)
+:nonumber:
+
+Use the lower model at $y_-$ and $p$ with weights $1$ and $c$. The coupling identity is
+$\log_x y_-=-\xi c\,u$. On expanding the tangent energies, all terms depending on $\log_x p$
+cancel by the mirror identity $(1+c)m=u+c(1+2K)Y$. Put $s=\xi c$, $b=c(1+2K)$ and $t=1+c$.
+The remaining difference, after scaling by $4/\mu$, is
+$A\|Y\|^2+B\|u\|^2+C\langle Y,u\rangle$, where
+$$
+A=t(4K+1)-\xi b^2/t,\qquad B=s^2+s/t,\qquad C=2sb/t.
+$$
+The weight identities give $A\ge2K$, $B\ge1/(2K)$ and $0\le C\le2$. Cauchy–Schwarz and a
+square give nonnegativity. The change-of-base bound transfers the resulting tangent
+inequality to the two outputs.
+```
+
+```{prf:proposition} The finite-horizon gap and its error floor
+:label: prop-riemannian-min-max-acceleration-sc-rate
+:nonumber:
+
+For a run with any fixed $\hat\varepsilon\ge0$, comparator $p\in X$, and $R_0=d(x_0,p)$,
+for every $n\le N$,
+$$
+f(y_n)-f(p)\le (1+c)^{-n}\frac{5R_0^2}{9\gamma}+
+\frac{(1+c)2(K+1)}{c}\hat\varepsilon.
+$$
+```
+
+For the initialization, use $F_{x_0}(y_0)\le F_{x_0}(p)+\hat\varepsilon$. The penalty
+$d(y_0,x_0)^2/(2\gamma)$ pays for the part of the dual term bounded by
+$(\mu/2)d(y_0,x_0)^2$; the remaining initial coefficient is at most
+$(1/\gamma+\mu)/2\le5/(9\gamma)$. Subtract the error floor from the normalized potential
+and iterate the contraction $1/(1+c)$.
+
+```{prf:theorem} Accuracy with the paper's budget
+:label: thm-riemannian-min-max-acceleration-sc-accuracy
+:enumerator: 7
+
+For target $\varepsilon\gt0$, use $\hat\varepsilon=\varepsilon c/(4K)$, equivalently
+$\varepsilon/(8K\sqrt{\xi K})$. If
+$$
+N\ge \frac{1}{c}\log_2\frac{2R_0^2}{\gamma\varepsilon},
+$$
+then $f(y_N)-f(p)\le\varepsilon$. If $R_0=0$, no positive lower bound on $N$ is needed.
+In particular this gives an $\varepsilon$-minimizer when $p$ minimizes $f$ on $X$.
+```
+
+Convexity of the exponential gives $2^c\le1+c$ since $0\le c\le1$. The budget therefore
+bounds the decaying term by $5\varepsilon/18$. The error floor is at most
+$35\varepsilon/54$ using $K\ge9$ and $c\le1/6$. Their sum is below $\varepsilon$.
+
+```{prf:corollary} Existence of finite exact runs
+:label: cor-riemannian-min-max-acceleration-sc-exact-run
+:nonumber:
+
+On a compact set with a continuous objective and an exponential map, there are finite runs
+from every feasible initial point with all proximal solves exact, for every nonnegative
+absolute tolerance. This existence assertion does not need the curvature comparisons.
+```
+
+Choose a minimizer of each continuous proximal objective on $X$ and use the exponential map
+for each new center. This does not give a procedure or a cost for computing those minimizers.
+
 :::{admonition} Stronger than the paper
 :class: tip
 
@@ -414,6 +606,10 @@ set. This proves existence, not an implementation of the projection oracle.
   already known ([](#lem-riemannian-min-max-acceleration-gap-to-distance),
   [](#lem-riemannian-min-max-acceleration-approx-response),
   [](#lem-riemannian-min-max-acceleration-distance-to-gap)).
+- **Theorem 7.** The explicit bound applies at every output, with any fixed nonnegative
+  absolute tolerance and with $\xi\ge4\zeta_{2D}-3$. Given a run, it needs neither
+  compactness nor a minimizer among the comparators
+  ([](#prop-riemannian-min-max-acceleration-sc-rate)).
 :::
 
 :::{note}
@@ -423,16 +619,19 @@ nonemptiness and boundedness, or with witnesses of attainment. First-order optim
 strong monotonicity used here (Proposition 38 and Lemma 39 of the paper) are results of the
 [core](../riemannian-optimization-core/index.md). Projected gradient descent is a finite run
 relation with explicit comparison and trial-radius hypotheses; the rate does not require an
-executable exponential map or projection.
+executable exponential map or projection. Absolute-accuracy Riemacon uses normalized masses,
+a logarithm equation for coupling, and approximate proximal solves as hypotheses. The number of
+outer rounds is not a count of the gradient or projection calls inside those solves.
 :::
 
 ## Coverage
 
-Covered: Proposition 6 and Lemma 25 (projected gradient descent and its warm start), Lemma 11,
-the value and best-response bounds of Lemma 40, and Lemma 36 with the slice-wise attainment
-condition and a counterexample to the one-slice claim. Not yet covered: the minimax existence
-theorem, strongly convex acceleration, extragradient, alternating best response and RAMMA.
-No solver costs are asserted.
+Covered: Algorithm 4 as a run relation, Lemmas 20 and 21 and Theorem 7 (absolute-accuracy
+Riemacon-SC), Proposition 6 and Lemma 25 (projected gradient descent and its warm start),
+Lemma 11, and the value and best-response bounds of Lemmas 36 and 40, including the slice-wise
+attainment condition and a counterexample to the one-slice claim. Not yet covered: the smooth
+inner-solver costs for Riemacon-SC, the minimax existence theorem, extragradient, alternating
+best response and RAMMA.
 
 ## The formal statements at a glance
 

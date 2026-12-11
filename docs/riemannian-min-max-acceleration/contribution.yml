@@ -7,11 +7,11 @@ topics: [riemannian-optimization]
 arxiv: "2305.16186"
 note: >-
   Formalizes results of David Martínez-Rubio, Christophe Roux, Christopher Criscitiello and
-  Sebastian Pokutta [@martinezrubio2025accelerated]: projected Riemannian gradient descent
-  (Proposition 6 and Lemma 25), and the value functions, best-response bounds and comparisons
-  between optimality criteria (Lemmas 11, 36 and 40). It gives a stronger projected-gradient
-  contraction and a counterexample to the attainment argument from compact superlevels in one
-  slice. Numbering follows the arXiv version.
+  Sebastian Pokutta [@martinezrubio2025accelerated]: absolute-accuracy Riemacon-SC (Algorithm 4,
+  Lemmas 20 and 21, Theorem 7), projected Riemannian gradient descent (Proposition 6 and Lemma 25),
+  and the value functions, best-response bounds and gap comparisons (Lemmas 11, 36 and 40).
+  The absolute-accuracy theorem preserves the paper's iteration budget and tolerance, with
+  accurate proximal solves as hypotheses. Numbering follows the arXiv version.
 abstract: >-
   For a min-max objective on a product of geodesic spaces, the upper and lower value functions
   inherit the strong convexity and strong concavity of the slices. A compact, nonempty superlevel
@@ -22,7 +22,9 @@ abstract: >-
   the saddle, including when only one response is computed approximately. For projected
   gradient descent with step size $\eta\le1/L$ and trial displacement at most $R$, the
   strongly convex objective gap contracts by $1-\min\{1,\eta\mu/\zeta_R\}$. This gives
-  finite iteration budgets from the initial gap or the distance to the minimizer.
+  finite iteration budgets from the initial gap or the distance to the minimizer. For strongly
+  convex Riemacon with absolute proximal errors, the perturbed Lyapunov inequality gives an
+  explicit error floor and the paper's accuracy guarantee. No inner-solver cost is asserted.
 contributors:
   - name: Sebastian Pokutta
     orcid: 0000-0001-7365-3000
@@ -133,3 +135,43 @@ exports:
     kind: theorem
     page: index.md
     label: cor-riemannian-min-max-acceleration-prgd-exists
+  - name: Lemmata.RiemannianMinMax.IsAbsoluteProx
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-absolute-prox
+  - name: Lemmata.RiemannianMinMax.IsRiemaconSCStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-sc-step
+  - name: Lemmata.RiemannianMinMax.IsRiemaconSCRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-sc-run
+  - name: Lemmata.RiemannianMinMax.riemaconSCNormalized
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-sc-potential
+  - name: Lemmata.RiemannianMinMax.absolute_prox_model
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-absolute-model
+  - name: Lemmata.RiemannianMinMax.riemacon_sc_transport
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-sc-transport
+  - name: Lemmata.RiemannianMinMax.riemacon_sc_lyapunov
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-sc-lyapunov
+  - name: Lemmata.RiemannianMinMax.riemacon_sc_rate
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-sc-rate
+  - name: Lemmata.RiemannianMinMax.riemacon_sc_accuracy
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-min-max-acceleration-sc-accuracy
+  - name: Lemmata.RiemannianMinMax.riemacon_sc_exact_run
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-sc-exact-run

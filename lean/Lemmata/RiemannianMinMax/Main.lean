@@ -1,5 +1,8 @@
 module
 
+public import Lemmata.RiemannianMinMax.AbsoluteStatement
+public import Lemmata.RiemannianMinMax.Proof.AbsoluteRate
+public import Lemmata.RiemannianMinMax.Proof.AbsoluteExistence
 public import Lemmata.RiemannianMinMax.Proof.BestResponse
 public import Lemmata.RiemannianMinMax.Proof.Gaps
 public import Lemmata.RiemannianMinMax.Proof.Examples
@@ -10,6 +13,39 @@ public section
 namespace Lemmata.RiemannianMinMax
 
 -- DOCS_BEGIN_MAIN
+/-- **Lemma 20.** A strongly convex lower model from an absolute proximal tolerance. -/
+theorem absolute_prox_model : AbsoluteProxModel := by
+  intro M _ T _ _ _ κ hL hκ X f μ γ ε' hX hμ hγ hf x q y p hprox hp
+  exact absolute_prox_model_aux hL hκ hX hμ hγ hf hprox hp
+
+/-- **Lemma 21.** The weighted change of base for the absolute-error mirror update. -/
+theorem riemacon_sc_transport : RiemaconSCTransport := by
+  intro M _ T _ _ _ κmin κmax hU hL hH hκ D ξ K c hD hξ hK hc hscale hs yp x y p w hx hp hy
+  exact riemaconSC_transport_aux hU hL hH hκ hD hξ hK hc hscale hs hx hp hy
+
+/-- The perturbed Lyapunov inequality for one round. -/
+theorem riemacon_sc_lyapunov : RiemaconSCLyapunov := by
+  intro M _ T _ _ _ κmin κmax hU hL hH hκ γ μ D ξ ε' hγ hμ hD hξ hK X hX hdiam f hf
+    yp x q y p hyp hp w w' K c hstep
+  exact riemaconSC_step_aux hU hL hH hκ hγ hμ hD hξ hK hX hdiam hf hyp hp hstep
+
+/-- The full finite-horizon gap bound with an explicit error floor. -/
+theorem riemacon_sc_rate : RiemaconSCAbsoluteRate := by
+  intro M _ T _ _ _ κmin κmax hU hL hH hκ γ μ D ξ ε' hγ hμ hD hξ hK hε' X hX hdiam f hf
+    p hp N x q y w hrun
+  exact riemaconSC_rate_aux hU hL hH hκ hγ hμ hD hξ hK hε' hX hdiam hf hp hrun
+
+/-- **Theorem 7.** The stated absolute tolerance and round bound suffice. -/
+theorem riemacon_sc_accuracy : RiemaconSCAccuracy := by
+  intro M _ T _ _ _ κmin κmax hU hL hH hκ γ μbar D ξ ε hγ hμ hD hξ hε X hX hdiam f hf
+    p hp N x q y w μ K c hrun hN
+  exact riemaconSC_accuracy_capped_aux hU hL hH hκ hγ hμ hD hξ hε hX hdiam hf hp hrun hN
+
+/-- Finite exact runs exist on compact sets with a continuous objective. -/
+theorem riemacon_sc_exact_run : RiemaconSCExists := by
+  intro M _ T _ _ _ _ X f γ μ D ξ ε' hX hf hε' x₀ hx₀ N
+  exact riemaconSC_exact_run_aux hX hf hε' hx₀ N
+
 /-- **Lemma 40.** The minimizing response is `L/μ`-Lipschitz. -/
 theorem min_response_dist_le : MinResponseDist := Proof.min_response_dist
 
