@@ -12,6 +12,8 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-11
 
+- **Updated entry:** [Superquadratic extension complexity of the spanning tree polytope](spanning-tree-xc-lower-bound/index.md) now checks the transfer through graph minors and the $\Omega(N\log N)$ lower bounds for once-subdivided cliques and subcubic crossbars. It also derives the bound for random regular graphs from cited clique-minor results and explains which linear-size questions these examples answer.
+
 - **Updated entry:** [The optimal T⁻⁴ rate for linear-oracle optimization over strongly convex sets](linear-oracle-strongly-convex-sets/index.md) now cites arXiv:2612.16902. The result numbering and Lean formalization are unchanged.
 
 - **New entry:** [Tighter Bounds for Maximum-Ratio Augmentation](tighter-mra-bounds/index.md) formalizes Deza and Pokutta's superlinear lower bounds, the dimension-only upper bound, and the product, grid and weak-oracle results. An interactive stage explorer shows why maximizing ties cannot skip the endpoints in the arithmetic construction.

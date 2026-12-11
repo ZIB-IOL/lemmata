@@ -12,7 +12,8 @@ Complexity of the Spanning Tree Polytope* by Nico Pelleriti and Sebastian Pokutt
 uniform cap on positive rectangles of the subtour slack matrix (Theorem 4.1), the
 nonnegative-rank lower bound for the full slack matrix (Corollary 5.1), and the sharp
 order of the self-scaled bound for the subtour slack matrix (Proposition 6.1).
-The numbering follows the arXiv version.
+The numbering follows the arXiv version. The [sparse-graph consequences](#sparse-graphs)
+are an addition to this entry.
 :::
 
 The spanning tree polytope of the complete graph $K_n$ is described by the subtour inequalities
@@ -22,7 +23,9 @@ at least quadratic, through the dimension, and for formulations that respect the
 vertices $\binom n3$ inequalities are necessary ([](#cor-spanning-tree-symmetric-ef-exact-lp), see
 @pokutta2026approximate). This entry proves the first superquadratic lower bound for arbitrary
 extended formulations, with explicit constants, and shows at the same time that rectangle covering
-arguments cannot give more.
+arguments cannot give more. The bound also transfers through clique minors, giving
+$\Omega(N\log N)$ lower bounds on explicit subcubic graphs with strongly sublinear separators
+and on random cubic graphs with high probability.
 
 ## Statements
 
@@ -335,6 +338,151 @@ Aprile and Cslovjecsek on the size of class covers [@aprile2018some, Theorem 3.2
 Averkov used class covers to cover the support of $M_n^\circ$ by $O(n^2\log n)$ rectangles
 [@aprile2018some, Theorem 3.29]; the rectangles of the proof above are contained in theirs.
 
+(sparse-graphs)=
+## Consequences for sparse graphs
+
+```{prf:definition} Spanning tree polytope of a graph
+:label: def-spanning-tree-xc-lower-bound-graph-tree-polytope
+
+For a finite connected graph $G$, let $P_{\rm ST}(G)$ be the convex hull of the incidence vectors
+of its spanning trees. As for $P_n$, coordinates of unordered pairs that are not edges of $G$
+are identically zero.
+```
+
+```{prf:lemma} Transfer through graph minors
+:label: lem-spanning-tree-xc-lower-bound-minor-face
+
+If $G$ and $H$ are finite connected graphs and $H$ is a minor of $G$, then $P_{\rm ST}(H)$ is
+affinely isomorphic to a face of $P_{\rm ST}(G)$. In particular,
+$\operatorname{xc}(P_{\rm ST}(H))\le\operatorname{xc}(P_{\rm ST}(G))$.
+```
+
+```{prf:proof} of [](#lem-spanning-tree-xc-lower-bound-minor-face)
+:nonumber:
+
+Take disjoint connected branch sets for $H$ in $G$. While some vertex is uncovered,
+connectivity gives an edge from a covered vertex to an uncovered one. Adjoin the latter to the
+branch set at the covered end. The branch sets now partition $V(G)$.
+
+Fix a spanning tree inside each branch set and let $F$ be the union of their edges. Choose one
+representative edge of $G$ per edge of $H$, forming a set $R$. Take the face defined by
+$x_e=1$ for $e\in F$ and $x_e=0$ for $e\notin F\cup R$. These equations define a face because
+$0\le x_e\le1$ throughout $P_{\rm ST}(G)$. Every spanning tree of $H$ lifts to a spanning tree
+of $G$ by taking its representatives and $F$. Conversely, contracting $F$ in a spanning tree
+of this face gives a spanning tree of $H$. Thus projection onto $R$ maps the face onto
+$P_{\rm ST}(H)$; the inverse fills in the fixed coordinates. The fixing equations add no
+inequalities to any extension, so the extension complexity cannot increase.
+```
+
+```{prf:corollary} Clique-minor lower bound
+:label: cor-spanning-tree-xc-lower-bound-clique-minor
+
+If a finite connected graph $G$ contains $K_t$ as a minor and $t\ge 2^{20}$, then
+$\operatorname{xc}(P_{\rm ST}(G))\ge\beta(t)$.
+```
+
+```{prf:proof} of [](#cor-spanning-tree-xc-lower-bound-clique-minor)
+:nonumber:
+
+Apply [](#lem-spanning-tree-xc-lower-bound-minor-face) and
+[](#thm-spanning-tree-xc-lower-bound-explicit) to $K_t$.
+```
+
+```{prf:corollary} Clique minors of order at least a constant times $\sqrt N$
+:label: cor-spanning-tree-xc-lower-bound-minor-n-log-n
+
+For each $b>0$, there are constants $c_b>0$ and $N_b$ such that if a connected graph $G$ on
+$N\ge N_b$ vertices contains a $K_t$ minor with $t^2\ge bN$, then
+$\operatorname{xc}(P_{\rm ST}(G))\ge\lceil c_bN\log N\rceil$.
+```
+
+```{prf:proof} of [](#cor-spanning-tree-xc-lower-bound-minor-n-log-n)
+:nonumber:
+
+For sufficiently large $N$, the hypothesis makes $t$ large enough for
+[](#thm-spanning-tree-xc-lower-bound). Also $t^4\ge b^2N^2\ge N$ when $N\ge1/b^2$, so
+$\log t\ge\tfrac14\log N$. Combine this with $t^2\ge bN$ and the transfer lemma.
+```
+
+### Two explicit families
+
+```{prf:corollary} Once-subdivided cliques
+:label: cor-spanning-tree-xc-lower-bound-subdivision
+
+For the graph obtained by subdividing each edge of $K_k$ once, the spanning tree polytope has
+extension complexity $\Omega(N\log N)$ in the number of vertices $N=k+\binom{k}{2}$.
+```
+
+```{prf:proof} of [](#cor-spanning-tree-xc-lower-bound-subdivision)
+:nonumber:
+
+Assign each subdivision vertex to one of the endpoints of its original edge. This gives a
+spanning model of a $K_k$ minor. Since $N\le2k^2$, the square-root clique-minor bound applies.
+```
+
+The **crossbar** $X_k$ for $k\ge1$ has two layers of a $k\times k$ array. Keep only the row edges in the
+first layer, the column edges in the second, and the rungs joining the two copies of each cell.
+There are $N=2k^2$ vertices, and the maximum degree is at most three. The construction uses the
+row-and-column minor model for the double grid from @wood2011clique (Section 3), without needing
+the other grid edges.
+
+```{prf:corollary} Crossbars
+:label: cor-spanning-tree-xc-lower-bound-crossbar
+
+The spanning tree polytopes of $X_k$ have extension complexity $\Omega(N\log N)$ in their
+number of vertices $N=2k^2$.
+```
+
+```{prf:proof} of [](#cor-spanning-tree-xc-lower-bound-crossbar)
+:nonumber:
+
+For branch set $i$, take row $i$ of the first layer and column $i$ of the second, joined by
+the diagonal rung. For $i\ne j$, the rung at $(i,j)$ joins branch sets $i$ and $j$. This gives
+a $K_k$ minor. The square-root clique-minor bound applies with $b=1/2$.
+```
+
+For both families the explicit lower bound $\beta(k)$ also holds for $k\ge2^{20}$.
+
+### Graph-class and probabilistic consequences
+
+The following deductions use the checked transfer above. The separator and expansion
+arguments and the cited random-graph and expander theorems are not formalized here.
+
+**A single class answers four linear-size questions.** Every $m$-vertex subgraph of a crossbar
+has a half-balanced separator of size at most $3\sqrt m$. For $m\ge1$, set
+$L=\lceil\sqrt m\rceil$ and remove a row residue class modulo $L$ containing at most $m/L$
+vertices. The remaining strips have at most $L-1$ rows and no edges between strips. If any
+vertices remain, order them strip by strip and by column within each strip. Remove the column
+slice of the median vertex in its strip, at cost at most $2(L-1)$. The vertices before and after
+this slice each number at most $m/2$ and have no edges between them.
+
+The class of all subgraphs of the $X_k$ also has bounded density and polynomial expansion. In a
+radius-$r$ shallow minor model, each branch set lies above at most $(2r+1)^2$ cells, hence has at
+most $6(2r+1)^2$ outgoing edges. This bounds the density of every $r$-shallow minor in the class.
+Together with the subcubic degree bound and [](#cor-spanning-tree-xc-lower-bound-crossbar), this
+answers negatively the four questions of @aprile2021smaller (Section 5) on linear extension
+complexity under strongly sublinear separators, bounded expansion, bounded maximum degree, and
+bounded density. It does **not** refute their Conjecture 14 for proper minor-closed classes: the
+crossbars have clique minors of unbounded order.
+
+**Random regular graphs.** For fixed $d\ge3$, a uniformly random simple labelled $d$-regular graph
+on $N$ vertices is connected with high probability [@wormald1981asymptotic] and has a clique minor
+of order $\Omega(\sqrt N)$ with high probability [@fountoulakis2009minors, Theorem 1], as
+$N\to\infty$ through $dN$ even. Its spanning tree polytope therefore has extension complexity
+$\Omega(N\log N)$ with high probability. The case $d=3$ answers the specific random-cubic question
+of @aprile2021smaller (Section 5); [](#cor-spanning-tree-xc-lower-bound-subdivision) answers their
+other test case.
+
+**Expansion-sensitive bound.** Write $h_s(G)=\min_{1\le |S|\le s}|\partial_G S|/|S|$, where
+$\partial_G S$ is the edge boundary, and $h(G)=h_{N/2}(G)$. For $0<\varepsilon<1/2$ and $N,d$
+sufficiently large in terms of $\varepsilon$, suppose $G$ has maximum degree at most $d$ and
+both $h(G)\ge\varepsilon d$ and $h_{\varepsilon N}(G)\ge(1/2+\varepsilon)d$.
+@krivelevich2021complete (Theorem 1.1) gives a clique minor of order
+$\Omega_\varepsilon(\sqrt{Nd/\log d})$, so the transfer gives
+$\operatorname{xc}(P_{\rm ST}(G))=\Omega_\varepsilon(Nd\log N/\log d)$. With only the global
+expansion hypothesis and $d\ge3$, their Theorem 1.2 gives the $\Omega_\varepsilon(N\log N)$
+extension-complexity bound for sufficiently large $N$.
+
 ## Remarks
 
 The support of $M_n$ can be covered by $O(n^2\log n)$ positive rectangles
@@ -359,10 +507,23 @@ lemma (`CrossBiased.lean`, `DenseLink.lean`), the exceptional hubs (`Exceptional
 shared with the first, longer formalization of the bound: the weighted rank bound, the planted
 tree, and the matching lemma.
 
+For sparse graphs, `MinorStatement.lean` defines branch-set models and the graph-specific
+spanning tree polytope. `MinorModel.lean` grows a model to cover the graph, `MinorTrees.lean`
+checks the spanning tree correspondence, and `Minor.lean` proves the face isomorphism and
+extension-complexity monotonicity. `Crossbar.lean` and `Subdivision.lean` verify the explicit
+models, vertex counts, and the crossbar's maximum degree. `SparseGraphs.lean` proves the
+explicit and asymptotic lower bounds.
+
 ```{literalinclude} ../../lean/Lemmata/SpanningTreeXcLowerBound/Main.lean
 :language: lean
 :start-after: -- DOCS_BEGIN_MAIN
 :end-before: -- DOCS_END_MAIN
+```
+
+```{literalinclude} ../../lean/Lemmata/SpanningTreeXcLowerBound/Minor.lean
+:language: lean
+:start-after: -- DOCS_BEGIN_MINOR
+:end-before: -- DOCS_END_MINOR
 ```
 
 ```{include} ../_generated/verification/spanning-tree-xc-lower-bound.md
