@@ -8,13 +8,12 @@ numbering:
 ```
 
 :::{note}
-This entry formalizes the results of the manuscript *The Optimal $T^{-4}$ Rate for Linear-Oracle
-Optimization over Strongly Convex Sets* by Sebastian Pokutta: Lemmas 2.2 and 2.3, Theorems 3.1, 3.2
-and 3.4, Corollaries 3.3 and 3.5, Propositions 4.1–4.3, Lemmas 5.1–5.4, Theorem 6.1, Lemma A.1,
-Propositions C.1 and G.1, and Corollary H.11; the numbers are those of the manuscript. The manuscript
-contains the full proofs and is being submitted to arXiv; its arXiv identifier will be added here
-once it is available. [Coverage](#sec-linear-oracle-strongly-convex-sets-coverage) lists what is
-not formalized.
+This entry formalizes results of the paper *The Optimal $T^{-4}$ Rate for Linear-Oracle
+Optimization over Strongly Convex Sets* by Sebastian Pokutta [@pokutta2026optimal]: Lemmas 2.2
+and 2.3, Theorems 3.1, 3.2 and 3.4, Corollaries 3.3 and 3.5, Propositions 4.1–4.3, Lemmas 5.1–5.4,
+Theorem 6.1, Lemma A.1, Propositions C.1 and G.1, and Corollary H.11. The result and algorithm
+numbers follow arXiv v1; equations are numbered separately on this page.
+[Coverage](#sec-linear-oracle-strongly-convex-sets-coverage) lists what is not formalized.
 :::
 
 Minimize an $L$-smooth and $\mu$-strongly convex function $f$ over a compact $\alpha$-strongly
@@ -513,7 +512,7 @@ with the rate $r_T$ of [](#thm-linear-oracle-strongly-convex-sets-lower).
 
 ## The oracle complexity
 
-For a horizon $T$, the *horizon-dependent complexity* is
+For a horizon $T$, the *horizon-dependent complexity* (equation (7) of the paper) is
 
 $$
 \begin{aligned}
