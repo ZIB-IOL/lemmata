@@ -112,7 +112,9 @@ private theorem transport_ratio_le {A a r : ℝ} (hA : 0 < A) (ha : 0 < a) (hr :
   rw [← mul_div_assoc, div_le_div_iff₀ (by linarith) hA]
   nlinarith only [h, mul_le_mul_of_nonneg_right hr ha.le]
 
-private theorem exact_transport_credit {κ D ξ A a : ℝ} (hU : CosineUpper M κ) (hD : 0 ≤ D)
+/-- Moving from the previous output to the coupled center pays a credit proportional to the
+squared norm of the carried vector. This is shared by the relative- and absolute-error runs. -/
+theorem riemacon_exact_transport_credit {κ D ξ A a : ℝ} (hU : CosineUpper M κ) (hD : 0 ≤ D)
     (hξ : riemaconPenalty κ D ≤ ξ) (hA : 0 < A) (ha : 0 < a) {yp x p : M} {w : T yp}
     (hx : logMap yp x = (a / (A + a)) • radialClip D w)
     (hp : dist yp p ≤ D) (hxp : dist x p ≤ 2 * D) :
@@ -222,7 +224,7 @@ theorem riemacon_transport_energy {κmin κmax D ξ γ A a s : ℝ} (hU : Cosine
   have hC : C ≤ (ξ - 1) / 4 * (3 * (a / A)) * ‖c‖ ^ 2 := by
     unfold C
     gcongr
-  have hcredit := exact_transport_credit hU hD hξ hA ha hx hprev hxp
+  have hcredit := riemacon_exact_transport_credit hU hD hξ hA ha hx hprev hxp
   change dualEnergy ξ c (logMap x p) + _ ≤ _ at hcredit
   change dualEnergy ξ c (logMap x p) - s * dualEnergy ξ m (logMap x p) ≤ _
   have h1 := mul_le_mul_of_nonneg_left hcost hs.1

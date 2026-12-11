@@ -31,4 +31,23 @@ noncomputable def lowerValue (X : Set M) (f : M → N → ℝ) (y : N) : ℝ :=
 noncomputable def dualityGap (X : Set M) (Y : Set N) (f : M → N → ℝ) (x : M) (y : N) : ℝ :=
   upperValue Y f x - lowerValue X f y
 
+section Projected
+
+open Lemmata.Riemannian
+
+variable [MetricSpace M] {T : M → Type*} [∀ x, NormedAddCommGroup (T x)]
+  [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T]
+
+/-- One step from `x` uses an unconstrained gradient trial `z`, then projects onto `X`. -/
+def IsPRGDStep (X : Set M) (g : ∀ x, T x) (η : ℝ) (x z y : M) : Prop :=
+  logMap x z = -(η • g x) ∧ IsProjection X z y
+
+/-- A projected-gradient run up to round `N` records the feasible sequence and its trials. -/
+def IsPRGDRun (X : Set M) (g : ∀ x, T x) (η : ℝ) (N : ℕ) (x z : ℕ → M) : Prop :=
+  x 0 ∈ X ∧ ∀ k < N, IsPRGDStep X g η (x k) (z k) (x (k + 1))
+
+/-- The comparison fraction `min{1, η μ/ζ_R}`. The gap contracts by one minus this fraction. -/
+noncomputable def prgdFraction (κ R η μ : ℝ) : ℝ := min 1 (η * μ / zeta κ R)
+
+end Projected
 end Lemmata.RiemannianMinMax
