@@ -9,7 +9,8 @@ note: >-
   Formalizes results of David Martínez-Rubio, Christophe Roux, Christopher Criscitiello and
   Sebastian Pokutta [@martinezrubio2025accelerated]: generalized Sion minimax (Theorem 3,
   Corollary 4 and Lemma 19), alternating best response (Algorithm 1 and Theorem 9),
-  regularization (part of Corollary 12 and Lemma 37), corrected extragradient (Algorithm 3 and Proposition 5),
+  conditional accuracy of RAMMA (Algorithm 2 and Theorem 10), regularization (part of
+  Corollary 12 and Lemma 37), corrected extragradient (Algorithm 3 and Proposition 5),
   absolute-accuracy Riemacon-SC (Algorithm 4,
   Lemmas 20 and 21, Theorem 7 and Corollary 8), projected Riemannian gradient descent
   (Proposition 6 and Lemma 25),
@@ -37,7 +38,9 @@ abstract: >-
   proximal center to the feasible set. Under weak coupling, relative slice solves give a
   factor $1/2$ contraction of weighted squared distance for alternating best response.
   Quadratic regularization transfers saddle accuracy with an explicit bias. Projection
-  remains an external operation.
+  remains an external operation. For RAMMA the inner saddle certificates, the two accelerated
+  envelope runs and the final slice solve compose to a saddle certificate, with no claim
+  about the cost of producing the supplied solves.
 contributors:
   - name: Sebastian Pokutta
     orcid: 0000-0001-7365-3000
@@ -360,3 +363,55 @@ exports:
     kind: theorem
     page: index.md
     label: lem-riemannian-min-max-acceleration-corrected-shifts
+  - name: Lemmata.RiemannianMinMax.primalProxPayoff
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-primal-prox-payoff
+  - name: Lemmata.RiemannianMinMax.nestedProxPayoff
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-nested-prox-payoff
+  - name: Lemmata.RiemannianMinMax.IsRiemaconSCFrame
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-sc-frame
+  - name: Lemmata.RiemannianMinMax.approximate_saddle_envelope_gaps
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-envelope-gaps
+  - name: Lemmata.RiemannianMinMax.primal_envelope_prox_certificate
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-primal-envelope-prox
+  - name: Lemmata.RiemannianMinMax.nested_dual_prox_certificate
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-nested-dual-prox
+  - name: Lemmata.RiemannianMinMax.ramma_innermost_rabr_gap
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-ramma-innermost-gap
+  - name: Lemmata.RiemannianMinMax.ramma_middle_run
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-ramma-middle-run
+  - name: Lemmata.RiemannianMinMax.ramma_middle_accuracy
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-ramma-middle-accuracy
+  - name: Lemmata.RiemannianMinMax.middle_prox_certificate
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-ramma-middle-transfer
+  - name: Lemmata.RiemannianMinMax.ramma_primal_call
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-ramma-primal-call
+  - name: Lemmata.RiemannianMinMax.final_response_distance
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-ramma-final-response
+  - name: Lemmata.RiemannianMinMax.ramma_outer_accuracy
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-min-max-acceleration-ramma-outer-accuracy

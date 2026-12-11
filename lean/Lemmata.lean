@@ -1804,12 +1804,14 @@ public import Lemmata.RiemannianMinMax.Proof.Projected
 public import Lemmata.RiemannianMinMax.Proof.ProjectedRate
 public import Lemmata.RiemannianMinMax.Proof.RABR
 public import Lemmata.RiemannianMinMax.Proof.RCEG
+public import Lemmata.RiemannianMinMax.Proof.RammaEnvelopes
 public import Lemmata.RiemannianMinMax.Proof.Regularization
 public import Lemmata.RiemannianMinMax.Proof.RelativeProx
 public import Lemmata.RiemannianMinMax.Proof.Sion
 public import Lemmata.RiemannianMinMax.Proof.SmoothProx
 public import Lemmata.RiemannianMinMax.Proof.Values
 public import Lemmata.RiemannianMinMax.RCEGStatement
+public import Lemmata.RiemannianMinMax.RammaDefs
 public import Lemmata.RiemannianMinMax.SionStatement
 public import Lemmata.RiemannianMinMax.SmoothStatement
 public import Lemmata.RiemannianMinMax.Statement

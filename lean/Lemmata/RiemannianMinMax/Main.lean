@@ -13,6 +13,7 @@ public import Lemmata.RiemannianMinMax.Proof.RCEG
 public import Lemmata.RiemannianMinMax.Proof.RABR
 public import Lemmata.RiemannianMinMax.Proof.RelativeProx
 public import Lemmata.RiemannianMinMax.Proof.Regularization
+public import Lemmata.RiemannianMinMax.Proof.RammaEnvelopes
 
 public section
 
