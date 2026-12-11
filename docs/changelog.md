@@ -12,6 +12,8 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-11
 
+- **New entry:** [Tighter Bounds for Maximum-Ratio Augmentation](tighter-mra-bounds/index.md) formalizes Deza and Pokutta's superlinear lower bounds, the dimension-only upper bound, and the product, grid and weak-oracle results. An interactive stage explorer shows why maximizing ties cannot skip the endpoints in the arithmetic construction.
+
 - **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now checks the absolute-accuracy version of strongly convex Riemacon (Algorithm 4, Lemmas 20 and 21, and Theorem 7). It retains the paper's tolerance and iteration budget with a corrected transport argument and an explicit accumulated error bound. The rate assumes accurate proximal solves; it does not count the gradient or projection calls inside them.
 
 ## 2026-12-10
