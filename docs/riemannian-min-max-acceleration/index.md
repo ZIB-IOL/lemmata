@@ -12,8 +12,8 @@ This entry formalizes results of the paper *Accelerated Methods for Riemannian M
 Optimization Ensuring Bounded Geometric Penalties* by David Martínez-Rubio, Christophe Roux,
 Christopher Criscitiello and Sebastian Pokutta [@martinezrubio2025accelerated]. It covers
 saddle-point existence (Theorem 3, Corollary 4 and Lemma 19), alternating best response
-(Algorithm 1 and Theorem 9), the regularization reduction (part of Corollary 12 and
-Lemma 37), corrected extragradient
+(Algorithm 1 and Theorem 9), the conditional accuracy of RAMMA (Algorithm 2 and
+Theorem 10), the regularization reduction (part of Corollary 12 and Lemma 37), corrected extragradient
 (Algorithm 3 and Proposition 5), strongly convex Riemacon with absolute proximal accuracy (Algorithm 4, Lemmas 20 and 21, Theorem 7 and Corollary 8), projected
 Riemannian gradient descent (Proposition 6 and Lemma 25), gap and distance comparisons
 (Lemma 11), value functions and attainment (Lemma 36), and best-response sensitivity
@@ -38,7 +38,10 @@ Riemannian gradient descent (Proposition 6 and Lemma 25), gap and distance compa
   $\mu_x=\mu_y=1/100$; the product of the shifted moduli is $1.21$, below $4L_{xy}^2=4$.
   Replacing $L_{xy}$ by $2L_{xy}$ in both shift maxima suffices and increases each shift
   by at most a factor of two ([](#prop-riemannian-min-max-acceleration-printed-shifts),
-  [](#lem-riemannian-min-max-acceleration-corrected-shifts)).
+  [](#lem-riemannian-min-max-acceleration-corrected-shifts)). The prose immediately after
+  Algorithm 2 puts an extra minus sign before the maximum defining $\psi$. As in the
+  pseudocode, the minimized function is $\psi(y)=\sup_x[-g(x,y)]=-\inf_x g(x,y)$ for
+  the primal proximal payoff $g$ ([](#lem-riemannian-min-max-acceleration-nested-dual-prox)).
 - **Algorithm 3.** The uniform geodesic average, initialized at the probe with index $0$,
   must use weight $1/(t+1)$ for the probe with index $t\ge1$, not $1/t$. With the printed
   weight the first probe is discarded at $t=1$. The formal gap bound uses the uniform
@@ -1148,6 +1151,149 @@ Each shifted modulus is at least $2L_{xy}$, so the product is at least $4L_{xy}^
 The new shifts are positive and at most twice the printed ones.
 ```
 
+## Accuracy certificates for RAMMA
+
+Algorithm 2 accelerates two envelope problems. The following results compose its
+subproblem certificates, with all solver outputs and exact witnesses supplied. They do
+not provide the paper's end-to-end choice of oracle budgets.
+
+```{prf:definition} The primal proximal payoff
+:label: def-riemannian-min-max-acceleration-primal-prox-payoff
+:nonumber:
+
+With outer center $c$ and parameter $\gamma$, let $g(x,y)=f(x,y)+d(x,c)^2/(2\gamma)$.
+Its upper envelope is the proximal objective of $\phi=\sup_y f(\cdot,y)$.
+```
+
+```{prf:definition} The innermost saddle payoff
+:label: def-riemannian-min-max-acceleration-nested-prox-payoff
+:nonumber:
+
+With middle center $d$ and parameter $\eta$, let $h(x,y)=g(x,y)-d(y,d)^2/(2\eta)$.
+The negative lower envelope of $h$ is the proximal objective of $\psi=-\inf_x g(x,\cdot)$.
+The centers in both definitions may lie outside the feasible domains.
+```
+
+```{prf:definition} An acceleration frame before checking subproblems
+:label: def-riemannian-min-max-acceleration-sc-frame
+:nonumber:
+
+The frame records the initial feasibility and zero dual vector, the coupling logarithms
+and the mirror updates of an absolute-accuracy run, but not the accuracy of its output
+at any center. Attach a proximal certificate at each center to get a run.
+```
+
+```{prf:lemma} An approximate saddle supplies both envelope gaps
+:label: lem-riemannian-min-max-acceleration-envelope-gaps
+:nonumber:
+
+If a payoff has saddle value $v_*$, an $\alpha$-saddle with finite envelope values at
+its two coordinates has upper-envelope gap at most $\alpha$ and negative lower-envelope
+gap at most $\alpha$.
+```
+
+```{prf:lemma} The primal certificate from an upper-envelope gap
+:label: lem-riemannian-min-max-acceleration-primal-envelope-prox
+:nonumber:
+
+An exact saddle of $g$ witnesses a proximal minimizer of $\phi$ in its minimizing
+coordinate. A feasible point with upper-envelope gap at most $\alpha$ for $g$ passes the
+absolute proximal test at $c$ with tolerance $\alpha$, provided the upper values are finite.
+```
+
+```{prf:lemma} The middle certificate from an innermost saddle
+:label: lem-riemannian-min-max-acceleration-nested-dual-prox
+:nonumber:
+
+An exact saddle of $h$ witnesses a proximal minimizer of $\psi$ in its maximizing
+coordinate. The maximizing coordinate of an $\alpha$-saddle of $h$ passes the absolute
+proximal test at $d$ with tolerance $\alpha$, with the slice values finite where used.
+```
+
+```{prf:lemma} A gap certificate from the weakly coupled innermost run
+:label: lem-riemannian-min-max-acceleration-ramma-innermost-gap
+:nonumber:
+
+Let $A$ be the initial squared distance to the saddle of the innermost payoff, and let
+$w$ be the sensitivity weight. If the last slices satisfy the comparator Lipschitz bounds
+with $C$, the output after $n$ certified alternating rounds is an approximate saddle at
+precision $2C\sqrt{2^{-n}\max\{w^2,w^{-2}\}A}$. The shifted moduli and the original
+cross-gradient bounds supply the weak-coupling hypotheses with the corrected shifts.
+```
+
+```{prf:lemma} All middle proximal tests from innermost certificates
+:label: lem-riemannian-min-max-acceleration-ramma-middle-run
+:nonumber:
+
+Supply an exact saddle witness and an approximate saddle certificate for the innermost
+payoff at each middle center. With the frame on $\psi$, these form an absolute-accuracy
+run on $\psi$. This includes the initialization.
+```
+
+```{prf:lemma} Middle envelope accuracy
+:label: lem-riemannian-min-max-acceleration-ramma-middle-accuracy
+:nonumber:
+
+The negative lower envelope $\psi$ inherits the strong convexity modulus of the negative
+maximizing slices of $f$. An absolute-accuracy run on $\psi$ with the tolerance and
+budget of Theorem 7 reaches its target $\delta_y$ against the maximizing coordinate
+$q$ of a saddle of $g$.
+```
+
+```{prf:lemma} From the middle output and one slice solve to a primal certificate
+:label: lem-riemannian-min-max-acceleration-ramma-middle-transfer
+:nonumber:
+
+Let $(p,q)$ be a saddle of $g$ with positive slice moduli $\mu_x,\mu_y$. Suppose
+$\psi(y)-\psi(q)\le\delta_y$, and $x$ is a $\delta_x$-minimizer of $g(\cdot,y)$ with
+an exact response witness within $K d(y,q)$ of $p$. If
+$g(x,v)-g(p,v)\le Gd(x,p)$ for all feasible $v$, the primal proximal error is at most
+$$
+G\sqrt{4\delta_x/\mu_x+(2K^2+1)\,2\delta_y/\mu_y}.
+$$
+Use the distance bound of Lemma 11, then take the supremum of the slice inequality.
+```
+
+```{prf:proposition} A certified primal call with both inner layers
+:label: prop-riemannian-min-max-acceleration-ramma-primal-call
+:nonumber:
+
+Supply the middle frame, the innermost saddle certificates at the middle tolerance of
+Theorem 7, and its round budget. Under the preceding modulus, response and slice bounds,
+the middle output and one final minimizing slice solve pass the outer absolute
+proximal test at any tolerance at least the displayed error. Applying this at each
+outer center gives the absolute-accuracy run on $\phi$.
+```
+
+```{prf:lemma} Final maximizing response and squared distance
+:label: lem-riemannian-min-max-acceleration-ramma-final-response
+:nonumber:
+
+If the outer point $x$ has primal-envelope gap at most $\alpha$, a $\beta$-accurate
+maximizing response $y$ gives
+$d(x,p)^2+d(y,q)^2\le (2J^2+1)\,2\alpha/\mu_x+4\beta/\mu_y$,
+where $J$ bounds sensitivity of the exact maximizing response to $x$ relative to $p$.
+This is the maximizing version of Lemma 11(iii).
+```
+
+```{prf:theorem} Conditional accuracy of the RAMMA output
+:label: thm-riemannian-min-max-acceleration-ramma-outer-accuracy
+:enumerator: 10
+
+Given a certified outer run with the tolerance and budget of Theorem 7, use its last
+output $x$ and a $\beta$-accurate maximizing response $y$. Under the preceding slice
+and sensitivity hypotheses, with $f(x,v)-f(p,v)\le C d(x,p)$ and
+$f(u,q)-f(u,y)\le C d(y,q)$ for all feasible comparators, the output is an approximate
+saddle at precision
+$$
+2C\sqrt{(2J^2+1)\,2\alpha/\mu_x+4\beta/\mu_y}.
+$$
+The positive modulus of $\phi$ comes from the supremum of the minimizing slices.
+The proof first applies the outer envelope bound, then reconstructs a pair and
+uses the comparator Lipschitz bounds. The stated precision is conditional on the
+supplied runs and subproblem certificates, not an oracle complexity assertion.
+```
+
 :::{admonition} Stronger than the paper
 :class: tip
 
@@ -1217,6 +1363,8 @@ metric projection or assert its evaluation cost. Corrected extragradient is also
 run relation; the comparison radius and the scope of the averaged gap are explicit.
 Alternating best response takes slice solver accuracy as a hypothesis. The slice restart
 and projected-proximal results supply such certificates without implementing projections.
+For RAMMA, center frames and approximate saddle or slice certificates are separate inputs.
+The statements check the composition of these inputs, not the cost of producing them.
 :::
 
 ## Coverage
@@ -1229,8 +1377,10 @@ the explicit two-level projected-step budget for Corollary 8, Proposition 6 and 
 bounds of Lemmas 36 and 40, including the slice-wise attainment condition and a counterexample
 to the one-slice claim. Algorithm 1 and Theorem 9 have conditional run and distance bounds;
 Corollary 27 has a relative inner budget. The accuracy transfer in Corollary 12, the radius
-bound of Lemma 37, and the weak-coupling check for corrected shifts are covered. Not yet
-covered: the composed RAMMA and RAMMA-WC analyses and the asymptotic oracle-cost bounds.
+bound of Lemma 37, and the weak-coupling check for corrected shifts are covered. Algorithm 2
+and Theorem 10 have conditional gap guarantees with supplied runs, including the transfers
+in Lemmas 29–31. Not yet covered: the uniform oracle budgets for RAMMA, RAMMA-WC and the
+asymptotic oracle-cost bounds.
 
 ## The formal statements at a glance
 
