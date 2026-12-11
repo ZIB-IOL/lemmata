@@ -51,13 +51,38 @@ exports:
     kind: theorem
     page: index.md
     label: cor-spanning-tree-xc-lower-bound-self-scaled
+  - name: Lemmata.SpanningTreeXcLowerBound.graphTreePolytope
+    kind: definition
+    page: index.md
+    label: def-spanning-tree-xc-lower-bound-graph-tree-polytope
+  - name: Lemmata.SpanningTreeXcLowerBound.graph_minor_face
+    kind: theorem
+    page: index.md
+    label: lem-spanning-tree-xc-lower-bound-minor-face
+  - name: Lemmata.SpanningTreeXcLowerBound.clique_minor_xc_lower_bound
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-clique-minor
+  - name: Lemmata.SpanningTreeXcLowerBound.clique_minor_xc_n_log_n
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-minor-n-log-n
+  - name: Lemmata.SpanningTreeXcLowerBound.subdivided_clique_xc_n_log_n
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-subdivision
+  - name: Lemmata.SpanningTreeXcLowerBound.crossbar_xc_n_log_n
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-crossbar
 contributors:
   - {name: Nico Pelleriti, orcid: 0009-0000-5193-184X}
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
 arxiv: "2612.14834"
 note: >-
   Formalizes Theorems 1.1 and 4.1, the nonnegative-rank lower bound in Corollary 5.1,
-  and Proposition 6.1 of @pelleriti2026superquadratic.
+  and Proposition 6.1 of @pelleriti2026superquadratic. Also checks the transfer to graph minors
+  and lower bounds for two explicit sparse families.
 abstract: >-
   Every extended formulation of the spanning tree polytope of the complete graph $K_n$ has
   $\Omega(n^2\log n)$ inequalities, without any symmetry assumption; explicitly, at least
@@ -68,6 +93,8 @@ abstract: >-
   middle vertex, over $\frac14\log_2n$ dyadic scales, of which every rectangle without zero entries
   captures mass less than $25$. Since the support of the slack matrix can be covered by
   $O(n^2\log n)$ rectangles, the bound is the best possible for rectangle covering arguments.
+  Clique-minor transfer gives $\Omega(N\log N)$ lower bounds on explicit subcubic graphs with
+  strongly sublinear separators and, with high probability, on random cubic graphs.
 ai_use: >-
   Generative AI was used extensively in this work. The lower bound argument, including the
   double-broom witness and the cap on positive rectangles, was collaboratively developed by AI
@@ -77,7 +104,8 @@ ai_use: >-
   to this archive, the bridge to the extension complexity of the core entry, and this page were
   developed with the help of Claude Opus 5.5. The authors have edited and reviewed the mathematical
   arguments and the formal statements and take responsibility for the final content, including
-  material developed with the aid of generative AI.
+  material developed with the aid of generative AI. The sparse-graph addition was prepared with
+  the help of GPT-6.2 Sol and GPT-6.2 Astra; its formal proofs were replayed by the archive checker.
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics (EF-LiOpt-3) project
   at the Berlin Mathematics Research Center MATH$^+$ (EXC-2046/2, project ID 390685689), funded by
