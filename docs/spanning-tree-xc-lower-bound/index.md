@@ -12,8 +12,9 @@ Complexity of the Spanning Tree Polytope* by Nico Pelleriti and Sebastian Pokutt
 uniform cap on positive rectangles of the subtour slack matrix (Theorem 4.1), the
 nonnegative-rank lower bound for the full slack matrix (Corollary 5.1), and the sharp
 order of the self-scaled bound for the subtour slack matrix (Proposition 6.1).
-The numbering follows the arXiv version. The [sparse-graph consequences](#sparse-graphs)
-are an addition to this entry.
+The numbering follows the arXiv version. The [sparse-graph consequences](#sparse-graphs) and
+[sharper bounds, including the single-layer result](#sharp-layers), are additions to this entry,
+not statements of that version.
 :::
 
 The spanning tree polytope of the complete graph $K_n$ is described by the subtour inequalities
@@ -22,8 +23,9 @@ of @edmonds1971matroids and has extended formulations with $O(n^3)$ inequalities
 at least quadratic, through the dimension, and for formulations that respect the relabeling of the
 vertices $\binom n3$ inequalities are necessary ([](#cor-spanning-tree-symmetric-ef-exact-lp), see
 @pokutta2026approximate). This entry proves the first superquadratic lower bound for arbitrary
-extended formulations, with explicit constants, and shows at the same time that rectangle covering
-arguments cannot give more. The bound also transfers through clique minors, giving
+extended formulations, with explicit constants. The [refinement](#sharp-layers) raises the leading
+lower bound to $\binom n2(\ln n-O(\ln\ln n))$. This is asymptotically sharp for fractional
+rectangle covering, not known to be sharp for extension complexity. The bound also transfers through clique minors, giving
 $\Omega(N\log N)$ lower bounds on explicit subcubic graphs with strongly sublinear separators
 and on random cubic graphs with high probability.
 
@@ -483,6 +485,173 @@ $\operatorname{xc}(P_{\rm ST}(G))=\Omega_\varepsilon(Nd\log N/\log d)$. With onl
 expansion hypothesis and $d\ge3$, their Theorem 1.2 gives the $\Omega_\varepsilon(N\log N)$
 extension-complexity bound for sufficiently large $N$.
 
+(sharp-layers)=
+## Sharper bounds and a single row size
+
+The dyadic argument above mixes many row sizes. Is the logarithm a cost of covering them
+simultaneously? For fractional covers, yes. For integral covers and nonnegative rank, **one
+size already suffices**. The [companion proof](sharp.md) explains the common tree construction
+and the two different counting arguments. In this section $L=\ln n$ and all logarithms are natural.
+
+```{prf:definition} Trees of radius at most two
+:label: def-spanning-tree-xc-lower-bound-radius-two
+
+A tree has radius at most two if some vertex is at distance at most two from every vertex.
+```
+
+Write $A_n=M_n^\circ$ for the subtour matrix and $A_{n,s}$ for its restriction to rows
+$|S|=s$. A superscript $\le 2$ restricts either matrix to trees of radius at most two.
+Write $\operatorname{rc}(A)$ for the integral rectangle covering number
+[](#def-extended-formulations-core-rectangle-cover-number) of the support. A *fractional cover*
+assigns nonnegative weights to finitely many positive rectangles so that each positive entry
+receives total weight at least one. Its cost is the sum of the weights.
+
+### Fractional covers of the whole matrix
+
+```{prf:definition} Global bound
+:label: def-spanning-tree-xc-lower-bound-sharp
+
+Put $B(n)=\binom n2(L-60\ln L-105)$.
+```
+
+```{prf:theorem} The leading term of the fractional covering number
+:label: thm-spanning-tree-xc-lower-bound-sharp-fractional
+
+For all sufficiently large $n$, every fractional cover of $A_n^{\le 2}$ costs at least $B(n)$,
+and $A_n$ has a fractional cover of cost at most $\binom n2 H_{n-2}$.
+```
+
+```{prf:proof} of [](#thm-spanning-tree-xc-lower-bound-sharp-fractional)
+:nonumber:
+
+For the lower bound we sample the cover to get a multicover, then add auxiliary stars to
+our double brooms. For each spine, the zeros in its column restrict the rectangles that can
+cover a planted row. Summing over planting probabilities charges a candidate vertex the
+reciprocal of the number of possible middle vertices. The [counting argument](sharp.md)
+proves the resulting lower bound.
+
+For the upper bound take an unordered pair $u,v$ and a nonempty mask $D$ outside that pair.
+Use rows containing both endpoints and avoiding $D$, and trees whose $u$–$v$ path hits $D$.
+This is a positive rectangle. Give it weight $1/(d\binom{n-2}d)$ for $d=|D|$.
+If $T[S]$ is disconnected, at least $|S|-1$ pairs are in different components. For each,
+fix one vertex of its path outside $S$. The total weight of masks avoiding $S$ and containing
+that vertex is
+$$
+\sum_{d=1}^{n-|S|}\frac{\binom{n-|S|-1}{d-1}}{d\binom{n-2}d}=\frac1{|S|-1}
+$$
+by the same binomial identity as in [](#thm-spanning-tree-xc-lower-bound-self-scaled-upper).
+This covers the entry. Each pair costs $H_{n-2}$; Lean uses both orientations with half weight.
+```
+
+Restriction preserves a cover, so both fractional covering numbers are
+$(1+o(1))\binom n2\ln n$. This sharpens the leading lower coefficient in
+[](#def-spanning-tree-xc-lower-bound-explicit-bound) by a factor $100\ln 2$, without changing the order.
+
+```{prf:corollary} Self-scaled lower bound
+:label: cor-spanning-tree-xc-lower-bound-sharp-self-scaled
+
+For all sufficiently large $n$, $\tau_+(A_n)\ge B(n)$.
+```
+
+```{prf:corollary} Nonnegative rank and unrestricted extension complexity
+:label: cor-spanning-tree-xc-lower-bound-sharp-rank-xc
+
+For all sufficiently large $n$, each of $\operatorname{rank}_+(A_n)$,
+$\operatorname{rank}_+(M_n)$ and $\operatorname{xc}(P_n)$ is at least $\lceil B(n)\rceil$.
+```
+
+```{prf:proof} of [](#cor-spanning-tree-xc-lower-bound-sharp-self-scaled) and [](#cor-spanning-tree-xc-lower-bound-sharp-rank-xc)
+:nonumber:
+
+In a dominated decomposition $A_n=\sum_i w_i R_i$, each $R_i$ is nonnegative, rank at most
+one and bounded entrywise by $A_n$. At a positive entry the weights of the atoms meeting it
+must sum to at least one. Their supports therefore give a fractional cover of the same cost,
+which we restrict to the shallow columns. Take the infimum and use
+[](#thm-extended-formulations-core-self-scaled-le-nonneg-rank), row restriction, and
+[](#lem-spanning-tree-xc-lower-bound-bridge).
+```
+
+### Integral covers on one layer
+
+```{prf:definition} Single-layer bound
+:label: def-spanning-tree-xc-lower-bound-layer
+
+Write $s=k+2$ and put $D(n,k)=\binom n2(\ln k-34\ln L-105)$.
+```
+
+```{prf:theorem} One row size, even on shallow trees
+:label: thm-spanning-tree-xc-lower-bound-single-layer
+
+For all sufficiently large $n$ and **every** integer $k$ with $L^{40}\le k\le n/L^{20}$,
+$$
+\left\lceil D(n,k)\right\rceil\le \operatorname{rc}(A_{n,k+2}^{\le 2})
+\le \operatorname{rank}_+(A_{n,k+2}^{\le 2}).
+$$
+```
+
+```{prf:proof} of [](#thm-spanning-tree-xc-lower-bound-single-layer)
+:nonumber:
+
+Fix the tree before choosing the $k$ extra vertices. If the candidate list is too short and
+the error probabilities are small, delete the listed vertices and use Harris' inequality
+[@harris1960lower] to find an uncovered $k$-set. Summing the resulting inequalities over
+deletion thresholds, rather than over row sizes, gives the logarithm. See the
+[single-layer argument](sharp.md#fixed-size-deletion). The rank inequality is
+[](#thm-extended-formulations-core-rectangle-cover-bound).
+```
+
+```{prf:corollary} Polynomial row sizes
+:label: cor-spanning-tree-xc-lower-bound-polynomial-layer
+
+For every fixed $0<\alpha<1$ and all sufficiently large $n$,
+$$
+\operatorname{rank}_+(A_{n,\lfloor n^\alpha\rfloor}^{\le 2})
+\ge \left\lceil\binom n2(\alpha L-34\ln L-107)\right\rceil .
+$$
+```
+
+```{prf:corollary} The full leading lower bound from one layer
+:label: cor-spanning-tree-xc-lower-bound-large-layer
+
+For $s=2+\lfloor n/L^{20}\rfloor$ and all sufficiently large $n$,
+$$
+\begin{aligned}
+\left\lceil\binom n2(L-54\ln L-106)\right\rceil
+ &\le \operatorname{rc}(A_{n,s}^{\le 2})\le \operatorname{rank}_+(A_{n,s}^{\le 2})\\
+ &\le \operatorname{rank}_+(A_n)\le \operatorname{rank}_+(M_n)\le \operatorname{xc}(P_n).
+\end{aligned}
+$$
+```
+
+```{prf:proof} of [](#cor-spanning-tree-xc-lower-bound-polynomial-layer) and [](#cor-spanning-tree-xc-lower-bound-large-layer)
+:nonumber:
+
+In the first case $k=\lfloor n^\alpha\rfloor-2$ is eventually in the stated interval and
+$\ln k\ge\alpha L-2$. In the second, $k=\lfloor n/L^{20}\rfloor$ gives
+$\ln k\ge L-20\ln L-1$. Apply [](#thm-spanning-tree-xc-lower-bound-single-layer), restrict
+factorizations to submatrices, and use [](#lem-spanning-tree-xc-lower-bound-bridge).
+```
+
+```{prf:proposition} A quadratic self-scaled bound on every layer
+:label: prop-spanning-tree-xc-lower-bound-layer-self-scaled
+
+For all $2\le s<n$, even with all tree columns, $\tau_+(A_{n,s})\le \mathrm e\,n(n-1)$.
+```
+
+```{prf:proof} of [](#prop-spanning-tree-xc-lower-bound-layer-self-scaled)
+:nonumber:
+
+Use the rooted rectangles from [](#thm-spanning-tree-xc-lower-bound-self-scaled-upper).
+For each ordered pair of distinct endpoints, draw a mask by including each vertex independently
+with probability $q=1/s$. Discard masks meeting the endpoints and divide the remaining weights by
+$sq(1-q)^s$. Each escaping parent is counted with weight $1/s$ per root, so the sum is exactly
+the slack. The cost per pair is $(1-q)^2/(sq(1-q)^s)=(1+1/(s-1))^{s-2}\le\mathrm e$.
+```
+
+Thus fractional covers and the self-scaled bound both have quadratic upper bounds on layers
+whose nonnegative rank is superquadratic. A uniform $O(n^2)$ nonnegative factorization per
+layer is impossible. The nonnegative rank at a fixed small size such as $s=3$ remains open.
+
 ## Remarks
 
 The support of $M_n$ can be covered by $O(n^2\log n)$ positive rectangles
@@ -490,7 +659,8 @@ The support of $M_n$ can be covered by $O(n^2\log n)$ positive rectangles
 order $n^2\log n$, and every argument based only on the support of the slack matrix stops at this
 order. Aprile noted that this leaves room for an $\Omega(n^2\log n)$ lower bound by
 rectangle covering [@aprile2018some, Section 3.6]. By [](#cor-spanning-tree-xc-lower-bound-self-scaled) the same holds for the self-scaled
-bound, which also sees the values of the entries. The levels cannot go below density $n^{-1/2}$: for $m$ disjoint pairs of vertices, the rows
+bound, which also sees the values of the entries. In the **original** double-broom experiment,
+the levels cannot go below density $n^{-1/2}$ while retaining a constant cap: for $m$ disjoint pairs of vertices, the rows
 that contain exactly one pair and no other vertex of the pairs form a positive rectangle that
 captures mass of order $1/(np^2)$ at density $p\approx1/m$.
 
@@ -513,6 +683,18 @@ checks the spanning tree correspondence, and `Minor.lean` proves the face isomor
 extension-complexity monotonicity. `Crossbar.lean` and `Subdivision.lean` verify the explicit
 models, vertex counts, and the crossbar's maximum degree. `SparseGraphs.lean` proves the
 explicit and asymptotic lower bounds.
+
+The follow-up uses `Sharp/Matrices.lean` and `Sharp/Fractional.lean` for the restrictions and
+fractional covers. `Sharp/SharpStatement.lean` gives the statements; `Sharp/Refinements.lean`
+proves them from the two counting arguments and the mask constructions. The
+[companion page](sharp.md) maps the steps to the intermediate modules. In particular, the
+fractional lower bound quantifies over all finite covers as follows:
+
+```{literalinclude} ../../lean/Lemmata/SpanningTreeXcLowerBound/Sharp/Fractional.lean
+:language: lean
+:start-after: namespace Lemmata.SpanningTreeXcLowerBound
+:end-before: end Lemmata.SpanningTreeXcLowerBound
+```
 
 ```{literalinclude} ../../lean/Lemmata/SpanningTreeXcLowerBound/Main.lean
 :language: lean
