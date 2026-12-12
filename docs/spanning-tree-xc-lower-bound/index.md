@@ -1,5 +1,5 @@
 ---
-title: Superquadratic extension complexity of the spanning tree polytope
+title: A near-cubic lower bound on the extension complexity of the spanning tree polytope
 ---
 
 ```{include} ../_generated/provenance/spanning-tree-xc-lower-bound.md
@@ -12,22 +12,23 @@ Complexity of the Spanning Tree Polytope* by Nico Pelleriti and Sebastian Pokutt
 uniform cap on positive rectangles of the subtour slack matrix (Theorem 4.1), the
 nonnegative-rank lower bound for the full slack matrix (Corollary 5.1), and the sharp
 order of the self-scaled bound for the subtour slack matrix (Proposition 6.1).
-The numbering follows the arXiv version. The [sparse-graph consequences](#sparse-graphs) and
-[sharper bounds, including the single-layer result](#sharp-layers), are additions to this entry,
-not statements of that version.
+The numbering follows the original arXiv version. The [near-cubic lower bound](#near-cubic),
+[sparse-graph consequences](#sparse-graphs) and [sharper covering bounds](#sharp-layers) are
+subsequent additions, not statements of that version.
 :::
 
-The spanning tree polytope of the complete graph $K_n$ is described by the subtour inequalities
-of @edmonds1971matroids and has extended formulations with $O(n^3)$ inequalities
-[@martin1991using]. Its extension complexity [](#def-extended-formulations-core-xc) was known to be
-at least quadratic, through the dimension, and for formulations that respect the relabeling of the
-vertices $\binom n3$ inequalities are necessary ([](#cor-spanning-tree-symmetric-ef-exact-lp), see
-@pokutta2026approximate). This entry proves the first superquadratic lower bound for arbitrary
-extended formulations, with explicit constants. The [refinement](#sharp-layers) raises the leading
-lower bound to $\binom n2(\ln n-O(\ln\ln n))$. This is asymptotically sharp for fractional
-rectangle covering, not known to be sharp for extension complexity. The bound also transfers through clique minors, giving
-$\Omega(N\log N)$ lower bounds on explicit subcubic graphs with strongly sublinear separators
-and on random cubic graphs with high probability.
+The spanning tree polytope of $K_n$ has extension complexity
+[](#def-extended-formulations-core-xc) **between $\Omega(n^3/(\ln n)^7)$ and $O(n^3)$**.
+The upper bound is classical [@martin1991using]. For formulations that respect vertex
+relabeling, $\binom n3$ inequalities are necessary ([](#cor-spanning-tree-symmetric-ef-exact-lp),
+see @pokutta2026approximate). The new lower bound fixes the polynomial exponent at three
+**without symmetry**. Whether the logarithmic loss can be removed remains open.
+
+One row size suffices. The [proof](near-cubic.md) chooses a tree after seeing the proposed
+factorization. In this one column, omitting a vertex and omitting two adjacent vertices
+impose incompatible requirements on the same numerical factors. In contrast, the separate
+[double-broom argument](#sharp-layers) determines the fractional rectangle covering number
+up to a factor $1+o(1)$, at the smaller order $n^2\ln n$.
 
 ## Statements
 
@@ -35,7 +36,104 @@ Throughout, $P_n$ is the spanning tree polytope
 [](#def-extended-formulations-core-spanning-tree-polytope) of $K_n$, and the full slack matrix
 $M_n$ [](#def-spanning-tree-min-split-matrix) has a row for every subtour inequality
 $x(E(S))\le|S|-1$ with $2\le|S|\le n-1$ and for every nonnegativity inequality, and a column for
-every spanning tree $T$; the subtour entries are $M_n(S,T)=|S|-1-|E(T)\cap E(S)|$.
+every spanning tree $T$; the subtour entries are $M_n(S,T)=|S|-1-|E(T)\cap E(S)|$
+[@edmonds1971matroids]. Write $A_n$ for the subtour part and $A_{n,s}$ for its restriction
+to rows of cardinality $s$, keeping all tree columns.
+
+(near-cubic)=
+## The near-cubic bound
+
+```{prf:definition} Integer threshold
+:label: def-spanning-tree-xc-lower-bound-near-cubic
+
+For $L=\ln n\ge10^4$, put
+$$
+  R(n)=\left\lfloor\frac{n^3}{10^{90}L^7}\right\rfloor+1.
+$$
+```
+
+```{prf:theorem} Unrestricted extension complexity
+:label: thm-spanning-tree-xc-lower-bound-near-cubic
+
+For $n>0$ and $L=\ln n\ge10^4$, $\operatorname{xc}(P_n)\ge R(n)$. Equivalently, every
+real linear extension of $P_n$ with $r$ inequalities satisfies
+$$
+  r>\frac{n^3}{10^{90}L^7}.
+$$
+```
+
+```{prf:corollary} Ordinary edge coordinates and explicit real matrices
+:label: cor-spanning-tree-xc-lower-bound-matrix
+
+Under the same hypotheses, let $E_n$ be the set of unordered pairs of **distinct** vertices.
+If, in $\mathbb R^{E_n}$,
+$$
+  \{Py+t:y\in\mathbb R^d,\ Ay\le b,\ Ey=h\}
+  =\operatorname{conv}\{\chi^T:T\text{ is a spanning tree of }K_n\},
+$$
+then $A$ has more than $n^3/(10^{90}L^7)$ rows. The matrices and vectors are real, and $d$
+and the number of equations are arbitrary. The extension need not be bounded.
+```
+
+```{prf:corollary} No fixed power saving
+:label: cor-spanning-tree-xc-lower-bound-power
+
+For every $\varepsilon,C>0$, all sufficiently large $n$ and every extension of $P_n$ with
+$r$ inequalities, $C n^{3-\varepsilon}<r$.
+```
+
+```{prf:theorem} One linear-size layer separates nonnegative rank from the self-scaled bound
+:label: thm-spanning-tree-xc-lower-bound-linear-layer
+
+For $n>0$, $\ln n\ge10^4$ and **every** integer $n/16\le s\le n/8$,
+$$
+\begin{aligned}
+ R(n)&\le\operatorname{rank}_+(A_{n,s})\le\operatorname{rank}_+(A_n)
+       \le\operatorname{rank}_+(M_n)\le\operatorname{xc}(P_n),\\
+ \tau_+(A_{n,s})&\le\mathrm e\,n(n-1).
+\end{aligned}
+$$
+```
+
+```{prf:theorem} Deleting tight rows
+:label: thm-spanning-tree-xc-lower-bound-residual
+
+Under the same hypotheses, choose any $m$ spanning trees $T_1,\ldots,T_m$ with $4m\le s$.
+Delete from $A_{n,s}$ every row $S$ for which $T_i[S]$ is connected for at least one $i$.
+The remaining matrix, still with **all** tree columns, has nonnegative rank at least $R(n)$.
+```
+
+```{prf:proof} of [](#thm-spanning-tree-xc-lower-bound-residual) and [](#thm-spanning-tree-xc-lower-bound-linear-layer)
+:nonumber:
+
+In each chosen tree, at most $n/s$ vertices meet all connected $s$-sets. Indeed, root the
+tree and repeatedly pick a remaining connected $s$-set whose top vertex is deepest. Its top
+vertex belongs to every remaining set intersecting it, so record the vertex and discard all
+such sets. The picked sets are disjoint. Removing the recorded vertices for all $m$ trees
+leaves at least $3n/4$ vertices, and every $s$-set there survives. The
+[numerical argument](near-cubic.md) proves the rank bound on this restriction, with tree
+columns still spanning all of $K_n$.
+
+Take $m=0$ for the layer result. Restrict factorizations to submatrices and use
+[](#lem-spanning-tree-xc-lower-bound-bridge) and
+[](#prop-spanning-tree-xc-lower-bound-layer-self-scaled).
+```
+
+```{prf:proof} of [](#thm-spanning-tree-xc-lower-bound-near-cubic), [](#cor-spanning-tree-xc-lower-bound-matrix) and [](#cor-spanning-tree-xc-lower-bound-power)
+:nonumber:
+
+Taking $s=\lfloor n/8\rfloor$ in [](#thm-spanning-tree-xc-lower-bound-linear-layer)
+gives the extension bound. Restoring the zero diagonal coordinates used in the formal
+definition of $P_n$ is linear and costs no inequalities. Finally $(\ln n)^7=o(n^\varepsilon)$
+for every $\varepsilon>0$.
+```
+
+For example, $s=\lfloor n/8\rfloor$ permits $\lfloor n/32\rfloor$ arbitrary trees.
+The proof uses branching trees, not a restriction to trees of radius two.
+The [clique-minor consequences](#sparse-graphs) include a lower bound of order
+$N^{3/2}/(\ln N)^7$ on explicit subcubic graphs with $N$ vertices.
+
+## The original double-broom bound
 
 ```{prf:definition} Explicit bound
 :label: def-spanning-tree-xc-lower-bound-explicit-bound
@@ -69,7 +167,7 @@ For $n\ge3$, the nonnegative rank [](#def-extended-formulations-core-nonneg-rank
 most $\operatorname{xc}(P_n)$.
 ```
 
-The rank is bounded with a weighted rectangle argument. A *double broom* with spine $a$–$t$–$b$ is
+The original rank lower bound uses a weighted rectangle argument. A *double broom* with spine $a$–$t$–$b$ is
 a spanning tree in which the *hubs* $a$ and $b$ are adjacent to the *middle vertex* $t$ and every
 other vertex is a leaf of $a$ or of $b$. For $0<p\le\frac1{16}$, the *planted experiment* $\Pi_p$
 chooses an ordered triple $(a,b,t)$ of distinct vertices uniformly at random and gives every other
@@ -107,7 +205,7 @@ the planted entries in $\mathcal A\times\mathcal B$ is less than $25$.
 For every $n\ge2^{20}$, the nonnegative rank of $M_n$ is at least $\beta(n)$.
 ```
 
-## Proofs
+## Proofs of the bridge and double-broom bound
 
 ```{prf:proof} of [](#lem-spanning-tree-xc-lower-bound-bridge)
 :nonumber:
@@ -376,6 +474,35 @@ $P_{\rm ST}(H)$; the inverse fills in the fixed coordinates. The fixing equation
 inequalities to any extension, so the extension complexity cannot increase.
 ```
 
+```{prf:corollary} Near-cubic bound in the clique-minor order
+:label: cor-spanning-tree-xc-lower-bound-near-minor
+
+If a finite connected graph $G$ contains a $K_t$ minor with $t>0$ and $\ln t\ge10^4$, then
+$\operatorname{xc}(P_{\rm ST}(G))\ge R(t)$.
+```
+
+```{prf:corollary} Near-three-halves bound in the number of vertices
+:label: cor-spanning-tree-xc-lower-bound-near-sqrt
+
+For every $b>0$, if a connected graph $G$ on sufficiently many vertices $N$ contains a
+$K_t$ minor with $t\ge b\sqrt N$, then
+$$
+ \operatorname{xc}(P_{\rm ST}(G))\ge
+ \left\lfloor\frac{b^3 N\sqrt N}{10^{90}(\ln N)^7}\right\rfloor+1.
+$$
+```
+
+```{prf:proof} of [](#cor-spanning-tree-xc-lower-bound-near-minor) and [](#cor-spanning-tree-xc-lower-bound-near-sqrt)
+:nonumber:
+
+Apply [](#lem-spanning-tree-xc-lower-bound-minor-face) and
+[](#thm-spanning-tree-xc-lower-bound-near-cubic). For the second result take
+$N\ge\lceil(\exp(10^4)/b)^2\rceil$. Use $t^3\ge b^3N\sqrt N$ and $\ln t\le\ln N$;
+the disjoint nonempty branch sets give $t\le N$.
+```
+
+The original result also applies at a smaller threshold:
+
 ```{prf:corollary} Clique-minor lower bound
 :label: cor-spanning-tree-xc-lower-bound-clique-minor
 
@@ -443,7 +570,16 @@ the diagonal rung. For $i\ne j$, the rung at $(i,j)$ joins branch sets $i$ and $
 a $K_k$ minor. The square-root clique-minor bound applies with $b=1/2$.
 ```
 
-For both families the explicit lower bound $\beta(k)$ also holds for $k\ge2^{20}$.
+```{prf:corollary} Stronger bounds for both explicit families
+:label: cor-spanning-tree-xc-lower-bound-near-families
+
+For $k>0$ and $\ln k\ge10^4$, both the crossbar $X_k$ and the once-subdivided $K_k$ have
+spanning tree polytopes of extension complexity at least $R(k)$.
+```
+
+The same branch sets give this by [](#cor-spanning-tree-xc-lower-bound-near-minor). Both
+families therefore give $\Omega(N^{3/2}/(\ln N)^7)$ since $N\le2k^2$. The explicit
+lower bound $\beta(k)$ also holds for $k\ge2^{20}$.
 
 ### Graph-class and probabilistic consequences
 
@@ -471,7 +607,8 @@ crossbars have clique minors of unbounded order.
 on $N$ vertices is connected with high probability [@wormald1981asymptotic] and has a clique minor
 of order $\Omega(\sqrt N)$ with high probability [@fountoulakis2009minors, Theorem 1], as
 $N\to\infty$ through $dN$ even. Its spanning tree polytope therefore has extension complexity
-$\Omega(N\log N)$ with high probability. The case $d=3$ answers the specific random-cubic question
+$\Omega(N^{3/2}/(\ln N)^7)$ with high probability by
+[](#cor-spanning-tree-xc-lower-bound-near-sqrt). The case $d=3$ answers the specific random-cubic question
 of @aprile2021smaller (Section 5); [](#cor-spanning-tree-xc-lower-bound-subdivision) answers their
 other test case.
 
@@ -481,9 +618,9 @@ sufficiently large in terms of $\varepsilon$, suppose $G$ has maximum degree at 
 both $h(G)\ge\varepsilon d$ and $h_{\varepsilon N}(G)\ge(1/2+\varepsilon)d$.
 @krivelevich2021complete (Theorem 1.1) gives a clique minor of order
 $\Omega_\varepsilon(\sqrt{Nd/\log d})$, so the transfer gives
-$\operatorname{xc}(P_{\rm ST}(G))=\Omega_\varepsilon(Nd\log N/\log d)$. With only the global
-expansion hypothesis and $d\ge3$, their Theorem 1.2 gives the $\Omega_\varepsilon(N\log N)$
-extension-complexity bound for sufficiently large $N$.
+$\operatorname{xc}(P_{\rm ST}(G))=\Omega_\varepsilon((Nd/\log d)^{3/2}/(\ln N)^7)$.
+With only the global expansion hypothesis and $d\ge3$, their Theorem 1.2 and the same transfer
+give $\Omega_\varepsilon(N^{3/2}/(\ln N)^7)$ for sufficiently large $N$.
 
 (sharp-layers)=
 ## Sharper bounds and a single row size
@@ -656,8 +793,7 @@ layer is impossible. The nonnegative rank at a fixed small size such as $s=3$ re
 
 The support of $M_n$ can be covered by $O(n^2\log n)$ positive rectangles
 [@khoshkhah2018combinatorial], so the rectangle covering number, and the fractional one, are of
-order $n^2\log n$, and every argument based only on the support of the slack matrix stops at this
-order. Aprile noted that this leaves room for an $\Omega(n^2\log n)$ lower bound by
+order $n^2\log n$. Thus neither covering number can yield the near-cubic bound. Aprile noted that this leaves room for an $\Omega(n^2\log n)$ lower bound by
 rectangle covering [@aprile2018some, Section 3.6]. By [](#cor-spanning-tree-xc-lower-bound-self-scaled) the same holds for the self-scaled
 bound, which also sees the values of the entries. In the **original** double-broom experiment,
 the levels cannot go below density $n^{-1/2}$ while retaining a constant cap: for $m$ disjoint pairs of vertices, the rows
@@ -666,7 +802,12 @@ captures mass of order $1/(np^2)$ at density $p\approx1/m$.
 
 ## Formalization
 
-The statements are in `Statement.lean`, stated with the extension complexity and the spanning tree
+The numerical result is stated in `NearCubic/Statement.lean`. `NearCubic/Results.lean` proves
+the uniform layer, deletion, extension, ordinary matrix and power bounds. `NearCubic/Minors.lean`
+transfers them to graphs. The [proof guide](near-cubic.md) maps the construction and the
+numerical inequality to their Lean modules.
+
+The original statements are in `Statement.lean`, stated with the extension complexity and the spanning tree
 polytope of the core entry and the full slack matrix of the entry on the nonnegative rank of the
 spanning-tree slack matrix. `Bridge.lean` proves [](#lem-spanning-tree-xc-lower-bound-bridge). The
 directory `Cap/` contains the proof of the uniform cap, ported to this archive from a stand-alone
