@@ -12,6 +12,14 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-12
 
+- [Bounds for finite-order Grothendieck constants](grothendieck-lower-bounds/index.md)
+  raises the lower bound to $K_G(3)>1.44270670523>1/\ln 2$. The
+  [companion proof](grothendieck-lower-bounds/logarithmic-threshold.md)
+  gives a finite counterexample to the conjectured equality, the spherical
+  argument and a reproducible cyclic search. Lean proves the prefix lemmas,
+  the logarithmic comparison and the final implications under the stated
+  score estimates.
+
 - **Updated entry:** [Superquadratic extension complexity of the spanning tree polytope](spanning-tree-xc-lower-bound/index.md) sharpens the unrestricted lower bound to $\binom n2(\ln n-O(\ln\ln n))$ and determines the leading term of the fractional covering number of the subtour slack matrix. A single row size already forces the same leading lower bound for integral covers and nonnegative rank, even on trees of radius at most two. The [companion proof](spanning-tree-xc-lower-bound/sharp.md) explains the distinction.
 
 ## 2026-12-11

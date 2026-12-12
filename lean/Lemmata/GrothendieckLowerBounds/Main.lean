@@ -1,6 +1,7 @@
 module
 
 public import Lemmata.GrothendieckLowerBounds.Statement
+public import Lemmata.GrothendieckLowerBounds.LogThreshold
 public import Lemmata.GrothendieckLowerBounds.ChargedSplit
 public import Lemmata.GrothendieckLowerBounds.ChangedParent
 public import Lemmata.GrothendieckLowerBounds.Rounding
