@@ -1196,6 +1196,7 @@ public import Lemmata.GrothendieckLowerBounds.Data5
 public import Lemmata.GrothendieckLowerBounds.Encoding
 public import Lemmata.GrothendieckLowerBounds.LogThreshold
 public import Lemmata.GrothendieckLowerBounds.Main
+public import Lemmata.GrothendieckLowerBounds.PairedRotations
 public import Lemmata.GrothendieckLowerBounds.Rotation
 public import Lemmata.GrothendieckLowerBounds.Rounding
 public import Lemmata.GrothendieckLowerBounds.Sphere

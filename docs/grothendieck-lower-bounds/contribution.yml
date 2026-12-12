@@ -5,14 +5,14 @@ subject: math.OC
 cross_lists: [math.FA, quant-ph]
 topics: [bell-inequalities]
 abstract: >-
-  We prove $K_G(3)>1.44270670523>1/\ln 2$, ruling out the value conjectured
-  by Bhattiprolu and Heinävaara. A spherical polynomial kernel gives finite
-  matrices by positive quadrature. A cyclic search on 142 auxiliary rows
-  bounds the classical score. The proof includes reproducible integer
-  certificates. Lean proves the prefix lemmas, the logarithmic comparison
-  and the final implications from the spherical and finite-grid estimates.
-  Averaging the published 406-setting finite-model residual gives
-  $K_G(3)<1.450259749626$. New vectors on the matrix of Márton et al. give
+  We prove $1.44356675 \lt K_G(3) \lt 1.445215237167$. For the lower bound we pair
+  rotations of a degree-21 spherical kernel and use an exhaustive search
+  over 142 auxiliary rows. A finite matrix with 810,000 rows and columns
+  already gives a ratio above $1.44355635>1/\ln 2$. For the upper bound we
+  choose the latitude conditionally on the sign profile in the construction
+  of Marseille Team Maths. Both arguments include reproducible certificates.
+  Lean proves the companion signing lemma and the lower-bound implications
+  from the spherical and finite-grid estimates. A separate witness gives
   $K_G(5),K_G(6)>1.49936483533988$.
 contributors:
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
@@ -37,8 +37,10 @@ ai_use: >-
   rectangular ceilings and 49,152-setting score, and developed the comparison-rounding
   witness, replay and Lean arithmetic. For the bound above $1/\ln 2$, Codex developed
   the spherical argument, search, integer verifiers, entry calculator, exposition and
-  Lean lemmas. Codex also wrote the second scoring implementation and cross-checked one
-  starting point with a second implementation of the prefix search.
+  Lean lemmas. Codex wrote a second scorer and repeated one start with a second
+  prefix search.
+  Codex developed the paired rotations, degree-21 kernel, search, verifiers,
+  profile-dependent law, degree-13 ceilings, exposition and new Lean proofs.
 acknowledgements: >-
   Research reported in this paper was partially supported by the Berlin Mathematics
   Research Center MATH$^+$ (EXC-2046/2, project ID 390685689), funded by the Deutsche
@@ -48,8 +50,26 @@ acknowledgements: >-
 native_computation: true
 pages:
   - index.md
+  - paired-rotations.md
+  - profile-latitudes.md
   - logarithmic-threshold.md
 exports:
+  - name: Lemmata.GrothendieckLowerBounds.order_three_paired
+    kind: theorem
+    page: index.md
+    label: thm-grothendieck-lower-bounds-paired
+  - name: Lemmata.GrothendieckLowerBounds.paired_endpoint
+    kind: theorem
+    page: index.md
+    label: lem-grothendieck-lower-bounds-paired-endpoint
+  - name: Lemmata.GrothendieckLowerBounds.paired_score
+    kind: theorem
+    page: paired-rotations.md
+    label: lem-grothendieck-lower-bounds-paired-score
+  - name: Lemmata.GrothendieckLowerBounds.order_three_paired_grid
+    kind: theorem
+    page: paired-rotations.md
+    label: thm-grothendieck-lower-bounds-paired-grid
   - name: Lemmata.GrothendieckLowerBounds.order_three_log_threshold
     kind: theorem
     page: index.md
