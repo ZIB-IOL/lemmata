@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="936" height="236" viewBox="0 0 936 236" role="img" aria-labelledby="title desc">
+  <title id="title">Reading the four test sequences from a five-cycle</title>
+  <desc id="desc">The relations to earlier positions are E, NE, NNE, and ENNE. Position five sees one and four and misses two and three, so the last column assigns tests to Alice, Bob, Bob and Alice in order.</desc>
+  <rect width="936" height="236" fill="#fff"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#162f49">
+    <path d="M277 8V228 M636 8V228" stroke="#c9d2dc" stroke-width="2"/>
+    <!-- Solid edges of the cycle; the only nonedges drawn are the two tested at position 5. -->
+    <path d="M38 94L76 208H196L234 94" fill="none" stroke="#526a80" stroke-width="4"/>
+    <path d="M38 94L136 25L234 94" fill="none" stroke="#006c75" stroke-width="5"/>
+    <path d="M76 208L136 25L196 208" fill="none" stroke="#a04717" stroke-dasharray="8 7" stroke-width="3.5"/>
+    <g stroke="#526a80" stroke-width="2.5" fill="white">
+      <circle cx="234" cy="94" r="20"/><circle cx="196" cy="208" r="20"/>
+      <circle cx="76" cy="208" r="20"/><circle cx="38" cy="94" r="20"/>
+      <circle cx="136" cy="25" r="21" fill="#162f49" stroke="#162f49"/>
+    </g>
+    <g font-weight="bold" font-size="21">
+      <text x="234" y="101">1</text><text x="196" y="215">2</text>
+      <text x="76" y="215">3</text><text x="38" y="101">4</text><text x="136" y="32" fill="white">5</text>
+    </g>
+    <text x="465" y="21" font-size="17" fill="#435873">New position</text>
+    <g font-weight="bold">
+      <text x="369" y="53">2</text><text x="433" y="53">3</text><text x="497" y="53">4</text>
+      <rect x="532" y="29" width="58" height="202" rx="8" fill="#edf2f7" stroke="#162f49" stroke-width="2.2"/>
+      <text x="561" y="53">5</text>
+    </g>
+    <path d="M326 60H611M326 60V228" fill="none" stroke="#93a6b8" stroke-width="1.7"/>
+    <g fill="#526a80" font-size="18"><text x="307" y="88">1</text><text x="307" y="129">2</text><text x="307" y="170">3</text><text x="307" y="211">4</text></g>
+    <g font-size="22" font-weight="bold" fill="#006c75">
+      <text x="369" y="89">E</text><text x="433" y="130">E</text><text x="497" y="171">E</text>
+      <text x="561" y="89">E</text><text x="561" y="212">E</text>
+    </g>
+    <g font-size="22" font-weight="bold" fill="#a04717">
+      <text x="433" y="89">N</text><text x="497" y="89">N</text><text x="497" y="130">N</text>
+      <text x="561" y="130">N</text><text x="561" y="171">N</text>
+    </g>
+    <text x="785" y="40" font-size="19" font-weight="bold">Column 5</text>
+    <g stroke="#9bafbf" stroke-width="2" fill="none"><path d="M597 82H657m-7-6 7 6-7 6 M597 123H657m-7-6 7 6-7 6 M597 164H657m-7-6 7 6-7 6 M597 205H657m-7-6 7 6-7 6"/></g>
+    <g text-anchor="start">
+      <g font-weight="bold"><text x="678" y="89" fill="#006c75">Alice</text><text x="678" y="130" fill="#a04717">Bob</text><text x="678" y="171" fill="#a04717">Bob</text><text x="678" y="212" fill="#006c75">Alice</text></g>
+      <g font-size="18"><text x="770" y="89">edge to 1</text><text x="770" y="130">nonedge to 2</text><text x="770" y="171">nonedge to 3</text><text x="770" y="212">edge to 4</text></g>
+    </g>
+  </g>
+</svg>

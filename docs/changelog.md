@@ -12,6 +12,14 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-12
 
+- **New entry:** [Nearly logarithmic communication for clique versus stable set](clique-stable-set/index.md)
+  shows that on perfect graphs Alice's clique and Bob's stable set can be tested for disjointness with
+  $O(\log n\,(\log\log n)^2)$ bits, which gives exact extended formulations of the stable-set polytope
+  with $n^{O((\log\log n)^2)}$ inequalities. It also checks an $O(\log^{3/2} n)$-bit protocol for graphs
+  without induced $C_5$, $C_7$ and $\overline{C_7}$, and an $O_H(\log^2 n/\log\log n)$-bit prediction
+  protocol for graphs omitting a fixed induced graph $H$. An arXiv version of the accompanying
+  manuscript is forthcoming.
+
 - [Spanning tree extension complexity](spanning-tree-xc-lower-bound/index.md#near-cubic)
   now has an unrestricted lower bound of $\Omega(n^3/(\ln n)^7)$. The
   [numerical proof](spanning-tree-xc-lower-bound/near-cubic.md) works at every row size
