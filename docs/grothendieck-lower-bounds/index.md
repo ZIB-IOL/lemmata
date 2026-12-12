@@ -5,26 +5,30 @@ title: Bounds for finite-order Grothendieck constants
 ```{include} ../_generated/provenance/grothendieck-lower-bounds.md
 ```
 
-A polynomial kernel on the sphere and an exhaustive search over 142 auxiliary
-rows give the lower bound in
+For the real Grothendieck constant of order three we obtain
 
 $$
-1.44270670523 < K_G(3) < 1.450259749626 .
+1.44356675 < K_G(3) < 1.445215237167 .
 $$ (eq-grothendieck-lower-bounds-bound)
 
-In particular, $K_G(3)>1/\ln 2$. The
-[proof and reproduction instructions](logarithmic-threshold.md)
-include a finite matrix defined by its entries and the
-[verification code and data](certificate-k3-log/verification.zip).
-The earlier $1202\times321$ integer witness gives
-$K_G(3)>1.44063580573550098488089437$ by a different argument.
+The [lower bound](paired-rotations.md) uses a degree-21 polynomial
+kernel on the sphere. We pair each rotation with a half-turn about its
+axis. This controls the average even when an individual rotation exceeds
+the cutoff. The [upper bound](profile-latitudes.md) uses the sign
+profiles of @marseille2026real with a different probability distribution.
+Their Theorem 1.1 gives $K_G(3)\le1.4452157418528$. Choosing the latitude
+conditionally on the profile reduces that endpoint by $0.0000005046858$.
 
-For the upper bound we average the published finite-model residual before
-estimating a Bell score. Omar's nearest-vertex and radial argument gives
-$K_G(3)<1.4503918$ on the same grid. Márton et al. report $K_G(3)\le1.44705$
-from unpublished work of Porto et al. For orders five and six a separate matrix
-gives $K_G(5),K_G(6)>1.49936483533988$. See @designolle2023improved,
-@omar2026rotation, @marton2026exact and @heilman2026primaldual.
+Both proofs are computer assisted. The [lower-bound archive](certificate-k3-paired/verification.zip)
+contains the search, integer data and verification code. The
+[upper-bound archive](certificate-k3-latitudes/verification.zip)
+contains the original data, the new distribution and two evaluations.
+The [formal scope](#formal-scope) details the Lean results.
+
+The earlier [logarithmic threshold argument](logarithmic-threshold.md)
+already gives $K_G(3)>1/\ln 2$. The $1202\times321$ integer witness
+gives $K_G(3)>1.44063580573550098488089437$ by a different argument.
+A separate matrix gives $K_G(5),K_G(6)>1.49936483533988$.
 
 ## The constants
 
@@ -47,7 +51,80 @@ different quantities.
 Lean expresses $K_G(d)>x$ by a finite witness. A matrix with a classical upper bound
 $B>0$ has unit vectors in $\mathbb R^d$ whose value exceeds $xB$.
 
-## A lower bound above the logarithmic threshold
+## The lower bound from paired rotations
+
+For the [degree-21 kernel](paired-rotations.md), write $M$ for the
+supremum of its classical scores. Its degree-one multiplier is one.
+Positive quadrature gives a finite matrix with classical score at most
+$M$ and vector score $r_m^2$, where $r_m$ is the largest root of the
+Legendre polynomial of even degree $m\ge12$.
+
+To bound $M$, we split pairs of sign functions according to the length
+of their first moments. Regular polygons handle the smaller moments.
+For large moments the two orientations share a single vector of harmonic
+moments up to a known transformation. Of the 406,117 signings that reach
+the fine grid, 531 exceed the individual threshold. Each forces all but
+at most seven signs at the opposite orientation. The
+[companion signing lemma](paired-rotations.md#lem-grothendieck-lower-bounds-paired-score)
+reduces the remaining test to 3,890 pairs. Integrating over the axes gives
+the two bounds on $M$ in the following lemma.
+
+```{prf:lemma} Eliminating the exceptional axes
+:label: lem-grothendieck-lower-bounds-paired-endpoint
+
+Let $G_*=0.692720000004$ and suppose
+
+$$
+\begin{gathered}
+  a\le0.998001210969,\quad b\le0.001974497465,\quad e\le0.000025427801,\\
+  M\le\max\{0.692600,\ aG_*+bM+e\}.
+\end{gathered}
+$$ (eq-grothendieck-lower-bounds-paired-inputs)
+
+Then $M<U=0.692728618$.
+```
+
+```{prf:proof} of [](#lem-grothendieck-lower-bounds-paired-endpoint)
+:nonumber:
+
+If $M\ge U$, the first term cannot attain the maximum. Replacing
+$a,b,e$ by their displayed upper bounds $a_+,b_+,e_+$ would give
+$(1-b_+)U\le a_+G_*+e_+$. Direct rational comparison gives the
+strict reverse inequality.
+```
+
+```{prf:theorem} From the paired estimates to a finite witness
+:label: thm-grothendieck-lower-bounds-paired
+
+Assume [](#eq-grothendieck-lower-bounds-paired-inputs).
+Suppose a finite matrix $H$ has $C(H)\le M$ and two families of unit
+vectors in $\mathbb R^3$ with score at least $r^2$ for some
+$r\ge1-10^{-12}$. Then $K_G(3)>1.44356675$.
+```
+
+```{prf:proof} of [](#thm-grothendieck-lower-bounds-paired)
+:nonumber:
+
+By [](#lem-grothendieck-lower-bounds-paired-endpoint) we may use $U$
+as a positive upper bound for $C(H)$. The vector score exceeds
+$1.44356675\,U$ since $(1-10^{-12})^2>1.44356675\,U$.
+```
+
+The [spherical argument and integer search](paired-rotations.md)
+supply the hypotheses with $e=e_*$. Since $r_m\ge1-1/m$, one can take
+$m=10^{12}$ in the formula for $H$ without listing its entries.
+Already $m=900$ gives an $810\,000\times810\,000$ matrix with
+[ratio above $1.44355635$](paired-rotations.md#thm-grothendieck-lower-bounds-paired-grid).
+The auxiliary $142\times168\,100$ matrix only serves to bound the
+classical score.
+
+The [complete replay](paired-rotations.md#kg3-paired-replay) runs
+`bash replay.sh 4` in the extracted lower-bound archive. The optional
+`quick` mode uses the original search records and skips coverage.
+The [upper-bound replay](profile-latitudes.md#kg3-latitude-replay)
+runs `bash replay.sh full` in the separate `KG3-Marseille` directory.
+
+## The earlier logarithmic threshold argument
 
 Bhattiprolu and Heinävaara conjectured that $K_G(3)=1/\ln 2$ (see
 @heinavaara2023research, Section 3.15). The following computer-assisted bound
@@ -1617,7 +1694,7 @@ published local-model estimate for order three.
 
 | Order | Previously reported ratio | New rigorous lower bound |
 | --- | --- | --- |
-| $3$ | $\approx1.438746$ | $>1.44270670523$ |
+| $3$ | $\approx1.438746$ | $>1.44356675$ |
 | $5$ | $\approx1.498904$ | $>1.49936483533988$ |
 | $6$ | $\approx1.498904$, by monotonicity | $>1.49936483533988$ |
 
@@ -1638,6 +1715,14 @@ revision. It is used without modification. Its published classical upper-bound
 computation remains a cited input to this result.
 
 ## Formal scope
+
+For [paired rotations](paired-rotations.md), `PairedRotations.lean` proves
+the companion signing lemma, the scalar estimate on $M$ and the two
+implications from classical and vector score bounds. The spherical
+analysis, the quadrature construction, the numerical enclosures and the
+exhaustive search are external to Lean. The [profile-dependent upper
+bound](profile-latitudes.md) and its two degree-13 ceilings also use
+external proofs and computation.
 
 For the [logarithmic threshold](logarithmic-threshold.md), `LogThreshold.lean`
 proves the numerical margin over $1/\ln 2$, the cyclic prefix lemma, the

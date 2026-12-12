@@ -13,6 +13,13 @@ Newest first. Add an item in the same pull request as the change it describes.
 ## 2026-12-12
 
 - [Bounds for finite-order Grothendieck constants](grothendieck-lower-bounds/index.md)
+  narrows the interval to $1.44356675<K_G(3)<1.445215237167$.
+  [Paired rotations](grothendieck-lower-bounds/paired-rotations.md)
+  improve the lower bound. [Profile-dependent latitudes](grothendieck-lower-bounds/profile-latitudes.md)
+  refine the upper bound of Marseille Team Maths and give two limits for
+  degree-13 kernels. Both pages include reproduction instructions.
+
+- [Bounds for finite-order Grothendieck constants](grothendieck-lower-bounds/index.md)
   raises the lower bound to $K_G(3)>1.44270670523>1/\ln 2$. The
   [companion proof](grothendieck-lower-bounds/logarithmic-threshold.md)
   gives a finite counterexample to the conjectured equality, the spherical
