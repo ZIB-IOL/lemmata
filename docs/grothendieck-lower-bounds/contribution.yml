@@ -5,41 +5,40 @@ subject: math.OC
 cross_lists: [math.FA, quant-ph]
 topics: [bell-inequalities]
 abstract: >-
-  A sharper rounding estimate and a new integer matrix give $K_G(3)>1.44063580573550098488089437$.
-  An exhaustive classical search and a complementary bound certify its value.
+  We prove $K_G(3)>1.44270670523>1/\ln 2$, ruling out the value conjectured
+  by Bhattiprolu and Heinävaara. A spherical polynomial kernel gives finite
+  matrices by positive quadrature. A cyclic search on 142 auxiliary rows
+  bounds the classical score. The proof includes reproducible integer
+  certificates. Lean proves the prefix lemmas, the logarithmic comparison
+  and the final implications from the spherical and finite-grid estimates.
   Averaging the published 406-setting finite-model residual gives
-  $K_G(3)<1.450259749626$. The entry gives exact-arithmetic verifiers and proves
-  limits for perturbed parents, spherical-harmonic matrices and uniform grid comparisons.
-  Lean checks the changed-parent vectors, their score, an attaining signing and
-  the final scalar implication for the upper bound. New vectors on the matrix of Márton et al. give
+  $K_G(3)<1.450259749626$. New vectors on the matrix of Márton et al. give
   $K_G(5),K_G(6)>1.49936483533988$.
 contributors:
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
 ai_use: >-
-  The literature search, matrix optimization, certificate implementations, exposition and
-  Lean formalization were developed with OpenAI Codex. Claude Opus 5.5 (Anthropic)
-  formalized the checks of the vectors and the passage to unit vectors in Lean, and was used
-  for review, consistency edits and independent replays of the certificates. OpenAI Codex
-  developed the 141-row extension, its numerical checks and Lean update, and the rotation
-  argument and arithmetic checker for the global upper bound. For the 301-row extension,
-  OpenAI Codex developed the search, integer certificates, independent replays and Lean proofs.
-  For the 1202-row witness, OpenAI Codex developed the joint comparison and row-splitting
-  arguments, the matrix search, the integer certificates and the Lean proofs. A second AI
-  agent (Claude, Anthropic) wrote an independent verifier in Rust that shares no code with
-  the search. It reproduced both high-region maxima on the supplied records and both
-  exact vector payoffs for the 601-row parent and the 1202-row split. It did not check
-  the completeness of the record list or the bound on the complement, which rest on
-  the primary certificate alone.
-  The second agent also drafted the section on the 1202-row witness. On the refitted
-  witness it independently enumerated the high region and reproduced the rational vector
-  score. It checked the source geometry numerically and identified the signed icosahedral
-  relabelings and supplied finite-grid sign strategies used to test the harmonic matrix.
-  Codex derived the Haar residual estimate, the changed-parent witness and the harmonic-family
-  ceilings and implemented their verification.
+  OpenAI Codex assisted with the literature search, matrix optimization, certificates,
+  exposition and Lean proofs. Claude Opus 5.5 (Anthropic) formalized the vector checks
+  and passage to unit vectors, reviewed the text and replayed certificates. Codex
+  developed the 141-row and 301-row extensions, their numerical and integer checks,
+  Lean updates, and the rotation argument and arithmetic for the global upper bound.
+  For the 1202-row witness, Codex developed the joint comparison, row splitting, search,
+  integer certificates and Lean proofs. A second agent (Claude, Anthropic) drafted
+  that section and wrote a separate Rust verifier. It reproduced both high-region
+  maxima on the supplied records and the exact vector payoffs for the 601-row parent
+  and its 1202-row split. Coverage and the complement for those records rely on the
+  primary certificate. On the refitted witness it independently enumerated the high
+  region and reproduced the rational vector score. It checked the source geometry
+  numerically and identified the signed icosahedral relabelings and finite-grid sign
+  strategies used to test the harmonic matrix. Codex derived the Haar residual estimate,
+  changed-parent witness and harmonic-family ceilings and implemented their verification.
   The KG3 collaborator fitted the rectangular games, wrote their exact Rust search and
   tested the parent residual. Codex rechecked the first two searches, certified the
-  rectangular ceilings and the 49,152-setting score, and developed the comparison-rounding
-  witness, its replay and its Lean arithmetic.
+  rectangular ceilings and 49,152-setting score, and developed the comparison-rounding
+  witness, replay and Lean arithmetic. For the bound above $1/\ln 2$, Codex developed
+  the spherical argument, search, integer verifiers, entry calculator, exposition and
+  Lean lemmas. Codex also wrote the second scoring implementation and cross-checked one
+  starting point with a second implementation of the prefix search.
 acknowledgements: >-
   Research reported in this paper was partially supported by the Berlin Mathematics
   Research Center MATH$^+$ (EXC-2046/2, project ID 390685689), funded by the Deutsche
@@ -49,7 +48,32 @@ acknowledgements: >-
 native_computation: true
 pages:
   - index.md
+  - logarithmic-threshold.md
 exports:
+  - name: Lemmata.GrothendieckLowerBounds.order_three_log_threshold
+    kind: theorem
+    page: index.md
+    label: thm-grothendieck-lower-bounds-log-threshold
+  - name: Lemmata.GrothendieckLowerBounds.log_two_margin
+    kind: theorem
+    page: index.md
+    label: lem-grothendieck-lower-bounds-log-margin
+  - name: Lemmata.GrothendieckLowerBounds.order_three_grid
+    kind: theorem
+    page: logarithmic-threshold.md
+    label: thm-grothendieck-lower-bounds-finite-grid
+  - name: Lemmata.GrothendieckLowerBounds.kernel_endpoint
+    kind: theorem
+    page: logarithmic-threshold.md
+    label: lem-grothendieck-lower-bounds-kernel-endpoint
+  - name: Lemmata.GrothendieckLowerBounds.cyclic_positive_prefix
+    kind: theorem
+    page: logarithmic-threshold.md
+    label: lem-grothendieck-lower-bounds-cyclic-prefix
+  - name: Lemmata.GrothendieckLowerBounds.priced_prefix
+    kind: theorem
+    page: logarithmic-threshold.md
+    label: lem-grothendieck-lower-bounds-priced-prefix
   - name: Lemmata.GrothendieckLowerBounds.rounding_certificate_ceiling
     kind: theorem
     page: index.md
