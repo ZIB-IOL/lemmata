@@ -10,6 +10,10 @@ entry shows its own last change and links to the exact commit.
 
 Newest first. Add an item in the same pull request as the change it describes.
 
+## 2026-12-12
+
+- **Updated entry:** [Superquadratic extension complexity of the spanning tree polytope](spanning-tree-xc-lower-bound/index.md) sharpens the unrestricted lower bound to $\binom n2(\ln n-O(\ln\ln n))$ and determines the leading term of the fractional covering number of the subtour slack matrix. A single row size already forces the same leading lower bound for integral covers and nonnegative rank, even on trees of radius at most two. The [companion proof](spanning-tree-xc-lower-bound/sharp.md) explains the distinction.
+
 ## 2026-12-11
 
 - **Updated entry:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md) now checks the weakly convex Moreau first-order remainder and the two-thirds proximal residual guarantee for RAMMA-WC with supplied saddle certificates (Theorems 13 and 34). No cost of the inner solves is asserted.

@@ -6,6 +6,7 @@ cross_lists: [math.CO, math.OC]
 topics: [extended-formulations, nonnegative-rank]
 pages:
   - index.md
+  - sharp.md
 exports:
   - name: Lemmata.SpanningTreeXcLowerBound.explicitBound
     kind: definition
@@ -75,24 +76,64 @@ exports:
     kind: theorem
     page: index.md
     label: cor-spanning-tree-xc-lower-bound-crossbar
+  - name: Lemmata.SpanningTreeXcLowerBound.RadiusTwo
+    kind: definition
+    page: index.md
+    label: def-spanning-tree-xc-lower-bound-radius-two
+  - name: Lemmata.SpanningTreeXcLowerBound.sharpBound
+    kind: definition
+    page: index.md
+    label: def-spanning-tree-xc-lower-bound-sharp
+  - name: Lemmata.SpanningTreeXcLowerBound.sharp_fractional_cover
+    kind: theorem
+    page: index.md
+    label: thm-spanning-tree-xc-lower-bound-sharp-fractional
+  - name: Lemmata.SpanningTreeXcLowerBound.sharp_selfScaled
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-sharp-self-scaled
+  - name: Lemmata.SpanningTreeXcLowerBound.sharp_rank_xc
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-sharp-rank-xc
+  - name: Lemmata.SpanningTreeXcLowerBound.singleLayerBound
+    kind: definition
+    page: index.md
+    label: def-spanning-tree-xc-lower-bound-layer
+  - name: Lemmata.SpanningTreeXcLowerBound.single_layer_lower
+    kind: theorem
+    page: index.md
+    label: thm-spanning-tree-xc-lower-bound-single-layer
+  - name: Lemmata.SpanningTreeXcLowerBound.polynomial_layer_lower
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-polynomial-layer
+  - name: Lemmata.SpanningTreeXcLowerBound.large_single_layer_lower
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-large-layer
+  - name: Lemmata.SpanningTreeXcLowerBound.single_layer_selfScaled_upper
+    kind: theorem
+    page: index.md
+    label: prop-spanning-tree-xc-lower-bound-layer-self-scaled
 contributors:
   - {name: Nico Pelleriti, orcid: 0009-0000-5193-184X}
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
 arxiv: "2612.14834"
 note: >-
   Formalizes Theorems 1.1 and 4.1, the nonnegative-rank lower bound in Corollary 5.1,
-  and Proposition 6.1 of @pelleriti2026superquadratic. Also checks the transfer to graph minors
-  and lower bounds for two explicit sparse families.
+  and Proposition 6.1 of @pelleriti2026superquadratic. Additions to the entry cover graph minors,
+  explicit sparse families, the leading term of the fractional covering number and lower bounds
+  for a single row size.
 abstract: >-
   Every extended formulation of the spanning tree polytope of the complete graph $K_n$ has
-  $\Omega(n^2\log n)$ inequalities, without any symmetry assumption; explicitly, at least
-  $\lfloor\binom n2(\lfloor\frac14\log_2n\rfloor-3)/25\rfloor$ for $n\ge2^{20}$. This is the first
-  lower bound beyond the quadratic dimension bound; the best known upper bound is $O(n^3)$. The
-  proof is a weighted rectangle argument for the slack matrix of the subtour inequalities: a
-  product measure on subtour rows and double brooms, two stars whose centers are joined through a
-  middle vertex, over $\frac14\log_2n$ dyadic scales, of which every rectangle without zero entries
-  captures mass less than $25$. Since the support of the slack matrix can be covered by
-  $O(n^2\log n)$ rectangles, the bound is the best possible for rectangle covering arguments.
+  at least $\binom n2(\ln n-O(\ln\ln n))$ inequalities, without any symmetry assumption. The
+  original double-broom argument gives an explicit bound for $n\ge 2^{20}$. A refinement
+  determines the fractional rectangle covering number of the subtour slack matrix up to a
+  factor $1+o(1)$. Even at a single row size $\lfloor n^\alpha\rfloor$, for fixed
+  $0<\alpha<1$, the integral covering number and nonnegative rank are at least
+  $(\alpha/2-o(1))n^2\ln n$ on trees of radius at most two, although the self-scaled bound
+  on that layer is only $O(n^2)$. The best known general upper bound on extension complexity is $O(n^3)$.
   Clique-minor transfer gives $\Omega(N\log N)$ lower bounds on explicit subcubic graphs with
   strongly sublinear separators and, with high probability, on random cubic graphs.
 ai_use: >-
@@ -106,6 +147,9 @@ ai_use: >-
   arguments and the formal statements and take responsibility for the final content, including
   material developed with the aid of generative AI. The sparse-graph addition was prepared with
   the help of GPT-6.2 Sol and GPT-6.2 Astra; its formal proofs were replayed by the archive checker.
+  The subsequent fractional-cover and single-layer arguments, their Lean proofs and the
+  accompanying exposition were developed with OpenAI's GPT-6 Astra agents, including separate
+  proof reviews.
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics (EF-LiOpt-3) project
   at the Berlin Mathematics Research Center MATH$^+$ (EXC-2046/2, project ID 390685689), funded by
