@@ -12,6 +12,13 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-12
 
+- [Spanning tree extension complexity](spanning-tree-xc-lower-bound/index.md#near-cubic)
+  now has an unrestricted lower bound of $\Omega(n^3/(\ln n)^7)$. The
+  [numerical proof](spanning-tree-xc-lower-bound/near-cubic.md) works at every row size
+  $n/16\le s\le n/8$, even after deleting all rows tight on any of up to
+  $\lfloor s/4\rfloor$ chosen trees. Clique minors give $\Omega(N^{3/2}/(\ln N)^7)$
+  on subcubic crossbars. The previous double-broom and covering results remain available.
+
 - [Bounds for finite-order Grothendieck constants](grothendieck-lower-bounds/index.md)
   narrows the interval to $1.44356675<K_G(3)<1.445215237167$.
   [Paired rotations](grothendieck-lower-bounds/paired-rotations.md)

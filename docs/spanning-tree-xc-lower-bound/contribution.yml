@@ -7,6 +7,7 @@ topics: [extended-formulations, nonnegative-rank]
 pages:
   - index.md
   - sharp.md
+  - near-cubic.md
 exports:
   - name: Lemmata.SpanningTreeXcLowerBound.explicitBound
     kind: definition
@@ -116,6 +117,42 @@ exports:
     kind: theorem
     page: index.md
     label: prop-spanning-tree-xc-lower-bound-layer-self-scaled
+  - name: Lemmata.SpanningTreeXcLowerBound.nearCubicBound
+    kind: definition
+    page: index.md
+    label: def-spanning-tree-xc-lower-bound-near-cubic
+  - name: Lemmata.SpanningTreeXcLowerBound.near_cubic_xc
+    kind: theorem
+    page: index.md
+    label: thm-spanning-tree-xc-lower-bound-near-cubic
+  - name: Lemmata.SpanningTreeXcLowerBound.near_cubic_matrix
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-matrix
+  - name: Lemmata.SpanningTreeXcLowerBound.near_cubic_power
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-power
+  - name: Lemmata.SpanningTreeXcLowerBound.near_cubic_layer
+    kind: theorem
+    page: index.md
+    label: thm-spanning-tree-xc-lower-bound-linear-layer
+  - name: Lemmata.SpanningTreeXcLowerBound.near_cubic_residual
+    kind: theorem
+    page: index.md
+    label: thm-spanning-tree-xc-lower-bound-residual
+  - name: Lemmata.SpanningTreeXcLowerBound.near_cubic_clique_minor
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-near-minor
+  - name: Lemmata.SpanningTreeXcLowerBound.near_cubic_sparse
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-near-families
+  - name: Lemmata.SpanningTreeXcLowerBound.near_cubic_sqrt_minor
+    kind: theorem
+    page: index.md
+    label: cor-spanning-tree-xc-lower-bound-near-sqrt
 contributors:
   - {name: Nico Pelleriti, orcid: 0009-0000-5193-184X}
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
@@ -124,32 +161,25 @@ note: >-
   Formalizes Theorems 1.1 and 4.1, the nonnegative-rank lower bound in Corollary 5.1,
   and Proposition 6.1 of @pelleriti2026superquadratic. Additions to the entry cover graph minors,
   explicit sparse families, the leading term of the fractional covering number and lower bounds
-  for a single row size.
+  for a single row size. The near-cubic extension bound is a subsequent result, not a theorem
+  of the original arXiv version.
 abstract: >-
-  Every extended formulation of the spanning tree polytope of the complete graph $K_n$ has
-  at least $\binom n2(\ln n-O(\ln\ln n))$ inequalities, without any symmetry assumption. The
-  original double-broom argument gives an explicit bound for $n\ge 2^{20}$. A refinement
-  determines the fractional rectangle covering number of the subtour slack matrix up to a
-  factor $1+o(1)$. Even at a single row size $\lfloor n^\alpha\rfloor$, for fixed
-  $0<\alpha<1$, the integral covering number and nonnegative rank are at least
-  $(\alpha/2-o(1))n^2\ln n$ on trees of radius at most two, although the self-scaled bound
-  on that layer is only $O(n^2)$. The best known general upper bound on extension complexity is $O(n^3)$.
-  Clique-minor transfer gives $\Omega(N\log N)$ lower bounds on explicit subcubic graphs with
-  strongly sublinear separators and, with high probability, on random cubic graphs.
+  Every real linear extended formulation of the spanning tree polytope of $K_n$ has more than
+  $n^3/(10^{90}(\ln n)^7)$ inequalities for $\ln n\ge10^4$, without any symmetry assumption.
+  Together with the known $O(n^3)$ upper bound this determines the polynomial exponent.
+  Every single subtour row size $n/16\le s\le n/8$ already gives this nonnegative-rank lower
+  bound, even after deleting all rows tight on any of up to $\lfloor s/4\rfloor$ arbitrary
+  trees. The proof compares numerical contributions of the same factors on one tree, whereas
+  the self-scaled bound on this layer is only $O(n^2)$. A separate double-broom argument gives
+  an asymptotically sharp fractional covering bound. Clique minors give
+  $\Omega(N^{3/2}/(\ln N)^7)$ on explicit subcubic graphs with strongly sublinear separators
+  and, using external graph theorems, on random cubic graphs with high probability.
 ai_use: >-
-  Generative AI was used extensively in this work. The lower bound argument, including the
-  double-broom witness and the cap on positive rectangles, was collaboratively developed by AI
-  agents working in a shared workspace under the direction of and in interaction with the authors;
-  the agents included Claude Opus 5.5 (Anthropic) and GPT-6.2 Astra (OpenAI). The Lean
-  formalization was developed by AI agents and replayed independently by a further agent; its port
-  to this archive, the bridge to the extension complexity of the core entry, and this page were
-  developed with the help of Claude Opus 5.5. The authors have edited and reviewed the mathematical
-  arguments and the formal statements and take responsibility for the final content, including
-  material developed with the aid of generative AI. The sparse-graph addition was prepared with
-  the help of GPT-6.2 Sol and GPT-6.2 Astra; its formal proofs were replayed by the archive checker.
-  The subsequent fractional-cover and single-layer arguments, their Lean proofs and the
-  accompanying exposition were developed with OpenAI's GPT-6 Astra agents, including separate
-  proof reviews.
+  Generative AI was used extensively to develop the double-broom and near-cubic lower bounds,
+  the fractional-cover and single-layer arguments, and the sparse-graph consequences. Its use
+  also included the Lean formalization, the port to this archive, independent proof reviews
+  and replay, and the accompanying exposition. The formal proofs were replayed by the archive
+  checker. The authors take responsibility for the final content.
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics (EF-LiOpt-3) project
   at the Berlin Mathematics Research Center MATH$^+$ (EXC-2046/2, project ID 390685689), funded by
