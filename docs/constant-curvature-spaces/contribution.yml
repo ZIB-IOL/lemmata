@@ -1,0 +1,201 @@
+schema_version: 1
+id: constant-curvature-spaces
+lean_namespace: Lemmata.ConstantCurvature
+subject: math.DG
+cross_lists: [math.MG, math.OC]
+topics: [riemannian-optimization]
+note: >-
+  Constructs hyperbolic space of curvature $-1$ in the hyperboloid model [@ratcliffe2019foundations,
+  Chapter 3; @bridson1999metric, Chapter I.2], over an arbitrary real inner product space, as a
+  geodesic space in the sense of the shared entry on Riemannian optimization, with an exponential
+  map, and proves the hyperbolic law of cosines and, for this space, the three comparison
+  inequalities that the shared entry takes as hypotheses. One of them is the trigonometric distance
+  bound of @zhang2016first (Lemma 18 and Corollary 19 of the arXiv version), proved in another way.
+  By scaling, the same holds for hyperbolic spaces of every negative curvature and for their
+  products.
+abstract: >-
+  The entries on Riemannian optimization prove their results for a geodesic space (a metric space
+  with tangent spaces, a logarithm, geodesics and a parallel transport, subject to eight laws) and
+  assume three comparison inequalities with constants that depend on bounds for the curvature. This
+  entry constructs model spaces of constant curvature as such spaces and proves the inequalities.
+  Hyperbolic space of curvature $-1$ is constructed in the hyperboloid model over an arbitrary real
+  inner product space $V$, so in every dimension: the points are the vectors $x$ of $\mathbb{R}
+  \times V$ with $\langle x, x \rangle_L = -1$ and positive time coordinate, for the Minkowski form
+  $\langle \xi, \eta \rangle_L = \langle \xi_s, \eta_s \rangle - \xi_0 \eta_0$, and $d(x, y) =
+  \operatorname{arcosh}(-\langle x, y \rangle_L)$. The tangent space at $x$ is identified with $V$
+  by the Lorentz boost that takes $(1, 0)$ to $x$. With the classical formulas for the logarithm,
+  the exponential map and the parallel transport, hyperbolic space is a geodesic space with an
+  exponential map, and the hyperbolic law of cosines holds. The three comparison inequalities are
+  proved: the upper cosine inequality $2\langle \log_x y, \log_x p \rangle \le \zeta_{d(x,p)}\,
+  d(x,y)^2 + d(x,p)^2 - d(y,p)^2$ with $\zeta_r = r \coth r$, which is the trigonometric distance
+  bound of Zhang and Sra; the lower cosine inequality, with the constant $1$; and the Hessian bound
+  for the transported logarithm. The proof bounds the second derivative of the squared distance
+  along a geodesic, through a hyperbolic form of the Cusa-Huygens inequality. Multiplying the
+  distances of a geodesic space by $s$ divides the curvature bounds by $s^2$. So for every $\kappa
+  \le 0$ and every $V$ there is such a space, with tangent spaces $V$ and an exponential map, that
+  satisfies the inequalities for the bounds $\kappa$, $\kappa$; products satisfy them for the
+  smallest curvature and $0$. There the results of the core need no geometric hypotheses.
+contributors:
+  - name: Sebastian Pokutta
+    orcid: "0000-0001-7365-3000"
+ai_use: >-
+  The formalization and this page were developed with Claude (Anthropic) under the author's
+  direction and review, on top of the shared entry Riemannian optimization: the core.
+acknowledgements: >-
+  This research was conducted in the context of the Agentic AI in Mathematics
+  (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$
+  (EXC-2046/2, project ID 390685689), funded by the Deutsche Forschungsgemeinschaft
+  (DFG, German Research Foundation) under Germany's Excellence Strategy.
+  This work has been partially supported by OpenAI's Academic Researchers program.
+license: CC-BY-4.0
+pages:
+  - index.md
+exports:
+  - name: Lemmata.ConstantCurvature.mink
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-mink
+  - name: Lemmata.ConstantCurvature.Hyperbolic.time
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-time
+  - name: Lemmata.ConstantCurvature.Hyperbolic.vec
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-vec
+  - name: Lemmata.ConstantCurvature.Hyperbolic.push
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-push
+  - name: Lemmata.ConstantCurvature.Hyperbolic.pull
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-pull
+  - name: Lemmata.ConstantCurvature.Hyperbolic.metricSpace
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-metric-space
+  - name: Lemmata.ConstantCurvature.Hyperbolic.ambLog
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-amb-log
+  - name: Lemmata.ConstantCurvature.Hyperbolic.logVec
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-log
+  - name: Lemmata.ConstantCurvature.Hyperbolic.expPt
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-exp
+  - name: Lemmata.ConstantCurvature.Hyperbolic.ambTransport
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-amb-transport
+  - name: Lemmata.ConstantCurvature.Hyperbolic.transportMap
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-transport
+  - name: Lemmata.ConstantCurvature.Hyperbolic.geodesicSpace
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-geodesic-space
+  - name: Lemmata.ConstantCurvature.Hyperbolic.hasExpMap
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-exp-map
+  - name: Lemmata.ConstantCurvature.Scaled.metricSpace
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-scaled-metric
+  - name: Lemmata.ConstantCurvature.Scaled.geodesicSpace
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-scaled-geodesic-space
+  - name: Lemmata.ConstantCurvature.Scaled.hasExpMap
+    kind: definition
+    page: index.md
+    label: def-constant-curvature-spaces-scaled-exp-map
+  - name: Lemmata.ConstantCurvature.hyperboloid_points
+    kind: theorem
+    page: index.md
+    label: prop-constant-curvature-spaces-points
+  - name: Lemmata.ConstantCurvature.reverse_cauchy_schwarz
+    kind: theorem
+    page: index.md
+    label: prop-constant-curvature-spaces-reverse-cauchy-schwarz
+  - name: Lemmata.ConstantCurvature.tangent_frame
+    kind: theorem
+    page: index.md
+    label: prop-constant-curvature-spaces-tangent-frame
+  - name: Lemmata.ConstantCurvature.hyperbolic_distance
+    kind: theorem
+    page: index.md
+    label: prop-constant-curvature-spaces-distance
+  - name: Lemmata.ConstantCurvature.hyperbolic_logarithm
+    kind: theorem
+    page: index.md
+    label: prop-constant-curvature-spaces-logarithm
+  - name: Lemmata.ConstantCurvature.hyperbolic_exponential
+    kind: theorem
+    page: index.md
+    label: prop-constant-curvature-spaces-exponential
+  - name: Lemmata.ConstantCurvature.hyperbolic_geodesic
+    kind: theorem
+    page: index.md
+    label: prop-constant-curvature-spaces-geodesic
+  - name: Lemmata.ConstantCurvature.hyperbolic_transport
+    kind: theorem
+    page: index.md
+    label: prop-constant-curvature-spaces-transport-spec
+  - name: Lemmata.ConstantCurvature.hyperbolic_law_of_cosines
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-law-of-cosines
+  - name: Lemmata.ConstantCurvature.hyperbolic_cosineUpper
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-cosine-upper
+  - name: Lemmata.ConstantCurvature.hyperbolic_cosineLower
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-cosine-lower
+  - name: Lemmata.ConstantCurvature.hyperbolic_hessianBound
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-hessian-bound
+  - name: Lemmata.ConstantCurvature.hyperbolic_curvatureBounds
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-curvature-bounds
+  - name: Lemmata.ConstantCurvature.trigonometric_distance_bound
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-trigonometric-bound
+  - name: Lemmata.ConstantCurvature.scaled_spec
+    kind: theorem
+    page: index.md
+    label: prop-constant-curvature-spaces-scaled-spec
+  - name: Lemmata.ConstantCurvature.scaled_exponential
+    kind: theorem
+    page: index.md
+    label: prop-constant-curvature-spaces-scaled-exponential
+  - name: Lemmata.ConstantCurvature.scaled_constants
+    kind: theorem
+    page: index.md
+    label: prop-constant-curvature-spaces-scaled-constants
+  - name: Lemmata.ConstantCurvature.scaled_curvature
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-scaled-curvature
+  - name: Lemmata.ConstantCurvature.hyperbolic_curvature
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-hyperbolic-curvature
+  - name: Lemmata.ConstantCurvature.exists_modelSpace
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-model-space
+  - name: Lemmata.ConstantCurvature.hyperbolic_product
+    kind: theorem
+    page: index.md
+    label: thm-constant-curvature-spaces-product

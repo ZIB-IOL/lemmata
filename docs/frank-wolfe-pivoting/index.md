@@ -1,5 +1,5 @@
 ---
-title: "The pivoting framework: Frank–Wolfe with active set size control"
+title: "The pivoting framework: Frank–Wolfe with active set size control [formalization]"
 numbering:
   headings: false
 ---

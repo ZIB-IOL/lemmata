@@ -1,5 +1,5 @@
 ---
-title: "Information-theoretic approximations of the nonnegative rank"
+title: "Information-theoretic approximations of the nonnegative rank [formalization]"
 numbering:
   headings: false
 ---

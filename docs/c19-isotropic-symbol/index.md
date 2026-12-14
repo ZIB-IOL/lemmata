@@ -10,6 +10,8 @@ LeanKleinGordonDerivation artifact. It concerns a stated C19 stencil and its
 long-wave expansion. It does not prove convergence of arbitrary nonlinear
 lattice trajectories, a physical particle, or that the lattice models nature.
 
+The [fourteen-stage development](https://github.com/gpartin/LeanKleinGordonDerivation/releases/tag/v0.14.0-research) now uses this spatial calculation in a finite-time convergence proof for smooth Klein–Gordon references. The theorem checked on this page remains the C19 symbol estimate. [LeanPool review](https://github.com/LeanPool/lean-pool/pull/1264).
+
 ```{prf:theorem} C19 isotropic symbol and quartic error
 :label: thm-c19-isotropic-symbol
 

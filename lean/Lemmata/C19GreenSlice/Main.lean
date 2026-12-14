@@ -25,7 +25,11 @@ SOFTWARE.
 
 Adapted from https://github.com/gpartin/LeanEinsteinDerivation/blob/e30a7ca6ec72e5f1f3bb55879993af4def112fe8/LeanEinstein/Stage2/C19GreenSlices.lean
 -/
-public import Mathlib
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
 
 public section
 namespace Lemmata.C19GreenSlice

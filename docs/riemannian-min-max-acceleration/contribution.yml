@@ -1,0 +1,441 @@
+schema_version: 1
+id: riemannian-min-max-acceleration
+lean_namespace: Lemmata.RiemannianMinMax
+subject: math.OC
+cross_lists: [cs.LG]
+topics: [riemannian-optimization]
+arxiv: "2305.16186"
+note: >-
+  Formalizes results of David Martínez-Rubio, Christophe Roux, Christopher Criscitiello and
+  Sebastian Pokutta [@martinezrubio2025accelerated]: generalized Sion minimax (Theorem 3,
+  Corollary 4 and Lemma 19), alternating best response (Algorithm 1 and Theorem 9),
+  conditional accuracy of RAMMA (Algorithm 2 and Theorem 10) and the weakly convex
+  proximal residual guarantee (Theorems 13 and 34), regularization (part of
+  Corollary 12 and Lemma 37), corrected extragradient (Algorithm 3 and Proposition 5),
+  absolute-accuracy Riemacon-SC (Algorithm 4,
+  Lemmas 20 and 21, Theorem 7 and Corollary 8), projected Riemannian gradient descent
+  (Proposition 6 and Lemma 25),
+  and the value functions, best-response bounds and gap comparisons (Lemmas 11, 36 and 40).
+  The absolute-accuracy theorem preserves the paper's iteration budget and tolerance, with
+  accurate proximal solves as hypotheses. Numbering follows the arXiv version.
+abstract: >-
+  Compact anchor levels give an attained saddle on a product of geodesic spaces without
+  requiring compact domains. The entry bounds best-response sensitivity and relates
+  one-sided gaps, duality gaps and distances. Corrected extragradient stays within explicit
+  radii and gives distance and averaged-gap bounds. Projected gradient descent with
+  step $\eta\le1/L$ and trial radius $R$ contracts the strongly convex gap by
+  $1-\min\{1,\eta\mu/\zeta_R\}$. For strongly convex Riemacon, a perturbed Lyapunov inequality
+  gives the absolute-accuracy theorem, with a finite projected budget for the smooth
+  inner solves. Under weak coupling, alternating best response halves weighted squared
+  distance per round. Quadratic regularization transfers saddle accuracy with explicit bias.
+  RAMMA's saddle certificates compose through both envelope solves and the final response.
+  In the weakly convex case the proximal log field has an explicit first-order remainder,
+  and at least two thirds of a run's residuals are small under the stated budgets. The run
+  results assume the supplied subproblem certificates; they do not assign an evaluation
+  cost to projection or to the composed solver.
+contributors:
+  - name: Sebastian Pokutta
+    orcid: 0000-0001-7365-3000
+ai_use: >-
+  An AI assistant helped prepare the Lean proofs and accompanying exposition.
+related:
+  - {kind: paper, title: AISTATS 2025 proceedings, url: "https://proceedings.mlr.press/v258/martinez-rubio25a.html"}
+pages:
+  - index.md
+exports:
+  - name: Lemmata.RiemannianMinMax.IsMinResponse
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-min-response
+  - name: Lemmata.RiemannianMinMax.IsMaxResponse
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-max-response
+  - name: Lemmata.RiemannianMinMax.upperValue
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-upper-value
+  - name: Lemmata.RiemannianMinMax.lowerValue
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-lower-value
+  - name: Lemmata.RiemannianMinMax.dualityGap
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-duality-gap
+  - name: Lemmata.RiemannianMinMax.min_response_dist_le
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-min-lipschitz
+  - name: Lemmata.RiemannianMinMax.max_response_dist_le
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-max-lipschitz
+  - name: Lemmata.RiemannianMinMax.upper_value_strongly_convex
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-upper-convex
+  - name: Lemmata.RiemannianMinMax.lower_value_strongly_concave
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-lower-concave
+  - name: Lemmata.RiemannianMinMax.upper_value_attained
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-attainment
+  - name: Lemmata.RiemannianMinMax.one_slice_sup_compact_counterexample
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-min-max-acceleration-one-slice
+  - name: Lemmata.RiemannianMinMax.gap_decomposition
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-gap-decomposition
+  - name: Lemmata.RiemannianMinMax.approx_saddle_iff_gap
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-approx-saddle
+  - name: Lemmata.RiemannianMinMax.gap_controls_distance
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-gap-to-distance
+  - name: Lemmata.RiemannianMinMax.approx_min_response_distance
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-approx-response
+  - name: Lemmata.RiemannianMinMax.distance_controls_gap
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-distance-to-gap
+  - name: Lemmata.RiemannianMinMax.IsPRGDStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-prgd-step
+  - name: Lemmata.RiemannianMinMax.IsPRGDRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-prgd-run
+  - name: Lemmata.RiemannianMinMax.prgd_step_model
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-prgd-model
+  - name: Lemmata.RiemannianMinMax.prgd_warm_start
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-prgd-warm-start
+  - name: Lemmata.RiemannianMinMax.prgd_step_contract
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-prgd-round
+  - name: Lemmata.RiemannianMinMax.prgd_rate
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-prgd-rate
+  - name: Lemmata.RiemannianMinMax.prgd_accuracy
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-prgd-accuracy
+  - name: Lemmata.RiemannianMinMax.prgd_trial_radius
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-prgd-radius
+  - name: Lemmata.RiemannianMinMax.prgd_exists
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-prgd-exists
+  - name: Lemmata.RiemannianMinMax.IsAbsoluteProx
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-absolute-prox
+  - name: Lemmata.RiemannianMinMax.IsRiemaconSCStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-sc-step
+  - name: Lemmata.RiemannianMinMax.IsRiemaconSCRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-sc-run
+  - name: Lemmata.RiemannianMinMax.riemaconSCNormalized
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-sc-potential
+  - name: Lemmata.RiemannianMinMax.absolute_prox_model
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-absolute-model
+  - name: Lemmata.RiemannianMinMax.riemacon_sc_transport
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-sc-transport
+  - name: Lemmata.RiemannianMinMax.riemacon_sc_lyapunov
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-sc-lyapunov
+  - name: Lemmata.RiemannianMinMax.riemacon_sc_rate
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-sc-rate
+  - name: Lemmata.RiemannianMinMax.riemacon_sc_accuracy
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-min-max-acceleration-sc-accuracy
+  - name: Lemmata.RiemannianMinMax.riemacon_sc_exact_run
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-sc-exact-run
+  - name: Lemmata.RiemannianMinMax.smooth_prox_fields
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-smooth-prox-fields
+  - name: Lemmata.RiemannianMinMax.prgd_absolute_prox
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-projected-absolute-prox
+  - name: Lemmata.RiemannianMinMax.IsRiemaconSCProjectedRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-sc-projected-run
+  - name: Lemmata.RiemannianMinMax.riemacon_sc_projected_accuracy
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-sc-projected-accuracy
+  - name: Lemmata.RiemannianMinMax.riemacon_sc_projected_exists
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-sc-projected-exists
+  - name: Lemmata.RiemannianMinMax.GeodesicallyQuasiconvexOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-geodesic-quasiconvex
+  - name: Lemmata.RiemannianMinMax.GeodesicallyQuasiconcaveOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-geodesic-quasiconcave
+  - name: Lemmata.RiemannianMinMax.finite_slice_separation
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-finite-separation
+  - name: Lemmata.RiemannianMinMax.geodesic_sion
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-min-max-acceleration-sion
+  - name: Lemmata.RiemannianMinMax.saddle_ereal_values
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-sion-values
+  - name: Lemmata.RiemannianMinMax.compact_sublevel_of_strong_support
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-compact-sublevels
+  - name: Lemmata.RiemannianMinMax.geodesic_sion_convex_concave
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-sion-convex-concave
+  - name: Lemmata.RiemannianMinMax.IsRCEGStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-rceg-step
+  - name: Lemmata.RiemannianMinMax.IsRCEGRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-rceg-run
+  - name: Lemmata.RiemannianMinMax.saddle_field_lip
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rceg-field
+  - name: Lemmata.RiemannianMinMax.rceg_step_bound
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rceg-comparison
+  - name: Lemmata.RiemannianMinMax.rceg_paper_stepsize
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rceg-stepsize
+  - name: Lemmata.RiemannianMinMax.rceg_saddle_rate
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-rceg-rate
+  - name: Lemmata.RiemannianMinMax.rceg_saddle_average
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-rceg-average
+  - name: Lemmata.RiemannianMinMax.rceg_log_distance
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rceg-distance-budget
+  - name: Lemmata.RiemannianMinMax.rceg_saddle_last_from_distance
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-rceg-last-gap
+  - name: Lemmata.RiemannianMinMax.rceg_exists
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-rceg-exists
+  - name: Lemmata.RiemannianMinMax.relative_prox_projected_start
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-relative-start
+  - name: Lemmata.RiemannianMinMax.prgd_relative_riemacon_prox
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-relative-inner
+  - name: Lemmata.RiemannianMinMax.IsRABRStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-rabr-step
+  - name: Lemmata.RiemannianMinMax.IsRABRRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-rabr-run
+  - name: Lemmata.RiemannianMinMax.rabr_sensitivity
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rabr-sensitivity
+  - name: Lemmata.RiemannianMinMax.rabr_step_energy
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rabr-contract
+  - name: Lemmata.RiemannianMinMax.rabr_run_rate
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-min-max-acceleration-rabr-rate
+  - name: Lemmata.RiemannianMinMax.rabr_unweighted
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-rabr-unweighted
+  - name: Lemmata.RiemannianMinMax.rabr_distance_budget
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rabr-distance-budget
+  - name: Lemmata.RiemannianMinMax.rabr_relative_restart
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-rabr-restart
+  - name: Lemmata.RiemannianMinMax.rabr_exact_exists
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-rabr-exists
+  - name: Lemmata.RiemannianMinMax.regularizedPayoff
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-regularized-payoff
+  - name: Lemmata.RiemannianMinMax.regularization_min_slice
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-regularized-min-slice
+  - name: Lemmata.RiemannianMinMax.regularization_max_slice
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-regularized-max-slice
+  - name: Lemmata.RiemannianMinMax.regularization_cross_difference
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-regularized-cross
+  - name: Lemmata.RiemannianMinMax.regularization_gap
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-regularized-gap
+  - name: Lemmata.RiemannianMinMax.regularization_accuracy
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-regularized-accuracy
+  - name: Lemmata.RiemannianMinMax.regularization_radius
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-regularized-radius
+  - name: Lemmata.RiemannianMinMax.regularization_common_radius
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-min-max-acceleration-regularized-common-radius
+  - name: Lemmata.RiemannianMinMax.ramma_printed_shift_counterexample
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-printed-shifts
+  - name: Lemmata.RiemannianMinMax.ramma_corrected_shift
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-corrected-shifts
+  - name: Lemmata.RiemannianMinMax.primalProxPayoff
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-primal-prox-payoff
+  - name: Lemmata.RiemannianMinMax.nestedProxPayoff
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-nested-prox-payoff
+  - name: Lemmata.RiemannianMinMax.IsRiemaconSCFrame
+    kind: definition
+    page: index.md
+    label: def-riemannian-min-max-acceleration-sc-frame
+  - name: Lemmata.RiemannianMinMax.approximate_saddle_envelope_gaps
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-envelope-gaps
+  - name: Lemmata.RiemannianMinMax.primal_envelope_prox_certificate
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-primal-envelope-prox
+  - name: Lemmata.RiemannianMinMax.nested_dual_prox_certificate
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-nested-dual-prox
+  - name: Lemmata.RiemannianMinMax.ramma_innermost_rabr_gap
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-ramma-innermost-gap
+  - name: Lemmata.RiemannianMinMax.ramma_middle_run
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-ramma-middle-run
+  - name: Lemmata.RiemannianMinMax.ramma_middle_accuracy
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-ramma-middle-accuracy
+  - name: Lemmata.RiemannianMinMax.middle_prox_certificate
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-ramma-middle-transfer
+  - name: Lemmata.RiemannianMinMax.ramma_primal_call
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-min-max-acceleration-ramma-primal-call
+  - name: Lemmata.RiemannianMinMax.final_response_distance
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-ramma-final-response
+  - name: Lemmata.RiemannianMinMax.ramma_outer_accuracy
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-min-max-acceleration-ramma-outer-accuracy
+  - name: Lemmata.RiemannianMinMax.weak_prox_modulus
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-weak-prox-modulus
+  - name: Lemmata.RiemannianMinMax.weak_prox_holder
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-weak-prox-holder
+  - name: Lemmata.RiemannianMinMax.weak_moreau_remainder
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-weak-moreau
+  - name: Lemmata.RiemannianMinMax.weak_prox_residual_sum
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-weak-prox-residual-sum
+  - name: Lemmata.RiemannianMinMax.weak_prox_stationarity_count
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-weak-prox-count
+  - name: Lemmata.RiemannianMinMax.weak_prox_stationarity_budget
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-min-max-acceleration-weak-prox-budget
+  - name: Lemmata.RiemannianMinMax.weak_prox_count_log_norm
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-min-max-acceleration-weak-log-count
+  - name: Lemmata.RiemannianMinMax.ramma_wc_residual_budget
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-min-max-acceleration-ramma-wc-count

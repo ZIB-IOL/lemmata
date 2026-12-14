@@ -1,5 +1,5 @@
 ---
-title: "The extension complexity of the knapsack polytope"
+title: "The extension complexity of the knapsack polytope [formalization]"
 numbering:
   headings: false
 ---

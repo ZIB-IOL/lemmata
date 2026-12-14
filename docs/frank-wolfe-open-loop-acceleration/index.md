@@ -1,5 +1,5 @@
 ---
-title: "Acceleration of Frank–Wolfe algorithms with open-loop step-sizes"
+title: "Acceleration of Frank–Wolfe algorithms with open-loop step-sizes [formalization]"
 numbering:
   headings: false
 ---

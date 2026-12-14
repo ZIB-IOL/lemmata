@@ -1,5 +1,5 @@
 ---
-title: Splitting the conditional gradient algorithm
+title: Splitting the conditional gradient algorithm [formalization]
 numbering:
   headings: false
 ---

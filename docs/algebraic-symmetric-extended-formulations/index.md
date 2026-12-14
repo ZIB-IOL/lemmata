@@ -1,5 +1,5 @@
 ---
-title: "An algebraic approach to symmetric extended formulations"
+title: "An algebraic approach to symmetric extended formulations [formalization]"
 numbering:
   headings: false
 ---

@@ -1,0 +1,70 @@
+schema_version: 1
+id: tighter-mra-bounds
+lean_namespace: Lemmata.MaximumRatioAugmentation
+subject: math.OC
+cross_lists: [math.CO]
+note: >-
+  Formalizes results from Antoine Deza and Sebastian Pokutta's Tighter Bounds for
+  Maximum-Ratio Augmentation.
+abstract: >-
+  Maximum-ratio augmentation improves a linear objective on a binary feasible set by
+  maximizing gain per unit of Hamming distance. An arithmetic construction gives a run of
+  length at least $n^{3/2}/10$ in sufficiently large dimension, and retains a superlinear
+  lower bound for every tie choice from the specified start. Compressing the comparisons
+  of a prescribed run gives a $(3/2)n^2\ln n$ upper bound. The formalization also gives
+  product and grid bounds and a $5n^2\ln n$ upper bound on accepted moves for a weak
+  threshold oracle with safe initialization.
+contributors:
+  - name: Antoine Deza
+    orcid: "0000-0002-2392-4607"
+  - name: Sebastian Pokutta
+    orcid: "0000-0001-7365-3000"
+ai_use: >-
+  OpenAI tools assisted with formalization, numerical and symbolic checks, and preparation
+  of this entry. The formal results are distinguished from computational maximality evidence.
+acknowledgements: >-
+  This research was conducted in the context of the Agentic AI for Mathematics (EF-LiOpt-3)
+  project at the Berlin Mathematics Research Center MATH$^+$ (EXC-2046/2, project ID 390685689),
+  funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under Germany's
+  Excellence Strategy. This work has been partially supported by OpenAI's Academic Researchers
+  program and by the Natural Sciences and Engineering Research Council of Canada Discovery
+  Grant program (RGPIN2026-06553).
+license: CC-BY-4.0
+pages: [index.md]
+exports:
+  - name: Lemmata.MaximumRatioAugmentation.productPrefixes
+    kind: theorem
+    page: index.md
+    label: prop-tighter-mra-bounds-product
+  - name: Lemmata.MaximumRatioAugmentation.largeLower
+    kind: theorem
+    page: index.md
+    label: prop-tighter-mra-bounds-large
+  - name: Lemmata.MaximumRatioAugmentation.printedHalf
+    kind: theorem
+    page: index.md
+    label: prop-tighter-mra-bounds-half
+  - name: Lemmata.MaximumRatioAugmentation.allTiesLower
+    kind: theorem
+    page: index.md
+    label: prop-tighter-mra-bounds-ties
+  - name: Lemmata.MaximumRatioAugmentation.exactUpper
+    kind: theorem
+    page: index.md
+    label: thm-tighter-mra-bounds-upper
+  - name: Lemmata.MaximumRatioAugmentation.coefficientBudget
+    kind: theorem
+    page: index.md
+    label: prop-tighter-mra-bounds-budget
+  - name: Lemmata.MaximumRatioAugmentation.gridBounds
+    kind: theorem
+    page: index.md
+    label: prop-tighter-mra-bounds-grid
+  - name: Lemmata.MaximumRatioAugmentation.weakReplay
+    kind: theorem
+    page: index.md
+    label: prop-tighter-mra-bounds-replay
+  - name: Lemmata.MaximumRatioAugmentation.weakUpper
+    kind: theorem
+    page: index.md
+    label: prop-tighter-mra-bounds-weak-upper

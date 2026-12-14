@@ -1,0 +1,253 @@
+schema_version: 1
+id: riemannian-gd-proximal-point
+lean_namespace: Lemmata.RiemannianGD
+subject: math.OC
+cross_lists: [math.DG, cs.LG]
+topics: [riemannian-optimization]
+arxiv: "2403.10429"
+note: >-
+  Formalizes results of @martinezrubio2024convergence. Riemannian gradient descent: Theorem 1 (the
+  iterates stay in a ball around the minimizer), Proposition 2 (rates), Theorem 3 (the step size
+  $1/(\zeta L)$) and Theorem 4 (the subgradient method). Proximal point method: Proposition 6 and
+  Theorem 7 (the inexact method), for minimization, saddle point problems and variational
+  inequalities. Composite method and implementation: Proposition 5, Lemma 14, Proposition 8 (first
+  half). Moreau envelope: Theorem 11, and Lemma 10 and Proposition 18 for nonpositive curvature. All
+  with explicit constants, for geodesic spaces that satisfy the cosine inequalities. The statement
+  of Theorem 1 for hyperbolic space is replaced by one with a hypothesis on the initial gap. Built
+  on the shared entry on Riemannian optimization; Theorem 1 and Proposition 2 are also stated for
+  hyperbolic space itself, without geometric hypotheses. Numbers refer to the arXiv version.
+abstract: >-
+  Martínez-Rubio, Roux and Pokutta show that the iterates of Riemannian gradient descent and of the
+  Riemannian proximal point method stay in a ball around the minimizer whose radius is determined by
+  the initial distance $R$ and the curvature, so that convexity and smoothness are needed on this
+  ball only. This entry formalizes these results for geodesic spaces with the cosine inequalities
+  and their constants $\zeta$, $\delta$. Gradient descent, for sequences with $\log_{x_t} x_{t+1} =
+  -\eta \nabla f(x_t)$: if $\zeta_\rho \le \lambda(2 - L\eta)$ for some $\lambda \ge 1$ and
+  $2\eta(\lambda - 1)(f(x_0) - f(x^\ast)) + d(x_0, x^\ast)^2 \lt \rho^2$, the iterates stay in the
+  ball of radius $\rho$ and $\eta(t + \lambda - 1)(f(x_t) - f(x^\ast)) + d(x_t, x^\ast)^2/2$ does
+  not exceed its initial value. Theorem 1 is the case $\eta = 1/L$, $\rho = \varphi R \zeta_R$ with
+  the golden ratio $\varphi$, with $f(x_t) - f(x^\ast) \le \varphi^2 \zeta_R^2 L R^2/(2t)$ and the
+  factor $1 - \mu/L$ under strong convexity (Proposition 2). Theorem 3 is the case $\eta = 1/(\zeta
+  L)$, $\rho = \sqrt{3/2}\,R$. Theorem 4: the subgradient method stays in the ball of radius
+  $\sqrt{2} R$, and the geodesic average of its iterates has gap at most $\sqrt{\zeta}\, G
+  R/\sqrt{N}$. The exact proximal point method never moves away from a minimizer or saddle point
+  (Proposition 6). The inexact method (Theorem 7) with relative errors $(t+2)^{-2}$ stays in the
+  ball of radius $\sqrt{2} R$, the average of its iterates has gap at most $3R^2/(2\eta N)$, and
+  under strong convexity the squared distance contracts by $1/(1 + \eta\mu/2)$. The composite method
+  (Proposition 5) implements an inexact step with $O(\delta^{-1})$ gradients up to a logarithm
+  (Proposition 8). The Moreau envelope is $(\zeta_D/\eta)$-smooth (Theorem 11). The statement of
+  Theorem 1 for hyperbolic space rests on a misquoted bound for the initial gap; here a radius $cR$
+  is proved from $\zeta_R (f(x_0) - f(x^\ast)) \le C L R^2/2$ whenever $Cc + 1 \le c^2$.
+contributors:
+  - name: Sebastian Pokutta
+    orcid: "0000-0001-7365-3000"
+ai_use: >-
+  The formalization and this page were developed with Claude (Anthropic) under the author's
+  direction and review, on top of the shared entry Riemannian optimization: the core. The statement
+  for hyperbolic space uses the entry Spaces of constant curvature.
+acknowledgements: >-
+  This research was conducted in the context of the Agentic AI in Mathematics
+  (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$
+  (EXC-2046/2, project ID 390685689), funded by the Deutsche Forschungsgemeinschaft
+  (DFG, German Research Foundation) under Germany's Excellence Strategy.
+  This work has been partially supported by OpenAI's Academic Researchers program.
+license: CC-BY-4.0
+pages:
+  - index.md
+exports:
+  - name: Lemmata.RiemannianGD.IsRGDRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-gd-proximal-point-run
+  - name: Lemmata.RiemannianGD.moreauEnvelope
+    kind: definition
+    page: index.md
+    label: def-riemannian-gd-proximal-point-moreau-envelope
+  - name: Lemmata.RiemannianGD.IsCompositeStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-gd-proximal-point-composite-step
+  - name: Lemmata.RiemannianGD.rgd_run_exists
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-run-exists
+  - name: Lemmata.RiemannianGD.step_inequality
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-gd-proximal-point-step
+  - name: Lemmata.RiemannianGD.rgd_bounded
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-bounded
+  - name: Lemmata.RiemannianGD.rgd_linear_rate
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-linear
+  - name: Lemmata.RiemannianGD.rgd_fejer_monotone
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-fejer
+  - name: Lemmata.RiemannianGD.zeta_golden
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-gd-proximal-point-zeta-golden
+  - name: Lemmata.RiemannianGD.rgd_iterates
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-iterates
+  - name: Lemmata.RiemannianGD.rgd_rate_convex
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-rate
+  - name: Lemmata.RiemannianGD.rgd_complexity
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-complexity
+  - name: Lemmata.RiemannianGD.rgd_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-strongly-convex
+  - name: Lemmata.RiemannianGD.rgd_stronglyConvex_complexity
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-strongly-convex-complexity
+  - name: Lemmata.RiemannianGD.rgd_initialGap
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-initial-gap
+  - name: Lemmata.RiemannianGD.rgd_initialGap_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-initial-gap-strongly-convex
+  - name: Lemmata.RiemannianGD.rgd_hyperbolic
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-gd-proximal-point-hyperbolic
+  - name: Lemmata.RiemannianGD.rgd_hyperbolic_space
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-gd-proximal-point-hyperbolic-space
+  - name: Lemmata.RiemannianGD.rgd_zeta
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-zeta
+  - name: Lemmata.RiemannianGD.rgd_zeta_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-zeta-strongly-convex
+  - name: Lemmata.RiemannianGD.rgd_zeta_steps
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-zeta-steps
+  - name: Lemmata.RiemannianGD.subgradient_method
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-subgradient
+  - name: Lemmata.RiemannianGD.subgradient_rate_average
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-subgradient-rate
+  - name: Lemmata.RiemannianGD.subgradient_steps
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-subgradient-steps
+  - name: Lemmata.RiemannianGD.rppa_monotone
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-rppa-monotone
+  - name: Lemmata.RiemannianGD.rppa_rate_exact
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-rppa-rate
+  - name: Lemmata.RiemannianGD.prox_step_inexact
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-gd-proximal-point-prox-step-inexact
+  - name: Lemmata.RiemannianGD.rippa_variational
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-rippa-variational
+  - name: Lemmata.RiemannianGD.rippa_variational_strongly
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-rippa-variational-strongly
+  - name: Lemmata.RiemannianGD.rippa_variational_nonpos
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-rippa-nonpos
+  - name: Lemmata.RiemannianGD.rippa_comparator
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-rippa-comparator
+  - name: Lemmata.RiemannianGD.rippa_min_convex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-rippa-convex
+  - name: Lemmata.RiemannianGD.rippa_min_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-rippa-strongly-convex
+  - name: Lemmata.RiemannianGD.rppa_saddle
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-rppa-saddle
+  - name: Lemmata.RiemannianGD.rippa_saddle
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-rippa-saddle
+  - name: Lemmata.RiemannianGD.rippa_saddle_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-rippa-saddle-strongly
+  - name: Lemmata.RiemannianGD.rippa_saddle_approximate
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-rippa-saddle-approx
+  - name: Lemmata.RiemannianGD.moreau_value
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-moreau-value
+  - name: Lemmata.RiemannianGD.moreau_smooth
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-moreau-smooth
+  - name: Lemmata.RiemannianGD.moreau_smoothOn
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-gd-proximal-point-moreau-smooth-on
+  - name: Lemmata.RiemannianGD.moreau_gradLipschitz
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-moreau-grad-lipschitz
+  - name: Lemmata.RiemannianGD.moreau_gradient
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-gd-proximal-point-moreau-gradient
+  - name: Lemmata.RiemannianGD.moreau_proximal_is_gd
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-moreau-proximal-gd
+  - name: Lemmata.RiemannianGD.composite_step
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-gd-proximal-point-composite-step
+  - name: Lemmata.RiemannianGD.composite_rate
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-composite-rate
+  - name: Lemmata.RiemannianGD.prox_error
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-gd-proximal-point-prox-error
+  - name: Lemmata.RiemannianGD.prox_criterion
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-gd-proximal-point-prox-criterion
+  - name: Lemmata.RiemannianGD.composite_prox
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-composite-prox
+  - name: Lemmata.RiemannianGD.composite_implements
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-gd-proximal-point-composite-implements

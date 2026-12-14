@@ -1,5 +1,5 @@
 ---
-title: "Greedy adapts to sharpness"
+title: "Greedy adapts to sharpness [formalization]"
 numbering:
   headings: false
 ---

@@ -5,41 +5,43 @@ subject: math.OC
 cross_lists: [math.FA, quant-ph]
 topics: [bell-inequalities]
 abstract: >-
-  A sharper rounding estimate and a new integer matrix give $K_G(3)>1.44063580573550098488089437$.
-  An exhaustive classical search and a complementary bound certify its value.
-  Averaging the published 406-setting finite-model residual gives
-  $K_G(3)<1.450259749626$. The entry gives exact-arithmetic verifiers and proves
-  limits for perturbed parents, spherical-harmonic matrices and uniform grid comparisons.
-  Lean checks the changed-parent vectors, their score, an attaining signing and
-  the final scalar implication for the upper bound. New vectors on the matrix of Márton et al. give
-  $K_G(5),K_G(6)>1.49936483533988$.
+  We prove $1.44434386422 \lt K_G(3) \lt 1.445215237167$. For the lower bound
+  we optimize a degree-21 spherical kernel together with 142 auxiliary rows.
+  A cyclic search and 16 rotations about each axis bound the classical score.
+  An explicit matrix of order 810,000 gives a ratio above $1.44433356346$.
+  For the upper bound we choose the latitude conditionally on the sign profile
+  in the construction of Marseille Team Maths. Both arguments include
+  reproducible certificates. Lean verifies the signing inequalities, the
+  dyadic path and energy lemmas, and the lower-bound implications from the
+  stated estimates. A separate witness gives $K_G(5),K_G(6)>1.49936483533988$.
 contributors:
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
 ai_use: >-
-  The literature search, matrix optimization, certificate implementations, exposition and
-  Lean formalization were developed with OpenAI Codex. Claude Opus 5.5 (Anthropic)
-  formalized the checks of the vectors and the passage to unit vectors in Lean, and was used
-  for review, consistency edits and independent replays of the certificates. OpenAI Codex
-  developed the 141-row extension, its numerical checks and Lean update, and the rotation
-  argument and arithmetic checker for the global upper bound. For the 301-row extension,
-  OpenAI Codex developed the search, integer certificates, independent replays and Lean proofs.
-  For the 1202-row witness, OpenAI Codex developed the joint comparison and row-splitting
-  arguments, the matrix search, the integer certificates and the Lean proofs. A second AI
-  agent (Claude, Anthropic) wrote an independent verifier in Rust that shares no code with
-  the search. It reproduced both high-region maxima on the supplied records and both
-  exact vector payoffs for the 601-row parent and the 1202-row split. It did not check
-  the completeness of the record list or the bound on the complement, which rest on
-  the primary certificate alone.
-  The second agent also drafted the section on the 1202-row witness. On the refitted
-  witness it independently enumerated the high region and reproduced the rational vector
-  score. It checked the source geometry numerically and identified the signed icosahedral
-  relabelings and supplied finite-grid sign strategies used to test the harmonic matrix.
-  Codex derived the Haar residual estimate, the changed-parent witness and the harmonic-family
-  ceilings and implemented their verification.
-  The KG3 collaborator fitted the rectangular games, wrote their exact Rust search and
-  tested the parent residual. Codex rechecked the first two searches, certified the
-  rectangular ceilings and the 49,152-setting score, and developed the comparison-rounding
-  witness, its replay and its Lean arithmetic.
+  OpenAI Codex assisted with literature, matrix optimization, certificates,
+  exposition and Lean proofs. Claude Opus 5.5 (Anthropic) formalized the vector
+  checks and passage to unit vectors, reviewed the text and replayed certificates.
+  Codex developed the 141-row and 301-row extensions, rotation argument, arithmetic
+  and Lean updates. For the 1202-row witness, Codex developed the joint comparison,
+  splitting, search, certificates and Lean proofs. A second agent (Claude,
+  Anthropic) drafted that section and wrote a Rust verifier. It reproduced both
+  high-region maxima on the supplied records and the exact vector payoffs for the
+  601-row parent and 1202-row split. Coverage and the complement rely on the
+  primary certificate. On the refitted witness it enumerated the high region and
+  reproduced the rational vector score. It checked the source geometry numerically
+  and identified the signed icosahedral relabelings and finite-grid sign strategies.
+  Codex derived and verified the Haar residual estimate, changed-parent witness
+  and harmonic-family ceilings. The KG3 collaborator fitted the rectangular games,
+  wrote their exact Rust search and tested the parent residual. Codex rechecked the
+  first two searches, certified the rectangular ceilings and 49,152-setting score,
+  and developed the comparison-rounding witness, replay and Lean arithmetic.
+  For the logarithmic threshold, Codex developed the spherical argument, search,
+  verifiers, entry calculator, exposition and Lean lemmas. Codex developed the
+  paired rotations, degree-21 kernel, profile-dependent law and degree-13 ceilings.
+  It also wrote a second scorer and repeated a cyclic search independently.
+  For four rotations it optimized the filter and diagonal weights and developed the
+  arc bound and rotation test. For 16 rotations it jointly optimized the kernel and
+  rows, derived the energy estimates and ran both searches. Codex wrote the proofs,
+  replay code and Lean implications for both updates.
 acknowledgements: >-
   Research reported in this paper was partially supported by the Berlin Mathematics
   Research Center MATH$^+$ (EXC-2046/2, project ID 390685689), funded by the Deutsche
@@ -49,7 +51,116 @@ acknowledgements: >-
 native_computation: true
 pages:
   - index.md
+  - dyadic-rotations.md
+  - four-rotations.md
+  - paired-rotations.md
+  - profile-latitudes.md
+  - logarithmic-threshold.md
 exports:
+  - name: Lemmata.GrothendieckLowerBounds.dyadic_path
+    kind: theorem
+    page: dyadic-rotations.md
+    label: lem-grothendieck-lower-bounds-dyadic-path
+  - name: Lemmata.GrothendieckLowerBounds.dyadic_secant
+    kind: theorem
+    page: dyadic-rotations.md
+    label: lem-grothendieck-lower-bounds-dyadic-secant
+  - name: Lemmata.GrothendieckLowerBounds.dyadic_energy
+    kind: theorem
+    page: dyadic-rotations.md
+    label: lem-grothendieck-lower-bounds-dyadic-energy
+  - name: Lemmata.GrothendieckLowerBounds.dyadic_coarse
+    kind: theorem
+    page: dyadic-rotations.md
+    label: lem-grothendieck-lower-bounds-dyadic-coarse
+  - name: Lemmata.GrothendieckLowerBounds.dyadic_endpoint
+    kind: theorem
+    page: dyadic-rotations.md
+    label: lem-grothendieck-lower-bounds-dyadic-endpoint
+  - name: Lemmata.GrothendieckLowerBounds.order_three_dyadic_grid
+    kind: theorem
+    page: dyadic-rotations.md
+    label: thm-grothendieck-lower-bounds-dyadic-grid
+  - name: Lemmata.GrothendieckLowerBounds.order_three_dyadic
+    kind: theorem
+    page: dyadic-rotations.md
+    label: thm-grothendieck-lower-bounds-dyadic
+  - name: Lemmata.GrothendieckLowerBounds.signed_dominance
+    kind: theorem
+    page: four-rotations.md
+    label: lem-grothendieck-lower-bounds-four-dominance
+  - name: Lemmata.GrothendieckLowerBounds.arc_energy
+    kind: theorem
+    page: four-rotations.md
+    label: lem-grothendieck-lower-bounds-four-arc
+  - name: Lemmata.GrothendieckLowerBounds.unlisted_rotation
+    kind: theorem
+    page: four-rotations.md
+    label: lem-grothendieck-lower-bounds-four-unlisted
+  - name: Lemmata.GrothendieckLowerBounds.rotation_price
+    kind: theorem
+    page: four-rotations.md
+    label: lem-grothendieck-lower-bounds-four-price
+  - name: Lemmata.GrothendieckLowerBounds.four_rotation_split
+    kind: theorem
+    page: four-rotations.md
+    label: lem-grothendieck-lower-bounds-four-split
+  - name: Lemmata.GrothendieckLowerBounds.four_rotation_gain
+    kind: theorem
+    page: four-rotations.md
+    label: lem-grothendieck-lower-bounds-four-gain
+  - name: Lemmata.GrothendieckLowerBounds.four_rotation_endpoint
+    kind: theorem
+    page: four-rotations.md
+    label: lem-grothendieck-lower-bounds-four-endpoint
+  - name: Lemmata.GrothendieckLowerBounds.order_three_four_grid
+    kind: theorem
+    page: four-rotations.md
+    label: thm-grothendieck-lower-bounds-four-grid
+  - name: Lemmata.GrothendieckLowerBounds.order_three_four
+    kind: theorem
+    page: four-rotations.md
+    label: thm-grothendieck-lower-bounds-four
+  - name: Lemmata.GrothendieckLowerBounds.order_three_paired
+    kind: theorem
+    page: index.md
+    label: thm-grothendieck-lower-bounds-paired
+  - name: Lemmata.GrothendieckLowerBounds.paired_endpoint
+    kind: theorem
+    page: index.md
+    label: lem-grothendieck-lower-bounds-paired-endpoint
+  - name: Lemmata.GrothendieckLowerBounds.paired_score
+    kind: theorem
+    page: paired-rotations.md
+    label: lem-grothendieck-lower-bounds-paired-score
+  - name: Lemmata.GrothendieckLowerBounds.order_three_paired_grid
+    kind: theorem
+    page: paired-rotations.md
+    label: thm-grothendieck-lower-bounds-paired-grid
+  - name: Lemmata.GrothendieckLowerBounds.order_three_log_threshold
+    kind: theorem
+    page: index.md
+    label: thm-grothendieck-lower-bounds-log-threshold
+  - name: Lemmata.GrothendieckLowerBounds.log_two_margin
+    kind: theorem
+    page: index.md
+    label: lem-grothendieck-lower-bounds-log-margin
+  - name: Lemmata.GrothendieckLowerBounds.order_three_grid
+    kind: theorem
+    page: logarithmic-threshold.md
+    label: thm-grothendieck-lower-bounds-finite-grid
+  - name: Lemmata.GrothendieckLowerBounds.kernel_endpoint
+    kind: theorem
+    page: logarithmic-threshold.md
+    label: lem-grothendieck-lower-bounds-kernel-endpoint
+  - name: Lemmata.GrothendieckLowerBounds.cyclic_positive_prefix
+    kind: theorem
+    page: logarithmic-threshold.md
+    label: lem-grothendieck-lower-bounds-cyclic-prefix
+  - name: Lemmata.GrothendieckLowerBounds.priced_prefix
+    kind: theorem
+    page: logarithmic-threshold.md
+    label: lem-grothendieck-lower-bounds-priced-prefix
   - name: Lemmata.GrothendieckLowerBounds.rounding_certificate_ceiling
     kind: theorem
     page: index.md

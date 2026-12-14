@@ -1,5 +1,5 @@
 ---
-title: "Lazifying conditional gradient algorithms: LCG, LPCG and parameter-free LCG"
+title: "Lazifying conditional gradient algorithms: LCG, LPCG and parameter-free LCG [formalization]"
 numbering:
   headings: false
 ---

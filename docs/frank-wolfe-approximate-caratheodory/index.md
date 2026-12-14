@@ -1,5 +1,5 @@
 ---
-title: "The approximate Carathéodory problem via Frank–Wolfe"
+title: "The approximate Carathéodory problem via Frank–Wolfe [formalization]"
 numbering:
   headings: false
 ---

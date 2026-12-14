@@ -1,5 +1,5 @@
 ---
-title: "The matching polytope does not admit fully-polynomial size relaxation schemes"
+title: "The matching polytope does not admit fully-polynomial size relaxation schemes [formalization]"
 numbering:
   headings: false
 ---

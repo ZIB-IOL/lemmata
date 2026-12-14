@@ -1,5 +1,5 @@
 ---
-title: "Affine reductions for LPs and SDPs"
+title: "Affine reductions for LPs and SDPs [formalization]"
 numbering:
   headings: false
 ---

@@ -1,5 +1,5 @@
 ---
-title: "Alternating linear minimization"
+title: "Alternating linear minimization [formalization]"
 numbering:
   headings: false
 ---
@@ -14,6 +14,15 @@ Neumann's alternating projections* by Gábor Braun, Sebastian Pokutta and Robert
 2.1), alternating linear minimizations with the agnostic step-size rule (Proposition 4.1 and
 Corollaries 4.3 and 4.4), and the exact recovery for polytopes (Observation 4.6 and Remark 4.7);
 numbers refer to the arXiv version.
+:::
+
+:::{admonition} Errata
+:class: warning
+
+**Proposition 2.1.** With $d=z-\Pi_P(z)$ as defined in the paper, the limit points satisfy
+$x-y=-d$, as in the proof, not $x-y=d$. The formal result says that the limits form a pair
+of minimal distance ([](#prop-alternating-linear-minimization-pocs-convergence));
+[](#lem-alternating-linear-minimization-distance-vector) then fixes their difference.
 :::
 
 Given two convex sets $P$ and $Q$, find a point in $P \cap Q$, or, if there is none, two points of
@@ -319,9 +328,6 @@ $O((D_P + D_Q)^2/\varepsilon^2)$ rounds.
 **Differences from the paper.**
 - The setting is a real inner product space. Proposition 2.1 needs convexity for the rate and
   compactness only for convergence, and the results on ALM need bounded convex sets.
-- In Proposition 2.1 the paper states $x - y = d$ for the limits, while its proof gives $x - y = -d$
-  with $d = z - \Pi_P(z)$; the formal statement says that the limits form a pair of minimal
-  distance, which fixes $x - y$ by the distance vector lemma.
 - The results on ALM are proved directly from the one-round lemma, which takes the place of Lemma
   4.3 of Beck, Pauwels and Sabach for this objective, rather than through Theorems 3.1 and 3.2. This
   gives the constant $(D_P + D_Q)^2$ in place of the paper's $(1 + 2\sqrt2)(D_P^2 + D_Q^2)$ in all

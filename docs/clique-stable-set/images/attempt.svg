@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="936" height="222" viewBox="0 0 936 222" role="img" aria-labelledby="title desc">
+  <title id="title">Two outcomes of an attempt with tests N, then E</title>
+  <desc id="desc">The first hit tentatively narrows the candidates. On a miss, discard this prediction and delete only the rejected set T from the original candidates. If both tests hit and no named vertex is common, keep the predicted intersection and restore the errors, shown as orange diamonds.</desc>
+  <defs>
+    <!-- Each column of each panel always denotes the same candidate. -->
+    <circle id="p" r="5.1"/>
+    <g id="six"><use xlink:href="#p"/><use xlink:href="#p" x="13"/><use xlink:href="#p" x="26"/><use xlink:href="#p" x="39"/><use xlink:href="#p" x="52"/><use xlink:href="#p" x="65"/></g>
+    <g id="all"><use xlink:href="#six"/><use xlink:href="#six" x="78"/><use xlink:href="#six" x="156"/><use xlink:href="#six" x="234"/></g>
+    <g id="first" fill="#006c75"><use xlink:href="#six"/><use xlink:href="#p" x="78"/><use xlink:href="#p" x="104"/><use xlink:href="#p" x="130"/><use xlink:href="#p" x="195"/><use xlink:href="#p" x="260"/></g>
+    <g id="both" fill="#006c75"><use xlink:href="#p" x="26"/><use xlink:href="#p" x="104"/></g>
+    <path id="lost" d="M0 -7L7 0 0 7 -7 0Z" fill="#ad4c13"/>
+    <path id="cross" d="M-5 -5L5 5M-5 5L5 -5" stroke="#9f3615" stroke-width="3.2"/>
+    <g id="start"><use xlink:href="#all" fill="#193550"/><use xlink:href="#all" fill="#dce4eb" y="36"/><use xlink:href="#first" y="36"/></g>
+  </defs>
+  <rect width="936" height="222" fill="#fff"/>
+  <path d="M467 6V216" stroke="#c9d2dc" stroke-width="2"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="18" fill="#162f49">
+    <g text-anchor="middle" font-weight="bold" font-size="19">
+      <text x="225" y="22">Miss on the second test</text>
+      <text x="710" y="22">Two hits, no common name</text>
+    </g>
+    <g transform="translate(6,0)">
+      <text y="58">Start</text><text y="94">After N</text><text y="130">Rejected T</text><text y="175" font-weight="bold">Restart</text>
+      <path d="M0 148H438" stroke="#93a6b8" stroke-width="1.6"/>
+      <g transform="translate(127,52)">
+        <use xlink:href="#start"/>
+        <use xlink:href="#all" y="72" fill="#dce4eb"/>
+        <g transform="translate(0,72)"><use xlink:href="#cross" x="52"/><use xlink:href="#cross" x="156"/><use xlink:href="#cross" x="273"/></g>
+        <use xlink:href="#all" y="117" fill="#193550"/>
+        <g transform="translate(0,117)" fill="#dce4eb"><use xlink:href="#p" x="52"/><use xlink:href="#p" x="156"/><use xlink:href="#p" x="273"/></g>
+      </g>
+      <text x="219" y="211" font-size="17" text-anchor="middle">Delete T from the original set.</text>
+    </g>
+    <g transform="translate(492,0)">
+      <text y="58">Start</text><text y="94">After N</text><text y="130">After N, E</text><text y="175" font-weight="bold">Restart</text>
+      <path d="M0 148H438" stroke="#93a6b8" stroke-width="1.6"/>
+      <g transform="translate(127,52)">
+        <use xlink:href="#start"/>
+        <use xlink:href="#all" y="72" fill="#dce4eb"/>
+        <use xlink:href="#both" y="72"/>
+        <use xlink:href="#all" y="117" fill="#dce4eb"/>
+        <use xlink:href="#both" y="117"/>
+        <use xlink:href="#lost" x="78" y="117"/><use xlink:href="#lost" x="208" y="117"/>
+      </g>
+      <text x="219" y="211" font-size="17" text-anchor="middle">Restore both tests’ missed entries.</text>
+    </g>
+  </g>
+</svg>

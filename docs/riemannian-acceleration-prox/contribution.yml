@@ -1,0 +1,134 @@
+schema_version: 1
+id: riemannian-acceleration-prox
+lean_namespace: Lemmata.RiemannianAcceleration
+subject: math.OC
+cross_lists: [math.DG, cs.LG]
+topics: [riemannian-optimization]
+arxiv: "2211.14645"
+note: >-
+  Formalizes Riemacon (Algorithm 1), its Lyapunov inequality (Proposition 3), and its rates
+  (Theorem 4) of @martinezrubio2023accelerated. It also formalizes the outer loop of Algorithm 2
+  (Proposition 11 and the accuracy part of Theorem 6), conditional on accurate ball solves.
+  Numbers refer to the arXiv version.
+abstract: >-
+  Riemacon accelerates proximal optimization of a geodesically convex function on a set of
+  diameter $D$. It combines an inexact proximal step with a clipped tangent-space mirror step.
+  In geodesic spaces satisfying the core's comparison inequalities with nonpositive upper
+  curvature bound, its potential satisfies $(1-\Delta_k)\Psi_k\le\Psi_{k-1}$. The proof retains
+  the factor $1-\Delta_k$ on the objective difference to absorb the carried energy in the error
+  term. For proximal parameter $\gamma$, penalty $\xi\ge4\zeta_{2D}-3$, and initial distance
+  $R_0$, the objective gap after $k\ge1$ rounds is at most $1040\xi^2R_0^2/(\gamma k^2)$.
+  For a strongly convex objective of modulus $\mu$, restarting in blocks of length $m$ with
+  $\gamma\mu m^2\ge8320\xi^2$ halves the distance in each block. Neither rate requires smoothness;
+  the convex rate is also stated on hyperbolic space without comparison hypotheses. Exact runs
+  exist for continuous objectives on compact sets in spaces with an exponential map. For the
+  outer loop of boosted Riemacon, given sufficiently accurate ball solves, the centers stay
+  within $2R$ and the objective contracts with factor $1-D/(4R)$ up to an explicit error floor.
+contributors:
+  - name: Sebastian Pokutta
+    orcid: "0000-0001-7365-3000"
+ai_use: >-
+  The formalization and exposition were developed with ChatGPT (OpenAI) under the author's
+  direction, on top of the shared Riemannian optimization and constant-curvature entries.
+acknowledgements: >-
+  This research was conducted in the context of the Agentic AI in Mathematics (EF-LiOpt-3)
+  project at the Berlin Mathematics Research Center MATH$^+$ (EXC-2046/2, project ID 390685689),
+  funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under Germany's
+  Excellence Strategy. This work has been partially supported by OpenAI's Academic Researchers
+  program.
+license: CC-BY-4.0
+pages:
+  - index.md
+exports:
+  - name: Lemmata.RiemannianAcceleration.IsRiemaconProx
+    kind: definition
+    page: index.md
+    label: def-riemannian-acceleration-prox-relative-prox
+  - name: Lemmata.RiemannianAcceleration.IsRiemaconStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-acceleration-prox-step
+  - name: Lemmata.RiemannianAcceleration.radialClip_sq_dist_le
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-acceleration-prox-tangent-projection
+  - name: Lemmata.RiemannianAcceleration.IsRiemaconRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-acceleration-prox-run
+  - name: Lemmata.RiemannianAcceleration.riemacon_weights
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-acceleration-prox-weights
+  - name: Lemmata.RiemannianAcceleration.riemaconPotential
+    kind: definition
+    page: index.md
+    label: def-riemannian-acceleration-prox-potential
+  - name: Lemmata.RiemannianAcceleration.riemacon_prox_model
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-acceleration-prox-affine-model
+  - name: Lemmata.RiemannianAcceleration.riemacon_weighted_error
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-acceleration-prox-weighted-error
+  - name: Lemmata.RiemannianAcceleration.riemacon_transport_energy
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-acceleration-prox-transport
+  - name: Lemmata.RiemannianAcceleration.riemacon_lyapunov
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-acceleration-prox-lyapunov
+  - name: Lemmata.RiemannianAcceleration.riemacon_initial_prox
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-acceleration-prox-warm-start
+  - name: Lemmata.RiemannianAcceleration.riemacon_rate
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-acceleration-prox-rate
+  - name: Lemmata.RiemannianAcceleration.riemacon_exact_run
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-acceleration-prox-exact-run
+  - name: Lemmata.RiemannianAcceleration.IsRiemaconRestartRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-acceleration-prox-restart
+  - name: Lemmata.RiemannianAcceleration.riemacon_restart
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-acceleration-prox-restart
+  - name: Lemmata.RiemannianAcceleration.riemacon_hyperbolic_rate
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-acceleration-prox-hyperbolic
+  - name: Lemmata.RiemannianAcceleration.IsBallOptimizationRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-acceleration-prox-ball-run
+  - name: Lemmata.RiemannianAcceleration.ball_minimizer_pythagorean
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-acceleration-prox-ball-minimizer
+  - name: Lemmata.RiemannianAcceleration.boosted_riemacon
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-acceleration-prox-boosted
+  - name: Lemmata.RiemannianAcceleration.riemaconBallDiameter
+    kind: definition
+    page: index.md
+    label: def-riemannian-acceleration-prox-ball-diameter
+  - name: Lemmata.RiemannianAcceleration.riemacon_ball_diameter
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-acceleration-prox-ball-diameter
+  - name: Lemmata.RiemannianAcceleration.riemacon_regularized_convexity
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-acceleration-prox-regularized-convexity
+  - name: Lemmata.RiemannianAcceleration.riemacon_regularized_accuracy
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-acceleration-prox-regularized-accuracy

@@ -1,5 +1,5 @@
 ---
-title: "Conditional gradient methods: away-step, fully-corrective and pairwise Frank–Wolfe"
+title: "Conditional gradient methods: away-step, fully-corrective and pairwise Frank–Wolfe [formalization]"
 numbering:
   headings: false
 ---

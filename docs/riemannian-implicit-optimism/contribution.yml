@@ -1,0 +1,334 @@
+schema_version: 1
+id: riemannian-implicit-optimism
+lean_namespace: Lemmata.RiemannianOptimism
+subject: math.OC
+cross_lists: [math.DG, cs.LG]
+topics: [riemannian-optimization]
+arxiv: "2501.18381"
+note: >-
+  Formalizes results of @roux2025implicit: for the online method RIOD, Theorem 1 (regret) and
+  Theorem 7 (dynamic regret) with the precision of Algorithm 1; for the min-max method RIODA, Lemma
+  8, Theorem 3 (constrained problems, with the precision of Algorithm 2 in a corrected form), and
+  Proposition 9 and Theorem 5 (problems without constraints). The composite implementation covers
+  Corollaries 2, 4 and 6; the projected-gradient alternative of Corollaries 2 and 4 also has
+  certified relative accuracy and finite stopping budgets. The setting is that of geodesic spaces that satisfy the comparison
+  inequalities with a nonpositive upper curvature bound. Theorem 7 is proved with the additional
+  hypothesis $\mu\eta \le 1$, which its proof uses. Built on the shared entry on Riemannian
+  optimization. Numbers refer to the arXiv version.
+abstract: >-
+  RIOD is an optimistic online method on Hadamard manifolds, with inexact proximal updates for the
+  hint $\tilde\ell_t$ and the loss $\ell_t$. Applying it to both sides of a min-max problem gives
+  RIODA. This entry works in geodesic spaces satisfying comparison inequalities for curvature bounds
+  $\kappa_{\min} \le \kappa_{\max} \le 0$. Theorem 1 bounds the regret for convex losses and convex
+  hints with $L$-Lipschitz gradients on a set of diameter $D$ by $\frac{3D^2}{2\eta} + \eta \sum_t
+  \|\nabla\ell_t(\tilde x_t) - \nabla\tilde\ell_t(\tilde x_t)\|^2$, independent of the curvature.
+  Theorem 7 bounds the dynamic regret for strongly convex losses with $\mu\eta \le 1$. Lemma 8
+  reduces the min-max problem to two online problems. In Theorem 3, for a convex-concave function
+  with $L$-Lipschitz partial gradients and a saddle point $(x^\ast,y^\ast)$, the geodesic averages
+  satisfy $f(\bar x_T,y^\ast)-f(x^\ast,\bar y_T) \le \epsilon$ after $8LR^2/\epsilon$ rounds at
+  $\eta=1/(4L)$; with modulus $\mu>0$ the played points satisfy the bound after $\frac{17L}{\mu}
+  \log \frac{4LR^2}{\epsilon}$ rounds. Here $R$ is the initial distance to the saddle point. The
+  constrained precision of Algorithm 2 is corrected: it has $\epsilon/6$ where $6/\epsilon$ is
+  needed. In Theorem 5, without constraints, the played points stay within $3R$ of the saddle point,
+  and $4LR^2/\epsilon$ rounds suffice for convex-concave functions. Both rates are also stated for
+  hyperbolic spaces. The composite updates (Corollaries 2, 4 and 6) have explicit step counts and
+  adaptive stopping rules that are met after finitely many steps. On bounded feasible regions,
+  projected gradient descent also certifies the relative proximal tests using observed trial
+  displacements, with finite budgets based on the gradient at each proximal center.
+contributors:
+  - name: Sebastian Pokutta
+    orcid: "0000-0001-7365-3000"
+ai_use: >-
+  The formalization and this page were developed with Claude (Anthropic) and ChatGPT (OpenAI)
+  under the author's direction, on top of the shared entry Riemannian optimization: the core.
+  The statements for hyperbolic spaces use the entry Spaces of constant curvature.
+acknowledgements: >-
+  This research was conducted in the context of the Agentic AI in Mathematics
+  (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$
+  (EXC-2046/2, project ID 390685689), funded by the Deutsche Forschungsgemeinschaft
+  (DFG, German Research Foundation) under Germany's Excellence Strategy.
+  This work has been partially supported by OpenAI's Academic Researchers program.
+license: CC-BY-4.0
+pages:
+  - index.md
+exports:
+  - name: Lemmata.RiemannianOptimism.IsRIODStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-step
+  - name: Lemmata.RiemannianOptimism.IsRIODRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-run
+  - name: Lemmata.RiemannianOptimism.IsExactRIODRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-exact-run
+  - name: Lemmata.RiemannianOptimism.riodConstant
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-constant
+  - name: Lemmata.RiemannianOptimism.riodPrecision
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-precision
+  - name: Lemmata.RiemannianOptimism.StronglyConvexConcaveOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-convex-concave
+  - name: Lemmata.RiemannianOptimism.SaddleLipschitzOn
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-saddle-lipschitz
+  - name: Lemmata.RiemannianOptimism.IsRIODAStep
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-rioda-step
+  - name: Lemmata.RiemannianOptimism.IsRIODARun
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-rioda-run
+  - name: Lemmata.RiemannianOptimism.IsExactRIODARun
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-rioda-exact-run
+  - name: Lemmata.RiemannianOptimism.riodaPrecision
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-rioda-precision
+  - name: Lemmata.RiemannianOptimism.riodaPrecisionUnconstrained
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-rioda-precision-unconstrained
+  - name: Lemmata.RiemannianOptimism.prox_optimality_gradient
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-prox-optimality
+  - name: Lemmata.RiemannianOptimism.prox_accuracy
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-prox-accuracy
+  - name: Lemmata.RiemannianOptimism.riod_step_exact
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-step-exact
+  - name: Lemmata.RiemannianOptimism.riod_exact_regret
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-exact-regret
+  - name: Lemmata.RiemannianOptimism.riod_exact_dynamic
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-exact-dynamic
+  - name: Lemmata.RiemannianOptimism.riod_step
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-step
+  - name: Lemmata.RiemannianOptimism.riod_precision
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-precision
+  - name: Lemmata.RiemannianOptimism.riod_dynamic_regret
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-dynamic-regret
+  - name: Lemmata.RiemannianOptimism.riod_regret
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-regret
+  - name: Lemmata.RiemannianOptimism.online_to_minmax
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-reduction
+  - name: Lemmata.RiemannianOptimism.rioda_step
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-rioda-step
+  - name: Lemmata.RiemannianOptimism.rioda_precision
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-rioda-precision
+  - name: Lemmata.RiemannianOptimism.rioda_convex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-convex
+  - name: Lemmata.RiemannianOptimism.rioda_duality_gap
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-duality-gap
+  - name: Lemmata.RiemannianOptimism.rioda_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-strongly-convex
+  - name: Lemmata.RiemannianOptimism.prox_near_minimizer
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-prox-near-minimizer
+  - name: Lemmata.RiemannianOptimism.prox_gradient_interior
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-prox-gradient-interior
+  - name: Lemmata.RiemannianOptimism.rioda_distances
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-implicit-optimism-rioda-distances
+  - name: Lemmata.RiemannianOptimism.rioda_unconstrained_precision
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-rioda-unconstrained-precision
+  - name: Lemmata.RiemannianOptimism.rioda_unconstrained_step
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-rioda-unconstrained-step
+  - name: Lemmata.RiemannianOptimism.rioda_unconstrained_convex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-unconstrained-convex
+  - name: Lemmata.RiemannianOptimism.rioda_unconstrained_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-unconstrained-strongly-convex
+  - name: Lemmata.RiemannianOptimism.rioda_hyperbolic_space
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-implicit-optimism-rioda-hyperbolic-space
+  - name: Lemmata.RiemannianOptimism.rioda_unconstrained_hyperbolic_space
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-implicit-optimism-rioda-unconstrained-hyperbolic-space
+  - name: Lemmata.RiemannianOptimism.rioda_exact_step
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-rioda-exact-step
+  - name: Lemmata.RiemannianOptimism.rioda_exact_convex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-exact-convex
+  - name: Lemmata.RiemannianOptimism.rioda_exact_saddle
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-exact-saddle
+  - name: Lemmata.RiemannianOptimism.IsCompositeProxRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-composite-prox-run
+  - name: Lemmata.RiemannianOptimism.IsCompositeRIODARound
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-composite-round
+  - name: Lemmata.RiemannianOptimism.composite_warm_start
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-implicit-optimism-composite-warm-start
+  - name: Lemmata.RiemannianOptimism.composite_nonexpansive
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-implicit-optimism-composite-nonexpansive
+  - name: Lemmata.RiemannianOptimism.composite_prox_rate
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-implicit-optimism-composite-prox-rate
+  - name: Lemmata.RiemannianOptimism.prox_gradient_criterion
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-prox-gradient-criterion
+  - name: Lemmata.RiemannianOptimism.riod_implement
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-implicit-optimism-riod-implement
+  - name: Lemmata.RiemannianOptimism.rioda_implement
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-implicit-optimism-rioda-implement
+  - name: Lemmata.RiemannianOptimism.rioda_precision_steps
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-rioda-precision-steps
+  - name: Lemmata.RiemannianOptimism.rioda_composite_iterates
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-implicit-optimism-rioda-composite-iterates
+  - name: Lemmata.RiemannianOptimism.riod_composite
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-riod-composite
+  - name: Lemmata.RiemannianOptimism.rioda_composite
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-composite
+  - name: Lemmata.RiemannianOptimism.rioda_unconstrained_composite
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-unconstrained-composite
+  - name: Lemmata.RiemannianOptimism.rioda_composite_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-strongly-convex-composite
+  - name: Lemmata.RiemannianOptimism.rioda_unconstrained_composite_stronglyConvex
+    kind: theorem
+    page: index.md
+    label: thm-riemannian-implicit-optimism-rioda-unconstrained-strongly-convex-composite
+  - name: Lemmata.RiemannianOptimism.riod_composite_stopping
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-riod-composite-stopping
+  - name: Lemmata.RiemannianOptimism.rioda_composite_stopping
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-rioda-composite-stopping
+  - name: Lemmata.RiemannianOptimism.gradient_gap
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-implicit-optimism-gradient-gap
+  - name: Lemmata.RiemannianOptimism.IsProjectedProxRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-projected-prox
+  - name: Lemmata.RiemannianOptimism.projectedProxCoefficient
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-projected-coefficient
+  - name: Lemmata.RiemannianOptimism.IsCertifiedProjectedProxRun
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-projected-certification
+  - name: Lemmata.RiemannianOptimism.projected_prox_relative
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-projected-relative
+  - name: Lemmata.RiemannianOptimism.projected_prox_criterion
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-projected-criterion
+  - name: Lemmata.RiemannianOptimism.ProjectedProxLogBudget
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-projected-budget
+  - name: Lemmata.RiemannianOptimism.projected_prox_log_accuracy
+    kind: theorem
+    page: index.md
+    label: prop-riemannian-implicit-optimism-projected-log-accuracy
+  - name: Lemmata.RiemannianOptimism.projected_prox_budget_exists
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-projected-budget-exists
+  - name: Lemmata.RiemannianOptimism.riod_projected_stopping
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-riod-projected-stopping
+  - name: Lemmata.RiemannianOptimism.riod_projected_step
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-implicit-optimism-riod-projected-step
+  - name: Lemmata.RiemannianOptimism.IsCertifiedProjectedRIODARound
+    kind: definition
+    page: index.md
+    label: def-riemannian-implicit-optimism-rioda-projected-round
+  - name: Lemmata.RiemannianOptimism.rioda_projected_stopping
+    kind: theorem
+    page: index.md
+    label: lem-riemannian-implicit-optimism-rioda-projected-stopping
+  - name: Lemmata.RiemannianOptimism.rioda_projected_step
+    kind: theorem
+    page: index.md
+    label: cor-riemannian-implicit-optimism-rioda-projected-step

@@ -542,6 +542,34 @@ exports:
     kind: theorem
     page: index.md
     label: cor-extended-formulations-core-vertex-count
+  - name: Lemmata.ExtendedFormulations.slack_cover_bound
+    kind: theorem
+    page: index.md
+    label: cor-extended-formulations-core-slack-cover
+  - name: Lemmata.ExtendedFormulations.IsDominatedDecomposition
+    kind: definition
+    page: index.md
+    label: def-extended-formulations-core-dominated-decomposition
+  - name: Lemmata.ExtendedFormulations.selfScaledBound
+    kind: definition
+    page: index.md
+    label: def-extended-formulations-core-self-scaled
+  - name: Lemmata.ExtendedFormulations.selfScaled_spec
+    kind: theorem
+    page: index.md
+    label: prop-extended-formulations-core-self-scaled-spec
+  - name: Lemmata.ExtendedFormulations.selfScaled_le_nonnegRank
+    kind: theorem
+    page: index.md
+    label: thm-extended-formulations-core-self-scaled-le-nonneg-rank
+  - name: Lemmata.ExtendedFormulations.selfScaled_weighted_bound
+    kind: theorem
+    page: index.md
+    label: thm-extended-formulations-core-self-scaled-weighted
+  - name: Lemmata.ExtendedFormulations.selfScaled_slack_bound
+    kind: theorem
+    page: index.md
+    label: cor-extended-formulations-core-self-scaled-slack
   - name: Lemmata.ExtendedFormulations.udisj_entries
     kind: theorem
     page: index.md
