@@ -10,6 +10,12 @@ entry shows its own last change and links to the exact commit.
 
 Newest first. Add an item in the same pull request as the change it describes.
 
+## 2026-12-13
+
+- **New entry:** [A transverse discriminant bound for the C19 lattice Green function](c19-green-slice/index.md)
+  gives a lower bound on the discriminant over the full transverse frequency square,
+  controlling its inverse as the frequencies approach zero.
+
 ## 2026-12-12
 
 - **New entry:** [Nearly logarithmic communication for clique versus stable set](clique-stable-set/index.md)

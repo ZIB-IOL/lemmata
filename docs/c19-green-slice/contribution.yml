@@ -1,0 +1,16 @@
+schema_version: 1
+id: c19-green-slice
+lean_namespace: Lemmata.C19GreenSlice
+subject: math.AP
+pages:
+  - index.md
+exports:
+  - name: Lemmata.C19GreenSlice.c19_slice_discriminant_lower
+    kind: theorem
+    page: index.md
+    label: thm-c19-green-slice
+abstract: >-
+  The normal Fourier recurrence for the weighted cubic 19-point lattice has discriminant at least the maximum transverse frequency magnitude divided by π. The bound holds on the entire closed frequency square and controls the singularity of the Green kernel.
+ai_use: >-
+  Human-directed Lean development and AI-assisted proof and submission preparation.
+license: Apache-2.0
