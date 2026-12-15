@@ -432,6 +432,7 @@ public import Lemmata.ConstantCurvature.Proof.Trig
 public import Lemmata.ConstantCurvature.Statement
 public import Lemmata.DasUnitaryZumkeller.General
 public import Lemmata.DasUnitaryZumkeller.Main
+public import Lemmata.DasUnitaryZumkeller.Outside
 public import Lemmata.DasUnitaryZumkeller.Statement
 public import Lemmata.DistributionalLowerBounds.Main
 public import Lemmata.DistributionalLowerBounds.Proof.ActualCertificate

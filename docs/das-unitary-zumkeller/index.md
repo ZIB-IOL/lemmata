@@ -184,8 +184,7 @@ family above:
 | $26565$ | $55296$ | $16, 17$ |
 | $31395$ | $64512$ | $16$ |
 
-The seven odd parts are the smallest odd numbers $m$ with $\sigma^*(m) \ge 2m$. Whether every
-counterexample has the form of the theorem is not settled by this.
+The seven odd parts are the smallest odd numbers $m$ with $\sigma^*(m) \ge 2m$. The later example below is outside this family.
 
 The [search script](search.jl) is written in Julia. It writes $n = 2^k m$ with $m$ odd and
 decides each subset sum problem by a depth first search over the proper unitary divisors;
@@ -201,6 +200,44 @@ its argument shows more: the obstruction in general with the family of counterex
 with a computer search, that $492011520$ is the smallest counterexample. These are immediate
 consequences of the argument of the entry and were added for completeness.
 :::
+
+## A counterexample outside the sufficient condition
+
+```{prf:theorem} The sufficient condition is not necessary
+:label: thm-das-unitary-zumkeller-outside-sum-bound
+:nonumber:
+
+Let $m=15015\cdot133157$ and $n=2^{32}m=8587152977905582080$.
+Then $2^{32}\lt\sigma^*(m)$, and $n$ is a unitary Zumkeller number
+but not a unitary half-Zumkeller number.
+```
+
+Put $a=133157$ and $q=2^{32}$. The prime $a$ does not divide $15015$.
+For $W=\{15015,1001,77,35\}$, each of the four disjoint blocks of
+unitary divisors has half its sum in the corresponding copy of $W$:
+$$
+W,\qquad aW,\qquad qW,\qquad qaW.
+$$
+Their union therefore witnesses that $U(n)$ is balanced.
+
+Put $S=\sigma^*(m)=4295144448$ and $r=(S-q)/2=88576$.
+Half the sum of the proper unitary divisors is
+$$
+H=\frac{S+q(S-m)}{2}.
+$$
+Since $S-m$ is odd, $H\equiv r\pmod q$. Any half-sum of the proper
+divisors would therefore use odd terms of total $r$ or $r+q$,
+the only values in $[0,S]$ with that residue. Taking complements
+within $U(m)$ exchanges these totals. Yet no subset of $U(m)$
+sums to $r$: without a term from $aU(15015)$ its sum is at most
+$32256$, and with such a term its sum is at least $133157$.
+This rules out a balanced split of the proper unitary divisors.
+
+```{literalinclude} ../../lean/Lemmata/DasUnitaryZumkeller/Outside.lean
+:language: lean
+:start-after: -- DOCS_BEGIN_OUTSIDE
+:end-before: -- DOCS_END_OUTSIDE
+```
 
 ```{literalinclude} ../../lean/Lemmata/DasUnitaryZumkeller/Main.lean
 :language: lean

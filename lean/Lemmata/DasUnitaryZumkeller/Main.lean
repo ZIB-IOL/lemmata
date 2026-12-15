@@ -2,6 +2,7 @@ module
 
 public import Lemmata.DasUnitaryZumkeller.Statement
 public import Lemmata.DasUnitaryZumkeller.General
+public import Lemmata.DasUnitaryZumkeller.Outside
 public import Mathlib.Tactic
 
 @[expose] public section

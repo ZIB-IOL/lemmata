@@ -10,6 +10,11 @@ entry shows its own last change and links to the exact commit.
 
 Newest first. Add an item in the same pull request as the change it describes.
 
+## 2026-12-15
+
+- A [unitary Zumkeller counterexample](das-unitary-zumkeller/index.md#thm-das-unitary-zumkeller-outside-sum-bound)
+  shows that the sufficient condition on the power of two is not necessary.
+
 ## 2026-12-14
 
 - Lean now proves the [first harmonic estimate](grothendieck-lower-bounds/dyadic-rotations.md#lem-grothendieck-lower-bounds-dyadic-first-moment)
