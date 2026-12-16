@@ -2,6 +2,7 @@ module
 
 public import Lemmata.DasUnitaryZumkeller.Statement
 public import Lemmata.DasUnitaryZumkeller.General
+public import Lemmata.DasUnitaryZumkeller.Outside
 public import Mathlib.Tactic
 
 @[expose] public section
@@ -26,10 +27,14 @@ private theorem small_divisors : Nat.divisors 15015 = small := by
   simp only [Nat.divisors_mul, p3.divisors, p5.divisors, p7.divisors, p11.divisors, p13.divisors]
   decide +kernel
 
-private theorem unitary_n : unitary n = allU := by
-  change ((Nat.divisors (2^15*15015)).filter (fun d => Nat.Coprime d (n/d))) = allU
-  rw [Nat.divisors_mul, Nat.divisors_prime_pow (by decide : Nat.Prime 2), small_divisors]
+private theorem unitary_m : unitary 15015 = small := by
+  change (Nat.divisors 15015).filter (fun d => Nat.Coprime d (15015 / d)) = small
+  rw [small_divisors]
   decide +kernel
+
+private theorem unitary_n : unitary n = allU := by
+  change unitary (2^15*15015) = allU
+  rw [unitary_two_pow_mul_aux (by decide : Odd 15015) 15, unitary_m] <;> rfl
 
 private theorem before_erase : Balanced (unitary n) := by
   rw [unitary_n]
@@ -56,11 +61,6 @@ private theorem after_erase : ¬ Balanced ((unitary n).erase n) := by
   omega
 
 /-! ### The odd part `15015` and the powers of two -/
-
-private theorem unitary_m : unitary 15015 = small := by
-  change (Nat.divisors 15015).filter (fun d => Nat.Coprime d (15015 / d)) = small
-  rw [small_divisors]
-  decide +kernel
 
 private theorem balanced_m : Balanced (unitary 15015) := by
   rw [unitary_m]

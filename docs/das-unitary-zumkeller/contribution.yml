@@ -24,6 +24,8 @@ ai_use: >-
   The general statements, the statements on the powers of two and the search for the
   smallest counterexample were added by the maintainers when the entry was merged, with
   Claude (Anthropic).
+  A follow-up counterexample outside the sufficient condition was developed and
+  formalized with OpenAI ChatGPT.
 pages:
   - index.md
 exports:
@@ -71,3 +73,7 @@ exports:
     kind: theorem
     page: index.md
     label: prop-das-unitary-zumkeller-smaller-powers
+  - name: Lemmata.DasUnitaryZumkeller.counterexample_outside_sum_bound
+    kind: theorem
+    page: index.md
+    label: thm-das-unitary-zumkeller-outside-sum-bound
