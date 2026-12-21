@@ -272,6 +272,10 @@ public import Lemmata.Centroid.Proof.Tensor.Support
 public import Lemmata.Centroid.Proof.Tensor.SupportBound
 public import Lemmata.Centroid.Proof.Tensor.SupportProjection
 public import Lemmata.Centroid.Proof.Tensor.SupportTensor
+public import Lemmata.CliqueDensity.ConvexBound
+public import Lemmata.CliqueDensity.Main
+public import Lemmata.CliqueDensity.Perturbation
+public import Lemmata.CliqueDensity.Statement
 public import Lemmata.CocubicCovering.Certificate.CoreCertificate
 public import Lemmata.CocubicCovering.Certificate.CoreCertificateSound
 public import Lemmata.CocubicCovering.Certificate.PureDual

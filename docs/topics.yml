@@ -55,3 +55,6 @@
 - id: unit-distance-graphs
   title: Unit-distance graphs
   description: Chromatic numbers of graphs whose edges join points at Euclidean distance one.
+- id: extremal-graph-theory
+  title: Extremal graph theory
+  description: Sharp bounds on graph parameters under constraints on edges or subgraphs.

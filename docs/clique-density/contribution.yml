@@ -1,0 +1,39 @@
+schema_version: 1
+id: clique-density
+lean_namespace: Lemmata.CliqueDensity
+subject: math.CO
+topics: [extremal-graph-theory]
+note: >-
+  A short, self-contained proof of the clique density theorem of @reiher2016clique.
+contributors:
+  - name: Christoph Spiegel
+    orcid: "0000-0002-6545-202X"
+abstract: >-
+  We give a short, self-contained proof of Reiher’s clique density theorem. Allowing the total vertex weight to vary leaves a single affine constraint when perturbing two weights at a time, so a unified Motzkin–Straus-type perturbation principle forces any norm-maximal minimizer of a concave function of the clique counts under an affine constraint to be supported on a uniformly weighted clique. Applied in the interior this reduces Reiher’s bound to the Turán densities, and applied on the simplex it yields the classical convex lower bound needed at the boundary.
+ai_use: >-
+  The proof was found with Astra 6.3 while working on a related problem with Grigoriy Blekherman, Daniel Brosch, Bernard Lidický, Dhruv Mubayi, Florian Pfender, and Annie Raymond, and was heavily revised and rewritten by Christoph Spiegel. An initial Lean formalization was drafted with OpenAI Codex and refactored with Gemini under Christoph Spiegel’s direction to match the revised proof.
+acknowledgements: >-
+  The rescaling and perturbation ideas grew out of joint work with Grigoriy Blekherman, Daniel Brosch, Bernard Lidický, Dhruv Mubayi, Florian Pfender, and Annie Raymond.
+pages:
+  - index.md
+exports:
+  - name: Lemmata.CliqueDensity.reiher_clique_density
+    kind: theorem
+    page: index.md
+    label: thm-clique-density
+  - name: Lemmata.CliqueDensity.countCliques
+    kind: definition
+    page: index.md
+    label: def-clique-density-counts
+  - name: Lemmata.CliqueDensity.weighted_clique_density
+    kind: theorem
+    page: index.md
+    label: prop-clique-density-weighted
+  - name: Lemmata.CliqueDensity.support_uniform_clique
+    kind: theorem
+    page: index.md
+    label: lem-clique-density-support
+  - name: Lemmata.CliqueDensity.convex_clique_bound
+    kind: theorem
+    page: index.md
+    label: lem-clique-density-convex

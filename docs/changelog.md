@@ -10,6 +10,10 @@ entry shows its own last change and links to the exact commit.
 
 Newest first. Add an item in the same pull request as the change it describes.
 
+## 2026-12-21
+
+- **New entry:** [A short proof of Reiher’s clique density theorem](clique-density/index.md) gives a self-contained proof of Reiher’s lower bound on the number of $r$-cliques at a given edge density. Allowing the total vertex weight to vary leaves a single affine constraint, so a unified Motzkin–Straus-type perturbation principle handles both the interior reduction to Turán densities and the classical convex bound at the boundary.
+
 ## 2026-12-18
 
 - [Nearly logarithmic communication for clique versus stable set](clique-stable-set/index.md)
