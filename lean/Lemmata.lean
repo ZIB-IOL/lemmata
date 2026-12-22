@@ -606,6 +606,7 @@ public import Lemmata.BoundedIndependence.Stable.Knapsack
 public import Lemmata.BoundedIndependence.Stable.Lower
 public import Lemmata.BoundedIndependence.Stable.Subdivision
 public import Lemmata.BoundedIndependence.Stable.Tanner
+public import Lemmata.C19GreenSlice.Main
 public import Lemmata.C19IsotropicSymbol.Main
 public import Lemmata.C19IsotropicSymbol.Statement
 public import Lemmata.CGBasics.Approx

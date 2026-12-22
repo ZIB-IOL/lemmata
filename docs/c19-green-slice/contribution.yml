@@ -1,0 +1,19 @@
+schema_version: 1
+id: c19-green-slice
+lean_namespace: Lemmata.C19GreenSlice
+subject: math.AP
+pages:
+  - index.md
+exports:
+  - name: Lemmata.C19GreenSlice.c19_slice_discriminant_lower
+    kind: theorem
+    page: index.md
+    label: thm-c19-green-slice
+abstract: >-
+  A standalone Lean formalization of the previously published C19 transverse
+  discriminant estimate. The bound holds over the closed frequency square
+  and controls the inverse discriminant near zero frequency; it is not a
+  new construction of the Green function.
+ai_use: >-
+  Human-directed Lean development and AI-assisted proof and submission preparation.
+license: Apache-2.0

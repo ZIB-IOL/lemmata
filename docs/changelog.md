@@ -265,6 +265,10 @@ Newest first. Add an item in the same pull request as the change it describes.
   cites arXiv:2612.18537 and uses the title printed in the preprint. The permanent identifier,
   result numbering and Lean formalization are unchanged.
 
+## 2026-12-13
+
+- **New entry:** [A transverse discriminant bound for the C19 lattice Green function](c19-green-slice/index.md) formalizes a previously published estimate controlling the inverse discriminant near zero transverse frequency.
+
 ## 2026-12-12
 
 - **New entry:** [Exact tensor rank of two cross products with a common vector](batched-cross-product-rank/index.md)
