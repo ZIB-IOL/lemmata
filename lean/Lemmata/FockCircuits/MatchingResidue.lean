@@ -1,7 +1,7 @@
 module
 
 public import Lemmata.FockCircuits.ExteriorMatching
-public import Mathlib.LinearAlgebra.ExteriorAlgebra.BaseChange
+public import Lemmata.FockCircuits.ExteriorAlgebraBaseChange
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.Algebra.Polynomial.Coeff
 
