@@ -46,4 +46,13 @@ omit [∀ x, NormedAddCommGroup (T x)] [∀ x, InnerProductSpace ℝ (T x)] [Geo
 noncomputable def moreauEnvelope (X : Set M) (f : M → ℝ) (η : ℝ) (x : M) : ℝ :=
   ⨅ z : X, (f z + dist (z : M) x ^ 2 / (2 * η))
 
+omit [∀ x, NormedAddCommGroup (T x)] [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] in
+/-- **The Karcher function** of `n` points `yᵢ`: `(1 / (2n)) Σᵢ d(x, yᵢ)²`. Its minimizer is the
+Karcher mean. -/
+noncomputable def karcher {n : ℕ} (y : Fin n → M) (x : M) : ℝ :=
+  (∑ i, dist x (y i) ^ 2) / (2 * n)
+
+/-- **The function of the example to Proposition 31**: `h(x, y) = -y + 2 min(|x|, y)`. -/
+def danskinExample (x y : ℝ) : ℝ := -y + 2 * min |x| y
+
 end Lemmata.RiemannianGD

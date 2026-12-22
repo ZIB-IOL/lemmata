@@ -18,9 +18,11 @@ method: Proposition 6 (the exact method never moves away from a minimizer) and T
 inexact method), both for minimization and for saddle point problems on a product of two
 spaces, and Theorem 7 also for variational inequalities. For the implementation of the inexact
 method: Proposition 5 (the composite method), Lemma 14 and the first half of Proposition 8.
-For the Moreau envelope: Theorem 11 (smoothness) and, for nonpositive curvature, Lemma 10 and
-Proposition 18 (its gradient). The $O$-notation of the paper is replaced by explicit bounds. The
-entry builds on
+For the Moreau envelope: Theorem 11 (smoothness), Lemma 10 (its gradient) in corrected form
+for every curvature together with a corrected Proposition 31, and Proposition 18 for
+nonpositive curvature. Also the reduction of Remark 13, Proposition 30 on the Karcher
+mean and the spherical example of Remark 16. The $O$-notation of the paper is replaced by
+explicit bounds. The entry builds on
 [Riemannian optimization: the core](../riemannian-optimization-core/index.md). The manifolds of
 the paper are replaced by geodesic spaces that satisfy the cosine inequalities; that the
 manifolds of the paper satisfy them is a theorem of Riemannian geometry, which the core states
@@ -154,6 +156,38 @@ bound with $\delta_{5R/2}$. The criterion of Algorithm 1, which the lemma claims
 $\delta_{5R}$, and $\delta_{5R} \lt \delta_{3R}$ if $\kappa_{\max} \gt 0$. With $\delta_{5R}$ in
 the definition of $C_t$ the proof gives the criterion. Here the lemma has an arbitrary constant
 in this place ([](#lem-riemannian-gd-proximal-point-prox-criterion)).
+
+**Proposition 30.** The proof assumes that the minimizer $x^\ast$ of the Karcher function lies
+outside $\mathcal{X}$, shows $F(\bar x^\ast) \le F(x^\ast)$ for its projection $\bar x^\ast$, and
+calls this a contradiction. It is one only if the minimizer is unique, which the section on
+the experiments takes from the strong convexity of $F$. The checked proof compares with the
+midpoint of $x^\ast$ and $\bar x^\ast$ ([](#prop-riemannian-gd-proximal-point-karcher)).
+
+**Remark 16.** The point at distance more than $r$ from the segment is the midpoint of the
+geodesic from $\hat x$ to $\hat y$; the remark writes $z = \operatorname{Exp}_x(\tfrac12
+\operatorname{Exp}_x^{-1}(y))$, the midpoint of the segment itself, whose distance to the
+segment is $0$ ([](#prop-riemannian-gd-proximal-point-sphere-arc)).
+
+**Lemma 10.** The lemma is stated for every uniquely geodesic manifold. Its proof takes the
+uniqueness of the proximal point from the strong convexity of $y \mapsto d(\hat x, y)^2/(2\eta)$.
+In positive curvature this function is strongly convex only near $\hat x$, and the lemma fails.
+In a cap of the unit sphere of radius less than $\pi/2$, a point on the far side of a short arc
+has both endpoints of the arc as proximal points for $f = 0$. There the Moreau envelope, half
+the squared distance to the arc, has no gradient
+([](#prop-riemannian-gd-proximal-point-moreau-gradient-fails)). With a unique proximal point
+and a continuous logarithm the formula holds in every curvature
+([](#lem-riemannian-gd-proximal-point-moreau-gradient-curved)).
+
+**Proposition 31.** The generalized Danskin theorem that the paper adapts
+(Bertsekas, Proposition 4.5.1) assumes that the functions $f(\cdot, y)$ are convex. The
+proposition drops this hypothesis, with the remark that the theorem does not need it, and is
+then false in both parts. For $f(x, y) = -y + 2 \min(|x|, y)$ on $\mathbb{R} \times [0, 1]$,
+which is continuous, $y = 0$ is the unique maximizer at $x = 0$ and $f(\cdot, 0) = 0$. But
+$\max_y f(t, y) = t$ for $t \in [0, 1]$. So the directional derivative in the direction $1$ is
+$1$, not the printed $0$, and the maximum is not differentiable at $0$
+([](#prop-riemannian-gd-proximal-point-danskin-printed)). The version proved here assumes
+first-order expansions that are uniform in $y$, with derivatives continuous at the maximizer
+([](#prop-riemannian-gd-proximal-point-danskin)). This holds for the proximal problem.
 :::
 
 The rate of a first-order method is stated in terms of constants of the function: its
@@ -1186,7 +1220,9 @@ gradient gives smoothness ([core](../riemannian-optimization-core/index.md)). Th
 steps, hence of gradients of $f$ per step of the proximal point method, depends on the
 curvature and on the tolerance only. For $\kappa_{\max} \le 0$ it is $4 \ln(2/C)$. For a ball
 $X$ of radius $2R$ around $z$ that is geodesically convex, $D = 2R$; the paper states
-$\tilde O(1/\delta_{4R})$ gradient evaluations.
+$\tilde O(1/\delta_{4R})$ gradient evaluations. The second half of the proposition, with
+projected gradient descent in nonpositive curvature, is
+[](#prop-riemannian-min-max-acceleration-prgd-implements).
 
 ## The Moreau envelope
 
@@ -1307,6 +1343,249 @@ $\zeta_D$, which is less than $2$ only for small $D$. So the theorem on gradient
 this entry applies to the envelope only then, and the results on the proximal point method are
 proved directly above.
 
+## The gradient of the Moreau envelope in every curvature
+
+Lemma 10 of the paper gives the gradient $-\tfrac1\eta \log_x \operatorname{prox}(x)$ of the
+Moreau envelope on every uniquely geodesic manifold, and derives it from a version of
+Danskin's theorem (Proposition 31). Neither statement holds as printed; see the errata. Here a
+function $h$ has the *first-order expansion* at $x$ with the vector $v \in T_x$ if
+$(h(y) - h(x) - \langle v, \log_x y\rangle)/d(x, y) \to 0$ as $y \to x$, for all points $y$ of
+the space. With an exponential map this says that $v$ is the gradient of $h \circ \exp_x$ at
+$0$ ([](#lem-riemannian-min-max-acceleration-pullback)).
+
+```{prf:proposition} Danskin's theorem
+:label: prop-riemannian-gd-proximal-point-danskin
+:nonumber:
+
+Let $Y$ be a compact subset of a topological space, $h(x', y)$ a family of functions of $x'$
+indexed by $y \in Y$, and $\varphi(x') = \max_{y \in Y} h(x', y)$, attained for $x'$ near $x$. Let $y^\ast$
+be the unique maximizer of $h(x, \cdot)$, and let $h(x, \cdot)$ be upper semicontinuous on $Y$.
+Let there be vectors $G(y) \in T_x$, bounded on $Y$ and continuous at $y^\ast$, such that for
+every $\varepsilon \gt 0$ and all $x'$ near $x$ and all $y \in Y$:
+$|h(x', y) - h(x, y) - \langle G(y), \log_x x'\rangle| \le \varepsilon\, d(x, x')$. Then $\varphi$
+has the first-order expansion at $x$ with the vector $G(y^\ast)$.
+```
+
+For $x'$ near $x$ every maximizer at $x'$ lies near $y^\ast$. Otherwise its value at $x$ would
+stay below the maximum by a fixed gap, by compactness and uniqueness, while the members of the
+family change by less than the gap. With a maximizer $y'$ at $x'$, the difference
+$\varphi(x') - \varphi(x)$ lies between $h(x', y^\ast) - h(x, y^\ast)$ and
+$h(x', y') - h(x, y')$, and the expansions with $G(y')$ close to $G(y^\ast)$ finish the proof.
+Convexity is not needed. The uniformity and the continuity of $G$ are, as the next example
+shows.
+
+```{prf:definition} The example to Proposition 31
+:label: def-riemannian-gd-proximal-point-danskin-example
+:nonumber:
+
+$h(x, y) = -y + 2 \min(|x|, y)$ for real $x$ and $y$.
+```
+
+```{prf:proposition} Proposition 31 as printed fails
+:label: prop-riemannian-gd-proximal-point-danskin-printed
+:nonumber:
+
+The function $h$ is continuous, $y = 0$ is the unique maximizer of $h(0, \cdot)$ on $[0, 1]$, and
+$h(\cdot, 0) = 0$. For $t \in [0, 1]$ the maximum of $h(t, \cdot)$ on $[0, 1]$ is $t$, attained
+at $y = t$.
+```
+
+So $\max_y h(t, y) = t$ for $t \in [0, 1]$, whereas the printed proposition gives the
+directional derivative $0$ in the direction $1$ and the gradient $0$ at $x = 0$. Here
+$h(\cdot, y)$ is not convex for $y \gt 0$, and the family has no uniform first-order expansion
+at $0$: for $y \gt 0$ the function $h(\cdot, y)$ has a corner there.
+
+For the proximal problem the family is $h(x', y) = -f(y) - d(y, x')^2/(2\eta)$ with $y \in X$.
+The two cosine inequalities at $x$ expand $d(y, x')^2$ uniformly in $y$, with the vectors
+$G(y) = \tfrac1\eta \log_x y$. Upper semicontinuity comes from the lower semicontinuity of
+$f$, and the continuity of $G$ at the proximal point is the continuity of the logarithm.
+
+```{prf:lemma} Lemma 10 in every curvature
+:label: lem-riemannian-gd-proximal-point-moreau-gradient-curved
+:nonumber:
+
+Let $M$ satisfy the upper cosine inequality for $\kappa_{\min}$ and the lower one for
+$\kappa_{\max}$. Let $X$ be compact, $f$ lower semicontinuous on $X$, $\eta \gt 0$, and let $p$
+be the unique proximal point of $x$. Let $d(a, x) \le D$ for $a \in X$, $r \gt 0$ with
+$(D + r)\sqrt{\kappa_{\max}} \lt \pi$ if $\kappa_{\max} \gt 0$, and let $\log_x$ be continuous at
+$p$ on $X$. Then the Moreau envelope has the first-order expansion at $x$ with the vector
+$-\tfrac1\eta \log_x p$.
+```
+
+Neither convexity of $f$ nor of $X$ is used. Uniqueness follows from strong convexity of the
+proximal problem.
+
+```{prf:proposition} Unique proximal points
+:label: prop-riemannian-gd-proximal-point-prox-unique
+:nonumber:
+
+Let $X$ be geodesically convex and $f$ $(-\rho)$-strongly convex along geodesics in $X$. Let
+$D$ bound the distances from $x$ to the points of geodesics of $X$, with
+$D\sqrt{\kappa_{\max}} \lt \pi$ if $\kappa_{\max} \gt 0$, and let $\eta^{-1} \delta_D \gt \rho$.
+Then $x$ has at most one proximal point.
+```
+
+Without uniqueness the lemma fails, and in positive curvature uniqueness can fail for convex
+$f$.
+
+```{prf:proposition} Lemma 10 fails without a unique proximal point
+:label: prop-riemannian-gd-proximal-point-moreau-gradient-fails
+:nonumber:
+
+In a real inner product space with three orthonormal vectors there are a cap of the unit sphere
+of radius less than $\pi/2$, a compact geodesically convex set $X$ in it and a point $y$ with two
+different proximal points for $f = 0$ and $\eta = 1$. The Moreau envelope has no first-order
+expansion at $y$.
+```
+
+With orthonormal $e_1, e_2, e_3$, the cap has the center $\cos(\pi/3) e_1 + \sin(\pi/3) e_3$ and
+the radius $\pi/2 - 1/4$. The set $X$ is the arc $\{\cos\theta\, e_1 + \sin\theta\, e_2 :
+|\theta| \le \pi/4\}$, and $y = \cos(2\pi/3) e_1 + \sin(2\pi/3) e_3$. Its inner product with
+$\cos\theta\, e_1 + \sin\theta\, e_2$ is $-\tfrac12 \cos\theta$, so the endpoints $a$ and $b$ of
+the arc are the nearest points. The envelope $M = \tfrac12 d(\cdot, X)^2$ lies below
+$\tfrac12 d(\cdot, a)^2$ and touches it at $y$. So a first-order vector of $M$ at $y$ would have
+to be $-\log_y a$, since $y$ is an interior point of the cap. For the same reason it would have
+to be $-\log_y b$, and $\log_y a \ne \log_y b$.
+
+On caps the logarithm is continuous, so the lemma applies whenever the proximal point is
+unique.
+
+```{prf:proposition} Lemma 10 on caps
+:label: prop-riemannian-gd-proximal-point-moreau-gradient-cap
+:nonumber:
+
+In a cap of the unit sphere of radius less than $\pi/2$, let $X$ be compact, $f$ lower
+semicontinuous on $X$ and $\eta \gt 0$. If $x$ has a unique proximal point $p$, the Moreau
+envelope has the first-order expansion at $x$ with the vector $-\tfrac1\eta \log_x p$.
+```
+
+## Existence on compact sets
+
+The methods above take proximal points, projections and composite steps as given points with
+their defining properties. On a compact set these points exist. For proximal points and
+projections, lower semicontinuity of the objective suffices.
+
+```{prf:proposition} Proximal points on compact sets
+:label: prop-riemannian-gd-proximal-point-proximal-exists
+:nonumber:
+
+Let $X$ be compact and nonempty and let $h$ be lower semicontinuous on $X$. For every $\eta$
+and every point $z$, the function $h$ has a proximal point of $z$ on $X$.
+```
+
+```{prf:proposition} Projections on compact sets
+:label: prop-riemannian-gd-proximal-point-projection-exists
+:nonumber:
+
+Every point has a metric projection onto a compact nonempty set.
+```
+
+The objective of a composite step also contains the linear term
+$\langle g(x), \log_x y\rangle$. In nonpositive curvature the logarithm $\log_x$ is
+$1$-Lipschitz ([](#prop-riemannian-optimization-core-logmap-nonexpansive)), so this term is
+continuous in $y$.
+
+```{prf:proposition} Composite steps on compact sets
+:label: prop-riemannian-gd-proximal-point-composite-exists
+:nonumber:
+
+Let the lower cosine inequality hold for some $\kappa \le 0$, let $X$ be compact and nonempty
+and let $h$ be lower semicontinuous on $X$. For every point $x$, every field $g$ and every $L$
+there is a step of the composite method from $x$.
+```
+
+## Examples and reductions
+
+**The reduction of Remark 13.** If a bound $R \ge d(x_0, x^\ast)$ is known, a convex problem
+becomes strongly convex by adding $\tfrac{\varepsilon}{2R^2} d(\cdot, x_0)^2$.
+
+```{prf:proposition} Approximate minimizers of the regularized function
+:label: prop-riemannian-gd-proximal-point-regularized-reduction
+:nonumber:
+
+Let $R \gt 0$, $\varepsilon \ge 0$ and $F = f + \tfrac{\varepsilon}{2R^2} d(\cdot, x_0)^2$. If
+$F(\hat x) \le F(z) + \varepsilon/2$ for all $z$, then $f(\hat x) \le f(x) + \varepsilon$ for
+every point $x$ with $d(x, x_0) \le R$.
+```
+
+```{prf:proposition} The minimizer of the regularized function
+:label: prop-riemannian-gd-proximal-point-regularized-distance
+:nonumber:
+
+Let $R, \varepsilon \gt 0$. A minimizer of $F = f + \tfrac{\varepsilon}{2R^2} d(\cdot, x_0)^2$
+is at most as far from $x_0$ as every minimizer of $f$.
+```
+
+```{prf:proposition} The constants of the regularized function
+:label: prop-riemannian-gd-proximal-point-regularized-constants
+:nonumber:
+
+Let $M$ satisfy the upper cosine inequality for $\kappa_{\min}$ and the lower one for
+$\kappa_{\max}$, and let $X$ lie in the ball of radius $D$ around $x_0$, with its geodesics
+within distance $D$ of $x_0$ ($D \sqrt{\kappa_{\max}} \lt \pi$ if $\kappa_{\max} \gt 0$). If $f$
+is $L$-smooth and $\mu$-strongly convex on $X$, then
+$f + \tfrac{\varepsilon}{R^2} \cdot \tfrac12 d(\cdot, x_0)^2$ is
+$(L + \zeta_D \varepsilon / R^2)$-smooth and $(\mu + \delta_D \varepsilon/R^2)$-strongly convex
+on $X$, with the gradient $g - \tfrac{\varepsilon}{R^2} \log_x x_0$.
+```
+
+The first proposition holds for every comparison point within distance $R$, not only for a
+minimizer. With the second, the minimizer of $F$ lies within $R$ of $x_0$, and the third gives
+the condition number on a ball around it, as in the remark.
+
+**The Karcher mean.** For points $y_1, \dots, y_n$ the Karcher mean minimizes the function of
+the experiments.
+
+```{prf:definition} The Karcher function
+:label: def-riemannian-gd-proximal-point-karcher
+:nonumber:
+
+The *Karcher function* of $y_1, \dots, y_n$ is
+$F(x) = \tfrac{1}{2n} \sum_{i=1}^n d(x, y_i)^2$.
+```
+
+```{prf:proposition} The Karcher mean lies in the convex hull
+:label: prop-riemannian-gd-proximal-point-karcher
+:nonumber:
+
+Let $M$ satisfy the cosine inequalities for $\kappa_{\min}$ and for some $\kappa_{\max} \le 0$,
+let $X$ be geodesically convex and $y_1, \dots, y_n \in X$, $n \ge 1$. A minimizer of the
+Karcher function that has a metric projection onto $X$ lies in $X$.
+```
+
+This is Proposition 30. The projection $p$ of the minimizer $x^\ast$ is not farther from any
+$y_i$, so $F(p) \le F(x^\ast)$. Since $\tfrac12 d(\cdot, y_i)^2$ is $1$-strongly convex along
+geodesics in nonpositive curvature, the midpoint $m$ of $x^\ast$ and $p$ has
+$F(m) \le F(x^\ast) - \tfrac18 d(x^\ast, p)^2$, and the minimality of $x^\ast$ forces $p = x^\ast$.
+
+**Remark 16: the sphere.** In nonpositive curvature the proximal map of a convex function and
+the projection onto a geodesically convex set are nonexpansive
+([](#prop-riemannian-optimization-core-prox-nonexpansive-points),
+[](#prop-riemannian-optimization-core-projection-nonexpansive)). On the sphere they are not,
+already for a geodesic segment.
+
+```{prf:proposition} The projection onto an arc of the sphere
+:label: prop-riemannian-gd-proximal-point-sphere-arc
+:nonumber:
+
+In a real inner product space with three orthonormal vectors there are a cap of the sphere of
+radius less than $\pi/2$, a geodesically convex arc $X$ of a great circle in it and two points
+$\hat x$, $\hat y$ of the cap whose metric projections $x$, $y$ onto $X$ satisfy
+$d(\hat x, \hat y) \lt d(x, y)$. The Moreau envelope of the indicator of $X$ is not
+geodesically convex on the cap.
+```
+
+The construction follows the remark of the paper. With orthonormal $e_1, e_2, e_3$ the arc is
+$\{\cos\theta\, e_1 + \sin\theta\, e_2 : |\theta| \le a\}$ with endpoints $x$, $y$, and
+$\hat x$, $\hat y$ are the points at distance $r$ from $x$, $y$ in the direction $e_3$, in the cap
+of radius $a + r \lt \pi/2$ around $e_1$ (the proof takes $a = r = \pi/8$). Their inner product
+is $\cos^2 r \cos 2a + \sin^2 r \gt \cos 2a$, so they are closer than $x$ and $y$. The
+midpoint of $\hat x$ and $\hat y$ has inner product at most
+$\cos r \cos a / \cos(d(\hat x, \hat y)/2) \lt \cos r$ with every point of the arc, so its
+distance to the arc exceeds $r$, while the distances of $\hat x$ and $\hat y$ are $r$. The Moreau
+envelope of the indicator is half the squared distance to the arc, and it is larger at the
+midpoint than at the two ends.
+
 :::{admonition} Stronger than the paper
 :class: tip
 
@@ -1409,8 +1688,10 @@ proved directly above.
 - *The Moreau envelope.* The envelope is an infimum over $X$, and the statements assume
   proximal points at the points involved. The paper proves Lemma 10, the formula for the
   gradient, on uniquely geodesic manifolds from a Riemannian version of Danskin's theorem (its
-  Proposition 31), which is not formalized. Here the lemma is proved for
-  $\kappa_{\max} \le 0$ only, as a two-sided bound with an explicit constant. In Proposition 18
+  Proposition 31). For $\kappa_{\max} \le 0$ the lemma is proved here as a two-sided bound with
+  an explicit constant. In every curvature it is proved as a first-order expansion, from a
+  corrected Danskin theorem, for a unique proximal point and a continuous logarithm; the
+  gradient is not defined through charts. In Proposition 18
   the paper writes the constant as $\zeta$ without a distance; here it is $\zeta_D$ for
   $D \ge d(x, q), d(y, q)$.
 - *Additions.* The proposition on monotone distances
@@ -1430,23 +1711,28 @@ Theorem 4, and Remark 12 through the descent of a gradient step); on the composi
 (Proposition 5); on the proximal point method (Proposition 6, Theorem 7), for minimization and
 for saddle point problems, with Theorem 7 also in the form for variational inequalities; on
 the implementation of the inexact method by the composite method (Lemma 14 and the first half
-of Proposition 8); and on the Moreau envelope (Theorem 11, and for nonpositive curvature
-Lemma 10 and Proposition 18). Of the auxiliary results of the paper, Proposition 20, Lemmas 17,
+of Proposition 8); and on the Moreau envelope (Theorem 11, Proposition 18 for nonpositive
+curvature, and Lemma 10 with Proposition 31 in corrected form for every curvature, with
+counterexamples to the printed versions). Of the auxiliary results of the paper, Proposition 20, Lemmas 17,
 24, 25, 27 and 29, Corollaries 26 and 28 and Definition 15 are in the
 [core](../riemannian-optimization-core/index.md), in the forms stated there; Lemma 21,
 Remark 22 and Lemma 23 are the comparison inequalities that the core takes as hypotheses. For
 hyperbolic spaces these are proved in
 [Spaces of constant curvature](../constant-curvature-spaces/index.md), and Theorem 1 with
 Proposition 2 is also stated for hyperbolic space itself
-([](#cor-riemannian-gd-proximal-point-hyperbolic-space)).
+([](#cor-riemannian-gd-proximal-point-hyperbolic-space)). The reduction of Remark 13,
+Proposition 30 on the Karcher mean, and the example of Remark 16 on the sphere of
+[Spaces of constant curvature](../constant-curvature-spaces/index.md) are covered as well, and
+so is the existence of proximal points, projections and composite steps on compact sets.
 
-Not covered: the second half of Proposition 8 (projected gradient descent on Hadamard
-manifolds) and Proposition 9 (gradient descent ascent for min-max problems), which rest on
+The second half of Proposition 8, for projected gradient descent on Hadamard manifolds, is
+proved in the entry on Riemannian min-max optimization, where that method is formalized
+([](#prop-riemannian-min-max-acceleration-prgd-implements)).
+
+Not covered: Proposition 9 (gradient descent ascent for min-max problems), which rests on
 rates proved in other papers; the existence of the minimizers in the composite method and in
-the proximal problem; Lemma 10 in positive curvature and the version of Danskin's theorem
-behind it (Proposition 31); Proposition 19, which the paper obtains by differentiating the
-optimality condition; the examples of Remark 16 and Proposition 30; and the reduction of
-Remark 13.
+the proximal problem on sets that are not compact; and Proposition 19, which the paper obtains
+by differentiating the optimality condition.
 
 ## The formal statements at a glance
 

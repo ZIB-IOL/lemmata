@@ -19,7 +19,7 @@ Then $\sqrt{a^2-b^2}\geq\max(|x|,|y|)/\pi$. In particular the inverse discrimina
 The identity $a^2-b^2=(a+b)(a-b)$ gives two estimates. First, $a+b\geq4$. Second, $a-b\geq\tfrac23(2-\cos x-\cos y)$. On the frequency interval, $1-\cos t\geq2(t/\pi)^2$ by the sine bound on the half angle. Applying this estimate separately in each coordinate and taking square roots gives the result.
 ```
 
-This estimate is used in the lattice Green function construction of @partin2026machine. The original MIT notice is retained in the Lean source. The archive extract is distributed under Apache-2.0. [Tagged source and proof](https://github.com/gpartin/LeanEinsteinDerivation/blob/e30a7ca6ec72e5f1f3bb55879993af4def112fe8/LeanEinstein/Stage2/C19GreenSlices.lean#L145) · [Entry license](./LICENSE.txt).
+**Context and provenance.** This entry extracts and formalizes an existing quantitative estimate from Greg Partin’s C19 Green-function development accompanying @partin2026machine. The estimate bounds a denominator in the Fourier representation near zero transverse frequency. The contribution here is a standalone, reusable Lean proof of that estimate, not a new Green-function construction or a proof of its asymptotics. See the [original statement and proof](https://github.com/gpartin/C19FieldSectors/blob/e30a7ca6ec72e5f1f3bb55879993af4def112fe8/LeanEinstein/Stage2/C19GreenSlices.lean#L145). The original MIT notice is retained in the Lean source; the archive extract is distributed under Apache-2.0 ([entry license](./LICENSE.txt)).
 
 ```{literalinclude} ../../lean/Lemmata/C19GreenSlice/Main.lean
 :language: lean

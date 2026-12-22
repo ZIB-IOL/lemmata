@@ -1,0 +1,515 @@
+schema_version: 1
+id: reinforcement-learning-core
+lean_namespace: Lemmata.RL
+subject: cs.LG
+cross_lists: [stat.ML]
+topics: [reinforcement-learning]
+note: >-
+  Finite discounted decision processes, trajectory returns, stochastic approximation,
+  weighted feature spaces and policy gradients. Includes general results developed for the model mismatch
+  formalization of @roy2017reinforcement and their application to ordinary Q-learning.
+abstract: >-
+  We prove almost-sure convergence of Q-learning in finite discounted cost models.
+  The method may sample all rows at once with dependent observations, or update one
+  predictably selected state-action pair at a time with local step sizes. In the latter
+  case each pair must recur infinitely often, with no bound on gaps between visits.
+  Almost surely every sufficiently late greedy policy attains the optimal expected
+  discounted return from every initial state, even if actions keep changing at ties.
+  We construct trajectory costs as integrals of infinite sums, derive a performance
+  difference identity and separate monotone Bellman comparisons from sampling.
+  The stochastic approximation results allow centered noise with linear growth,
+  adaptive observation laws and vanishing coordinate masses, contraction toward a
+  specified point in a linearly equivalent norm, and drift on
+  an invariant affine space. A logarithmic energy argument proves simultaneous slow
+  convergence and fast tracking on separate clocks, without assumed boundedness.
+  For a projected slow step on a compact convex set we prove almost-sure boundedness
+  of the unprojected fast weights, tracking of a moving fit and attraction to stationary
+  points. A finite stationary set gives point convergence; for convex objectives the
+  stationary points are exactly the minimizers. Weighted projection and residual
+  estimates need no prescribed exploration kernel. We also differentiate
+  a projected residual on a moving feature space and identify the one-sided velocity
+  of nearest-point projection onto a convex constraint set. For randomized policies we
+  prove the performance difference lemma, the policy gradient theorem, including softmax,
+  and smoothness of the expected cost. By gradient domination stationary policies are
+  optimal; projected policy gradient descent converges at the rate O(1/√T) and natural
+  policy gradient at the rate O(log|A|/T). With sampled gradients, projected stochastic
+  policy gradient descent converges almost surely.
+contributors:
+  - {name: Sebastian Pokutta, orcid: "0000-0001-7365-3000"}
+ai_use: >-
+  OpenAI Codex assisted with the mathematical analysis, Lean formalization and exposition.
+license: CC-BY-4.0
+pages: [index.md]
+exports:
+  - name: Lemmata.RL.greedyValues_nonexpansive
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-minimum
+  - name: Lemmata.RL.eventually_greedy_limit
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-greedy-limit
+  - name: Lemmata.RL.Backup.control_contracts
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-control
+  - name: Lemmata.RL.Backup.evaluation_contracts
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-evaluation
+  - name: Lemmata.RL.Backup.control_limit
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-iteration
+  - name: Lemmata.RL.Backup.sandwich
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-sandwich
+  - name: Lemmata.RL.Backup.greedy_optimal
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-optimal
+  - name: Lemmata.RL.Process.path_centered
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-path
+  - name: Lemmata.RL.Process.discounted_cost
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-discounted
+  - name: Lemmata.RL.Process.performance_difference
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-performance
+  - name: Lemmata.RL.Process.payoff_comparison
+    kind: theorem
+    page: index.md
+    label: cor-reinforcement-learning-core-payoff-order
+  - name: Lemmata.RL.MDP.costToGo_eq
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-evaluation-return
+  - name: Lemmata.RL.MDP.optimal_cost
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-optimal-return
+  - name: Lemmata.RL.MDP.target_mean
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-target
+  - name: Lemmata.RL.MDP.synchronous_q
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-synchronous
+  - name: Lemmata.RL.MDP.q_learning_step
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-update
+  - name: Lemmata.RL.MDP.asynchronous_q
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-asynchronous
+  - name: Lemmata.RL.centered_row
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-centered
+  - name: Lemmata.RL.product_sampling
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-product-law
+  - name: Lemmata.RL.FiniteOracle.history_statistic
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-history
+  - name: Lemmata.RL.centered_series_limit
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-series
+  - name: Lemmata.RL.normalized_noise_limit
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-normalized
+  - name: Lemmata.RL.FiniteOracle.ae_run_limit
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-oracle
+  - name: Lemmata.RL.FiniteOracle.ae_run_limit_equiv
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-equivalent
+  - name: Lemmata.RL.RowSampling.select
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-selected
+  - name: Lemmata.RL.FiniteOracle.feedback_sampling
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-feedback
+  - name: Lemmata.RL.visit_sum
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-visit-sum
+  - name: Lemmata.RL.centered_square_limit
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-square-series
+  - name: Lemmata.RL.async_noise_limit
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-async-noise
+  - name: Lemmata.RL.FiniteOracle.ae_visit_limit
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-visit-oracle
+  - name: Lemmata.RL.VisitSampling.recurrent
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-recurrent
+  - name: Lemmata.RL.SampleRun.adaptive_limit
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-adaptive
+  - name: Lemmata.RL.drift_relaxation
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-drift-step
+  - name: Lemmata.RL.ae_affine_drift
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-affine
+  - name: Lemmata.RL.Weights.wNorm_sq
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-norm
+  - name: Lemmata.RL.Weights.weighted_pairing
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-pairing
+  - name: Lemmata.RL.Weights.project_nonexpansive
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-nonexpansive
+  - name: Lemmata.RL.Weights.projection_loss_split
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-split
+  - name: Lemmata.RL.Weights.projected_impulse
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-impulse
+  - name: Lemmata.RL.Weights.restricted_limit
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-restricted
+  - name: Lemmata.RL.Weights.residual_bound
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-residual
+  - name: Lemmata.RL.closest_features
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-representative
+  - name: Lemmata.RL.moment_projection
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-moment
+  - name: Lemmata.RL.residual_loss_derivative
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-moving
+  - name: Lemmata.RL.feature_loss_derivative
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-feature
+  - name: Lemmata.RL.projected_velocity
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-velocity
+  - name: Lemmata.RL.projected_stationary
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-stationary
+  - name: Lemmata.RL.power_steps
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-powers
+  - name: Lemmata.RL.descent_limit
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-descent
+  - name: Lemmata.RL.SampleRun.noise
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-noise
+  - name: Lemmata.RL.SampleRun.energy
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-energy
+  - name: Lemmata.RL.coupled_limit
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-coupled
+  - name: Lemmata.RL.SampleRun.bounded
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-outer-drift
+  - name: Lemmata.RL.SampleRun.regional_descent
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-local-descent
+  - name: Lemmata.RL.ProjectedLoss.prox_stationary
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-prox-zero
+  - name: Lemmata.RL.ProjectedLoss.slope_bound
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-prox-slope
+  - name: Lemmata.RL.ProjectedLoss.envelope_step
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-envelope
+  - name: Lemmata.RL.ProjectedLoss.approach
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-approach
+  - name: Lemmata.RL.power_charge
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-charge
+  - name: Lemmata.RL.Tracking.limit
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-tracking
+  - name: Lemmata.RL.Tracking.point_limit
+    kind: theorem
+    page: index.md
+    label: cor-reinforcement-learning-core-point-limit
+  - name: Lemmata.RL.ProjectedLoss.stationary_iff_min
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-convex-min
+  - name: Lemmata.RL.IsPolicy
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-randomized-policy
+  - name: Lemmata.RL.MDP.polEval
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-policy-evaluation
+  - name: Lemmata.RL.MDP.polValue
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-policy-value
+  - name: Lemmata.RL.MDP.polQ
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-policy-q
+  - name: Lemmata.RL.MDP.advantage
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-advantage
+  - name: Lemmata.RL.MDP.polCost
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-expected-cost
+  - name: Lemmata.RL.MDP.occupancy
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-occupancy
+  - name: Lemmata.RL.MDP.occupancy_fixed
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-occupancy-equation
+  - name: Lemmata.RL.MDP.occupancy_mass
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-occupancy-mass
+  - name: Lemmata.RL.MDP.performance_difference
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-policy-performance-difference
+  - name: Lemmata.RL.MDP.optValue
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-optimal-values
+  - name: Lemmata.RL.MDP.optValue_le
+    kind: theorem
+    page: index.md
+    label: prop-reinforcement-learning-core-optimal-bound
+  - name: Lemmata.RL.MDP.exists_optimal_policy
+    kind: theorem
+    page: index.md
+    label: prop-reinforcement-learning-core-optimal-policy
+  - name: Lemmata.RL.MDP.optCost
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-optimal-cost
+  - name: Lemmata.RL.MDP.polGrad
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-policy-gradient
+  - name: Lemmata.RL.MDP.first_order
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-first-order
+  - name: Lemmata.RL.MDP.occupancy_lipschitz
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-occupancy-lipschitz
+  - name: Lemmata.RL.MDP.smooth_sq
+    kind: theorem
+    page: index.md
+    label: prop-reinforcement-learning-core-smoothness
+  - name: Lemmata.RL.MDP.hasFDerivAt_polCost
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-policy-gradient
+  - name: Lemmata.RL.softmax
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-softmax
+  - name: Lemmata.RL.coord
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-coordinate
+  - name: Lemmata.RL.hasFDerivAt_softmax
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-softmax-derivative
+  - name: Lemmata.RL.MDP.softmax_policy_gradient
+    kind: theorem
+    page: index.md
+    label: cor-reinforcement-learning-core-softmax-gradient
+  - name: Lemmata.RL.MDP.gradient_domination
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-gradient-domination
+  - name: Lemmata.RL.MDP.fw_gap_greedy
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-greedy-gap
+  - name: Lemmata.RL.MDP.stationary_optimal
+    kind: theorem
+    page: index.md
+    label: cor-reinforcement-learning-core-stationary-optimal
+  - name: Lemmata.RL.MDP.IsProjectedPGRun
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-projected-pg-run
+  - name: Lemmata.RL.MDP.projected_pg_rate
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-projected-pg
+  - name: Lemmata.RL.kl
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-kl
+  - name: Lemmata.RL.kl_nonneg
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-gibbs
+  - name: Lemmata.RL.MDP.npgStep
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-npg-step
+  - name: Lemmata.RL.MDP.npg_rate
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-npg
+  - name: Lemmata.RL.MDP.npg_rate_uniform
+    kind: theorem
+    page: index.md
+    label: cor-reinforcement-learning-core-npg-uniform
+  - name: Lemmata.RL.PolicyVec
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-policy-vectors
+  - name: Lemmata.RL.tab
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-table-of-vector
+  - name: Lemmata.RL.vec
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-vector-of-table
+  - name: Lemmata.RL.policySet
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-policy-set
+  - name: Lemmata.RL.policyProj
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-policy-projection
+  - name: Lemmata.RL.policyProj_nearest
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-policy-projection
+  - name: Lemmata.RL.pointRow
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-point-mass
+  - name: Lemmata.RL.MDP.occupancy_geometric
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-geometric-time
+  - name: Lemmata.RL.MDP.polValue_eq_occupancy
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-value-occupancy
+  - name: Lemmata.RL.MDP.contLaw
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-continuation-law
+  - name: Lemmata.RL.MDP.pgLaw
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-sampling-law
+  - name: Lemmata.RL.MDP.pgReturn
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-sampled-return
+  - name: Lemmata.RL.MDP.pgSample
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-sampled-direction
+  - name: Lemmata.RL.MDP.pgLaw_prob
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-sampling-law
+  - name: Lemmata.RL.MDP.pgSample_norm
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-sample-bound
+  - name: Lemmata.RL.MDP.pgSample_mean
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-unbiased-sample
+  - name: Lemmata.RL.ProjectedLoss.sampled_approach
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-sampled-approach
+  - name: Lemmata.RL.MDP.sampled_policy_gradient
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-sampled-pg
+  - name: Lemmata.RL.mwNorm
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-mw-norm
+  - name: Lemmata.RL.mwStep
+    kind: definition
+    page: index.md
+    label: def-reinforcement-learning-core-mw-step
+  - name: Lemmata.RL.mwStep_shift
+    kind: theorem
+    page: index.md
+    label: lem-reinforcement-learning-core-mw-shift
+  - name: Lemmata.RL.MDP.inexact_npg_rate
+    kind: theorem
+    page: index.md
+    label: thm-reinforcement-learning-core-inexact-npg
+  - name: Lemmata.RL.MDP.inexact_npg_q_uniform
+    kind: theorem
+    page: index.md
+    label: cor-reinforcement-learning-core-inexact-npg-q

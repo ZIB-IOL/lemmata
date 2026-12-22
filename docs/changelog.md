@@ -10,13 +10,271 @@ entry shows its own last change and links to the exact commit.
 
 Newest first. Add an item in the same pull request as the change it describes.
 
+## 2026-12-21
+
+- [Reinforcement learning: the core](reinforcement-learning-core/index.md) now covers the
+  natural policy gradient method with estimated advantages or action values. With a uniform
+  error $\varepsilon$ the average gap over $T$ steps is at most the exact bound plus
+  $2\varepsilon/(1-\vartheta)^2$, where $\vartheta$ is the discount. A single step may increase
+  the cost, so the bound is for the average and not for the last policy.
+
+- Three gaps closed in the Riemannian entries.
+  [Accelerated Riemannian optimization: handling constraints with a prox to bound geometric penalties [formalization]](riemannian-acceleration-prox/index.md)
+  now checks Remark 19: star convexity and star smoothness at the projection suffice for the warm start,
+  and the printed upper bound with $d(x,p)$ is refuted by a convex quadratic on $[0,1]$.
+  [Strong convexity of sets in Riemannian manifolds [formalization]](strongly-convex-sets-riemannian/index.md)
+  now proves that oracle answers, minimizers and Frank–Wolfe runs exist on compact sets with
+  continuous logarithms, so Theorem 7.1 applies there without these hypotheses.
+  [Riemannian optimization: the core](riemannian-optimization-core/index.md) now points to the
+  entries that prove the comparison inequalities for spheres, and existence and minimax
+  results on compact sets.
+
+- [Reinforcement learning: the core](reinforcement-learning-core/index.md) now also covers
+  sampled policy gradients. One observation is drawn from occupancy measures of the current
+  policy and gives an unbiased, bounded estimate of the policy gradient. With Robbins–Monro
+  steps, projected stochastic policy gradient descent converges almost surely to the
+  optimal values. The convergence argument holds for every compact constrained objective
+  with a quadratic model and adaptive finite sampling.
+
+- [Reinforcement learning: the core](reinforcement-learning-core/index.md) now covers
+  policy gradients. For randomized policies it proves the performance difference lemma
+  and the policy gradient theorem for every differentiable parametrization, with the
+  softmax gradient $D^\pi(s)\pi(s,a)A^\pi(s,a)$. The expected cost is smooth with an
+  explicit constant and gradient dominated, so stationary policies are optimal. Projected
+  policy gradient descent reaches $\varepsilon$-optimal policies at the rate $O(1/\sqrt T)$, and
+  the natural policy gradient method at the dimension-free rate $O(\log|A|/T)$.
+
+- [Strong convexity of sets in Riemannian manifolds [formalization]](strongly-convex-sets-riemannian/index.md)
+  now covers Theorem 9.1 in all cases. On the sphere this includes the degenerate case where $v$ is
+  a multiple of $\log_x x_0$, where the minimum lies on the line through $x$ and $x_0$. In
+  hyperbolic space it covers the exit time from a ball in closed form,
+  $\log((c + \sqrt{c^2 + b^2 - a^2})/(a - b))$, and the reduction of the oracle to a plane.
+
+- [Convergence and trade-offs in Riemannian gradient descent and Riemannian proximal point [formalization]](riemannian-gd-proximal-point/index.md)
+  now covers Lemma 10 and Proposition 31 in every curvature. Both are false as printed. A
+  continuous function on $\mathbb{R} \times [0, 1]$ with a unique maximizer refutes the
+  generalized Danskin theorem without convexity. On a cap of the sphere, the Moreau envelope of
+  a short arc has no gradient at a point with two projections. In their place, Danskin's theorem
+  holds with uniform first-order expansions. The gradient formula holds for a unique proximal
+  point and a continuous logarithm, which holds on caps.
+  [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md)
+  extends the uniform sampling of Theorem 34 to every curvature bound under these conditions.
+
+- [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md)
+  proves that projected gradient descent implements the inexact proximal point method of
+  [Convergence and trade-offs in Riemannian gradient descent and Riemannian proximal point [formalization]](riemannian-gd-proximal-point/index.md)
+  in nonpositive curvature, after $(1+\zeta_D)\zeta_R\ln(2/C)$ steps. This is the second half of
+  Proposition 8 of that paper, which its coverage now lists as covered.
+
+- [Accelerated Riemannian optimization: handling constraints with a prox to bound geometric penalties [formalization]](riemannian-acceleration-prox/index.md)
+  now covers the gradient methods of the appendix: the projection onto balls, metric-projected
+  gradient descent, whose printed rate $1-2\mu(2-\zeta_D)/L$ fails on the real line and is
+  corrected to $1-\mu(2-\zeta_D)/L$, gradient descent with step $1/L$, the minimization of the
+  smoothness model with the factor $1-\mu/L$ (the paper states $1-\mu/(2L)$ and its proof gives
+  $1-\mu/(4L)$), the warm start, and an explicit, computable number of steps for the
+  proximal subproblems of Riemacon. The Lean boxes of Lemma 7, Lemma 9 and the small-ball
+  diameter now show the whole statement.
+
+- [Convergence and trade-offs in Riemannian gradient descent and Riemannian proximal point [formalization]](riemannian-gd-proximal-point/index.md)
+  and [Implicit Riemannian optimism with applications to min-max problems [formalization]](riemannian-implicit-optimism/index.md)
+  now prove that the points the methods take as given exist on compact sets: proximal points
+  and projections for lower semicontinuous objectives, composite steps in nonpositive
+  curvature, and saddle points of convex-concave functions by the geodesic Sion theorem.
+
+- [Convergence and trade-offs in Riemannian gradient descent and Riemannian proximal point [formalization]](riemannian-gd-proximal-point/index.md)
+  now covers Proposition 30 on the Karcher mean, whose printed proof needs the uniqueness of
+  the minimizer, the reduction to strong convexity of Remark 13, and the example of
+  Remark 16: on the sphere the projection onto a short great-circle arc is not nonexpansive
+  and the Moreau envelope of the arc is not geodesically convex.
+
+- **New entry:** [Strong convexity of sets in Riemannian manifolds [formalization]](strongly-convex-sets-riemannian/index.md)
+  formalizes arXiv:2312.03583: the equivalence of strong convexity and the scaling inequality
+  in Hilbert spaces, four notions of strongly convex sets in geodesic spaces and their
+  relations (without the curvature assumption of the printed proof), strong convexity of
+  sublevel sets with explicit moduli for balls of the sphere and of hyperbolic space, and
+  linear convergence of Riemannian Frank–Wolfe. Counterexamples refute Lemma 5.1 and the
+  exit-time formula of Proposition 9.3; Proposition 6.3 and Theorem 7.2 are corrected, the
+  latter without a gradient bound, and the linear minimization oracle over a spherical cap
+  is reduced to a plane.
+
+- [Spaces of constant curvature](constant-curvature-spaces/index.md) now covers positive
+  curvature. The unit sphere of an arbitrary real inner product space, with the angular
+  distance, gets its logarithm, exponential map and parallel transport. Every closed cap of
+  radius less than $\pi/2$ is a geodesic space of the core and satisfies its three comparison
+  inequalities for the curvature $1$, with the constant $D \cot D$ for every $D < \pi$. Caps
+  have no exponential map, and the logarithms they do have are characterized exactly. By
+  scaling the inequalities hold for every positive curvature and for products of caps with
+  hyperbolic spaces. The Lean box of the hyperbolic ambient transport now shows the whole
+  definition.
+
+## 2026-12-20
+
+- [Reinforcement Learning under Model Mismatch [formalization]](reinforcement-learning-model-mismatch/index.md)
+  proves almost-sure convergence for bounded stopped TD episodes, including every-visit
+  and restart traces, under an overlap test on the transition rows. In a
+  [three-state example](reinforcement-learning-model-mismatch/index.md#thm-reinforcement-learning-model-mismatch-cycle-failure)
+  both methods fail even with zero mismatch and full visitation. Shortening the
+  trace restores convergence without changing the model or the steps. The
+  [core](reinforcement-learning-core/index.md#thm-reinforcement-learning-core-adaptive)
+  allows adaptive observation laws and coordinate steps with no positive lower bound.
+
+- [Reinforcement learning: the core](reinforcement-learning-core/index.md) proves
+  fast tracking and attraction to stationary points for projected two-timescale updates.
+  The [model mismatch formalization](reinforcement-learning-model-mismatch/index.md)
+  applies this to corrected nonlinear GTD2 and TDC. Both parameters converge when the
+  stationary set is finite, including in the example with an unstable limit.
+
+- [Reinforcement Learning under Model Mismatch [formalization]](reinforcement-learning-model-mismatch/index.md)
+  shows that even corrected nonlinear GTD2 and TDC can reach an unstable interior
+  equilibrium from zero with probability at least one quarter. Actual solution segments
+  witness instability of the projected flow, separately from failure to minimize.
+
+- [Reinforcement Learning under Model Mismatch [formalization]](reinforcement-learning-model-mismatch/index.md)
+  proves almost-sure convergence of corrected linear GTD2 and TDC for affine targets,
+  via a [two-clock energy estimate](reinforcement-learning-core/index.md#thm-reinforcement-learning-core-coupled).
+  On an expanding example both converge to a parameter that ordinary TD from zero
+  cannot approach on any path.
+
+- **New entry:** [Reinforcement learning: the core](reinforcement-learning-core/index.md)
+  proves ordinary Q-learning convergence, with all pairs or one visited pair at a time,
+  and optimality of every sufficiently late greedy policy for expected trajectory costs.
+  The core collects the general sampling, trajectory and approximation results developed
+  for the model mismatch entry. The latter now uses the core and links to the moved proofs.
+
+- [Reinforcement Learning under Model Mismatch [formalization]](reinforcement-learning-model-mismatch/index.md)
+  corrects the projected direction in (127) and gives examples where printed updates
+  stay away from all projected equilibria. For linear TDC the distinction between the
+  TD errors in (48) and (108) matters.
+
+- [Reinforcement Learning under Model Mismatch [formalization]](reinforcement-learning-model-mismatch/index.md)
+  extends sampled Q-learning and corrected SARSA to one visited pair at a time.
+  Local step sizes work even with arbitrarily sparse visits; a global harmonic clock
+  can fail. On a communicating model, fixed exploration guarantees all visits. With
+  zero mismatch and the same training trajectory, Q-learning can recover the optimum
+  while SARSA eventually selects a strictly worse policy almost surely.
+  The formalization now credits both Sebastian Pokutta and Aurko Roy.
+
+- [Reinforcement Learning under Model Mismatch [formalization]](reinforcement-learning-model-mismatch/index.md)
+  proves almost-sure convergence of ordinary linear TD(0) with fresh pairs, even for
+  redundant features. The limit is the closest parameter to the initialization among
+  those representing the projected solution. A two-state family attains the residual
+  bound and shows why contraction on representable values alone cannot control the
+  approximation factor. Even on-policy sampling need not recover the true value.
+
+- [Reinforcement Learning under Model Mismatch [formalization]](reinforcement-learning-model-mismatch/index.md)
+  replaces edge-by-edge domination by a bound on total incoming mass for weighted
+  projection. Under domination the exact-model Bellman coefficient $\sqrt{\vartheta\alpha}$
+  is sharp. Without a smallness test the bound in Corollary 4.4 can be negative.
+  A one-transition projected TD update converges almost surely with fresh conditional
+  samples; a stationary trajectory can miss a state forever.
+
+- [Reinforcement Learning under Model Mismatch [formalization]](reinforcement-learning-model-mismatch/index.md)
+  proves the trajectory minimax result cited as Theorem 2.2 for separately selectable
+  transition rows, including full state histories. A coupled example gives cost $1/4$
+  instead of the row-wise prediction $1/2$. The sampled Q-learning value guarantee now
+  allows switching among sufficiently late greedy actions on fresh trajectories.
+
+- [Reinforcement Learning under Model Mismatch [formalization]](reinforcement-learning-model-mismatch/index.md)
+  proves almost-sure convergence of synchronous sampled Q-learning in Theorem 3.3 and an
+  eventual guarantee for every greedy selector. The same proof gives corrected sampled
+  SARSA and finite forward TD results. With independent draws and harmonic steps, a
+  two-state example shows that fixed exploration can select a strictly suboptimal policy
+  at zero mismatch. At discount $1/4$ the worst-case policy error is linear in exploration.
+
+- [Reinforcement Learning under Model Mismatch [formalization]](reinforcement-learning-model-mismatch/index.md)
+  separates the nonlinear losses in (119)–(120), proves a corrected directional form of
+  Lemma 4.5 and checks the corresponding mean GTD2 and TDC directions. Examples show
+  nondifferentiability and fixed updates at nonstationary points of the printed objectives.
+
+- [Reinforcement Learning under Model Mismatch [formalization]](reinforcement-learning-model-mismatch/index.md)
+  identifies the exploration term missing from Corollary 3.6 and gives a divergent trace
+  example for Theorem 3.9. The replacement guarantees concern the SARSA mean operator and
+  finite normalized forward mean updates, not general sampled trace convergence.
+
+- [Reinforcement Learning under Model Mismatch [formalization]](reinforcement-learning-model-mismatch/index.md)
+  adds Lemma 4.2, Theorem 4.3 and Corollary 4.4 for deterministic fixed-policy projection.
+  The improved contraction uses a weighted root-mean-square row discrepancy, and orthogonality
+  gives a sharper error bound when the uncertainty sets agree.
+
+- [Reinforcement Learning under Model Mismatch [formalization]](reinforcement-learning-model-mismatch/index.md)
+  bounds the true value and Q-factors of a proxy-greedy policy using the Bellman supersolution
+  inequality. It proves Remark 3.4's zero-discrepancy criterion and corrects Remark 3.5 with a
+  two-state example of arbitrarily large absolute policy loss as costs scale.
+
+- [Implicit Riemannian optimism](riemannian-implicit-optimism/index.md) gives a counterexample
+  to the whole-space reading of Theorem 5 even when every proximal problem has a solution.
+  A local plain gradient implementation stays within $3R$ and costs, up to logarithms,
+  $N+\zeta_R\sqrt N$ gradient calls for convex-concave games and $N+\zeta_R\sqrt{L/\mu}$
+  in the strong case, with a full-gap stopping test. Theorem 7 now holds for every positive
+  step size with coefficient $5\mu/12$ instead of $\mu/4$. The entry also repairs the strong
+  round count, exhibits the Corollary 24 failure and restores three projected-gradient
+  statement displays.
+
+- **Extension and corrections:** [Accelerated methods for Riemannian min-max optimization ensuring bounded geometric penalties [formalization]](riemannian-min-max-acceleration/index.md)
+  now derives the inner solves and counts partial-gradient and projection queries for
+  alternating best responses, RAMMA and RAMMA-WC. A quadratic example disproves the outer
+  accuracy implication. Corrected tolerances and shifts yield saddle and uniform-sampling
+  guarantees, with one fewer power of the curvature penalty in both RAMMA rates under
+  the stated gradient bounds. Eight earlier Lean displays now show the full proposition.
+
+- **New entry:** [Rotation-invariant 2-simplicial attention and Match3 expressivity](simplicial-attention-match3/index.md)
+  formalizes Section 5 and Theorem 1 (Appendix A) of arXiv:2507.02754 (Sarrus' rule, $SO(3)$
+  invariance of determinant attention, non-invariance of coordinate-wise trilinear attention, and
+  exact $\mathsf{Match3}$ expressivity) together with $O(m)$ conjugation invariance, matrix-RoPE
+  relative-position dependence, reductions, and $\mathsf{Match3}$ expressivity for the
+  $\cos/\sin$-gated matrix-trace trilinear form and learnable attention sinks.
+
+## 2026-12-19
+
+- **New entry:** [Reinforcement Learning under Model Mismatch [formalization]](reinforcement-learning-model-mismatch/index.md)
+  checks the true and proxy tabular Bellman contractions and the Q-table bias bound from
+  Roy, Xu and Pokutta (Lemma 3.2 and the fixed-point part of Theorem 3.3). It proves that the
+  proxy table dominates the true one and bounds the value loss of a greedy stationary policy.
+  The mean sampled update is checked; almost-sure convergence of the sampled process is not.
+
+- **New entry:** [Association schemes and 2-dimensional Weisfeiler–Leman polynomial factoring](wl-polynomial-factoring/index.md)
+  formalizes the algebraic and association-scheme core of arXiv:1406.3672: the leading-coefficient
+  zero-divisor criterion over split algebras, transpose closure of $2$-Sylow root-difference
+  relations, exact root multiplicities for polynomial matrix multiplication, closed subsets and
+  partitions of association schemes, the singleton-closure primitivity criterion, and primitivity
+  of Schurian schemes. The entry records why Lemma 3.26 needs the neighborhoods to be classes of
+  their own vertices, not just a partition. The Lean results are unchanged.
+
+## 2026-12-18
+
+- [Nearly logarithmic communication for clique versus stable set](clique-stable-set/index.md)
+  adds the $n^{13}$ separator theorem for perfect graphs and the strict
+  $9/(8n^{12})$ mass bound. It also gives the explicit $2^{18}LJ^2$ communication
+  bound and the construction times for exact extended formulations. Here $L$ is
+  the binary length of $n$ and $J$ that of $L$.
+
+## 2026-12-14
+
+- Lean now proves the [first harmonic estimate](grothendieck-lower-bounds/dyadic-rotations.md#lem-grothendieck-lower-bounds-dyadic-first-moment)
+  in the order-three Grothendieck argument from the even moments through degree 138.
+  The published bounds on $K_G(3)$ are unchanged.
+
+- [Spanning tree extension complexity](spanning-tree-xc-lower-bound/index.md#three-log) now loses
+  only three logarithms: every extension of the spanning tree polytope of $K_n$ has more than
+  $n^3/(10^{430}(\ln n)^3)$ inequalities once $\ln\ln n\ge500000$. The same holds on every row
+  size between $n/16$ and $n/8$ after deleting rows tight on up to $s/4$ given trees, and
+  transfers through clique minors. A [second proof guide](spanning-tree-xc-lower-bound/three-log.md)
+  describes the refinement. The near-cubic bound with seven logarithms remains, from $\ln n\ge10^4$.
+
+- **Updated entry:** [Tighter Bounds for Maximum-Ratio Augmentation](tighter-mra-bounds/index.md)
+  cites arXiv:2612.18537 and uses the title printed in the preprint. The permanent identifier,
+  result numbering and Lean formalization are unchanged.
+
 ## 2026-12-13
 
-- **New entry:** [A transverse discriminant bound for the C19 lattice Green function](c19-green-slice/index.md)
-  gives a lower bound on the discriminant over the full transverse frequency square,
-  controlling its inverse as the frequencies approach zero.
+- **New entry:** [A transverse discriminant bound for the C19 lattice Green function](c19-green-slice/index.md) formalizes a previously published estimate controlling the inverse discriminant near zero transverse frequency.
 
 ## 2026-12-12
+
+- **New entry:** [Exact tensor rank of two cross products with a common vector](batched-cross-product-rank/index.md)
+  determines when sharing one input saves a bilinear multiplication. Over a field
+  of characteristic different from two, the rank is nine if $3s^2+1=0$ has a
+  solution in the field and ten otherwise.
 
 - **New entry:** [Nearly logarithmic communication for clique versus stable set](clique-stable-set/index.md)
   shows that on perfect graphs Alice's clique and Bob's stable set can be tested for disjointness with

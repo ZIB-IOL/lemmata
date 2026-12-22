@@ -4,13 +4,20 @@ public import Lemmata.RiemannianOptimism.Statement
 public import Lemmata.RiemannianOptimism.Proof.RiodaExact
 public import Lemmata.RiemannianOptimism.Proof.Stopping
 public import Lemmata.RiemannianOptimism.Proof.ProjectedProx
+public import Lemmata.RiemannianOptimism.Proof.DomainExamples
+public import Lemmata.RiemannianOptimism.Proof.Plain.Outside
+public import Lemmata.RiemannianOptimism.Proof.Plain.Escape
+public import Lemmata.RiemannianOptimism.Proof.Plain.Monitor
+public import Lemmata.RiemannianOptimism.Proof.Compact
 
 @[expose] public section
 
 /-!
 # Riemannian implicit optimism: the results
 
-Each theorem proves the proposition of the same name in `Statement.lean`.
+The original statements in `Statement.lean` retain their interfaces. The stronger
+one-step and regret inequalities, domain examples and plain-gradient results are
+stated directly in the imported modules.
 -/
 
 namespace Lemmata.RiemannianOptimism
@@ -277,6 +284,10 @@ theorem rioda_composite_stopping : RIODACompositeStopping :=
 theorem gradient_gap : GradientGap := by
   intro M _ T _ _ _ f grad L xs xb xp hL hs hlip hg hmin hstep
   exact gradient_gap_aux hL hs hlip hg hmin hstep
+
+theorem saddle_exists_thm : SaddleExists :=
+  fun _ _ _ _ _ _ _ _ hX hY hXc hYc hx₀ hy₀ hμ hf hlx huy =>
+    saddle_exists hX hY hXc hYc hx₀ hy₀ hμ hf hlx huy
 -- DOCS_END_MAIN
 
 end Lemmata.RiemannianOptimism

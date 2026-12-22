@@ -813,4 +813,179 @@ def CompositeImplements : Prop :=
         dist (y s) p ≤ dist z p / 2 ∧
           ‖(1 / L) • gf (y s) - logMap (y s) z‖ ^ 2 ≤ Δ * β * dist (y s) z ^ 2
 
+/-! ### Examples and reductions -/
+
+/-- **Remark 13, the reduction.** For `R > 0`, `ε ≥ 0` and `F = f + (ε / (2 R²)) d(·, x₀)²`, a
+point `x̂` with `F(x̂) ≤ F(z) + ε / 2` for all `z` satisfies `f(x̂) ≤ f(x) + ε` for every point `x`
+with `d(x, x₀) ≤ R`. -/
+def RegularizedReduction : Prop :=
+  ∀ {M : Type u} [MetricSpace M] (f : M → ℝ) (x₀ xh : M) (R ε : ℝ), 0 < R → 0 ≤ ε →
+    (∀ z, f xh + ε / (2 * R ^ 2) * dist xh x₀ ^ 2 ≤
+      f z + ε / (2 * R ^ 2) * dist z x₀ ^ 2 + ε / 2) →
+    ∀ x, dist x x₀ ≤ R → f xh ≤ f x + ε
+
+/-- **Remark 13, the distance.** For `R > 0` and `ε > 0`, a minimizer of
+`F = f + (ε / (2 R²)) d(·, x₀)²` is at most as far from `x₀` as any minimizer of `f`. -/
+def RegularizedDistance : Prop :=
+  ∀ {M : Type u} [MetricSpace M] (f : M → ℝ) (x₀ xh xs : M) (R ε : ℝ), 0 < R → 0 < ε →
+    (∀ z, f xh + ε / (2 * R ^ 2) * dist xh x₀ ^ 2 ≤ f z + ε / (2 * R ^ 2) * dist z x₀ ^ 2) →
+    (∀ z, f xs ≤ f z) → dist xh x₀ ≤ dist xs x₀
+
+/-- **Remark 13, the constants.** Let the upper cosine inequality hold for `κmin` and the lower
+one for `κmax`. On a set `X` within distance `D` of `x₀` whose geodesics stay within distance
+`D` of `x₀` (with `D √κmax < π` if `κmax > 0`), if `f` is `L`-smooth and `μ`-strongly convex with
+the gradient `g`, then `f + (ε / R²) (d(·, x₀)² / 2)` with the gradient
+`g - (ε / R²) log_x x₀` is `(L + ζ_D ε / R²)`-smooth and `(μ + δ_D ε / R²)`-strongly convex. -/
+def RegularizedConstants : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ) (X : Set M)
+    (f : M → ℝ) (g : ∀ x, T x) (L μ D R ε : ℝ) (x₀ : M),
+    CosineUpper M κmin → CosineLower M κmax → 0 ≤ ε → 0 < R → X ⊆ Metric.closedBall x₀ D →
+    (∀ x ∈ X, ∀ y ∈ X, ∀ t ∈ Set.Icc (0 : ℝ) 1, dist x₀ (geodesic x y t) ≤ D) →
+    (0 < κmax → D * √κmax < Real.pi) → GSmoothOn X f g L → StronglyGConvexOn X f g μ →
+      GSmoothOn X (fun x => f x + ε / R ^ 2 * (dist x x₀ ^ 2 / 2))
+          (fun x => g x + (ε / R ^ 2) • -logMap x x₀) (L + ε / R ^ 2 * zeta κmin D) ∧
+        StronglyGConvexOn X (fun x => f x + ε / R ^ 2 * (dist x x₀ ^ 2 / 2))
+          (fun x => g x + (ε / R ^ 2) • -logMap x x₀) (μ + ε / R ^ 2 * delta κmax D)
+
+/-- **Proposition 30, the Karcher mean.** Let the cosine inequalities hold for `κmin` and for
+some `κmax ≤ 0`. A minimizer of the Karcher function of `n ≥ 1` points of a geodesically convex
+set `X` lies in `X`, if it has a metric projection onto `X`. -/
+def KarcherMean : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ) (X : Set M) (n : ℕ)
+    (y : Fin n → M) (xs p : M), CosineUpper M κmin → CosineLower M κmax → κmax ≤ 0 →
+    GConvexSet X → 0 < n → (∀ i, y i ∈ X) → (∀ z, karcher y xs ≤ karcher y z) →
+      IsProjection X xs p → xs ∈ X
+
+/-- **Remark 16 on the sphere.** In a real inner product space with three orthonormal vectors
+there are a cap of the sphere of radius less than `π/2`, a geodesically convex arc `X` in it and
+two points `x̂`, `ŷ` whose metric projections `x`, `y` onto `X` are farther apart than they are,
+and the Moreau envelope of the indicator of `X` is not geodesically convex on the cap. -/
+def SphereArcProx : Prop :=
+  ∀ {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (e₁ e₂ e₃ : V),
+    ⟪e₁, e₁⟫ = 1 → ⟪e₂, e₂⟫ = 1 → ⟪e₃, e₃⟫ = 1 → ⟪e₁, e₂⟫ = 0 → ⟪e₁, e₃⟫ = 0 → ⟪e₂, e₃⟫ = 0 →
+    ∃ (c : Lemmata.ConstantCurvature.Sphere V) (R : ℝ) (hR : R < Real.pi / 2) (X : Set (c.Cap R hR))
+      (x y xh yh : c.Cap R hR),
+      GConvexSet X ∧ IsProjection X xh x ∧ IsProjection X yh y ∧ dist xh yh < dist x y ∧
+        ¬GeodesicallyConvexOn Set.univ (moreauEnvelope X (fun _ => 0) 1)
+
+/-! ### Existence on compact sets -/
+
+/-- **Proximal points exist on compact sets.** If `X` is compact and nonempty and `h` is lower
+semicontinuous on `X`, then every point `z` has a proximal point for `h` on `X`, for every
+parameter `η`. -/
+def ProximalExists : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (h : M → ℝ) (η : ℝ) (z : M),
+    IsCompact X → X.Nonempty → LowerSemicontinuousOn h X → ∃ p, IsProximalPoint X h η z p
+
+/-- **Projections exist on compact sets.** Every point has a metric projection onto a compact
+nonempty set. -/
+def ProjectionExists : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (X : Set M) (x : M),
+    IsCompact X → X.Nonempty → ∃ p, IsProjection X x p
+
+/-- **Composite steps exist on compact sets.** Let the lower cosine inequality hold for some
+`κ ≤ 0`. If `X` is compact and nonempty and `g` is lower semicontinuous on `X`, then from every
+point `x`, for every gradient field `gf` and every `L`, there is a composite step. -/
+def CompositeExists : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ) (X : Set M) (gf : ∀ x, T x)
+    (g : M → ℝ) (L : ℝ) (x : M), CosineLower M κ → κ ≤ 0 → IsCompact X → X.Nonempty →
+    LowerSemicontinuousOn g X → ∃ x', IsCompositeStep X gf g L x x'
+
+/-! ### The gradient of the Moreau envelope in every curvature -/
+
+section Gradient
+
+open Filter Topology
+
+/-- **Proposition 31, Danskin's theorem, in a form that holds.** Let `φ` be the maximum over a
+compact set `Y` of a family `h x'`, attained near `x`, with the unique maximizer `y*` at `x`,
+and let `h x` be upper semicontinuous on `Y`. Let the members have first-order expansions at
+`x` uniformly in `y ∈ Y`, with vectors `G y` that are bounded on `Y` and continuous at `y*`.
+Then `φ` has the first-order expansion at `x` with the vector `G y*`. -/
+def DanskinTheorem : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] {N : Type u'} [TopologicalSpace N]
+    (Y : Set N) (h : M → N → ℝ) (φ : M → ℝ) (x : M) (ys : N) (G : N → T x) (K : ℝ),
+    IsCompact Y → ys ∈ Y → (∀ x', ∀ y ∈ Y, h x' y ≤ φ x') →
+    (∀ᶠ x' in 𝓝 x, ∃ y ∈ Y, φ x' = h x' y) → φ x = h x ys →
+    (∀ y ∈ Y, h x y = φ x → y = ys) → UpperSemicontinuousOn (h x) Y →
+    (∀ y ∈ Y, ‖G y‖ ≤ K) → ContinuousWithinAt G Y ys →
+    (∀ ε > 0, ∀ᶠ x' in 𝓝 x, ∀ y ∈ Y,
+      |h x' y - h x y - ⟪G y, logMap x x'⟫| ≤ ε * dist x x') →
+      Tendsto (fun x' => (φ x' - φ x - ⟪G ys, logMap x x'⟫) / dist x x') (𝓝 x) (𝓝 0)
+
+/-- **Proposition 31 as printed is false.** The function `h(x, y) = -y + 2 min(|x|, y)` on
+`ℝ × [0, 1]` is continuous, `y = 0` is the unique maximizer of `h(0, ·)`, and `h(·, 0) = 0`.
+But for `t ∈ [0, 1]` the maximum of `h(t, ·)` over `[0, 1]` is `t`, attained at `y = t`. -/
+def DanskinPrinted : Prop :=
+  Continuous (fun p : ℝ × ℝ => danskinExample p.1 p.2) ∧
+    (∀ y ∈ Set.Icc (0 : ℝ) 1, danskinExample 0 y ≤ danskinExample 0 0 ∧
+      (danskinExample 0 y = danskinExample 0 0 → y = 0)) ∧
+    (∀ x, danskinExample x 0 = 0) ∧
+    ∀ t ∈ Set.Icc (0 : ℝ) 1, (∀ y ∈ Set.Icc (0 : ℝ) 1, danskinExample t y ≤ t) ∧
+      danskinExample t t = t
+
+/-- **Lemma 10 in every curvature.** Let the two cosine inequalities hold, let `X` be compact
+and `f` lower semicontinuous on `X`, and let `p` be the unique proximal point of `x` for `f`
+on `X` with the parameter `η > 0`. Let `d(a, x) ≤ D` for `a ∈ X`, let `r > 0` with
+`(D + r) √κmax < π` if `κmax > 0`, and let the logarithm at `x` be continuous at `p` within
+`X`. Then the Moreau envelope has the first-order expansion at `x` with the vector
+`-η⁻¹ log_x p`. -/
+def MoreauGradientCurved : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κmin κmax : ℝ) (X : Set M)
+    (f : M → ℝ) (η D r : ℝ) (x p : M), CosineUpper M κmin → CosineLower M κmax →
+    IsCompact X → LowerSemicontinuousOn f X → 0 < η → IsProximalPoint X f η x p →
+    (∀ q, IsProximalPoint X f η x q → q = p) → (∀ a ∈ X, dist a x ≤ D) → 0 < r →
+    (0 < κmax → (D + r) * √κmax < Real.pi) → ContinuousWithinAt (logMap x) X p →
+      Tendsto (fun y => (moreauEnvelope X f η y - moreauEnvelope X f η x -
+        ⟪-(η⁻¹ • logMap x p), logMap x y⟫) / dist x y) (𝓝 x) (𝓝 0)
+
+/-- **Uniqueness of proximal points in every curvature.** Let `X` be geodesically convex, `f`
+be `(-ρ)`-strongly convex along geodesics on `X`, let `D` bound the distances from `x` to the
+points of geodesics of `X`, with `D √κ < π` if `κ > 0`, and let `η⁻¹ δ_D > ρ`. Then `x` has at
+most one proximal point. -/
+def ProxUnique : Prop :=
+  ∀ {M : Type u} [MetricSpace M] {T : M → Type v} [∀ x, NormedAddCommGroup (T x)]
+    [∀ x, InnerProductSpace ℝ (T x)] [GeodesicSpace M T] (κ : ℝ) (X : Set M) (f : M → ℝ)
+    (ρ η D : ℝ) (x p q : M), CosineLower M κ → GConvexSet X → 0 < η →
+    StronglyGeodesicallyConvexOn X f (-ρ) →
+    (∀ a ∈ X, ∀ b ∈ X, ∀ t ∈ Set.Icc (0 : ℝ) 1, dist x (geodesic a b t) ≤ D) →
+    (0 < κ → D * √κ < Real.pi) → 0 < η⁻¹ * delta κ D - ρ →
+    IsProximalPoint X f η x p → IsProximalPoint X f η x q → q = p
+
+/-- **Lemma 10 fails without a unique proximal point.** In a real inner product space with three
+orthonormal vectors there are a cap of the sphere of radius less than `π/2`, a compact
+geodesically convex set `X` in it (an arc) and a point `y` with two different proximal points for
+`f = 0` and `η = 1`, such that the Moreau envelope has no first-order expansion at `y`. -/
+def MoreauGradientFails : Prop :=
+  ∀ {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (e₁ e₂ e₃ : V),
+    ⟪e₁, e₁⟫ = 1 → ⟪e₂, e₂⟫ = 1 → ⟪e₃, e₃⟫ = 1 → ⟪e₁, e₂⟫ = 0 → ⟪e₁, e₃⟫ = 0 → ⟪e₂, e₃⟫ = 0 →
+    ∃ (c : Lemmata.ConstantCurvature.Sphere V) (R : ℝ) (hR : R < Real.pi / 2)
+      (X : Set (c.Cap R hR)) (y p q : c.Cap R hR),
+      GConvexSet X ∧ IsCompact X ∧ IsProximalPoint X (fun _ => 0) 1 y p ∧
+        IsProximalPoint X (fun _ => 0) 1 y q ∧ p ≠ q ∧
+        ¬∃ g : Lemmata.ConstantCurvature.Sphere.tangent y.point,
+          Tendsto (fun z => (moreauEnvelope X (fun _ => 0) 1 z -
+            moreauEnvelope X (fun _ => 0) 1 y - ⟪g, logMap y z⟫) / dist y z) (𝓝 y) (𝓝 0)
+
+/-- **Lemma 10 on caps.** In a cap of the sphere of radius less than `π/2`, for a compact set
+`X`, a lower semicontinuous `f` and `η > 0`, if `x` has a unique proximal point `p`, the Moreau
+envelope has the first-order expansion at `x` with the vector `-η⁻¹ log_x p`. -/
+def MoreauGradientCap : Prop :=
+  ∀ {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (c : Lemmata.ConstantCurvature.Sphere V) (R : ℝ) (hR : R < Real.pi / 2)
+    (X : Set (c.Cap R hR)) (f : c.Cap R hR → ℝ) (η : ℝ) (x p : c.Cap R hR),
+    IsCompact X → LowerSemicontinuousOn f X → 0 < η → IsProximalPoint X f η x p →
+    (∀ q, IsProximalPoint X f η x q → q = p) →
+      Tendsto (fun y => (moreauEnvelope X f η y - moreauEnvelope X f η x -
+        ⟪-(η⁻¹ • logMap x p), logMap x y⟫) / dist x y) (𝓝 x) (𝓝 0)
+
+end Gradient
+
 end Lemmata.RiemannianGD
