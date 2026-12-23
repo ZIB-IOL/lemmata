@@ -3,6 +3,7 @@ module
 public import Lemmata.TspBounds.Bounds.All
 public import Lemmata.TspBounds.Diamond.Transfer
 public import Lemmata.TspBounds.Reprice
+public import Lemmata.TspBounds.TspKit.PrismMarkedStandard
 
 /-! Exponential lower bounds for common formulations of the traveling salesman
 problem. The statements use the archive's `fcLP` and `fcSDP`, not an auxiliary
@@ -13,6 +14,15 @@ public section
 namespace Lemmata.TspBounds
 
 -- DOCS_BEGIN_MAIN
+/-- Factor 1.03504016: finite integer witnesses and bounds on the full integer
+and real metric classes, with the same positive exponent and size threshold. -/
+theorem strata :
+    ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀,
+      MetricFamily N c 1.03504016 TspKit.IntegerMetric ∧
+      Listed.On N TspKit.IntegerMetric c 1.03504016 ∧
+      Listed.On N IsMetric c 1.03504016 :=
+  Prism.Strata.Marked.symmetric_metric_tsp
+
 /-- Integer metrics, sparse binary metrics and full distances in bridgeless
 subcubic and cubic graphs. One exponent, one threshold, detour at most three. -/
 theorem four_bounds : FiniteBounds 3 1.022088 1.008994 1.015855 1.010570 :=

@@ -5,16 +5,38 @@ title: "Inapproximability of metric and graphic TSP: exponential LP and SDP lowe
 ```{include} ../_generated/provenance/tsp-formulation-bounds.md
 ```
 
+:::{note}
+We will submit an accompanying manuscript with the strengthened bounds to
+arXiv and add its identifier here once it is available.
+:::
+
 A tour can be encoded once and priced against many different distance matrices.
 How small can a linear or semidefinite formulation be if its optimum must approximate
-the cheapest tour for **every** one of those matrices?
+the cheapest tour for **every** one of those matrices? Even an approximation factor
+of **$1.03504016$**, just over **3.5% above the true optimum**, requires exponentially
+many LP inequalities or exponential real SDP matrix order in this common model.
+The bound already holds when all distances are integers.
 
-We extend [](#thm-bounded-independence-lower-bounds-tsp) in three ways. For
-integer metrics, a weighted construction charges a tour for traversing an edge
-twice. For unweighted graphs, we build a family in which selected tours are
-Hamiltonian cycles and their costs on other inputs record Hamming distances.
-For binary metrics, we sharpen the count in Appendix C of
-@pelleriti2026exponential by considering flips of entire intervals of switches.
+The new metric construction, *Strata*, groups switches into small packets. A tour
+can repair the same exterior pattern in several ways. We count the cheapest
+internal orientation and then use the signs at neighboring switches to sharpen the
+count at a junction.
+
+```{figure} ./images/strata-packet.svg
+:name: fig-tsp-formulation-bounds-strata-packet
+:alt: Five parity checks and six switches. A blue square and an orange triangle share the switch between checks 3 and 4. Dashed exterior contacts meet checks 0, 1 and 2.
+:width: 100%
+
+The Strata packet. The numbered vertices are parity checks and the open circles
+are switches. Flipping the square or the triangle changes two bits at every
+check it touches, leaving the exterior readings and the check parities unchanged.
+Flipping both leaves the shared switch unchanged.
+```
+
+The starting point is [](#thm-bounded-independence-lower-bounds-tsp), from
+@pelleriti2026exponential. The binary and graphic constructions below answer
+different questions: the former uses very sparse unit distances, while the latter
+uses full distances in unweighted graphs. Their factors are unchanged.
 
 ## What the lower bounds measure
 
@@ -53,6 +75,23 @@ claim about an LP built separately for one instance.
 
 ## Main result
 
+```{prf:theorem} General metric TSP at factor 1.03504016
+:label: thm-tsp-formulation-bounds-strata
+
+There are $c>0$ and $N_0$ such that for every $N\ge N_0$ and every
+$1\le\alpha\le1.03504016$, a common LP for symmetric metric TSP on $N$
+cities needs at least $e^{cN}$ inequalities, and a common real SDP needs matrix
+order at least $e^{cN}$. A finite nonempty family of symmetric integer metrics
+suffices for both bounds. On the full classes of symmetric integer and real
+metrics the bounds hold even in arbitrary real variable spaces. The guarantee
+is relative to the minimum over all visit orders, and free affine equations
+are allowed.
+```
+
+The following published theorem gives the bounds for the restricted classes
+and the earlier general-metric endpoint. The stronger metric result does not
+assume that its hard family satisfies any of the binary or graph restrictions.
+
 ```{prf:theorem} Four exponential lower bounds
 :label: thm-tsp-formulation-bounds-finite
 
@@ -82,8 +121,83 @@ formulation may impose free affine equations.
 
 Larger families inherit the bound by restriction: reuse the same points and
 keep only the objectives for the hard inputs. Thus the graphic lower bounds
-also apply when bridges are allowed. The proofs below explain why the three
-constructions give these numbers and why the finite families suffice.
+also apply when bridges are allowed. The constructions below explain why the
+finite families suffice.
+
+## How the stronger metric bound works
+
+A bit changes the two rails of a switch but not the vertices of its two paths.
+We assign positive integer prices to the edges before taking shortest paths.
+The distances form a symmetric integer metric, and the feasible tours remain
+the same permutations of the cities for every twist string.
+
+```{figure} ./images/switch-encoding.svg
+:name: fig-tsp-formulation-bounds-switch
+:alt: The two switch settings have the same pair of long paths. Orange rails join corresponding ends at bit zero and opposite ends at bit one.
+:width: 100%
+
+Two settings of one switch. The blue endpoints are the contacts with the rest of
+the graph. The crossing on the right is not a vertex.
+```
+
+```{prf:proof} of [](#thm-tsp-formulation-bounds-strata)
+:nonumber:
+
+**Charging tours.** We expand every tour into a closed spanning walk at its
+actual metric cost. Edge multiplicities give parity readings on the contacts
+of each switch. The local inequalities charge the walk for departures from
+clean passages and for doubled links needed to connect the walk. Thus the
+charge of a feasible parity description lower-bounds the excess of any walk
+that gives that description. Inside the five-check packet of
+[](#fig-tsp-formulation-bounds-strata-packet), two independent cycle flips
+preserve the exterior record. At fixed exterior readings and twists we may
+keep the least toll among the four parity-equivalent orientations. This representative
+need not itself be a connected tour.
+
+**Counting cheap repairs.** We weight descriptions exponentially by their
+charge and average over the shuffled wiring and the hard twists. The signs in
+a packet predict its short-link readings. At a junction the two short
+shuffles can make those predictions interact, so we add a positive weight
+that depends on their product and compare its observed logarithm with its
+ideal mean. A Walsh moment estimate, the packet and connector bounds, and a
+finite partition of the price parameters give a strict saving. The three
+public deviation tests control the errors simultaneously. Their finite grid
+rounds only the public tests: the weighted count uses the actual marks.
+
+The count has exponential rate at most $-\frac23\log 2-0.045676$ per ordinary
+switch, apart from the factors for empirical counts. The reserve over the
+charge threshold $\lambda=0.507774$ absorbs those factors and the union over
+hard translations when the list length is large enough. This yields a fixed
+wiring and a hard translate on which **every** tour is expensive. In the exact
+cost comparison, writing $S=2^{26}$, $K=10^{12}$, $D=4932S$, and
+$F=(144912S+177044)/10$, the inequality is
+
+$$
+  1.03504016\,(F+1/2+6D/K+2) < F+1000S\lambda-D/K.
+$$
+
+It leaves a strict margin after the cost of joining clean cycles and padding
+the city set to any sufficiently large order.
+
+**Transferring the gap.** The clean and hard twist maps $\psi$ and $\phi$
+are uniform on every set of up to $2d$ coordinates, with $d$ linear in the
+number of cities. For each clean input $\psi(y)$ we join the clean cycles
+into one selected tour $T_y$ of cost at most $C$. On every hard input
+$\phi(x)$, all tours cost at least $1.03504016 B$, with $C<B$. For each
+fixed $y$, the **actual metric** cost of $T_y$ is a sum of bounded local
+terms on the full twist cube. The strict margin leaves room for the noise
+in the selected-solutions rank bound.
+
+Under a common formulation with factor at most $1.03504016$, subtracting
+$B$ from each hard objective gives a nonnegative function on the feasible
+region. On the selected tour points the matrix is
+$L_{\phi(x)}(T_y)-B$. At the matching planted input, the same cost function
+has value at most $C-B<0$; these planted evaluations are **not** rows of the
+nonnegative matrix. The local cost budget and this separation give the
+exponential nonnegative and real PSD rank bounds via
+[](#thm-bounded-independence-lower-bounds-selected). The affine model turns
+these into the asserted size bounds for both common formulations.
+```
 
 ## Computational hardness versus formulation size
 
@@ -96,11 +210,12 @@ common formulation does not imply NP-hardness at the same factor.
   rounded decimals, set the strict thresholds.
 - **Common LP/SDP endpoint $a$.** For every $1\le\alpha\le a$, including
   the endpoint, the size lower bound is exponential and unconditional.
-  The last column follows from [](#thm-tsp-formulation-bounds-finite).
+  The metric row follows from [](#thm-tsp-formulation-bounds-strata); the
+  remaining rows follow from [](#thm-tsp-formulation-bounds-finite).
 
 | TSP family | Cited NP-hardness $r$ (strict) | Common LP/real SDP $a$ (inclusive) |
 | --- | ---: | ---: |
-| Symmetric metric | $96552/95131\approx1.014937$ | $1.022088$ |
+| Symmetric metric | $96552/95131\approx1.014937$ | **$1.03504016$** |
 | $(1,2)$, at most four unit neighbors | $403/402\approx1.002488$ | $1.008994$ |
 | Graphic, maximum degree at most four | $30560/30357\approx1.006687$ | $1.015855$ |
 | Graphic, subcubic | $247525/246104\approx1.005774$ | $1.015855$ |
@@ -116,9 +231,10 @@ extension of the computational metric theorem uses **weighted** edges, not
 cubic graphic distances.
 
 For example, $68/67<96552/95131<1.01494$, so the metric hardness result
-covers $68/67$ but not $1.01494$. The excess over one is about $1.48$ times
-as large in the formulation result: $(1.022088-1)/(96552/95131-1)\approx1.48$.
-This comparison does not rule out an algorithm that avoids common formulations.
+covers $68/67$ but not $1.01494$. The excess over one in the common formulation
+bound is about $2.35$ times the excess in the cited computational threshold:
+$(1.03504016-1)/(96552/95131-1)\approx2.35$. This compares factors in different
+models; it does not rule out an algorithm that avoids common formulations.
 
 **A further cubic consequence.** The cited cubic threshold can be improved to
 $61729/61526\approx1.003299$ by modifying the subcubic construction of
@@ -475,8 +591,8 @@ selected cost is at most $\gamma N$ with $\gamma=1.0000006$. Each binary
 leg price depends on a bounded number of string coordinates. Setting the
 diagonal to zero does not change any tour price. Restricting a formulation for
 all $(1,2)$-metrics to this sparse family gives the same $1.008994$ bound.
-The larger $1.022088$ bound for general metrics uses the weighted construction
-below.
+The original $1.022088$ bound for general metrics uses the weighted construction
+below; [](#thm-tsp-formulation-bounds-strata) uses a different metric family.
 
 **Graphs.** The original fixed-host construction uses two copies. Retain the
 edges of an arbitrary tour that belong to the graph, and contract the stretched
@@ -529,7 +645,7 @@ inequality because $x\mapsto\min\{t,x\}$ is nondecreasing and subadditive on
 nonnegative arguments.
 ```
 
-## Integer metrics and the four bounds
+## The published four-family result
 
 ```{prf:proof} of [](#thm-tsp-formulation-bounds-finite) and [](#cor-tsp-formulation-bounds-orders)
 :nonumber:
