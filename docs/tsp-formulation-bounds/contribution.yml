@@ -5,12 +5,16 @@ subject: math.OC
 cross_lists: [cs.CC, math.CO]
 topics: [extended-formulations, nonnegative-rank]
 note: >-
-  Extends the TSP lower bounds of @pelleriti2026exponential, Appendix C, with
-  new weighted and graphic constructions and a sharper count for binary metrics.
+  Extends the TSP lower bounds of @pelleriti2026exponential, Appendix C. The
+  Strata construction strengthens the bound for general metrics; the binary
+  and graphic results use separate constructions. An accompanying manuscript
+  including the strengthened bounds will be submitted to arXiv. Its arXiv
+  identifier will be added here once it is available.
 abstract: >-
   A common LP or real SDP that approximates symmetric metric TSP within
-  1.022088 requires exponentially many inequalities or exponential matrix
-  order, respectively. For full unweighted graph distances the factors are
+  1.03504016, just over 3.5% above the true optimum, requires exponentially
+  many inequalities or exponential matrix order, respectively. The bound
+  already holds for symmetric integer metrics. For full unweighted graph distances the factors are
   1.015855 on bridgeless subcubic graphs and 1.010570 on bridgeless cubic
   graphs. For symmetric $(1,2)$-metrics with at most four unit neighbors per
   city the factor is 1.008994. All endpoints are included. We also prove
@@ -41,6 +45,10 @@ exports:
     kind: definition
     page: index.md
     label: def-tsp-formulation-bounds-model
+  - name: Lemmata.TspBounds.strata
+    kind: theorem
+    page: index.md
+    label: thm-tsp-formulation-bounds-strata
   - name: Lemmata.TspBounds.four_bounds
     kind: theorem
     page: index.md

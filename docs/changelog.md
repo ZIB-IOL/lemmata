@@ -12,6 +12,10 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-23
 
+- The [TSP formulation entry](tsp-formulation-bounds/index.md) strengthens the
+  general symmetric metric endpoint from $1.022088$ to $1.03504016$, already on
+  integer metrics. The sparse binary and graphic factors are unchanged.
+
 - **New entry:** [Logarithmic oracle complexity for convex minimization with linear oracles](logarithmic-linear-oracle-complexity/index.md).
   Two algorithms return certified feasible solutions for nonsmooth convex minimization
   with logarithmic dependence on the requested accuracy. One uses first-order access

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 315" role="img" aria-labelledby="title description">
+  <title id="title">The Strata packet: a square and a triangle sharing a switch</title>
+  <desc id="description">Five parity checks numbered 0 through 4 are joined by six switches. The blue square follows checks 0, 1, 4 and 3. The orange triangle follows checks 2, 3 and 4. Their common switch is between checks 3 and 4. Dashed exterior contacts meet checks 0, 1 and 2.</desc>
+  <defs>
+    <style>
+      .label { font-family: system-ui, sans-serif; fill: #172e42; }
+      .id { font: 650 16px system-ui, sans-serif; fill: white; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="313" rx="13" fill="#f7f9fc" stroke="#d5dfe9"/>
+  <path d="M125 54H348V156H125Z" fill="#e4edf8"/>
+  <path d="M125 156H348L236.5 253Z" fill="#f9ebe4"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M38 54h87m223 0h86m-197.5 199v41" stroke="#697e8b" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <path d="M125 156V54H348V156" stroke="#2166ac" stroke-width="3.4"/>
+    <path d="M125 156l111.5 97L348 156" stroke="#b94c24" stroke-width="3.4"/>
+    <path d="M125 156h223" stroke="#172e42" stroke-width="3.4"/>
+    <path d="M474 30v255" stroke="#d5dfe9"/>
+  </g>
+  <g fill="#f7f9fc" stroke-width="3">
+    <circle cx="236.5" cy="54" r="10" stroke="#2166ac"/>
+    <circle cx="125" cy="105" r="10" stroke="#2166ac"/>
+    <circle cx="348" cy="105" r="10" stroke="#2166ac"/>
+    <circle cx="236.5" cy="156" r="10" stroke="#172e42"/>
+    <circle cx="180.75" cy="204.5" r="10" stroke="#b94c24"/>
+    <circle cx="292.25" cy="204.5" r="10" stroke="#b94c24"/>
+  </g>
+  <g fill="#172e42" stroke="white" stroke-width="2">
+    <circle cx="125" cy="54" r="17"/><circle cx="348" cy="54" r="17"/>
+    <circle cx="236.5" cy="253" r="17"/><circle cx="125" cy="156" r="17"/><circle cx="348" cy="156" r="17"/>
+  </g>
+  <text class="id" x="125" y="60">0</text><text class="id" x="348" y="60">1</text><text class="id" x="236.5" y="259">2</text><text class="id" x="125" y="162">3</text><text class="id" x="348" y="162">4</text>
+  <g class="label">
+    <text x="236.5" y="112" text-anchor="middle" fill="#2166ac" font-size="18" font-weight="650">Square</text>
+    <text x="236.5" y="193" text-anchor="middle" fill="#b94c24" font-size="16" font-weight="650">Triangle</text>
+    <text x="501" y="67" font-size="20" font-weight="650">Five checks</text>
+    <text x="501" y="96" font-size="20" font-weight="650">Six internal switches</text>
+    <circle cx="513" cy="140" r="8" fill="#172e42"/><text x="536" y="146" font-size="16">Parity check</text>
+    <circle cx="513" cy="174" r="8" fill="#f7f9fc" stroke="#2166ac" stroke-width="2.5"/><text x="536" y="180" font-size="16">Switch</text>
+    <path d="M502 209h22" stroke="#697e8b" stroke-width="2.5" stroke-dasharray="5 4"/><text x="536" y="215" font-size="16">Exterior contact</text>
+    <text x="505" y="252" font-size="15">Each cycle flip preserves parity.</text>
+  </g>
+</svg>
