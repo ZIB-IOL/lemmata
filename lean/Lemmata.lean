@@ -1224,6 +1224,7 @@ public import Lemmata.FockCircuits.Duality
 public import Lemmata.FockCircuits.EnergyProjection
 public import Lemmata.FockCircuits.Exponent
 public import Lemmata.FockCircuits.Exterior
+public import Lemmata.FockCircuits.ExteriorAlgebraBaseChange
 public import Lemmata.FockCircuits.ExteriorMatching
 public import Lemmata.FockCircuits.Families
 public import Lemmata.FockCircuits.FiniteIdentity

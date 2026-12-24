@@ -4,7 +4,7 @@ public import Lemmata.FockCircuits.Kernel
 public import Lemmata.FockCircuits.BasisAction
 public import Mathlib.Algebra.Polynomial.Laurent
 public import Mathlib.Logic.Equiv.Nat
-public import Mathlib.Order.Sum.Order
+public import Mathlib.Data.Sum.Order
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.RingTheory.PowerSeries.Trunc
