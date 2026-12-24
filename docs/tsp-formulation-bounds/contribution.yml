@@ -5,11 +5,11 @@ subject: math.OC
 cross_lists: [cs.CC, math.CO]
 topics: [extended-formulations, nonnegative-rank]
 note: >-
-  Extends the TSP lower bounds of @pelleriti2026exponential, Appendix C. The
-  Strata construction strengthens the bound for general metrics; the binary
-  and graphic results use separate constructions. An accompanying manuscript
-  including the strengthened bounds will be submitted to arXiv. Its arXiv
-  identifier will be added here once it is available.
+  Extends the TSP lower bounds of @pelleriti2026exponential, Appendix C. That citation points to
+  the earlier Lemmata formalization while the paper is forthcoming. The Strata construction
+  strengthens the bound for general metrics; the binary and graphic results use separate
+  constructions. An accompanying manuscript including the strengthened bounds will be submitted
+  to arXiv. Its arXiv identifier will be added here once it is available.
 abstract: >-
   A common LP or real SDP that approximates symmetric metric TSP within
   1.03504016, just over 3.5% above the true optimum, requires exponentially

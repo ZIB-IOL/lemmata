@@ -420,8 +420,8 @@ the difference of the two sides is $\|a - b + c - d\|^2$.
 An analysis in a tangent space $T_x M$ has to be continued in the tangent space of the next
 point. The following lemmas say what happens to linear and quadratic functions of $\log_x p$
 when the base point moves from $x$ to $y$. They are Lemma 26, Corollary 23 and Lemma 22 of
-@martinezrubio2023accelerated; the last two are also Corollary 17 and Lemma 16 of
-@martinezrubio2025accelerated.
+@martinezrubio2023accelerated ([Lemmata formalization](https://lemmata.iol.berlin/html/2612.00031));
+the last two are also Corollary 17 and Lemma 16 of @martinezrubio2025accelerated.
 
 ```{prf:lemma} Moving hyperplanes, lower bound
 :label: lem-riemannian-optimization-core-moving-hyperplanes-lower

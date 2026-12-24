@@ -8,8 +8,9 @@ note: >-
   Presents and formalizes the results of two papers by Nico Pelleriti and Sebastian Pokutta: the
   main paper @pelleriti2026exponential, on lower bounds for linear and semidefinite formulations
   and their approximations via bounded independence, and the companion (PCP) paper
-  @pelleriti2026formulation, on formulation-preserving gap amplification. Both papers are being submitted to arXiv; their arXiv
-  identifiers will be added here once they are available.
+  @pelleriti2026formulation, on formulation-preserving gap amplification. Both papers are being
+  submitted to arXiv; until their identifiers are added here, the citations point to the Lemmata
+  formalizations.
 abstract: >-
   A linear or semidefinite formulation of an optimization problem represents every feasible
   solution by one fixed point of a convex set and every instance by an affine function that takes

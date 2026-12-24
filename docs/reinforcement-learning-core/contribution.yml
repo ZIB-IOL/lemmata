@@ -6,8 +6,9 @@ cross_lists: [stat.ML]
 topics: [reinforcement-learning]
 note: >-
   Finite discounted decision processes, trajectory returns, stochastic approximation,
-  weighted feature spaces and policy gradients. Includes general results developed for the model mismatch
-  formalization of @roy2017reinforcement and their application to ordinary Q-learning.
+  weighted feature spaces and policy gradients. Includes general results developed for the
+  [model mismatch formalization](https://lemmata.iol.berlin/html/2612.00037) of
+  @roy2017reinforcement and their application to ordinary Q-learning.
 abstract: >-
   We prove almost-sure convergence of Q-learning in finite discounted cost models.
   The method may sample all rows at once with dependent observations, or update one

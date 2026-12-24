@@ -67,18 +67,22 @@ $\exp(\Omega(m))$.
 
 The graphs come from a fixed recipe built from explicit expanders; the paper shows that they,
 and the knapsack instances, can be constructed deterministically in polynomial time.
+See also the Lemmata entry on [average-case stable-set complexity](https://lemmata.iol.berlin/html/2612.00015)
+for Braun et al.'s results.
 
 The stable-set polytopes of these graphs are explicit $0/1$-polytopes of dimension $N$ whose
 linear and semidefinite extension complexities are $\exp(\Omega(N))$. Most $0/1$-polytopes have
 this property, by counting [@rothvoss2013some; @briet2015existence], but to our knowledge no
 explicit example was known; @goos2018extension obtained $2^{\Omega(N/\log N)}$ for linear
-formulations on explicit bounded-degree graphs.
+formulations on explicit bounded-degree graphs. See also the
+[Lemmata formalization of the semidefinite counting argument](https://lemmata.iol.berlin/html/2612.00014).
 
 ## Metric and graphic TSP
 
 A metric assigns a cost to every pair of cities, and every cyclic order of the cities is feasible
 for every metric. A tour constructed from an assignment may depend on the instance, and then its
-point does not define a column of a slack matrix, the obstacle identified by @braun2019affine.
+point does not define a column of a slack matrix, the obstacle identified by @braun2019affine
+([Lemmata formalization](https://lemmata.iol.berlin/html/2612.00009)).
 Selected solutions remove it: we choose one tour for every column string and evaluate it
 unchanged on all metrics. Parity gadgets realize the equations of a layered system in a metric.
 
