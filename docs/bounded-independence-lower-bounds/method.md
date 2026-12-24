@@ -13,7 +13,9 @@ An optimization problem consists of instances $f$, feasible solutions $w$, real 
 $\operatorname{val}_f(w)$ and a sign $\tau$, with $\tau=1$ for maximization and $\tau=-1$ for
 minimization. What a formulation must certify is described by two real functions of the
 instance, a *completeness guarantee* $C$ and a *soundness guarantee* $S$ with $\tau C\ge\tau S$
-[@braun2015approximation; @braun2019affine]. An instance is *sound*
+[@braun2015approximation; @braun2019affine]. See the Lemmata formalizations of
+[approximation limits](https://lemmata.iol.berlin/html/2612.00005) and
+[affine reductions](https://lemmata.iol.berlin/html/2612.00009). An instance is *sound*
 [](#def-extended-formulations-core-sound-instance) if $\tau\operatorname{val}_f(w)\le\tau S(f)$
 for all $w$.
 
@@ -215,7 +217,8 @@ due to @fawzi2013exponential.
 
 ## Relation to symmetric lower bounds
 
-The proof follows the pattern of the orbit criterion for symmetric extended formulations
+The proof follows the pattern of the orbit criterion for
+[symmetric extended formulations](https://lemmata.iol.berlin/html/2612.00012)
 [@braun2012algebraic], as in the lower bound for the spanning tree polytope of
 @pokutta2026approximate ([](#cor-spanning-tree-symmetric-ef-exact-lp)). There, small orbits make
 the slack of each inequality constant on orbits, a signed combination of trees that is
@@ -229,8 +232,9 @@ error is paid once per factor, which yields a bound on the rank instead of a con
 ## Limits: perfect matching
 
 The technique does not give the exponential lower bounds for perfect matching
-[@rothvoss2013matching; @braun2015matching; @openai2026shifted]. In the natural encoding the
-column of a matching is a sum of $N/2$ two-juntas whose minimum is one unit below its average
+[@rothvoss2013matching; @braun2015matching; @openai2026shifted]. For the Braun–Pokutta bounds,
+see the [Lemmata formalization](https://lemmata.iol.berlin/html/2612.00007). In the natural encoding
+the column of a matching is a sum of $N/2$ two-juntas whose minimum is one unit below its average
 scale, so the margin is $\delta\le2/N$ and the exponent $d(\delta/k)^{3/2}$ is $O(N^{-1/2})$.
 This is not only a matter of encoding: maximum-weight matching with nonnegative weights has
 formulations within factor $1+\varepsilon$ with $N^{O(1/\varepsilon)}$ inequalities

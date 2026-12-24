@@ -15,7 +15,8 @@ note: >-
   stationarity (Theorem 34). The RAMMA and RAMMA-WC guarantees (Theorems 10 and 13,
   Lemmas 29–31) use corrected shifts and tolerances and include end-to-end oracle counts.
   Projected descent also implements the inexact proximal point method of
-  @martinezrubio2024convergence (its Proposition 8). Numbering follows arXiv v2.
+  @martinezrubio2024convergence (its Proposition 8; see the
+  [Lemmata formalization](https://lemmata.iol.berlin/html/2612.00027)). Numbering follows arXiv v2.
 abstract: >-
   Compact anchor levels give an attained saddle on a product of geodesic spaces without
   requiring compact domains. The entry bounds best-response sensitivity and relates

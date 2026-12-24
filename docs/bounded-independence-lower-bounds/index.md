@@ -13,17 +13,19 @@ paper, *Formulation-preserving PCPs and lower bounds for approximate linear prog
 [@pelleriti2026formulation]. The entry states the results and explains the ideas behind them.
 The proofs are in the Lean formalization and, in prose, in the papers. Theorem numbers without a
 qualifier refer to the main paper; those of the companion paper are marked as such. Both papers are
-being submitted to arXiv; their arXiv identifiers will be added here once they are available.
+being submitted to arXiv; until their identifiers are added here, the citations point to the
+Lemmata formalizations.
 :::
 
 How large must a single linear or semidefinite program be if it is to approximate **every**
 instance of an optimization problem well? For exact optimization, Yannakakis's factorization
 theorem [@yannakakis1991expressing] reduces this question to the nonnegative rank of a slack
 matrix, and exponential lower bounds are known for the correlation, cut, TSP and perfect
-matching polytopes [@fiorini2015exponential; @rothvoss2013matching]. For *approximate*
-formulations the slack matrices typically have no zero entries at all, and the known
-exponential bounds come from degree lower bounds for hierarchies, embedded into many instances
-[@chan2016approximate; @lee2015lower; @kothari2021approximating; @kothari2026exponential].
+matching polytopes [@fiorini2015exponential; @rothvoss2013matching]. See also
+[Fiorini et al.'s results in Lemmata](https://lemmata.iol.berlin/html/2612.00002).
+For *approximate* formulations the slack matrices typically have no zero entries at all, and the
+known exponential bounds come from degree lower bounds for hierarchies, embedded into many
+instances [@chan2016approximate; @lee2015lower; @kothari2021approximating; @kothari2026exponential].
 
 This entry gives a direct technique. It bounds the **nonnegative rank and the positive
 semidefinite rank simultaneously**, it works with **one fixed instance structure** (one fixed
@@ -64,9 +66,9 @@ variables and $N$ the number of vertices, cities or elements.
 |---|---|---|---|
 | [Max-E3-LIN-2](#thm-bounded-independence-lower-bounds-csp), one fixed system matrix | every factor $<2$ | $\exp(\Omega(n))$ | SDP $\exp(\Omega(n/\log^2 n))$, scopes vary [@kothari2026exponential] |
 | [Max-3-SAT](#thm-bounded-independence-lower-bounds-csp), fixed scopes | every factor $<8/7$ | $\exp(\Omega(n))$ | as for Max-E3-LIN-2 |
-| [Stable set](#thm-bounded-independence-lower-bounds-stable), one bounded-degree graph, zero-one weights | every fixed factor | $\exp(\Omega(N))$, explicit graphs | LP $N^{\Omega(\log N/\log\log N)}$ [@bazzi2019small] |
-| [Stable-set and knapsack polytopes](#thm-bounded-independence-lower-bounds-stable) | exact | $\exp(\Omega(N))$, explicit; the Sparse Graph Conjecture [@braun2016average] | LP $2^{\Omega(N/\log N)}$ [@goos2018extension] |
-| [Vertex cover](#thm-bounded-independence-lower-bounds-csp), one bounded-degree graph | every factor $<7/6$ | $\exp(\Omega(N))$ | LP $N^{\Omega(\log N/\log\log N)}$ [@bazzi2019small] |
+| [Stable set](#thm-bounded-independence-lower-bounds-stable), one bounded-degree graph, zero-one weights | every fixed factor | $\exp(\Omega(N))$, explicit graphs | LP $N^{\Omega(\log N/\log\log N)}$ [@bazzi2019small] ([Lemmata](https://lemmata.iol.berlin/html/2612.00008)) |
+| [Stable-set and knapsack polytopes](#thm-bounded-independence-lower-bounds-stable) | exact | $\exp(\Omega(N))$, explicit; the Sparse Graph Conjecture [@braun2016average] ([Lemmata](https://lemmata.iol.berlin/html/2612.00015)) | LP $2^{\Omega(N/\log N)}$ [@goos2018extension] |
+| [Vertex cover](#thm-bounded-independence-lower-bounds-csp), one bounded-degree graph | every factor $<7/6$ | $\exp(\Omega(N))$ | LP $N^{\Omega(\log N/\log\log N)}$ [@bazzi2019small] ([Lemmata](https://lemmata.iol.berlin/html/2612.00008)) |
 | [Symmetric $(1,2)$-TSP](#thm-bounded-independence-lower-bounds-tsp) | $1.0088$ | $\exp(\Omega(N))$ | none above factor one |
 | [Graphic TSP](#thm-bounded-independence-lower-bounds-tsp), subcubic and cubic | $1.00588$ and $1.00353$ | $\exp(\Omega(N))$ | none above factor one |
 | [Matroids](#thm-bounded-independence-lower-bounds-matroids) with a polynomial-time oracle | maximization $<2$; minimization, every factor; exact | $\exp(\Omega(N/((\log N)^{5/2}(\log\log N)^3)))$, explicit | existence by counting [@rothvoss2013some] |
@@ -97,8 +99,9 @@ instances [@gupta2026approximating].
 every matrix obtained from its slack matrix by selecting sound instances and solutions, scaling
 rows by nonnegative factors and adding nonnegative constants to rows. We therefore choose a
 submatrix: one sound instance per row string and one *selected solution* per column string. In
-the polyhedral language of @braun2015approximation, this is the passage to a smaller pair of an
-inner and an outer set.
+the polyhedral language of @braun2015approximation
+([Lemmata formalization](https://lemmata.iol.berlin/html/2612.00005)), this is the passage to a
+smaller pair of an inner and an outer set.
 
 **Local versus global.** The running example is the shifted Hamming matrix
 $M_{xy}=\operatorname{ham}(u_x,v_y)/m-\eta$. Without the shift its nonnegative rank is at most

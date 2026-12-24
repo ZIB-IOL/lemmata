@@ -93,7 +93,8 @@ factor $1 - \min\{\mu/(4L), 1/2\}$ for every $\mu \gt 0$
 ([](#prop-riemannian-gd-proximal-point-composite-rate)). In Proposition 8, where the paper
 applies the method, $\mu \le L$. The authors have corrected the statement themselves: a later
 paper says that Proposition 5 "contains a minor error" and restates it with this factor
-[@roux2025implicit, Proposition 22].
+[@roux2025implicit, Proposition 22]; see also the
+[Lemmata formalization of implicit optimism](https://lemmata.iol.berlin/html/2612.00030).
 
 **Proofs of Propositions 5 and 8.** Both proofs give the number of iterations as
 $T \ge \tfrac{L}{4\mu} \log(\cdot)$. The contraction factor $1 - \mu/(4L)$ gives
@@ -436,7 +437,8 @@ $f(x_0) - f(x^\ast) \le L R^2/2$. With $\zeta_\rho \le \varphi^2 \zeta_R^2$ it g
 of steps $O(\zeta_R^2 L R^2/\varepsilon)$ of the paper. The strongly convex case is the linear
 rate with $\eta = 1/L$, and $(1 - q)^t \le e^{-q t}$ gives the number of steps. The paper
 obtains Proposition 2 from the iterate bound and rates proved in other papers
-[@zhang2016first; @martinezrubio2023accelerated].
+[@zhang2016first; @martinezrubio2023accelerated]. The latter has a
+[Lemmata formalization](https://lemmata.iol.berlin/html/2612.00031).
 
 ### A bound on the initial gap
 
