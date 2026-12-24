@@ -7,11 +7,13 @@ topics: [riemannian-optimization]
 arxiv: 2312.03583
 note: >-
   Formalizes results of @scieur2023strong on strongly convex sets in Riemannian manifolds, in the
-  geodesic spaces of the shared entry on Riemannian optimization: Proposition 3.1, the four notions
-  of strong convexity and their relations (Propositions 4.1 to 4.3), sublevel sets (Lemma 5.1 and
-  Theorem 5.2), the approximate scaling inequality (Proposition 6.3 and Proposition A.1), the linear
-  convergence of Riemannian Frank-Wolfe (Theorems 7.1 and 7.2), and the linear minimization oracle
-  over balls of the sphere and of hyperbolic space (Theorem 9.1, Propositions 9.2 and 9.3).
+  geodesic spaces of the
+  [shared entry on Riemannian optimization](https://lemmata.iol.berlin/html/2612.00026):
+  Proposition 3.1, the four notions of strong convexity and their relations (Propositions 4.1 to
+  4.3), sublevel sets (Lemma 5.1 and Theorem 5.2), the approximate scaling inequality
+  (Proposition 6.3 and Proposition A.1), the linear convergence of Riemannian Frank-Wolfe
+  (Theorems 7.1 and 7.2), and the linear minimization oracle over balls of the sphere and of
+  hyperbolic space (Theorem 9.1, Propositions 9.2 and 9.3).
   Counterexamples refute Lemma 5.1 and the exit-time formula of Proposition 9.3, and corrected
   versions replace them and Theorem 7.2.
 abstract: >-
@@ -39,7 +41,8 @@ contributors:
     orcid: "0000-0001-7365-3000"
 ai_use: >-
   The formalization and this page were developed with Claude (Anthropic) under the author's
-  direction and review, on top of the shared entry Riemannian optimization: the core.
+  direction and review, on top of the shared entry
+  [Riemannian optimization: the core](https://lemmata.iol.berlin/html/2612.00026).
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics
   (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$

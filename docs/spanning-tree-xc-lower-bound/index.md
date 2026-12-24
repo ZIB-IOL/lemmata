@@ -934,9 +934,11 @@ on an intermediate development with five logarithms in `NearCubic/Five/`; the
 [second guide](three-log.md) describes them.
 
 The original statements are in `Statement.lean`, stated with the extension complexity and the spanning tree
-polytope of the core entry and the full slack matrix of the entry on the nonnegative rank of the
-spanning-tree slack matrix. `Bridge.lean` proves [](#lem-spanning-tree-xc-lower-bound-bridge). The
-directory `Cap/` contains the proof of the uniform cap, ported to this archive from a stand-alone
+polytope of the [core entry](https://lemmata.iol.berlin/html/2612.00001) and the full slack matrix
+of the entry on the
+[nonnegative rank of the spanning-tree slack matrix](https://lemmata.iol.berlin/html/2610.00003).
+`Bridge.lean` proves [](#lem-spanning-tree-xc-lower-bound-bridge). The directory `Cap/`
+contains the proof of the uniform cap, ported to this archive from a stand-alone
 formalization: the product witness and its total mass (`Witness.lean`, `Levels.lean`), the
 decoupling (`Bias.lean`, `Plant.lean`), the bound for regular hubs (`RegularTotal.lean`), the link
 lemma (`CrossBiased.lean`, `DenseLink.lean`), the exceptional hubs (`ExceptionalCover.lean`,

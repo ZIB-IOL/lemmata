@@ -37,8 +37,9 @@ ai_use: >-
   machine-checked proofs for the results covered by the formalization. The Lean formalization was
   developed by AI agents under the direction of and in interaction with the author; the agents
   included GPT-6.2 Astra (OpenAI), Claude Opus 5.5 and Claude Fable 5.2 (Anthropic). Its port to
-  this archive, the restatement on top of the shared entry Frank–Wolfe: the core, and this page were
-  developed with the help of Claude Fable 5.2. All claims have been independently verified by the
+  this archive, the restatement on top of the shared entry
+  [Frank–Wolfe: the core](https://lemmata.iol.berlin/html/2611.00013), and this page were developed
+  with the help of Claude Fable 5.2. All claims have been independently verified by the
   author, who takes responsibility for the final content, including text, claims or artifacts
   produced with the aid of generative AI.
 acknowledgements: >-

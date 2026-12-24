@@ -25,11 +25,11 @@ contributors:
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
 ai_use: >-
   This work extends the TSP results in our earlier Lemmata entry on bounded
-  independence (lemmata:2612.00035). Multiple AI agents worked collaboratively
-  in a shared workspace under the direction of and in close interaction with the
-  authors. The agents included Claude Opus 5.5 and Claude Fable 5.2 (Anthropic),
-  GPT-6.2 Astra and GPT-6.3 (OpenAI). They helped develop the mathematical
-  arguments, test proposed constructions and identify gaps in proofs. They also
+  independence ([lemmata:2612.00035](https://lemmata.iol.berlin/html/2612.00035)).
+  Multiple AI agents worked collaboratively in a shared workspace under the direction
+  of and in close interaction with the authors. The agents included Claude Opus 5.5 and
+  Claude Fable 5.2 (Anthropic), GPT-6.2 Astra and GPT-6.3 (OpenAI). They helped develop
+  the mathematical arguments, test proposed constructions and identify gaps in proofs. They also
   wrote Lean formalizations, independently replayed one another’s proofs and
   helped write this entry. The authors take responsibility for the final content,
   including material developed with the aid of generative AI.
