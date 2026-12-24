@@ -36,7 +36,9 @@ contributors:
     orcid: "0000-0001-7365-3000"
 ai_use: >-
   The formalization and exposition were developed with ChatGPT (OpenAI) under the author's
-  direction, on top of the shared Riemannian optimization and constant-curvature entries.
+  direction, on top of the shared
+  [Riemannian optimization](https://lemmata.iol.berlin/html/2612.00026) and
+  [constant-curvature](https://lemmata.iol.berlin/html/2612.00029) entries.
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics (EF-LiOpt-3)
   project at the Berlin Mathematics Research Center MATH$^+$ (EXC-2046/2, project ID 390685689),

@@ -5,11 +5,12 @@ subject: math.DG
 cross_lists: [math.MG, math.OC]
 topics: [riemannian-optimization]
 note: >-
-  Constructs the model spaces of constant curvature as geodesic spaces in the sense of the shared
-  entry on Riemannian optimization and proves for them the three comparison inequalities that the
-  shared entry takes as hypotheses. Hyperbolic space of curvature $-1$ is constructed in the
-  hyperboloid model [@ratcliffe2019foundations, Chapter 3; @bridson1999metric, Chapter I.2] over an
-  arbitrary real inner product space, with an exponential map and the hyperbolic law of cosines; one
+  Constructs the model spaces of constant curvature as geodesic spaces in the sense of the
+  [shared entry on Riemannian optimization](https://lemmata.iol.berlin/html/2612.00026) and proves
+  for them the three comparison inequalities that the shared entry takes as hypotheses.
+  Hyperbolic space of curvature $-1$ is constructed in the hyperboloid model
+  [@ratcliffe2019foundations, Chapter 3; @bridson1999metric, Chapter I.2] over an arbitrary real
+  inner product space, with an exponential map and the hyperbolic law of cosines; one
   of the inequalities is the trigonometric distance bound of @zhang2016first (Lemma 18 and Corollary
   19 of the arXiv version), proved in another way. For positive curvature, closed caps of radius
   less than $\pi/2$ of the unit sphere, with the angular distance, are geodesic spaces without an
@@ -42,7 +43,8 @@ contributors:
     orcid: "0000-0001-7365-3000"
 ai_use: >-
   The formalization and this page were developed with Claude (Anthropic) under the author's
-  direction and review, on top of the shared entry Riemannian optimization: the core.
+  direction and review, on top of the shared entry
+  [Riemannian optimization: the core](https://lemmata.iol.berlin/html/2612.00026).
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics
   (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$

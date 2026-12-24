@@ -14,8 +14,9 @@ note: >-
   and Proposition 31 in corrected form for every curvature, with counterexamples to the printed
   versions. Also Remarks 13 and 16, Proposition 30 and existence on compact sets. The statement of
   Theorem 1 for hyperbolic space is replaced by one with a hypothesis on the initial gap; Theorem 1
-  and Proposition 2 are also stated for hyperbolic space itself. Built on the shared entry on
-  Riemannian optimization. Numbers refer to the arXiv version.
+  and Proposition 2 are also stated for hyperbolic space itself. Built on the
+  [shared entry on Riemannian optimization](https://lemmata.iol.berlin/html/2612.00026).
+  Numbers refer to the arXiv version.
 abstract: >-
   Martínez-Rubio, Roux and Pokutta show that the iterates of Riemannian gradient descent and of the
   Riemannian proximal point method stay in a ball around the minimizer whose radius is determined by
@@ -43,8 +44,10 @@ contributors:
     orcid: "0000-0001-7365-3000"
 ai_use: >-
   The formalization and this page were developed with Claude (Anthropic) under the author's
-  direction and review, on top of the shared entry Riemannian optimization: the core. The statement
-  for hyperbolic space uses the entry Spaces of constant curvature.
+  direction and review, on top of the shared entry
+  [Riemannian optimization: the core](https://lemmata.iol.berlin/html/2612.00026). The statement
+  for hyperbolic space uses the entry
+  [Spaces of constant curvature](https://lemmata.iol.berlin/html/2612.00029).
 acknowledgements: >-
   This research was conducted in the context of the Agentic AI in Mathematics
   (EF-LiOpt-3) project at the Berlin Mathematics Research Center MATH$^+$
