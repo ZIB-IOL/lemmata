@@ -1,0 +1,56 @@
+schema_version: 1
+id: double-zumkeller-families
+lean_namespace: Lemmata.DoubleZumkellerFamilies
+subject: math.NT
+cross_lists: [math.CO]
+license: CC-BY-4.0
+contributors:
+  - Nikita Sergeev
+abstract: >-
+  A double Zumkeller number has a partition of its positive divisors into two
+  sets of equal size and equal sum. We prove two progressions proposed in
+  OEIS A376862 and A380289. For a prime $p\ge 5$ and $e\ge 1$,
+  the number $12p^e$ belongs to A347063 exactly when $e$ is odd or $p\le 13$.
+  For primes $p>7$ we also determine when $70p^e$ is a sum of distinct proper
+  unitary divisors, both with and without the option of using $1$.
+  Odd exponents with $p^e>144$ give simultaneous counterexamples to two
+  proposed inclusions of sequences.
+ai_use: >-
+  Nikita Sergeev directed this investigation. Automated proof search and
+  language assistance contributed to the constructions, written arguments
+  and Lean formalization.
+pages:
+  - index.md
+exports:
+  - name: Lemmata.DoubleZumkellerFamilies.DoubleBalanced
+    kind: definition
+    page: index.md
+    label: def-double-zumkeller-families-balance
+  - name: Lemmata.DoubleZumkellerFamilies.progression
+    kind: theorem
+    page: index.md
+    label: thm-double-zumkeller-families-ordinary
+  - name: Lemmata.DoubleZumkellerFamilies.unitary_progression
+    kind: theorem
+    page: index.md
+    label: thm-double-zumkeller-families-unitary
+  - name: Lemmata.DoubleZumkellerFamilies.seventy_partitions
+    kind: theorem
+    page: index.md
+    label: prop-double-zumkeller-families-seventy
+  - name: Lemmata.DoubleZumkellerFamilies.seventy_pseudoperfect_iff
+    kind: theorem
+    page: index.md
+    label: thm-double-zumkeller-families-proper
+  - name: Lemmata.DoubleZumkellerFamilies.seventy_without_one_iff
+    kind: theorem
+    page: index.md
+    label: thm-double-zumkeller-families-without-one
+  - name: Lemmata.DoubleZumkellerFamilies.seventy_counterexamples
+    kind: theorem
+    page: index.md
+    label: cor-double-zumkeller-families-inclusions
+  - name: Lemmata.DoubleZumkellerFamilies.twelve_classification
+    kind: theorem
+    page: index.md
+    label: thm-double-zumkeller-families-twelve

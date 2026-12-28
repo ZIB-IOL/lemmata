@@ -10,6 +10,13 @@ entry shows its own last change and links to the exact commit.
 
 Newest first. Add an item in the same pull request as the change it describes.
 
+## 2026-12-27
+
+- [Double Zumkeller numbers and sums of unitary divisors](double-zumkeller-families/index.md)
+  establishes two proposed progressions, classifies $12p^e$ for primes $p\ge5$,
+  and determines when $70p^e$ is a sum of distinct proper unitary divisors
+  for primes $p>7$, with or without the divisor $1$.
+
 ## 2026-12-23
 
 - The [TSP formulation entry](tsp-formulation-bounds/index.md) strengthens the
