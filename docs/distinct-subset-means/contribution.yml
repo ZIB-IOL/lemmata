@@ -1,0 +1,40 @@
+schema_version: 1
+id: distinct-subset-means
+lean_namespace: Lemmata.DistinctSubsetMeans
+subject: math.CO
+cross_lists: [math.NT]
+contributors:
+  - Nikita Sergeev
+abstract: >-
+  Let $a(n)$ be the smallest possible maximum of a set of $n$ positive
+  integers whose nonempty subsets have pairwise distinct arithmetic means.
+  We prove $\lim_{n\to\infty}a(n)^{1/n}=2$, determining the upper limit
+  asked for in OEIS A259544. A square array of binary rows with an extra
+  count for each column gives $\log a(n)\le n\log 2+O(\sqrt n\log n)$.
+  Comparing the two ordered halves of each even subset gives a lower
+  bound of order $2^n/\sqrt n$.
+  With minimum fixed at $1$, every maximum $M\ge4^{n-1}-1$ is possible
+  for $n\ge2$, proving the strict bound proposed in OEIS A259545.
+ai_use: >-
+  Nikita Sergeev directed this investigation. Automated proof search and
+  language assistance contributed to the constructions, written arguments
+  and Lean formalization.
+pages:
+  - index.md
+exports:
+  - name: Lemmata.DistinctSubsetMeans.upper_bound
+    kind: theorem
+    page: index.md
+    label: thm-distinct-subset-means-upper
+  - name: Lemmata.DistinctSubsetMeans.lower_bound
+    kind: theorem
+    page: index.md
+    label: thm-distinct-subset-means-lower
+  - name: Lemmata.DistinctSubsetMeans.tendsto_root
+    kind: theorem
+    page: index.md
+    label: thm-distinct-subset-means
+  - name: Lemmata.DistinctSubsetMeans.prescribed_endpoints
+    kind: theorem
+    page: index.md
+    label: thm-distinct-subset-means-endpoints

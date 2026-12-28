@@ -10,6 +10,13 @@ entry shows its own last change and links to the exact commit.
 
 Newest first. Add an item in the same pull request as the change it describes.
 
+## 2026-12-27
+
+- [Sets with distinct subset means](distinct-subset-means/index.md) determines the
+  exponential growth rate in A259544. The least maximum has $n$th root tending
+  to $2$. With minimum $1$, every maximum from $4^{n-1}-1$ onward is possible
+  for $n\ge2$, as proposed in A259545.
+
 ## 2026-12-23
 
 - The [TSP formulation entry](tsp-formulation-bounds/index.md) strengthens the

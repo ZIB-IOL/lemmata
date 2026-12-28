@@ -930,6 +930,9 @@ public import Lemmata.ConstantCurvature.Statement
 public import Lemmata.DasUnitaryZumkeller.General
 public import Lemmata.DasUnitaryZumkeller.Main
 public import Lemmata.DasUnitaryZumkeller.Statement
+public import Lemmata.DistinctSubsetMeans.Endpoints
+public import Lemmata.DistinctSubsetMeans.Main
+public import Lemmata.DistinctSubsetMeans.Statement
 public import Lemmata.DistributionalLowerBounds.Main
 public import Lemmata.DistributionalLowerBounds.Proof.ActualCertificate
 public import Lemmata.DistributionalLowerBounds.Proof.AdaptiveEndToEnd
