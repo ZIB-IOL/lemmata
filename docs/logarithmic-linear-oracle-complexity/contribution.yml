@@ -3,14 +3,14 @@ id: logarithmic-linear-oracle-complexity
 lean_namespace: Lemmata.LogarithmicLinearOracleComplexity
 subject: math.OC
 topics: [frank-wolfe]
+arxiv: "2612.41315"
 contributors:
   - {name: Jannis Halbey, orcid: 0009-0008-1785-8130}
   - {name: Karl Welzel, orcid: 0000-0003-4397-3892}
   - {name: Sebastian Pokutta, orcid: 0000-0001-7365-3000}
 note: >-
-  Formalizes the main results of Sections 2 and 3 of the accompanying manuscript
-  *Logarithmic Oracle Complexity for Convex Minimization with Linear Oracles*,
-  which will be submitted to arXiv. Its arXiv identifier will be added here once it is available.
+  Formalizes the main results of Sections 2 and 3 of @halbey2026logarithmic,
+  with supporting arguments from the appendix.
 abstract: >-
   For nonsmooth convex minimization over a compact convex set in dimension $d$,
   we prove logarithmic accuracy dependence in both linear minimization and first-order
