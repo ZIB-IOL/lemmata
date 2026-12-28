@@ -16,7 +16,10 @@ abstract: >-
   unitary divisors of $2^k m$ have one exactly if those of $m$ do. Hence $2^k \cdot 15015$
   is a counterexample for every $k \ge 15$, and for no smaller $k \ge 1$. A computer search,
   which is not one of the formal statements, shows that 492011520 is the smallest
-  counterexample.
+  counterexample. A coprime factor gives counterexamples even when the sum of
+  unitary divisors of the odd part exceeds the power of two. For $m=17^t\cdot15015$,
+  the ratios $\sigma^*(m)/2^k$ arising from counterexamples $2^k m$ are dense
+  in the positive reals, even with arbitrarily large $k$.
 ai_use: >-
   OpenAI ChatGPT found the counterexample, independently checked the arithmetic,
   drafted the exposition and implemented the Lean formalization.
@@ -24,6 +27,10 @@ ai_use: >-
   The general statements, the statements on the powers of two and the search for the
   smallest counterexample were added by the maintainers when the entry was merged, with
   Claude (Anthropic).
+  A follow-up counterexample outside the sufficient condition was developed and
+  formalized with OpenAI ChatGPT.
+  Automated reasoning was used to derive the coprime-factor criterion,
+  the two families and the density argument, and to write their Lean proofs.
 pages:
   - index.md
 exports:
@@ -71,3 +78,27 @@ exports:
     kind: theorem
     page: index.md
     label: prop-das-unitary-zumkeller-smaller-powers
+  - name: Lemmata.DasUnitaryZumkeller.counterexample_outside_sum_bound
+    kind: theorem
+    page: index.md
+    label: thm-das-unitary-zumkeller-outside-sum-bound
+  - name: Lemmata.DasUnitaryZumkeller.counterexample_coprime_factor
+    kind: theorem
+    page: index.md
+    label: thm-das-unitary-zumkeller-coprime-factor
+  - name: Lemmata.DasUnitaryZumkeller.counterexample_two_prime_powers
+    kind: theorem
+    page: index.md
+    label: cor-das-unitary-zumkeller-two-prime-powers
+  - name: Lemmata.DasUnitaryZumkeller.counterexample_fixed_two_power
+    kind: theorem
+    page: index.md
+    label: cor-das-unitary-zumkeller-fixed-two-power
+  - name: Lemmata.DasUnitaryZumkeller.Density.dense_ratios
+    kind: theorem
+    page: index.md
+    label: lem-das-unitary-zumkeller-dense-ratios
+  - name: Lemmata.DasUnitaryZumkeller.counterexample_dense_ratios
+    kind: theorem
+    page: index.md
+    label: thm-das-unitary-zumkeller-dense-ratios

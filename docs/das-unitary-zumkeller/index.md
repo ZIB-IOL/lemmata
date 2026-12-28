@@ -184,8 +184,7 @@ family above:
 | $26565$ | $55296$ | $16, 17$ |
 | $31395$ | $64512$ | $16$ |
 
-The seven odd parts are the smallest odd numbers $m$ with $\sigma^*(m) \ge 2m$. Whether every
-counterexample has the form of the theorem is not settled by this.
+The seven odd parts are the smallest odd numbers $m$ with $\sigma^*(m) \ge 2m$. The later example below is outside this family.
 
 The [search script](search.jl) is written in Julia. It writes $n = 2^k m$ with $m$ odd and
 decides each subset sum problem by a depth first search over the proper unitary divisors;
@@ -201,6 +200,214 @@ its argument shows more: the obstruction in general with the family of counterex
 with a computer search, that $492011520$ is the smallest counterexample. These are immediate
 consequences of the argument of the entry and were added for completeness.
 :::
+
+## A counterexample outside the sufficient condition
+
+```{prf:theorem} The sufficient condition is not necessary
+:label: thm-das-unitary-zumkeller-outside-sum-bound
+:nonumber:
+
+Let $m=15015\cdot133157$ and $n=2^{32}m=8587152977905582080$.
+Then $2^{32}\lt\sigma^*(m)$, and $n$ is a unitary Zumkeller number
+but not a unitary half-Zumkeller number.
+```
+
+Put $a=133157$ and $q=2^{32}$. The prime $a$ does not divide $15015$.
+For $W=\{15015,1001,77,35\}$, each of the four disjoint blocks of
+unitary divisors has half its sum in the corresponding copy of $W$:
+$$
+W,\qquad aW,\qquad qW,\qquad qaW.
+$$
+Their union therefore witnesses that $U(n)$ is balanced.
+
+Put $S=\sigma^*(m)=4295144448$ and $r=(S-q)/2=88576$.
+Half the sum of the proper unitary divisors is
+$$
+H=\frac{S+q(S-m)}{2}.
+$$
+Since $S-m$ is odd, $H\equiv r\pmod q$. Any half-sum of the proper
+divisors would therefore use odd terms of total $r$ or $r+q$,
+the only values in $[0,S]$ with that residue. Taking complements
+within $U(m)$ exchanges these totals. Yet no subset of $U(m)$
+sums to $r$: without a term from $aU(15015)$ its sum is at most
+$32256$, and with such a term its sum is at least $133157$.
+This rules out a balanced split of the proper unitary divisors.
+
+## A coprime factor
+
+The previous example has two large prime powers. Grouping them into one factor
+explains why the example works and gives a way to vary the odd part.
+
+```{prf:theorem} A sufficient condition for a coprime factor
+:label: thm-das-unitary-zumkeller-coprime-factor
+:nonumber:
+
+Let $a$ be a positive even integer and $b$ an odd unitary Zumkeller number
+coprime to $a$. If
+$$
+  (\sigma^*(a)-a)\sigma^*(b) \lt a,
+$$
+then $ab$ is an even unitary Zumkeller number whose proper unitary divisors
+are not balanced.
+```
+
+```{prf:proof} of [](#thm-das-unitary-zumkeller-coprime-factor)
+:nonumber:
+
+Since $a$ and $b$ are coprime, each unitary divisor of $ab$ has a unique
+expression $de$ with $d\in U(a)$ and $e\in U(b)$. Copy a balanced partition
+of $U(b)$ into every block $dU(b)$. This gives the full partition, as in
+Corollary 2.1 of @das2024unitary.
+
+Removing $ab$ changes only the block $aU(b)$. After division by $a$ its
+remaining terms sum to $\sigma^*(b)-b$, which is odd because $U(b)$ is
+balanced and $b$ is odd. In any partition, the difference between the two
+sums from this block is therefore an odd multiple of $a$. All other blocks
+together sum to $(\sigma^*(a)-a)\sigma^*(b)\lt a$, too little to cancel
+that difference.
+```
+
+For $a=2^k$ with $k\ge 1$ this recovers [](#thm-das-unitary-zumkeller-family).
+A second prime power allows a different choice of $a$.
+
+```{prf:corollary} Two prime powers
+:label: cor-das-unitary-zumkeller-two-prime-powers
+:nonumber:
+
+Let $b$ be an odd unitary Zumkeller number and $p$ an odd prime not dividing
+$b$. For positive integers $k,t$ put $q=2^k$, $P=p^t$, $m=Pb$ and $n=qm$.
+If
+$$
+  \sigma^*(b)(1+q+P) \lt qP,
+$$
+then $m$ is odd, $\sigma^*(m)=(1+P)\sigma^*(b)$ and $n$ is an even unitary
+Zumkeller number whose proper unitary divisors are not balanced.
+```
+
+```{prf:proof} of [](#cor-das-unitary-zumkeller-two-prime-powers)
+:nonumber:
+
+The two blocks of $U(m)$ are $U(b)$ and $P U(b)$, giving the stated sum.
+The proper unitary divisors of $a=qP$ are $1,q,P$. Apply
+[](#thm-das-unitary-zumkeller-coprime-factor).
+```
+
+For $b=15015$ we have $\sigma^*(b)=32256$. Taking $q=2^{32}$ and
+$P=133157$ gives $qP-32256(1+q+P)=433362199989248$. Thus the corollary
+also proves [](#thm-das-unitary-zumkeller-outside-sum-bound).
+
+```{literalinclude} ../../lean/Lemmata/DasUnitaryZumkeller/Outside.lean
+:language: lean
+:start-after: -- DOCS_BEGIN_BLOCKS
+:end-before: -- DOCS_END_BLOCKS
+```
+
+```{prf:corollary} A fixed power of two
+:label: cor-das-unitary-zumkeller-fixed-two-power
+:nonumber:
+
+For every integer $t\ge 1$, put $m=63521^t\cdot15015$. Then $m$ is odd,
+$$
+  \sigma^*(m)=32256(1+63521^t)\gt 2^{16},
+$$
+and $2^{16}m$ is an even unitary Zumkeller number whose proper unitary
+divisors are not balanced.
+```
+
+```{prf:proof} of [](#cor-das-unitary-zumkeller-fixed-two-power)
+:nonumber:
+
+The prime $63521$ is coprime to $15015$. With $q=65536$ and $P=63521^t$,
+the required inequality in [](#cor-das-unitary-zumkeller-two-prime-powers)
+holds because
+$$
+  qP-32256(1+q+P)=33280P-32256\cdot65537
+  \ge 33280\cdot63521-32256\cdot65537=17408.
+$$
+The formula for $\sigma^*(m)$ gives the strict lower bound already at $t=1$.
+```
+
+```{literalinclude} ../../lean/Lemmata/DasUnitaryZumkeller/Main.lean
+:language: lean
+:start-after: -- DOCS_BEGIN_OUTSIDE
+:end-before: -- DOCS_END_OUTSIDE
+```
+
+## Density of the ratios
+
+The preceding family has unbounded $\sigma^*(m)/2^{16}$. Allowing the power
+of two to vary lets us place the ratio in any prescribed positive interval.
+
+```{prf:lemma} Approximating a prescribed ratio
+:label: lem-das-unitary-zumkeller-dense-ratios
+:nonumber:
+
+For real numbers $0\lt u\lt v$ and any natural number $B$, there exist
+positive integers $k,t$ with $k\ge B$ such that $q=2^k$ and $P=17^t$ satisfy
+$$
+  32256(1+q+P)\lt qP,\qquad
+  u\lt\frac{32256(1+P)}q\lt v.
+$$
+```
+
+```{prf:proof} of [](#lem-das-unitary-zumkeller-dense-ratios)
+:nonumber:
+
+The numbers $t\log 17-k\log 2$ meet every open interval even if we impose
+any common lower bound on $k,t$. Indeed, $\log 17/\log 2$ is irrational
+since no positive power of $17$ is even. By the pigeonhole principle, two
+of the fractional parts of $j\log 17/\log 2$, for $0\le j\le N$, lie in
+the same one of $N$ equal half-open subintervals of $[0,1)$. Their difference gives
+a step $i\log 17-h\log 2$ with $i,h$ positive integers and absolute value
+strictly between $0$ and $(\log 2)/N$. Choose $N$ so that this is less
+than the interval length. For a positive step start below the interval by
+taking $k$ large, and for a negative step start above it by taking $t$ large.
+Adding the step repeatedly increases both exponents. The first value strictly
+past the nearer endpoint lies inside the interval.
+
+Put $w=(u+v)/2$. Apply this fact to the interval
+$(\log(u/32256),\log(w/32256))$, choosing the lower bound large enough
+that $k\ge B$, $q,P\ge65536$ and $32256/q\lt v-w$. Then
+$u\lt32256P/q\lt w$, and adding $32256/q$ gives the required ratio.
+The other inequality follows from
+$$
+  32256\left(\frac1{qP}+\frac1P+\frac1q\right)
+  \le 32256\left(\frac1{65536^2}+\frac2{65536}\right)\lt1.
+$$
+```
+
+```{prf:theorem} Dense ratios for counterexamples
+:label: thm-das-unitary-zumkeller-dense-ratios
+:nonumber:
+
+Given $0\lt u\lt v$ and a natural number $B$, there exist positive integers
+$k,t$ with $k\ge B$ such that $m=17^t\cdot15015$ is odd,
+$$
+  u\lt \frac{\sigma^*(m)}{2^k}\lt v,
+$$
+and $2^km$ is an even unitary Zumkeller number whose proper unitary
+divisors are not balanced.
+```
+
+```{prf:proof} of [](#thm-das-unitary-zumkeller-dense-ratios)
+:nonumber:
+
+Take $q,P$ from [](#lem-das-unitary-zumkeller-dense-ratios).
+Since $17$ is coprime to $15015$, apply
+[](#cor-das-unitary-zumkeller-two-prime-powers) with $p=17$ and $b=15015$.
+Its formula for $\sigma^*(m)$ gives the required ratio.
+```
+
+Thus every positive open interval contains ratios from infinitely many
+distinct counterexamples, since their exponents $k$ are unbounded.
+This concerns the ratios only. It gives no estimate for the proportion
+of integers that are counterexamples.
+
+```{literalinclude} ../../lean/Lemmata/DasUnitaryZumkeller/Main.lean
+:language: lean
+:start-after: -- DOCS_BEGIN_DENSITY
+:end-before: -- DOCS_END_DENSITY
+```
 
 ```{literalinclude} ../../lean/Lemmata/DasUnitaryZumkeller/Main.lean
 :language: lean

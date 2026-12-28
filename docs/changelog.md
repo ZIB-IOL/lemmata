@@ -10,6 +10,14 @@ entry shows its own last change and links to the exact commit.
 
 Newest first. Add an item in the same pull request as the change it describes.
 
+## 2026-12-27
+
+- The [unitary Zumkeller entry](das-unitary-zumkeller/index.md#thm-das-unitary-zumkeller-coprime-factor)
+  gives a sufficient condition for counterexamples using a coprime factor.
+  It yields an infinite family with a fixed power of two and shows that
+  [the ratios](das-unitary-zumkeller/index.md#thm-das-unitary-zumkeller-dense-ratios)
+  $\sigma^*(m)/2^k$ for counterexamples $2^k m$ are dense in the positive reals.
+
 ## 2026-12-23
 
 - The [TSP formulation entry](tsp-formulation-bounds/index.md) strengthens the
