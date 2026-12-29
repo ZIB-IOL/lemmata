@@ -1,0 +1,87 @@
+schema_version: 1
+id: polyhedral-error-correction
+lean_namespace: Lemmata.PolyhedralPPAD
+subject: cs.GT
+cross_lists: [cs.CC, math.OC, cs.IT]
+contributors:
+  - {first: Nico, last: Pelleriti, orcid: 0009-0000-5193-184X}
+  - {first: Sebastian, last: Pokutta, orcid: 0000-0001-7365-3000}
+abstract: >-
+  We prove PPAD-completeness for linear variational inequalities at constant
+  normalized accuracy on fractional perfect matching polytopes and on
+  full-dimensional polytopes with sparse constraints. The field only copies
+  disjoint pairs of coordinates. A sharp bound on symbol uncertainty and an
+  exact tensorization formula for max-fractional distance give a direct
+  reduction from End-of-Line. We apply the result to coupled min–max
+  optimization and performative prediction.
+ai_use: >-
+  An AI assistant adapted the Lean library to the Lemmata module system,
+  drafted this entry from the manuscript and compared the problem statements
+  with the cited papers.
+pages:
+  - index.md
+exports:
+  - name: Lemmata.PolyhedralPPAD.PDBin.core_binary_complete
+    kind: theorem
+    page: index.md
+    label: thm-polyhedral-error-correction-core
+  - name: Lemmata.PolyhedralPPAD.Coding.mfd_sup_below
+    kind: theorem
+    page: index.md
+    label: thm-polyhedral-error-correction-sharp
+  - name: Lemmata.PolyhedralPPAD.Coding.scope_rounding
+    kind: theorem
+    page: index.md
+    label: lem-polyhedral-error-correction-round
+  - name: Lemmata.PolyhedralPPAD.Coding.tensorPi_mfd
+    kind: theorem
+    page: index.md
+    label: thm-polyhedral-error-correction-tensor
+  - name: Lemmata.PolyhedralPPAD.Coding.linearCode_hull_exact
+    kind: theorem
+    page: index.md
+    label: lem-polyhedral-error-correction-hull
+  - name: Lemmata.PolyhedralPPAD.Coding.QT_mfd
+    kind: theorem
+    page: index.md
+    label: cor-polyhedral-error-correction-rs
+  - name: Lemmata.PolyhedralPPAD.Coding.rs_tensor_bound
+    kind: theorem
+    page: index.md
+    label: cor-polyhedral-error-correction-seven
+  - name: Lemmata.PolyhedralPPAD.Coding.Parity.cone_mfd
+    kind: theorem
+    page: index.md
+    label: prop-polyhedral-error-correction-parity
+  - name: Lemmata.PolyhedralPPAD.Coding.walsh_norm
+    kind: theorem
+    page: index.md
+    label: lem-polyhedral-error-correction-walsh
+  - name: Lemmata.PolyhedralPPAD.PaperMembership.prop_membership
+    kind: theorem
+    page: index.md
+    label: prop-polyhedral-error-correction-membership
+  - name: Lemmata.PolyhedralPPAD.WeakNash.weakmatching
+    kind: theorem
+    page: index.md
+    label: prop-polyhedral-error-correction-weak
+  - name: Lemmata.PolyhedralPPAD.MinMax.minmax_main
+    kind: theorem
+    page: index.md
+    label: thm-polyhedral-error-correction-minmax
+  - name: Lemmata.PolyhedralPPAD.Performative.Oracle.chart_instance
+    kind: theorem
+    page: index.md
+    label: thm-polyhedral-error-correction-upper
+  - name: Lemmata.PolyhedralPPAD.Performative.Oracle.euclidean_instance
+    kind: theorem
+    page: index.md
+    label: cor-polyhedral-error-correction-euclidean
+  - name: Lemmata.PolyhedralPPAD.Performative.Oracle.erm_eps_queries
+    kind: theorem
+    page: index.md
+    label: cor-polyhedral-error-correction-erm
+  - name: Lemmata.PolyhedralPPAD.Performative.perflower
+    kind: theorem
+    page: index.md
+    label: thm-polyhedral-error-correction-lower
