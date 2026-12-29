@@ -12,6 +12,12 @@ Newest first. Add an item in the same pull request as the change it describes.
 
 ## 2026-12-29
 
+- **New entry.** [The Complexity of Computing Sparse Equilibria in Two-Player Games](sparse-equilibria/index.md).
+  For every fixed positive integer $T$, computing a coarse correlated or
+  correlated equilibrium at inverse-polynomial accuracy is PPAD-complete
+  for mixtures of at most $T$ product distributions. The same result holds
+  for uniform mixtures and for probability tables of nonnegative or
+  ordinary rank at most $T$.
 - **New entry.** [Polyhedral Error Correction and the Complexity of Equilibrium Computation](polyhedral-error-correction/index.md).
   Finding a point with small constant normalized gap in a linear variational
   inequality is PPAD-complete even when the field only copies disjoint pairs
