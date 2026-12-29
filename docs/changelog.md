@@ -10,6 +10,14 @@ entry shows its own last change and links to the exact commit.
 
 Newest first. Add an item in the same pull request as the change it describes.
 
+## 2026-12-29
+
+- **New entry.** [Polyhedral Error Correction and the Complexity of Equilibrium Computation](polyhedral-error-correction/index.md).
+  Finding a point with small constant normalized gap in a linear variational
+  inequality is PPAD-complete even when the field only copies disjoint pairs
+  of coordinates. The proof uses a sharp bound on symbol uncertainty and
+  gives applications to coupled min–max optimization and performative prediction.
+
 ## 2026-12-23
 
 - The [TSP formulation entry](tsp-formulation-bounds/index.md) strengthens the
