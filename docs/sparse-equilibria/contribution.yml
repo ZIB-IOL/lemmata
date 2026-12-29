@@ -1,0 +1,55 @@
+schema_version: 1
+id: sparse-equilibria
+lean_namespace: Lemmata.SparseEquilibria
+subject: cs.GT
+cross_lists: [cs.CC, cs.IT]
+contributors:
+  - {first: Nico, last: Pelleriti, orcid: 0009-0000-5193-184X}
+  - {first: Sebastian, last: Pokutta, orcid: 0000-0001-7365-3000}
+abstract: >-
+  For every fixed positive integer $T$, computing a coarse correlated or
+  correlated equilibrium of a two-player game using at most $T$ product
+  distributions is PPAD-complete at inverse-polynomial accuracy. The same
+  exponent works for uniform mixtures and for probability tables of
+  nonnegative or ordinary rank at most $T$. The reduction reads only the
+  column marginal. Its key estimate bounds mutual information by the
+  logarithm of ordinary rank.
+ai_use: >-
+  An AI assistant adapted the Lean library to the Lemmata module system,
+  drafted this entry from the manuscript and compared the problem statements
+  with the cited papers.
+pages:
+  - index.md
+exports:
+  - name: Lemmata.SparseEquilibria.Exchange.sparse_column_complete
+    kind: theorem
+    page: index.md
+    label: thm-sparse-equilibria-main
+  - name: Lemmata.SparseEquilibria.SparseVI.ce_cce
+    kind: theorem
+    page: index.md
+    label: lem-sparse-equilibria-ce
+  - name: Lemmata.SparseEquilibria.Exchange.Joint.mutualInfo_le_log_rank
+    kind: theorem
+    page: index.md
+    label: lem-sparse-equilibria-information
+  - name: Lemmata.SparseEquilibria.Exchange.Joint.pairing
+    kind: theorem
+    page: index.md
+    label: lem-sparse-equilibria-pairing
+  - name: Lemmata.SparseEquilibria.Exchange.tables_standalone
+    kind: theorem
+    page: index.md
+    label: thm-sparse-equilibria-exchange
+  - name: Lemmata.SparseEquilibria.Exchange.next_letter
+    kind: theorem
+    page: index.md
+    label: lem-sparse-equilibria-prefix
+  - name: Lemmata.SparseEquilibria.Exchange.coupling_repair
+    kind: theorem
+    page: index.md
+    label: lem-sparse-equilibria-repair
+  - name: Lemmata.SparseEquilibria.Exchange.finite_standalone
+    kind: theorem
+    page: index.md
+    label: thm-sparse-equilibria-finite
