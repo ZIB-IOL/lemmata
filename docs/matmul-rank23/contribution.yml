@@ -1,0 +1,27 @@
+schema_version: 1
+id: matmul-rank23
+lean_namespace: Lemmata.MatmulRank23
+subject: cs.CC
+cross_lists: [math.RA]
+topics: [tensor-rank]
+contributors:
+  - {name: Kirill Khoruzhii, orcid: 0000-0003-4689-3812}
+  - {name: Jakob Moosbauer, orcid: 0000-0002-0634-4854}
+  - {name: Isaac Wood, orcid: 0009-0006-6243-6282}
+license: Apache-2.0
+ai_use: The exposition and Lean formalization were developed with OpenAI Codex.
+abstract: >-
+  We give analytical proofs that the rank of 3×3 matrix multiplication is 23 over 𝔽₂ and 𝔽₃.
+  By studying the supports of codewords in binary and ternary linear codes, we rule out decompositions of length 22 without exhaustive enumeration.
+  The resulting proofs admit lightweight formal verification in Lean.
+pages:
+  - index.md
+exports:
+  - name: Lemmata.MatmulRank23.binary_rank_eq
+    kind: theorem
+    page: index.md
+    label: thm-binary-matmul-rank23
+  - name: Lemmata.MatmulRank23.ternary_rank_eq
+    kind: theorem
+    page: index.md
+    label: thm-ternary-matmul-rank23

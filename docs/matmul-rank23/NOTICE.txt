@@ -1,0 +1,20 @@
+Binary three-by-three matrix multiplication
+
+The lower-bound proof adapts the supplied analytical manuscript
+binary-23-v2.md.
+
+The coordinate, contraction and rank calculations adapt the workspace
+BinaryMatmulRank42 files Statement.lean, Evaluation.lean, Weight.lean,
+MatrixSymmetry.lean and ContractionRank.lean, licensed under Apache 2.0.
+The new files specialize the rank question to order three, reorganize the
+rank calculations and restrict the auxiliary results to this proof.
+
+Codes.lean adapts the conductor definitions and orthogonality lemmas
+from Conductor and ConductorOrthogonality in the Ivanov port, revision
+bcb9b1d3cfb03a7286d5494b4a1fdafe027d2777.
+Copyright 2026 Andrey Ivanov. Licensed under Apache-2.0.
+
+The coefficient masks in Main.lean encode the 23 products of Julian D.
+Laderman, A noncommutative algorithm for multiplying 3 × 3 matrices using
+23 multiplications, Bull. Amer. Math. Soc. 82 (1976), 126–128, reduced
+modulo two in the original order.
