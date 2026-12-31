@@ -1,0 +1,45 @@
+schema_version: 1
+id: rolling-ball-regret
+lean_namespace: Lemmata.RollingBallRegret
+subject: math.OC
+cross_lists: [cs.LG]
+topics: [frank-wolfe]
+contributors:
+  - {first: Nico, last: Pelleriti, orcid: 0009-0000-5193-184X}
+  - {first: Sebastian, last: Pokutta, orcid: 0000-0001-7365-3000}
+abstract: >-
+  We determine the optimal regret for online convex optimization when a
+  ball of radius $r$ rolls freely inside the feasible set of diameter $D$.
+  For any fixed $r/D$ in $(0,1/2)$, one linear minimization per round
+  suffices for square-root regret if $r$ is given. If only the existence
+  of a positive radius is known, the sharp budget is $\Theta(\log^2(2T))$
+  calls per round.
+note: >-
+  Formalizes Theorem 1.1, Corollary 5.3, Lemmas 3.4 and 5.1, and the
+  tangential estimate in Section 5 of the manuscript.
+ai_use: >-
+  AI assistants helped develop the proofs, formalize them in Lean and
+  prepare this entry from the manuscript.
+pages:
+  - index.md
+exports:
+  - name: Lemmata.RollingBallRegret.sharp_regret
+    kind: theorem
+    page: index.md
+    label: thm-rolling-ball-regret
+  - name: Lemmata.RollingBallRegret.fixed_ratio_budget
+    kind: theorem
+    page: index.md
+    label: cor-rolling-ball-regret-budget
+  - name: Lemmata.RollingBallRegret.certified_hull
+    kind: theorem
+    page: index.md
+    label: lem-rolling-ball-regret-hull
+  - name: Lemmata.RollingBallRegret.round_drop
+    kind: theorem
+    page: index.md
+    label: lem-rolling-ball-regret-correction
+  - name: Lemmata.RollingBallRegret.tangential_motion
+    kind: theorem
+    page: index.md
+    label: lem-rolling-ball-regret-tangent
